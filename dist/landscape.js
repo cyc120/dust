@@ -233,3 +233,133 @@ export function drawTumbleweed(ctx, x, y, r, angle, time = 0) {
   stem(0.22, 0.71, 0.05, 1.02, mid);
   ctx.restore();
 }
+
+// The grain and the loose surface flake share this exact world-space point.
+// Kept separate from drawLandscape so the roadside never inherits the origin.
+export function dustBirthPoint(height = 432) {
+  return { x: 240, y: groundAt(240, height) - 18 * (height / 432) };
+}
+
+function meteoritePixelPolygon(ctx, points, color) {
+  const vertices = points.map(([x, y]) => [Math.round(x), Math.round(y)]);
+  const minY = Math.min(...vertices.map(point => point[1]));
+  const maxY = Math.max(...vertices.map(point => point[1]));
+  ctx.fillStyle = color;
+  // Scanline filling leaves hard pixel steps on every diagonal and round edge.
+  for (let y = minY; y <= maxY; y++) {
+    const crossings = [];
+    const scanY = y + .5;
+    for (let i = 0; i < vertices.length; i++) {
+      const a = vertices[i], b = vertices[(i + 1) % vertices.length];
+      if ((a[1] <= scanY && b[1] > scanY) || (b[1] <= scanY && a[1] > scanY)) {
+        crossings.push(a[0] + (scanY - a[1]) * (b[0] - a[0]) / (b[1] - a[1]));
+      }
+    }
+    crossings.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < crossings.length; i += 2) {
+      const start = Math.ceil(crossings[i]);
+      const end = Math.floor(crossings[i + 1]);
+      if (end >= start) ctx.fillRect(start, y, end - start + 1, 1);
+    }
+  }
+}
+
+export function drawMeteoriteOrigin(ctx, {
+  width = 768, height = 432, time = 0, cameraX = 0, birthProgress = 0,
+} = {}) {
+  // A cold, long-weathered object: no impact spectacle, only an unusual stone
+  // resting where the wind has already moved a little sand around it.
+  if (cameraX > 290 || cameraX + width < 155) return;
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.translate(-Math.round(cameraX), 0);
+  const baseY = groundAt(240, height);
+  const sy = height / 432;
+  const x = 218;
+  const shape = (points, color) => meteoritePixelPolygon(ctx,
+    points.map(([px, py]) => [x + px, baseY + py * sy]), color);
+  const pixel = (px, py, w, h, color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x + px), Math.round(baseY + py * sy), w, Math.max(1, Math.round(h * sy)));
+  };
+  const stroke = (ax, ay, bx, by, color) => line(ctx,
+    x + ax, baseY + ay * sy, x + bx, baseY + by * sy, color);
+
+  // A shallow, wind-softened sand hollow rather than an impact crater.
+  shape([[-60, 0], [-48, -5], [-22, -8], [20, -7], [48, -3],
+    [60, 2], [49, 8], [20, 11], [-23, 10], [-49, 6]], '#a57550');
+  shape([[-53, 1], [-36, -3], [-8, -5], [28, -3], [50, 1],
+    [42, 6], [12, 8], [-27, 7]], '#916a4d');
+  stroke(-59, 1, -48, -3, '#c38d5d');
+  stroke(-48, -3, -37, -4, '#cd9866');
+
+  // Blunt irregular fusion crust. The lower seven pixels will be buried again.
+  shape([[-45, -3], [-44, -12], [-37, -25], [-24, -35], [-7, -41],
+    [11, -39], [27, -31], [38, -20], [44, -6], [39, 3], [17, 6],
+    [-16, 5], [-35, 2]], '#596363');
+  // A subdued cool top face and the darker downwind side create volume without
+  // a geometric crystal silhouette or a bright perimeter outline.
+  shape([[-43, -13], [-36, -25], [-23, -34], [-7, -39], [10, -37],
+    [23, -30], [7, -28], [-2, -22], [-18, -20], [-30, -9]], '#74807a');
+  shape([[10, -37], [27, -30], [37, -20], [43, -6], [38, 2],
+    [18, 5], [11, -6], [17, -16], [10, -23]], '#485557');
+  shape([[-40, -7], [-27, -16], [-17, -16], [-8, -10], [6, -8],
+    [15, 3], [-13, 4], [-34, 0]], '#626a62');
+
+  // Old rust and weathered patches interrupt the blue-grey body, quietly
+  // connecting it to the ochre palette of the surrounding earth.
+  shape([[-33, -25], [-24, -31], [-20, -26], [-25, -20], [-34, -17]], '#88765b');
+  shape([[-29, -24], [-24, -27], [-24, -23], [-28, -21]], '#a08660');
+  shape([[4, -18], [11, -19], [16, -14], [12, -9], [7, -10]], '#7b6c55');
+  shape([[27, -10], [35, -13], [38, -8], [33, -4], [28, -5]], '#786952');
+  pixel(-16, -9, 5, 2, '#8e7b5c');
+  pixel(-35, -12, 3, 1, '#a18a62');
+  pixel(9, -33, 3, 1, '#889385');
+
+  // Restrained thumbprint-like depressions, each with a light worn lower rim.
+  shape([[-15, -31], [-9, -32], [-5, -29], [-7, -26], [-13, -26], [-17, -28]], '#566260');
+  stroke(-13, -25, -8, -25, '#8b9586');
+  shape([[-29, -13], [-22, -15], [-18, -12], [-20, -8], [-27, -8], [-30, -10]], '#485656');
+  stroke(-26, -7, -21, -7, '#7b8779');
+  shape([[-1, -20], [4, -21], [8, -18], [6, -15], [0, -15], [-2, -17]], '#465355');
+  stroke(0, -14, 5, -14, '#788174');
+  shape([[25, -25], [29, -24], [31, -21], [28, -19], [24, -21]], '#39494d');
+  stroke(25, -18, 28, -18, '#65736d');
+
+  // A few broken metallic facets, not a continuous fluorescent seam.
+  stroke(-19, -35, -14, -37, '#a4a58b');
+  pixel(-13, -37, 3, 1, '#b8b49a');
+  pixel(-31, -20, 2, 1, '#a5a18a');
+  pixel(-4, -7, 2, 1, '#8d9280');
+
+  // A tiny surface chip sits at precisely (240, ground - 18). Its seam stays
+  // dark after the grain leaves, instead of becoming a permanent bright jewel.
+  stroke(13, -29, 18, -26, '#414f51');
+  stroke(18, -26, 17, -22, '#414f51');
+  stroke(17, -22, 22, -18, '#3f4e50');
+  shape([[19, -22], [24, -21], [27, -18], [23, -16], [20, -18]], '#767a6b');
+  pixel(21, -19, 2, 2, '#5a665e');
+
+  // Sand overlaps the bottom edge in irregular, shallow tongues. This physical
+  // contact is important: the stone belongs to the desert, not on a pedestal.
+  shape([[-48, 1], [-37, -1], [-31, 1], [-21, 0], [-14, 3], [-6, 2],
+    [5, 4], [15, 2], [23, 3], [32, 0], [42, -1], [49, 2], [51, 7],
+    [35, 11], [5, 12], [-27, 9], [-45, 6]], '#bd885a');
+  shape([[-47, 5], [-30, 6], [-15, 8], [6, 8], [29, 6], [47, 3],
+    [50, 6], [36, 10], [5, 11], [-27, 8]], '#cb9562');
+  pixel(-36, 0, 4, 1, '#d4a16a');
+  pixel(-19, 2, 3, 1, '#d4a16a');
+  pixel(15, 3, 4, 1, '#d4a16a');
+  pixel(36, 0, 5, 1, '#d4a16a');
+  pixel(-48, 9, 3, 1, '#c18a5b');
+  pixel(44, 10, 4, 1, '#c18a5b');
+
+  const remaining = 1 - Math.min(1, Math.max(0, birthProgress));
+  if (remaining > 0) {
+    const birth = dustBirthPoint(height);
+    ctx.globalAlpha *= remaining * (.92 + Math.sin(time * .9) * .08);
+    ctx.fillStyle = '#eee0b6';
+    ctx.fillRect(Math.round(birth.x), Math.round(birth.y), 1, 1);
+  }
+  ctx.restore();
+}

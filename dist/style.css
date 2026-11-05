@@ -806,3 +806,25 @@ kbd {
   .stage[data-scene="room"] .target-ring { width:13px;height:13px; }
   .stage[data-scene="room"] .target.near .target-ring { width:17px;height:17px; }
 }
+
+/* A thought that rises after the grain leaves the meteorite. */
+.origin-quote {
+  position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);
+  width:max-content;max-width:86%;z-index:2;pointer-events:none;text-align:center;
+  font-family:var(--serif);font-size:clamp(19px,2.1vw,30px);font-weight:400;
+  letter-spacing:.14em;line-height:1.95;color:#694b37;
+  text-shadow:0 1px 0 #f5e0bba6;opacity:0;transition:opacity 1.1s ease;
+}
+.origin-quote p { margin:0; }
+.origin-quote.visible { opacity:1; }
+@media(max-width:650px) {
+  .origin-quote { font-size:13px;letter-spacing:1.5px;line-height:1.9;top:38%;max-width:90%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .origin-quote { transition-duration:.2s; }
+}
+
+.arrival.fading { transition-duration:1s; }
+@media(prefers-reduced-motion:reduce) {
+  .arrival.fading { transition-duration:.2s; }
+}

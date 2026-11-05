@@ -1,7 +1,8 @@
-import { drawLandscape, groundAt, drawTumbleweed } from './landscape.js';
+import { drawLandscape, groundAt, drawTumbleweed, dustBirthPoint, drawMeteoriteOrigin } from './landscape.js?v=stellar-origin';
 import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=warm-town';
 import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=gentle-baby';
 import { Soundscape } from './sound.js';
+import { drawMeteorArrival, METEOR_ARRIVAL_DURATION } from './meteor-arrival.js?v=meteor-arrival';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world');
@@ -11,6 +12,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const numerals = ['一', '二', '三', '四', '五'];
+const ORIGIN = { spaceAt: 2.6, desertAt: 2.6 + METEOR_ARRIVAL_DURATION - 3.4, liftAt: 7, liftDuration: 5.4, titleAt: 5.8, titleUntil: 8.7, quoteAt: 10.7, quoteUntil: 17.1, controlAt: 12.4 };
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scenes = [
   { id: 'desert', name: '风里没有名字', place: '荒芜沙漠', width: 2150, start: [302, 278], cruise: 278, objective: '向右，去风吹来的地方。', wind: '风向 · 东' },
   { id: 'roadside', name: '有人经过', place: '公路边', width: 1250, start: [92, 285], cruise: 284, target: () => roadsideTarget(state.sceneTime), action: '落在衣角', objective: '前面有人等车。靠近那片衣角。', wind: '风向 · 东' },
@@ -29,8 +32,9 @@ const state = {
   paused: false, muted: false, cameraX: 0, gust: 0, wind: 1,
   transition: null, autoApproach: false, unlocked: clamp(saved?.unlocked ?? 0, 0, 4),
   completed: false, settled: 0, touchedHand: false, handTime: -100,
+  originStory: false,
 };
-const dust = { x: 228, y: 340, vx: 0, vy: 0, trail: [] };
+const dust = { ...dustBirthPoint(H), vx: 0, vy: 0, trail: [] };
 const pointer = { active: false, id: null, x: 0, y: 0 };
 const keys = new Set();
 let sound = null, last = performance.now(), trailClock = 0, lastCaption = '', lastObjective = '';
@@ -58,6 +62,15 @@ function setObjective(text = '') {
   if (text !== lastObjective) { $('objective-text').textContent = text; lastObjective = text; }
   $('objective').classList.toggle('visible', !!text && state.phase === 'playing');
 }
+function originDesertTime() { return state.originStory ? Math.max(0, state.sceneTime - ORIGIN.desertAt) : state.sceneTime; }
+function meteorArriving() { return state.scene === 0 && state.originStory && state.sceneTime < ORIGIN.spaceAt + METEOR_ARRIVAL_DURATION; }
+function updateOriginQuote() {
+  const age = originDesertTime();
+  const visible = state.scene === 0 && state.originStory && age > ORIGIN.quoteAt && age < ORIGIN.quoteUntil && !state.transition;
+  $('origin-quote').classList.toggle('visible', visible);
+  $('origin-quote').setAttribute('aria-hidden', String(!visible));
+  if (age > ORIGIN.quoteUntil + 1.3 || state.scene !== 0) $('origin-quote').hidden = true;
+}
 function updateProgress() {
   [...$('chapter-progress').children].forEach((step, i) => {
     step.classList.toggle('passed', i < state.scene || state.completed);
@@ -82,11 +95,16 @@ function enterScene(index, { intro = false } = {}) {
   state.sceneTime = 0; state.actionTime = 0; state.gust = 0; state.cameraX = 0;
   state.playTime = 0; state.walkerX = 155;
   state.settled = 0; state.touchedHand = false; state.handTime = -100; state.completed = false;
+  state.originStory = index === 0 && intro;
   state.unlocked = Math.max(state.unlocked, index);
   if (!intro) { $('arrival').hidden = true; $('arrival').classList.remove('suspended'); }
   clearInput();
   const scene = scenes[index];
-  Object.assign(dust, { x: intro ? 228 : scene.start[0], y: intro ? groundAt(228, H) - 5 : scene.start[1], vx: 0, vy: 0, trail: [] });
+  const birth = dustBirthPoint(H);
+  Object.assign(dust, { x: intro ? birth.x : scene.start[0], y: intro ? birth.y : scene.start[1], vx: 0, vy: 0, trail: [] });
+  $('origin-quote').hidden = !state.originStory;
+  $('origin-quote').classList.remove('visible');
+  $('origin-quote').setAttribute('aria-hidden', 'true');
   $('stage').dataset.scene = scene.id;
   $('stage').classList.toggle('indoor', index === 2 || index === 4);
   $('place').textContent = scene.place;
@@ -113,6 +131,8 @@ function transitionTo(index) {
   state.transition = { to: index, elapsed: 0, switched: false };
   clearInput(); setCaption(); setObjective();
   $('target').hidden = true; $('chapter-card').classList.remove('visible');
+  $('origin-quote').hidden = true; $('origin-quote').classList.remove('visible');
+  $('origin-quote').setAttribute('aria-hidden', 'true');
 }
 function setPause(paused) {
   if (state.phase === 'waiting' || state.phase === 'finished') return;
@@ -194,7 +214,6 @@ function moveDust(dt) {
 function storyCaption() {
   const t = state.sceneTime, s = state.scene;
   if (s === 0) {
-    if (t > 20 && t < 25) return ['风把每一粒沙，都叫作远方。'];
     if (dust.x > 1150 && dust.x < 1410) return ['沙丘之外，传来了一点别的声音。'];
   }
   if (s === 1) {
@@ -238,15 +257,18 @@ function update(dt) {
   state.sceneTime += dt;
   const t = state.sceneTime;
   if (state.phase === 'intro') {
-    if (t > 2.4) $('arrival').classList.add('fading');
-    if (t > 5.4) { $('arrival').hidden = true; $('scene-note').classList.add('visible'); }
-    $('chapter-card').classList.toggle('visible', t > 6 && t < 10.7);
-    if (t > 7) {
-      const rise = smooth((t - 7) / 4.8);
-      dust.x = lerp(240, 302, rise);
-      dust.y = groundAt(dust.x, H) - 5 - rise * 64 + Math.sin(t * 2) * rise * 3;
+    const age = originDesertTime();
+    if (t > 1.6) $('arrival').classList.add('fading');
+    if (t > 2.8) $('arrival').hidden = true;
+    $('scene-note').classList.toggle('visible', !meteorArriving());
+    $('chapter-card').classList.toggle('visible', !meteorArriving() && age > ORIGIN.titleAt && age < ORIGIN.titleUntil);
+    if (age > ORIGIN.liftAt) {
+      const rise = smooth((age - ORIGIN.liftAt) / ORIGIN.liftDuration);
+      const birth = dustBirthPoint(H);
+      dust.x = lerp(birth.x, scenes[0].start[0], rise);
+      dust.y = lerp(birth.y, scenes[0].start[1], rise) + Math.sin(age * 2) * rise * 3;
     }
-    if (t > 12.4) {
+    if (age > ORIGIN.controlAt) {
       state.phase = 'playing'; state.playTime = 0; dust.vx = 15; dust.vy = -2;
       $('wind-indicator').classList.add('visible'); focusCanvas();
     }
@@ -283,6 +305,7 @@ function update(dt) {
     setObjective(objective);
   }
   if (state.phase === 'finished') { $('chapter-card').classList.remove('visible'); setCaption(); }
+  updateOriginQuote();
   updateWorldUI();
   trailClock += dt;
   if (trailClock > .055 && state.phase !== 'finished') {
@@ -296,7 +319,8 @@ function updateWorldUI() {
   $('stage').dataset.phase = state.phase;
   $('dust-marker').style.left = `${(dust.x - state.cameraX) / W * 100}%`;
   $('dust-marker').style.top = `${(dust.y - 15) / H * 100}%`;
-  $('dust-marker').classList.toggle('visible', state.scene === 0 && state.phase === 'playing' && state.playTime < 6);
+  const markerTime = state.originStory ? originDesertTime() - ORIGIN.quoteUntil - 1.3 : state.playTime;
+  $('dust-marker').classList.toggle('visible', state.scene === 0 && state.phase === 'playing' && markerTime > 0 && markerTime < 6);
   const target = targetPoint();
   const active = !!target && state.phase === 'playing' && !state.transition;
   $('target').hidden = !active;
@@ -314,7 +338,7 @@ function updateWorldUI() {
 }
 
 function drawDust() {
-  if (state.phase === 'waiting' || (state.phase === 'intro' && state.sceneTime < 7)) return;
+  if (state.phase === 'waiting' || (state.phase === 'intro' && originDesertTime() < ORIGIN.liftAt)) return;
   const x = Math.round(dust.x - state.cameraX), y = Math.round(dust.y);
   for (const point of dust.trail) {
     ctx.fillStyle = `rgba(255,238,187,${(1 - point.age / 1.6) * .4})`;
@@ -336,9 +360,13 @@ function draw() {
   ctx.imageSmoothingEnabled = false;
   const options = { width: W, height: H, time: state.worldTime, cameraX: state.cameraX, wind: state.wind + state.gust };
   if (state.scene === 0) {
+    const age = originDesertTime();
     drawLandscape(ctx, options);
-    const t = state.sceneTime - 3.4;
-    if (t > 0) {
+    drawMeteoriteOrigin(ctx, { ...options, birthProgress: state.originStory ? smooth((age - ORIGIN.liftAt) / 1.5) : 1 });
+    const t = age - 3.4;
+    if (meteorArriving()) {
+      drawMeteorArrival(ctx, { width: W, height: H, time: Math.max(0, state.sceneTime - ORIGIN.spaceAt), reducedMotion });
+    } else if (t > 0) {
       const weedX = -50 + t * 86, screenX = weedX - state.cameraX;
       if (screenX > -55 && screenX < W + 55) {
         drawTumbleweed(ctx, screenX, groundAt(weedX, H) - 25 - Math.abs(Math.sin(t * 2.2)) * 7, 25, t * 2.7, state.worldTime);
@@ -359,7 +387,8 @@ function draw() {
 function frame(now) {
   const dt = Math.min((now - last) / 1000, .05); last = now;
   update(dt); draw();
-  sound?.update(state.scene, state.worldTime, state.gust, state.paused || state.phase === 'waiting', state.muted);
+  const quietSpace = state.scene === 0 && state.originStory && state.sceneTime < ORIGIN.spaceAt + 2;
+  sound?.update(state.scene, state.worldTime, state.gust, state.paused || state.phase === 'waiting' || quietSpace, state.muted);
   requestAnimationFrame(frame);
 }
 
