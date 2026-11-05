@@ -1,6 +1,6 @@
 import { drawLandscape, groundAt, drawTumbleweed } from './landscape.js';
 import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=warm-town';
-import { drawPocket, drawRoom } from './inside.js?v=warm-room';
+import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=cozy-room';
 import { Soundscape } from './sound.js';
 
 const $ = id => document.getElementById(id);
@@ -16,7 +16,7 @@ const scenes = [
   { id: 'roadside', name: '有人经过', place: '公路边', width: 1250, start: [92, 285], cruise: 284, target: () => roadsideTarget(state.sceneTime), action: '落在衣角', objective: '前面有人等车。靠近那片衣角。', wind: '风向 · 东' },
   { id: 'pocket', name: '衣袋里的东西', place: '衣袋里', width: W, start: [126, 176], cruise: 245, target: () => ({ x: 563, y: 310 }), action: '停在木车旁', objective: '循着木头的轻响，靠近那辆小车。', wind: '车身 · 轻晃' },
   { id: 'town', name: '有人在等他', place: '沙漠边的小镇', width: 1900, start: [100, 270], cruise: 282, target: () => ({ x: 1640, y: 292 }), action: '随他进屋', objective: '跟着赶路的人，去那扇亮着灯的门。', wind: '暮风 · 东' },
-  { id: 'room', name: '第一次停留', place: '一间小屋', width: W, start: [227, 196], cruise: 272, target: () => ({ x: 520, y: 323 }), action: '落入轴缝', objective: '慢慢落下，找一个能停留的地方。', wind: '屋里 · 微风' },
+  { id: 'room', name: '第一次停留', place: '一间小屋', width: W, start: [ROOM_LAYOUT.start.x, ROOM_LAYOUT.start.y], cruise: ROOM_LAYOUT.cruiseY, target: () => ({ x: ROOM_LAYOUT.toy.x, y: ROOM_LAYOUT.toy.y }), action: '落入轴缝', objective: '慢慢落下，找一个能停留的地方。', wind: '屋里 · 微风' },
 ];
 const SAVE_KEY = 'dust.chapter.one.v2';
 let saved = null;
@@ -158,7 +158,8 @@ function finishChapter() {
 }
 
 function floorAt(x) {
-  return state.scene === 0 ? groundAt(x, H) - 4 : [0, 346, 397, 366, 386][state.scene];
+  if (state.scene === 4) return ROOM_LAYOUT.floorY;
+  return state.scene === 0 ? groundAt(x, H) - 4 : [0, 346, 397, 366][state.scene];
 }
 function moveDust(dt) {
   const scene = scenes[state.scene];
@@ -253,7 +254,7 @@ function update(dt) {
     state.playTime = (state.playTime || 0) + dt;
     moveDust(dt);
     if (state.scene === 0 && dust.x > 1680) transitionTo(1);
-    if (state.scene === 4 && !state.touchedHand && Math.hypot(dust.x - 610, dust.y - 258) < 55) {
+    if (state.scene === 4 && !state.touchedHand && Math.hypot(dust.x - ROOM_LAYOUT.hand.x, dust.y - ROOM_LAYOUT.hand.y) < 55) {
       state.touchedHand = true; state.handTime = t;
     }
     if (state.scene > 0) $('chapter-card').classList.toggle('visible', t > .8 && t < 4.6);

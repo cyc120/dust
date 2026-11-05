@@ -797,3 +797,12 @@ kbd {
   .ending-actions button { font-size:8px;padding:5px 0;letter-spacing:1px; }
   .ending-label { font-size:7px; }
 }
+
+/* The room's toy is hand-sized; keep its marker subtle without shrinking the hit area. */
+.stage[data-scene="room"] .target-ring { width:16px;height:16px; }
+.stage[data-scene="room"] .target.near .target-ring { width:20px;height:20px; }
+.stage[data-scene="room"] .target-caption { bottom:calc(100% + clamp(4px,1.8vw,28px)); }
+@media(max-width:650px) {
+  .stage[data-scene="room"] .target-ring { width:13px;height:13px; }
+  .stage[data-scene="room"] .target.near .target-ring { width:17px;height:17px; }
+}

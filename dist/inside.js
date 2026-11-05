@@ -190,164 +190,190 @@ export function drawPocket(ctx, { width = 768, height = 432, time = 0, focus = 0
   ctx.restore();
 }
 
-function windowFrame(ctx, time, settled) {
-  rect(ctx, 73, 74, 182, 203, '#b59469');
-  rect(ctx, 79, 80, 170, 190, '#d8bb8c');
-  rect(ctx, 85, 86, 158, 178, '#a4ada9');
-  rect(ctx, 85, 86, 158, 65, settled > .5 ? '#8f9b9e' : '#a8b3b1');
-  rect(ctx, 85, 151, 158, 52, settled > .5 ? '#abb1a6' : '#c1b9a4');
-  rect(ctx, 85, 203, 158, 61, '#d4bda0');
-  // A few newer buildings rise beyond the town's low tiled roofs. Their
-  // evening windows are tiny warm squares in the cool air outside.
-  rect(ctx, 96, 157, 29, 83, '#8e9b9a');
-  rect(ctx, 99, 153, 23, 5, '#96a4a0');
-  rect(ctx, 166, 128, 30, 117, '#95a2a1');
-  rect(ctx, 170, 124, 22, 5, '#9da9a6');
-  rect(ctx, 208, 178, 24, 68, '#9aaba6');
-  for (let y = 169; y < 232; y += 14) {
-    line(ctx, 98, y, 122, y, '#a8b1a8');
-    if (y < 215) rect(ctx, 101, y + 4, 4, 6, '#c9c6ab');
-    if (y > 187) rect(ctx, 115, y + 4, 4, 6, '#e5c98e');
-  }
-  for (let y = 139; y < 231; y += 15) {
-    line(ctx, 168, y, 194, y, '#adb7ac');
-    rect(ctx, 172, y + 4, 4, 6, (y % 2) ? '#d9c397' : '#bfc5b2');
-    rect(ctx, 184, y + 4, 4, 6, y > 185 ? '#e0c58f' : '#b7c1b3');
-  }
-  polygon(ctx, [[85,236],[108,223],[142,229],[168,215],[200,224],[219,215],[243,227],[243,264],[85,264]], '#929487');
-  polygon(ctx, [[95,239],[119,226],[147,239]], '#7c8981');
-  rect(ctx, 102, 239, 39, 25, '#a8a793');
-  rect(ctx, 111, 245, 9, 12, '#e4c58d');
-  line(ctx, 85, 201, 243, 209, '#98a497');
-  rect(ctx, 161, 84, 6, 181, '#bb9e75');
-  rect(ctx, 163, 85, 2, 178, '#e0c399');
-  rect(ctx, 83, 174, 161, 5, '#c3a77c');
-  rect(ctx, 84, 174, 160, 1, '#e9cfaa');
-  rect(ctx, 79, 264, 170, 9, '#e5cc9e');
-  rect(ctx, 74, 273, 184, 7, '#c8a477');
-  rect(ctx, 72, 280, 188, 4, '#b39166');
-  // Clean muslin curtains, lightly gathered. Their small terracotta hems
-  // share a colour with the baby's quilt, without looking like a matched set.
-  const sway = Math.round(Math.sin(time * .55) * 2 * (1 - settled));
-  polygon(ctx, [[62,70],[106,70],[102,181],[110+sway,259],[97+sway,271],[62,266]], '#e9ddbe');
-  rect(ctx, 70, 77, 7, 180, '#f4e9cd');
-  polygon(ctx, [[86,74],[94,74],[92,207],[100+sway,266],[90+sway,269]], '#d6c9a9');
-  line(ctx, 64, 259, 104+sway, 264, '#c49d80', 3);
-  polygon(ctx, [[224,71],[259,71],[259,264],[243,269],[236-sway,258],[241,180]], '#e5d7b7');
-  polygon(ctx, [[244,76],[250,76],[251,257],[245,261],[242,185]], '#f2e6c9');
-  line(ctx, 240-sway, 260, 257, 257, '#bd967b', 3);
-  line(ctx, 57, 67, 264, 67, '#b08d62', 3);
-  rect(ctx, 54, 65, 8, 7, '#bc986a');
-  rect(ctx, 263, 65, 7, 7, '#bc986a');
-}
+// Room geometry is the single source of truth shared with the game. The toy
+// coordinates name its front axle, not its bounding box. At scale .38 its
+// 13-pixel wheel reaches the cabinet surface at y=264 exactly.
+export const ROOM_LAYOUT = Object.freeze({
+  start: Object.freeze({ x: 192, y: 167 }),
+  cruiseY: 248,
+  floorY: 407,
+  toy: Object.freeze({ x: 373, y: 259, scale: .38 }),
+  hand: Object.freeze({ x: 456, y: 256 }),
+});
+const ROOM = Object.freeze({
+  cabinet: Object.freeze({ x: 298, right: 398, top: 264, foot: 404 }),
+  bed: Object.freeze({ left: 397, right: 742, foot: 404 }),
+  lamp: Object.freeze({ x: 314, baseY: 264 }),
+});
 
-function table(ctx) {
-  rect(ctx, 276, 268, 113, 8, '#c6a071');
-  rect(ctx, 280, 276, 105, 4, '#ac8359');
-  rect(ctx, 286, 280, 6, 64, '#b48b61');
-  rect(ctx, 376, 280, 6, 64, '#b48b61');
-  rect(ctx, 286, 315, 96, 3, '#bf9568');
-  rect(ctx, 301, 244, 14, 24, '#f2e8cf');
-  rect(ctx, 303, 247, 10, 5, '#d0cdb6');
-  rect(ctx, 314, 249, 5, 12, '#e9dcc0');
-  rect(ctx, 315, 252, 2, 6, '#bfaa85');
-  rect(ctx, 300, 243, 16, 2, '#fff0d7');
-  polygon(ctx, [[338,255],[369,255],[365,267],[344,267]], '#d5d9c7');
-  rect(ctx, 337, 253, 33, 4, '#f3edda');
-  rect(ctx, 339, 253, 29, 1, '#97aaa1');
-  line(ctx, 346, 249, 366, 240, '#a77c55');
-  // A folded washcloth sits ready beside the water.
-  rect(ctx, 322, 263, 11, 5, '#d8b29a');
-  rect(ctx, 322, 262, 12, 2, '#efd5ba');
+function windowFrame(ctx, time, settled) {
+  // A smaller window belongs to the wall beside the bed, rather than making
+  // the whole wall read as a distant room in a wide architectural shot.
+  rect(ctx, 48, 43, 164, 183, '#bb9b74');
+  rect(ctx, 54, 49, 152, 171, '#ddc49c');
+  rect(ctx, 60, 55, 140, 159, '#a5afb0');
+  rect(ctx, 60, 55, 140, 57, settled > .5 ? '#8d9ca2' : '#a5b3b5');
+  rect(ctx, 60, 112, 140, 49, '#b9beb1');
+  rect(ctx, 60, 161, 140, 53, '#d3c3aa');
+  // Ordinary new apartment buildings beyond the low roofs of the town.
+  rect(ctx, 72, 114, 26, 100, '#94a2a1');
+  rect(ctx, 75, 110, 20, 4, '#9caaa7');
+  rect(ctx, 132, 91, 28, 123, '#8f9f9f');
+  rect(ctx, 136, 87, 20, 4, '#9ca9a7');
+  rect(ctx, 174, 137, 20, 77, '#9caaa5');
+  for (let y = 124; y < 199; y += 14) {
+    line(ctx, 74, y, 96, y, '#acb6ac');
+    rect(ctx, 77, y + 4, 4, 6, y > 165 ? '#dfca97' : '#bdc6b5');
+    rect(ctx, 88, y + 4, 4, 6, '#bdc4b4');
+  }
+  for (let y = 102; y < 205; y += 15) {
+    line(ctx, 134, y, 158, y, '#adb8ae');
+    rect(ctx, 137, y + 4, 4, 6, y > 158 ? '#dfc796' : '#bec7b7');
+    rect(ctx, 149, y + 4, 4, 6, y % 2 ? '#d9c397' : '#bfc7b5');
+  }
+  polygon(ctx, [[60,192],[83,182],[109,188],[136,178],[165,187],[184,179],[200,190],[200,214],[60,214]], '#93998d');
+  rect(ctx, 68, 194, 43, 20, '#aaa994');
+  rect(ctx, 77, 198, 8, 12, '#e3c78f');
+  line(ctx, 60, 160, 200, 169, '#a4afa2');
+  rect(ctx, 126, 54, 5, 161, '#bda17b');
+  rect(ctx, 127, 55, 1, 158, '#e6cda5');
+  rect(ctx, 58, 132, 144, 5, '#c4a881');
+  rect(ctx, 58, 132, 144, 1, '#e9d2ad');
+  rect(ctx, 54, 214, 152, 8, '#e5cda6');
+  rect(ctx, 45, 222, 170, 6, '#c7a77e');
+  rect(ctx, 43, 228, 174, 3, '#b79770');
+  const sway = Math.round(Math.sin(time * .55) * 2 * (1 - settled));
+  polygon(ctx, [[40,39],[77,39],[73,143],[79+sway,210],[68+sway,221],[40,216]], '#e9dfc6');
+  rect(ctx, 47, 45, 6, 161, '#f5ecd5');
+  polygon(ctx, [[61,42],[68,42],[65,165],[71+sway,216],[63+sway,219]], '#d6cbb2');
+  line(ctx, 42, 209, 76+sway, 214, '#c6a58e', 2);
+  polygon(ctx, [[185,40],[219,40],[219,216],[204,220],[198-sway,209],[202,137]], '#e6dbc1');
+  polygon(ctx, [[207,44],[213,44],[213,209],[207,213],[204,143]], '#f3e9d0');
+  line(ctx, 201-sway, 212, 217, 209, '#c1a088', 2);
+  line(ctx, 35, 36, 224, 36, '#b89970', 3);
+  rect(ctx, 32, 34, 7, 7, '#bea17a');
+  rect(ctx, 223, 34, 7, 7, '#bea17a');
 }
 
 function bedsideLamp(ctx) {
-  // One modest wall shelf, one lamp: its pooled light is the room's warm
-  // counterpoint to the blue evening outside the window.
-  rect(ctx, 510, 235, 60, 5, '#bd9668');
-  rect(ctx, 516, 240, 5, 11, '#c6a478');
-  rect(ctx, 558, 240, 4, 11, '#c6a478');
-  line(ctx, 520, 249, 529, 241, '#b99469', 2);
-  rect(ctx, 536, 230, 16, 4, '#b28a60');
-  rect(ctx, 542, 215, 4, 15, '#bf9768');
-  polygon(ctx, [[532,194],[555,194],[565,217],[522,217]], '#d8ac78');
-  polygon(ctx, [[534,195],[541,195],[536,215],[526,215]], '#eed09a');
-  rect(ctx, 522, 216, 43, 3, '#f7dca1');
-  rect(ctx, 538, 218, 12, 2, '#ffe9b7');
-  rect(ctx, 542, 191, 4, 3, '#b79064');
-  line(ctx, 551, 228, 558, 231, '#c8ae84');
+  const { x, baseY } = ROOM.lamp;
+  // The base rests on the same cabinet plane as the car's wheel bottoms.
+  rect(ctx, x - 11, baseY - 4, 23, 4, '#b18a62');
+  rect(ctx, x - 8, baseY - 5, 17, 2, '#d7b48b');
+  rect(ctx, x - 2, baseY - 27, 4, 22, '#c2a079');
+  polygon(ctx, [[x-10,baseY-49],[x+10,baseY-49],[x+17,baseY-30],[x-17,baseY-30]], '#d9b48a');
+  polygon(ctx, [[x-9,baseY-48],[x-3,baseY-48],[x-8,baseY-32],[x-14,baseY-32]], '#f0d8ac');
+  rect(ctx, x - 17, baseY - 30, 35, 3, '#f7dfae');
+  rect(ctx, x - 6, baseY - 27, 12, 2, '#fff0c5');
+  rect(ctx, x - 2, baseY - 52, 4, 3, '#bea07b');
 }
 
 function hangingMobile(ctx, time) {
-  const shift = Math.sin(time * .32) * 1.4;
-  line(ctx, 648, 139, 648, 158, '#bb9a72');
-  line(ctx, 616, 160, 681, 160, '#c8aa7d');
-  line(ctx, 648, 158, 616, 160, '#c8aa7d');
-  line(ctx, 624, 161, 624 + shift, 181, '#bda47e');
-  line(ctx, 650, 161, 650 - shift, 174, '#bda47e');
-  line(ctx, 674, 161, 674 + shift, 184, '#bda47e');
-  polygon(ctx, [[624+shift,180],[627+shift,186],[633+shift,188],[628+shift,191],[629+shift,198],[624+shift,194],[619+shift,198],[620+shift,191],[615+shift,188],[621+shift,186]], '#d3aa75');
-  polygon(ctx, [[650-shift,174],[657-shift,181],[650-shift,188],[643-shift,181]], '#c9ab8e');
-  disc(ctx, 674 + shift, 192, 8, '#debf87');
-  disc(ctx, 678 + shift, 188, 7, '#ead7b7');
+  const shift = Math.sin(time * .32) * 1.3;
+  line(ctx, 557, 65, 557, 86, '#bea480');
+  line(ctx, 520, 89, 596, 89, '#c7ad87');
+  line(ctx, 557, 86, 520, 89, '#c7ad87');
+  line(ctx, 529, 90, 529 + shift, 115, '#c1ab88');
+  line(ctx, 558, 90, 558 - shift, 105, '#c1ab88');
+  line(ctx, 588, 90, 588 + shift, 121, '#c1ab88');
+  polygon(ctx, [[529+shift,114],[532+shift,120],[539+shift,123],[533+shift,127],[534+shift,134],[529+shift,130],[524+shift,134],[525+shift,127],[519+shift,123],[526+shift,120]], '#d5b486');
+  polygon(ctx, [[558-shift,106],[565-shift,113],[558-shift,120],[551-shift,113]], '#cfb69c');
+  disc(ctx, 588 + shift, 130, 9, '#dfc694');
+  disc(ctx, 593 + shift, 126, 8, '#ead9bc');
 }
 
 function bed(ctx, time, settled) {
-  rect(ctx, 589, 193, 121, 11, '#c49d6e');
-  rect(ctx, 594, 203, 7, 84, '#cba778');
-  rect(ctx, 701, 202, 8, 102, '#b99064');
-  for (let x = 613; x < 701; x += 20) rect(ctx, x, 204, 4, 66, '#d3b184');
-  rect(ctx, 601, 206, 99, 3, '#e1c295');
-  polygon(ctx, [[579,253],[665,227],[726,252],[726,309],[570,309]], '#f2e6c9');
-  polygon(ctx, [[590,247],[623,232],[651,236],[639,257],[594,265]], '#fff2d9');
-  line(ctx, 596, 256, 634, 245, '#e1d1b0');
-  // Soft, clean cotton, with a faded apricot binding and a few stitched squares.
-  polygon(ctx, [[636,253],[668,241],[719,255],[724,302],[612,301],[611,272]], '#e7d9bc');
-  polygon(ctx, [[646,257],[669,249],[710,260],[712,298],[622,298],[622,275]], '#f2e7cf');
-  line(ctx, 623, 295, 710, 297, '#c5977d', 3);
-  line(ctx, 709, 260, 712, 294, '#d7b096', 2);
-  for (const [x,y] of [[649,267],[679,272],[661,288]]) {
-    rect(ctx, x, y, 5, 5, '#d9b496');
-    rect(ctx, x + 1, y + 1, 3, 3, '#e5c8a8');
+  const { left, right, foot } = ROOM.bed;
+  // A close bedside view: the cot now owns nearly half the frame, with a clear
+  // head end beside the cabinet and a shared ground baseline at y=404.
+  rect(ctx, left + 27, 154, right - left - 52, 12, '#c5a378');
+  rect(ctx, left + 27, 151, 8, 168, '#caa97d');
+  rect(ctx, right - 26, 151, 8, 180, '#bfa074');
+  rect(ctx, left + 28, 153, right - left - 53, 2, '#e6c99c');
+  for (let x = left + 49; x < right - 26; x += 25) rect(ctx, x, 166, 4, 97, '#d1b287');
+  rect(ctx, left + 31, 166, right - left - 61, 3, '#ddc198');
+  polygon(ctx, [[left+3,239],[left+31,212],[right-23,212],[right-3,240],[right-3,338],[left+3,338]], '#e8d9b9');
+  polygon(ctx, [[left+11,239],[left+34,219],[right-28,219],[right-10,242],[right-10,330],[left+11,330]], '#f5ebd3');
+  // A soft pillow and a lightly folded cotton blanket. Their scale belongs
+  // to a newborn rather than to the small wooden object on the side table.
+  polygon(ctx, [[427,236],[456,218],[508,222],[526,247],[507,267],[439,261]], '#fff4dc');
+  line(ctx, 437, 254, 506, 258, '#dfd1b2');
+  polygon(ctx, [[501,242],[548,231],[685,239],[723,264],[728,324],[498,322],[488,275]], '#e8d9bb');
+  polygon(ctx, [[512,248],[553,238],[680,246],[714,267],[719,315],[507,314],[498,277]], '#f4e9d1');
+  line(ctx, 510, 309, 716, 314, '#c89e83', 4);
+  line(ctx, 710, 265, 719, 310, '#dbb69c', 3);
+  for (const [x,y] of [[544,264],[582,254],[630,270],[690,261],[564,292],[655,296]]) {
+    rect(ctx, x, y, 7, 7, '#d9b99b');
+    rect(ctx, x + 1, y + 1, 5, 5, '#e6cdb0');
   }
-  line(ctx, 637, 280, 697, 284, '#e0d1b3');
-  line(ctx, 652, 257, 659, 293, '#eadcc1');
-  // The little gesture stays centred on the game's established (610,258)
-  // interaction point, and gradually relaxes back under the quilt.
-  disc(ctx, 634, 249, 10, '#e2bd96');
-  polygon(ctx, [[627,241],[632,238],[639,240],[643,244],[644,250],[638,247],[635,244]], '#c3a17e');
-  rect(ctx, 627, 246, 2, 1, '#a58a6c');
-  rect(ctx, 624, 251, 3, 2, '#e9bd9e');
-  const retract = Math.round(clamp(settled, 0, 1) * 9);
+  line(ctx, 526, 288, 697, 299, '#e1d1b1');
+  line(ctx, 562, 243, 577, 307, '#eadbc0');
+  line(ctx, 647, 247, 660, 311, '#eadbc0');
+  // Only the small head and the reaching hand show; there are still no names
+  // or portrait details. The hand's interaction anchor follows the gesture.
+  disc(ctx, 479, 239, 15, '#e3bf99');
+  polygon(ctx, [[468,227],[475,223],[485,225],[492,231],[494,241],[485,235],[481,230]], '#c6a580');
+  line(ctx, 467, 238, 472, 239, '#a98d70');
+  rect(ctx, 465, 244, 4, 2, '#e9bfa1');
+  const { x: hx, y: hy } = ROOM_LAYOUT.hand;
+  const retract = Math.round(clamp(settled, 0, 1) * 12);
   const reach = Math.round(Math.sin(time * .55) * 2 * (1 - settled));
-  polygon(ctx, [[627,260],[619,258],[615+retract,255],[610+retract+reach,254],[607+retract+reach,257],[611+retract,261],[619,265],[628,265]], '#e2bc95');
-  line(ctx, 608+retract+reach, 257, 604+retract+reach, 252, '#eccba6');
-  line(ctx, 610+retract+reach, 255, 609+retract+reach, 250, '#edcda8');
-  line(ctx, 613+retract+reach, 255, 614+retract+reach, 251, '#e8c39d');
-  rect(ctx, 565, 303, 164, 10, '#bd9566');
-  rect(ctx, 572, 313, 8, 56, '#b18a5e');
-  rect(ctx, 717, 313, 8, 56, '#b18a5e');
-  rect(ctx, 568, 316, 156, 4, '#d2ad7a');
-  rect(ctx, 562, 281, 7, 40, '#c19a6b');
-  rect(ctx, 725, 276, 7, 45, '#b48d60');
-  rect(ctx, 562, 285, 169, 7, '#d7b687');
-  rect(ctx, 562, 292, 169, 2, '#b68c5d');
-  for (let x = 579; x < 723; x += 20) rect(ctx, x, 294, 4, 11, '#c59f70');
-  rect(ctx, 562, 284, 169, 1, '#ecd1a4');
+  polygon(ctx, [[499,258],[485,261],[hx+13+retract,hy+2],[hx+retract+reach,hy-3],[hx-5+retract+reach,hy],[hx+3+retract,hy+6],[482,269],[501,267]], '#e3be98');
+  line(ctx, hx-3+retract+reach, hy, hx-8+retract+reach, hy-6, '#edcfaa');
+  line(ctx, hx+retract+reach, hy-2, hx-1+retract+reach, hy-8, '#f0d3af');
+  line(ctx, hx+4+retract+reach, hy-1, hx+6+retract+reach, hy-6, '#eac8a2');
+  // Near-side bars overlap the mattress edge, so this reads as a cot rather
+  // than a raised platform. They do not cross the child's reaching hand.
+  rect(ctx, left, 283, 8, 89, '#c6a276');
+  rect(ctx, right - 8, 280, 8, 92, '#bb986d');
+  rect(ctx, left, 286, right - left, 11, '#d1b183');
+  rect(ctx, left, 285, right - left, 2, '#ebcfa3');
+  rect(ctx, left, 297, right - left, 2, '#b79165');
+  for (let x = left + 24; x < right - 8; x += 26) rect(ctx, x, 299, 5, 62, '#c9a87a');
+  rect(ctx, left, 360, right - left, 12, '#bd976a');
+  rect(ctx, left + 3, 360, right - left - 6, 2, '#d7b68a');
+  rect(ctx, left + 6, 372, 10, foot - 372, '#b18a60');
+  rect(ctx, right - 17, 372, 10, foot - 372, '#b18a60');
+  rect(ctx, left + 6, foot - 2, 11, 3, '#a8835b');
+  rect(ctx, right - 17, foot - 2, 11, 3, '#a8835b');
+}
+
+function bedsideCabinet(ctx, settled) {
+  const { x, right, top, foot } = ROOM.cabinet;
+  const w = right - x;
+  rect(ctx, x + 3, foot - 1, w - 5, 4, 'rgba(104,78,51,.13)');
+  // The rear edge is only eight pixels behind the front; both objects are
+  // placed on this one top, not pasted in front of the bed at different scales.
+  polygon(ctx, [[x,top],[x+6,top-8],[right-6,top-8],[right,top]], '#e1c29a');
+  rect(ctx, x, top, w, 6, '#d2ae80');
+  rect(ctx, x + 4, top + 6, w - 8, foot - top - 16, '#c5a075');
+  rect(ctx, x + 9, top + 12, w - 18, 39, '#d0ae83');
+  rect(ctx, x + 10, top + 50, w - 20, 2, '#b99368');
+  rect(ctx, x + 42, top + 23, 16, 4, '#b18a60');
+  rect(ctx, x + 43, top + 23, 14, 1, '#e4c79f');
+  rect(ctx, x + 9, top + 58, w - 18, 42, '#cba77b');
+  line(ctx, x + 15, top + 67, right - 17, top + 67, '#d7b88f');
+  rect(ctx, x + 5, foot - 10, 8, 10, '#af875e');
+  rect(ctx, right - 13, foot - 10, 8, 10, '#af875e');
+  bedsideLamp(ctx);
+  const toy = ROOM_LAYOUT.toy;
+  rect(ctx, toy.x - 6, top, 12, 1, '#b59a76');
+  rect(ctx, toy.x - 70 * toy.scale - 5, top, 10, 1, '#b59a76');
+  drawWoodenCar(ctx, toy.x, toy.y, toy.scale, settled);
 }
 
 function foldedClothes(ctx) {
-  // A simple cloth basket tucked beneath the table. Just two folded garments
-  // make care visible without turning the room into a toy shop.
-  polygon(ctx, [[295,347],[355,347],[351,381],[299,381]], '#bda78b');
-  rect(ctx, 294, 345, 62, 5, '#d6c5a5');
-  for (let x = 303; x < 350; x += 8) line(ctx, x, 352, x - 1, 377, '#cbb89a');
-  for (let y = 357; y < 378; y += 8) line(ctx, 299, y, 352, y, '#ad967b');
-  rect(ctx, 302, 335, 43, 10, '#e8ddc5');
-  rect(ctx, 303, 334, 42, 3, '#f5ead3');
-  line(ctx, 307, 341, 340, 341, '#d1c1a3');
-  rect(ctx, 310, 326, 29, 8, '#c7aaa0');
-  rect(ctx, 311, 325, 28, 3, '#dec1b1');
+  // A small basket below the window keeps the left side domestic and close,
+  // without introducing another large table into the bedside composition.
+  polygon(ctx, [[91,344],[174,344],[168,391],[97,391]], '#bfa98d');
+  rect(ctx, 89, 342, 87, 6, '#dbcaab');
+  for (let x = 103; x < 167; x += 10) line(ctx, x, 351, x - 1, 386, '#d1bea1');
+  for (let y = 356; y < 388; y += 9) line(ctx, 98, y, 169, y, '#b29a7c');
+  rect(ctx, 103, 331, 59, 11, '#e9dfc7');
+  rect(ctx, 104, 330, 58, 3, '#f5ead3');
+  line(ctx, 109, 338, 157, 338, '#d0c1a4');
+  rect(ctx, 114, 322, 38, 8, '#c9ada3');
+  rect(ctx, 115, 321, 37, 3, '#dec4b5');
 }
 
 export function drawRoom(ctx, { width = 768, height = 432, time = 0, settled = 0 } = {}) {
@@ -355,84 +381,56 @@ export function drawRoom(ctx, { width = 768, height = 432, time = 0, settled = 0
   ctx.save();
   ctx.imageSmoothingEnabled = false;
   ctx.scale(width / 768, height / 432);
-  // The room is simple because it holds a few useful, cared-for things. Its
-  // cream plaster and cotton fabrics carry the light, with no decay imagery.
-  rect(ctx, 0, 0, 768, 432, '#e8d5b3');
-  rect(ctx, 0, 0, 768, 47, '#e0cbaa');
-  rect(ctx, 0, 47, 768, 161, '#ead9ba');
-  rect(ctx, 0, 208, 768, 98, '#e4cdae');
-  rect(ctx, 0, 306, 768, 8, '#c1a17a');
-  rect(ctx, 0, 314, 768, 118, '#ba976f');
-  rect(ctx, 0, 314, 768, 3, '#d3b28a');
-  for (let x = -140; x < 900; x += 97) line(ctx, 384 + (x - 384) * .77, 315, x, 432, '#a88764');
-  for (const y of [338,370,411]) line(ctx, 0, y, 768, y, '#c7a57a');
-  for (let i = 0; i < 18; i++) {
-    const x = hash(i + 319) * 768, y = 324 + hash(i + 181) * 105;
-    line(ctx, x, y, x + 8 + hash(i) * 27, y, '#c5a27a');
-  }
-  // A woven mat softens the floor by the little bed.
-  polygon(ctx, [[421,359],[711,359],[746,404],[389,404]], '#d4b49b');
-  polygon(ctx, [[427,364],[706,364],[731,398],[402,398]], '#e0c4a9');
-  for (let y = 369; y < 397; y += 6) line(ctx, 413 - (y - 369) * .3, y, 716 + (y - 369) * .3, y, '#dac0a6');
-  line(ctx, 398, 402, 739, 402, '#c7a88f');
-  // An ordinary wall clock, with no words or family identity imposed.
-  disc(ctx, 374, 105, 23, '#bb9970');
-  disc(ctx, 374, 104, 20, '#f3e7ca');
-  disc(ctx, 374, 104, 17, '#f7edd5');
-  for (const [x,y] of [[374,88],[390,104],[374,120],[358,104]]) rect(ctx, x-1, y-1, 2, 2, '#baa17d');
-  line(ctx, 374, 104, 365, 101, '#a18462', 2);
-  line(ctx, 374, 104, 378, 92, '#a18462');
-  rect(ctx, 373, 103, 3, 3, '#ab8c66');
-  // The one towel is neatly folded; a pale wooden door is left ajar.
-  rect(ctx, 455, 176, 18, 53, '#e6d9bd');
-  rect(ctx, 457, 180, 3, 46, '#f3e8cd');
-  rect(ctx, 469, 179, 3, 47, '#d2c2a5');
-  rect(ctx, 454, 226, 21, 3, '#d8b7a0');
-  rect(ctx, 462, 171, 3, 4, '#b1926c');
-  rect(ctx, 734, 88, 34, 228, '#c1a079');
-  rect(ctx, 741, 95, 27, 221, '#9b8469');
-  rect(ctx, 740, 95, 3, 220, '#ddc29a');
-  rect(ctx, 745, 208, 3, 5, '#d5bc91');
-  polygon(ctx, [[711,351],[728,350],[736,358],[733,363],[711,361]], '#9e9280');
-  polygon(ctx, [[736,365],[753,364],[759,372],[757,377],[735,375]], '#a29883');
-  rect(ctx, 714, 352, 12, 3, '#c1b49a');
-  rect(ctx, 738, 366, 12, 3, '#c6b99e');
+  // Close framing and a high skirting line leave very little unoccupied
+  // floor. The light, the cot and its one side cabinet are the whole room.
+  rect(ctx, 0, 0, 768, 432, '#ead8b8');
+  rect(ctx, 0, 0, 768, 27, '#e1cbaa');
+  rect(ctx, 0, 27, 768, 190, '#ecdcbd');
+  rect(ctx, 0, 217, 768, 121, '#e5cfaf');
+  rect(ctx, 0, 338, 768, 7, '#c6a67f');
+  rect(ctx, 0, 345, 768, 87, '#bc9b75');
+  rect(ctx, 0, 345, 768, 2, '#d4b58e');
+  for (let x = -100; x < 890; x += 102) line(ctx, 384 + (x - 384) * .82, 347, x, 432, '#ae8d68');
+  for (const y of [373,412]) line(ctx, 0, y, 768, y, '#c9aa83');
+  polygon(ctx, [[238,383],[729,383],[765,429],[208,429]], '#d2b198');
+  polygon(ctx, [[244,388],[723,388],[749,423],[222,423]], '#e0c4a9');
+  for (let y = 393; y < 422; y += 7) line(ctx, 236 - (y - 393) * .4, y, 735 + (y - 393) * .3, y, '#d8bda2');
   windowFrame(ctx, time, settled);
-  // Cooler dusk at the window and a warm, local lamp pool create depth.
-  ctx.globalAlpha = .11 * (1 - settled * .45);
-  polygon(ctx, [[115,183],[206,173],[579,337],[441,350]], '#fff0cd');
-  ctx.globalAlpha = .06 * (1 - settled * .35);
-  polygon(ctx, [[98,210],[176,193],[501,345],[370,365]], '#fff3dc');
-  ctx.globalAlpha = .035;
-  polygon(ctx, [[432,173],[469,115],[585,105],[669,159],[700,261],[662,333],[539,360],[434,312]], '#ffc66f');
-  ctx.globalAlpha = .055;
-  polygon(ctx, [[470,188],[492,146],[575,141],[632,179],[650,251],[618,300],[543,321],[472,286]], '#ffd28a');
-  ctx.globalAlpha = .08;
-  polygon(ctx, [[507,192],[525,167],[566,169],[601,190],[606,239],[581,273],[542,283],[507,254]], '#ffda99');
+  // A single small clock fits between window and bed; the former dining
+  // table, doorway and broad empty floor have deliberately left the frame.
+  disc(ctx, 287, 84, 17, '#bea07b');
+  disc(ctx, 287, 83, 14, '#f6ecd3');
+  for (const [x,y] of [[287,72],[298,83],[287,94],[276,83]]) rect(ctx, x, y, 1, 2, '#bda37f');
+  line(ctx, 287, 83, 280, 81, '#a38663');
+  line(ctx, 287, 83, 290, 75, '#a38663');
+  rect(ctx, 286, 82, 2, 2, '#ac8d68');
+  // The evening beam follows the nearby window to the bedside, not across
+  // a cavernous hall. All light patches retain square, pixel-level edges.
+  ctx.globalAlpha = .095 * (1 - settled * .4);
+  polygon(ctx, [[110,135],[181,132],[423,308],[302,322]], '#fff1cc');
+  ctx.globalAlpha = .045 * (1 - settled * .35);
+  polygon(ctx, [[78,175],[132,166],[331,313],[222,338]], '#fff4dd');
+  // A compact warm pool belongs to the actual lamp on the cabinet.
+  const lx = ROOM.lamp.x, ly = ROOM.lamp.baseY - 29;
+  ctx.globalAlpha = .045;
+  polygon(ctx, [[lx-108,ly-42],[lx-66,ly-105],[lx+28,ly-115],[lx+119,ly-49],[lx+140,ly+54],[lx+80,ly+113],[lx-24,ly+118],[lx-108,ly+54]], '#ffc978');
+  ctx.globalAlpha = .07;
+  polygon(ctx, [[lx-67,ly-28],[lx-42,ly-70],[lx+23,ly-78],[lx+80,ly-29],[lx+92,ly+39],[lx+48,ly+76],[lx-21,ly+79],[lx-67,ly+36]], '#ffd58f');
+  ctx.globalAlpha = .09;
+  polygon(ctx, [[lx-37,ly-17],[lx-20,ly-41],[lx+15,ly-43],[lx+47,ly-14],[lx+48,ly+24],[lx+24,ly+46],[lx-14,ly+45],[lx-37,ly+21]], '#ffdfa7');
   ctx.globalAlpha = 1;
-  table(ctx);
   hangingMobile(ctx, time);
-  bedsideLamp(ctx);
   bed(ctx, time, settled);
   foldedClothes(ctx);
-  // A low dresser doubles as the bedside table; the exact same wooden toy
-  // waits on top, with its front axle fixed at (520,323).
-  rect(ctx, 415, 336, 139, 9, '#d3af7f');
-  rect(ctx, 420, 345, 129, 51, '#bc9367');
-  rect(ctx, 424, 350, 121, 39, '#caa478');
-  rect(ctx, 424, 388, 121, 3, '#ac835b');
-  rect(ctx, 478, 353, 12, 4, '#ad865b');
-  rect(ctx, 479, 353, 10, 1, '#e3c596');
-  woodGrain(ctx, 429, 361, 110, 22, 67, '#bf976c', '#d7b589');
-  drawWoodenCar(ctx, 520, 323, 1, settled);
+  bedsideCabinet(ctx, settled);
   if (settled > 0) {
-    ctx.globalAlpha = settled * .025;
+    ctx.globalAlpha = settled * .02;
     rect(ctx, 0, 0, 768, 432, '#bd8b55');
   }
-  ctx.globalAlpha = .2;
-  for (let i = 0; i < 18; i++) {
-    const x = 144 + hash(i + 29) * 405;
-    const y = 187 + ((hash(i + 31) * 115 + time * (1 + hash(i))) % 115);
+  ctx.globalAlpha = .19;
+  for (let i = 0; i < 14; i++) {
+    const x = 128 + hash(i + 29) * 320;
+    const y = 156 + ((hash(i + 31) * 138 + time * (1 + hash(i))) % 138);
     rect(ctx, x + Math.sin(time * .21 + i) * 2, y, 1, 1, '#fff2d6');
   }
   ctx.restore();
