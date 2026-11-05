@@ -324,63 +324,164 @@ function clothesline(ctx, time) {
   });
 }
 
+// County-town apartment blocks: repeated, countable storeys, painted concrete,
+// little balconies and practical additions rather than a metropolitan skyline.
+function apartmentBlock(ctx, x, baseY, w, floors, seed, tint = 0) {
+  const storey = 22;
+  const roof = baseY - floors * storey;
+  const facade = ['#d1d2c3', '#d6cdbb', '#c3ccc5', '#d4d3c7'][tint % 4];
+  const shade = ['#adbab3', '#b4b2a2', '#a5b6b0', '#afb9b1'][tint % 4];
+  rect(ctx, x + w, roof + 5, 15, floors * storey - 5, shade);
+  rect(ctx, x, roof, w, floors * storey, facade);
+  rect(ctx, x, roof, 5, floors * storey, '#bbc2b5');
+  rect(ctx, x + w - 5, roof, 5, floors * storey, '#b6bdb0');
+  rect(ctx, x - 3, roof - 4, w + 7, 5, '#a6b2aa');
+  rect(ctx, x - 1, roof - 4, w + 3, 2, '#e0dccb');
+  rect(ctx, x + 5, roof - 9, w - 10, 5, '#bcc5b9');
+  const columns = w > 130 ? 4 : 3;
+  const margin = 13;
+  const colSpace = (w - margin * 2) / columns;
+  for (let floor = 0; floor < floors; floor++) {
+    const y = roof + floor * storey;
+    rect(ctx, x + 5, y + storey - 2, w - 10, 1, '#bac1b3');
+    rect(ctx, x + w, y + storey - 2, 15, 1, '#a2b0a7');
+    for (let col = 0; col < columns; col++) {
+      const wx = Math.round(x + margin + col * colSpace);
+      const lit = hash(seed * 151 + floor * 13 + col * 31) > .84;
+      rect(ctx, wx, y + 5, 14, 12, '#9aaea6');
+      rect(ctx, wx + 1, y + 6, 12, 10, lit ? '#e8cc8e' : '#8daba7');
+      rect(ctx, wx + 7, y + 6, 1, 10, lit ? '#b3a88b' : '#bcc4b6');
+      rect(ctx, wx, y + 17, 15, 1, '#e0d9c2');
+      if (lit) rect(ctx, wx + 2, y + 7, 4, 9, '#c8b58c');
+      // Small projecting balconies only appear on a few bays.
+      if ((floor + col + seed) % 5 === 1) {
+        rect(ctx, wx - 3, y + 15, 20, 4, '#b8c2b5');
+        rect(ctx, wx - 4, y + 19, 22, 2, '#9cafa5');
+        rect(ctx, wx - 3, y + 14, 20, 1, '#e0ddca');
+        for (let bar = 0; bar < 4; bar++) rect(ctx, wx - 2 + bar * 6, y + 15, 1, 4, '#a0b2a8');
+        if ((floor + seed) % 3 === 0) rect(ctx, wx + 10, y + 12, 5, 3, '#8b9b7e');
+      }
+      if ((floor * 3 + col + seed) % 7 === 0) {
+        rect(ctx, wx + 15, y + 9, 8, 5, '#d8d7c6');
+        rect(ctx, wx + 17, y + 10, 3, 3, '#afb8aa');
+        rect(ctx, wx + 15, y + 14, 8, 1, '#98aaa1');
+      }
+    }
+  }
+  // Solar heaters and a modest roof tank give the blocks a local, lived-in scale.
+  const solarX = x + 15 + hash(seed + 7) * 17;
+  rect(ctx, solarX + 1, roof - 14, 27, 4, '#889f9b');
+  rect(ctx, solarX + 4, roof - 17, 24, 3, '#9fb5af');
+  for (let i = 0; i < 5; i++) line(ctx, solarX + 5 + i * 5, roof - 17, solarX + 1 + i * 5, roof - 10, '#c5d0bf');
+  rect(ctx, solarX + 3, roof - 20, 27, 4, '#d4d8c8');
+  rect(ctx, solarX + 6, roof - 9, 2, 5, '#8c9f95');
+  rect(ctx, solarX + 24, roof - 9, 2, 5, '#8c9f95');
+  if (seed % 2 === 0) {
+    rect(ctx, x + w - 28, roof - 22, 17, 13, '#adbcb4');
+    rect(ctx, x + w - 29, roof - 23, 19, 3, '#d3d7c7');
+    rect(ctx, x + w - 26, roof - 9, 2, 5, '#91a59a');
+    rect(ctx, x + w - 14, roof - 9, 2, 5, '#91a59a');
+  } else {
+    line(ctx, x + w - 18, roof - 29, x + w - 18, roof - 5, '#9aaba0');
+    line(ctx, x + w - 26, roof - 23, x + w - 10, roof - 23, '#a7b8ad');
+  }
+}
+
+function streetBlock(ctx, x, w, floors, { wall = '#c9c1a7', shade = '#b0ad97', seed = 0 } = {}) {
+  const floorY = 370;
+  const shopTop = 236;
+  const storey = 58;
+  const roof = shopTop - (floors - 1) * storey;
+  rect(ctx, x + w, roof + 8, 14, floorY - roof - 8, shade);
+  rect(ctx, x, roof, w, floorY - roof, wall);
+  rect(ctx, x - 4, roof - 4, w + 9, 7, '#999b88');
+  rect(ctx, x - 3, roof - 4, w + 7, 2, '#ded4b9');
+  rect(ctx, x + 5, roof - 11, w - 10, 7, '#b9bca5');
+  rect(ctx, x + 7, roof - 10, w - 14, 2, '#d6d0b6');
+  for (let f = 0; f < floors - 1; f++) {
+    const y = roof + f * storey;
+    rect(ctx, x, y + 54, w, 3, '#a7ab94');
+    const cols = w > 225 ? 3 : 2;
+    for (let c = 0; c < cols; c++) {
+      const wx = x + 23 + c * (w - 42) / cols;
+      windowPane(ctx, wx, y + 17, 29, 31, (f * 3 + c + seed) % 6 === 2, (c + seed) % 2);
+      if ((f + c + seed) % 3 === 0) {
+        rect(ctx, wx + 34, y + 35, 16, 10, '#d5d3bc');
+        rect(ctx, wx + 37, y + 37, 6, 6, '#b2bbab');
+        rect(ctx, wx + 34, y + 45, 17, 2, '#939f8f');
+      }
+    }
+  }
+  rect(ctx, x + w - 7, roof + 6, 3, floorY - roof - 10, '#98a18d');
+  rect(ctx, x + w - 6, roof + 7, 1, floorY - roof - 12, '#d1ccb1');
+  rect(ctx, x, 355, w, 15, '#a49f87');
+  // Individual entrances retain a domestic scale beneath the apartments.
+  rect(ctx, x + w - 63, 272, 45, 98, '#757e6a');
+  rect(ctx, x + w - 59, 277, 37, 90, '#939b7e');
+  rect(ctx, x + w - 56, 280, 31, 45, '#aab59a');
+  rect(ctx, x + w - 30, 332, 2, 4, '#d6c798');
+  rect(ctx, x + w - 67, 368, 53, 3, '#c8b99a');
+}
+
 export function drawTown(ctx, { width = 768, height = 432, time = 0, cameraX = 0, walkerX = 120, entered = 0 } = {}) {
   ctx.save();
   ctx.imageSmoothingEnabled = false;
-  // The same sand-gold light, now turning peach and violet as the day ends.
-  const sky = ['#c3bdab', '#ccc1a9', '#d6c5aa', '#dec9a9', '#e5cba5', '#e9c99e'];
+  // Cool evening air keeps the pale buildings distinct from the warm windows.
+  const sky = ['#aab7c0', '#b5bbc4', '#c2bdc6', '#d1c3c5', '#dfccc5', '#e5d0be'];
   for (let i = 0; i < sky.length; i++) rect(ctx, 0, i * 45, width, 46, sky[i]);
-  rect(ctx, 0, 269, width, height - 269, '#c7ad86');
+  rect(ctx, 0, 269, width, height - 269, '#c6c0ae');
   const sunX = width * .84 - cameraX * .025;
   for (let y = -17; y <= 17; y += 2) {
     const half = Math.floor(Math.sqrt(Math.max(0, 17 * 17 - y * y)));
-    rect(ctx, sunX - half, 169 + y, half * 2, 2, '#f0d5a5');
+    rect(ctx, sunX - half, 169 + y, half * 2, 2, '#f4dab1');
   }
-  // Far hills and roofs are subdued enough to keep the inhabited street clear.
+  // Low cool hills sit behind a recognisable, gently varied residential skyline.
   for (let x = -4; x < width + 4; x += 4) {
     const y = 258 + Math.sin((x + cameraX * .12) / 142) * 11 + Math.sin((x + cameraX * .12) / 64) * 4;
-    rect(ctx, x, y, 4, height - y, '#b9a38a');
+    rect(ctx, x, y, 4, height - y, '#a4b1ad');
   }
   ctx.save();
-  ctx.translate(-Math.round(cameraX * .4), 0);
-  for (let i = -1; i < 10; i++) {
-    const bx = i * 215 + 42;
-    const by = 242 + hash(i + 12) * 27;
-    rect(ctx, bx, by, 162, 105, '#b4a087');
-    rect(ctx, bx - 2, by - 3, 166, 5, '#9a8b77');
-    rect(ctx, bx + 29, by + 29, 15, 22, '#a39075');
-    rect(ctx, bx + 84, by + 26, 17, 25, '#cab08a');
-  }
+  ctx.translate(-Math.round(cameraX * .48), 0);
+  // Tall profiles are distributed across the whole pan; their upper five or
+  // more storeys stay visible above the lower street, not just a few roof tips.
+  apartmentBlock(ctx, -118, 256, 113, 6, 0, 2);
+  apartmentBlock(ctx, 39, 254, 126, 7, 1, 0);
+  apartmentBlock(ctx, 252, 251, 122, 9, 2, 1);
+  apartmentBlock(ctx, 470, 256, 116, 6, 3, 2);
+  apartmentBlock(ctx, 675, 253, 143, 8, 4, 3);
+  apartmentBlock(ctx, 928, 257, 128, 7, 5, 0);
+  apartmentBlock(ctx, 1150, 252, 146, 9, 6, 1);
+  apartmentBlock(ctx, 1391, 256, 121, 6, 7, 2);
   ctx.restore();
   ctx.translate(-Math.round(cameraX), 0);
-  rect(ctx, cameraX, 347, width, 85, '#ad9271');
-  rect(ctx, cameraX, 371, width, 4, '#c3a682');
-  rect(ctx, cameraX, 375, width, 57, '#9d876d');
+  rect(ctx, cameraX, 347, width, 85, '#a9a18c');
+  rect(ctx, cameraX, 371, width, 4, '#c7bba1');
+  rect(ctx, cameraX, 375, width, 57, '#918f80');
   for (let i = 0; i < 160; i++) {
     const x = i * 13 + hash(i + 19) * 9;
     if (x < cameraX - 10 || x > cameraX + width + 10) continue;
-    rect(ctx, x, 381 + hash(i + 800) * 45, 2 + hash(i + 98) * 5, 1, '#ac9576');
+    rect(ctx, x, 381 + hash(i + 800) * 45, 2 + hash(i + 98) * 5, 1, '#aaa28d');
   }
 
-  house(ctx, -57, 224, 244, { wall: '#bfa583', side: '#a28e72', variant: 0, warm: false });
-  house(ctx, 224, 196, 232, { wall: '#c4a37f', side: '#aa896c', variant: 1 });
-  house(ctx, 491, 234, 169, { wall: '#b7a082', side: '#9d8d74', variant: 2, warm: false });
-  house(ctx, 800, 190, 251, { wall: '#c1a080', side: '#a58c6f', variant: 3 });
-  house(ctx, 1092, 208, 240, { wall: '#baa68a', side: '#a08f77', variant: 4 });
+  house(ctx, -57, 243, 244, { wall: '#c5c3ad', side: '#a7af9e', variant: 0, warm: false });
+  streetBlock(ctx, 224, 232, 2, { wall: '#d2c7ae', shade: '#b5b59e', seed: 1 });
+  house(ctx, 491, 244, 169, { wall: '#c6bea5', side: '#a6ad99', variant: 2, warm: false });
+  streetBlock(ctx, 800, 251, 3, { wall: '#c7c7b1', shade: '#a9b3a0', seed: 3 });
+  streetBlock(ctx, 1092, 240, 2, { wall: '#d4c6ad', shade: '#b4b39b', seed: 4 });
   // A shallow alley between buildings, with a small back window and paving.
-  rect(ctx, 674, 292, 110, 77, '#9f9078');
-  rect(ctx, 693, 269, 72, 100, '#a48f75');
+  rect(ctx, 674, 292, 110, 77, '#8d9a8d');
+  rect(ctx, 693, 269, 72, 100, '#b7b69e');
   windowPane(ctx, 718, 287, 23, 29, true);
   for (let i = 0; i < 4; i++) line(ctx, 675 + i * 5, 366 - i * 14, 782 - i * 5, 366 - i * 14, '#b4a085');
   clothesline(ctx, time);
 
   // The grocery shop is small and familiar: faded awning, crates, two stools.
-  rect(ctx, 241, 222, 139, 27, '#6e8170');
-  rect(ctx, 244, 225, 133, 21, '#798b76');
+  rect(ctx, 241, 241, 139, 27, '#688b7d');
+  rect(ctx, 244, 244, 133, 21, '#799a87');
   ctx.fillStyle = '#ded2a8'; ctx.font = '15px "Songti SC", serif'; ctx.textAlign = 'center';
-  ctx.fillText('杂 货', 310, 241);
-  rect(ctx, 236, 255, 151, 9, '#ab8964');
-  for (let i = 0; i < 10; i++) rect(ctx, 236 + i * 15, 264, 15, 10, i % 2 ? '#c1b38c' : '#7c8d76');
+  ctx.fillText('杂 货', 310, 260);
+  rect(ctx, 236, 273, 151, 7, '#aaab8e');
+  for (let i = 0; i < 10; i++) rect(ctx, 236 + i * 15, 280, 15, 9, i % 2 ? '#d2c6a3' : '#829d87');
   rect(ctx, 251, 281, 71, 79, '#7f8069');
   rect(ctx, 257, 286, 59, 69, '#a9ac8d');
   rect(ctx, 287, 286, 3, 70, '#7b8068');
@@ -391,6 +492,24 @@ export function drawTown(ctx, { width = 768, height = 432, time = 0, cameraX = 0
     rect(ctx, 397 + i * 17, 360 - i * 12, 25, 2, '#bd9662');
     for (let f = 0; f < 4; f++) rect(ctx, 399 + i * 17 + f * 6, 342 - i * 12, 5, 7, i % 2 ? '#af8658' : '#9e8060');
   }
+  // A quiet noodle shop and a small balcony fill the next block, not a mall.
+  rect(ctx, 820, 270, 140, 25, '#9a795e');
+  rect(ctx, 823, 273, 134, 19, '#ab8968');
+  ctx.fillStyle = '#eee0b4'; ctx.font = '14px "Songti SC", serif'; ctx.textAlign = 'center';
+  ctx.fillText('家 常 面', 890, 287);
+  rect(ctx, 824, 302, 119, 64, '#707e6d');
+  rect(ctx, 828, 306, 111, 57, '#c3b98f');
+  rect(ctx, 834, 309, 100, 39, '#dfc895');
+  rect(ctx, 866, 305, 3, 58, '#828972');
+  rect(ctx, 903, 305, 3, 58, '#828972');
+  rect(ctx, 831, 342, 102, 3, '#909a7e');
+  rect(ctx, 841, 349, 80, 4, '#ad9b74');
+  // A modest ground-floor doorway and a screened window, beside the bicycle.
+  windowPane(ctx, 1120, 283, 50, 48, true, 1);
+  rect(ctx, 1191, 271, 42, 98, '#6e7d6d');
+  rect(ctx, 1195, 275, 34, 91, '#8b9b80');
+  rect(ctx, 1200, 280, 24, 44, '#b1bea0');
+  rect(ctx, 1222, 333, 2, 4, '#e0cea0');
   stool(ctx, 205, 370);
   stool(ctx, 1080, 370, '#9d7b59');
   bicycle(ctx, 1251, 370);
@@ -404,7 +523,7 @@ export function drawTown(ctx, { width = 768, height = 432, time = 0, cameraX = 0
   }
 
   // The destination sits beyond one last low wall. It has no name or number.
-  house(ctx, 1450, 176, 310, { wall: '#c7a580', side: '#aa8a6a', variant: 5 });
+  house(ctx, 1450, 176, 310, { wall: '#d3bd9b', side: '#b8a58a', variant: 5 });
   windowPane(ctx, 1492, 240, 62, 58, true, 1);
   windowPane(ctx, 1682, 241, 36, 51, true, 1);
   rect(ctx, 1610, 232, 63, 138, '#8d7457');
