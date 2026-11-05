@@ -309,19 +309,45 @@ function bed(ctx, time, settled) {
   line(ctx, 526, 288, 697, 299, '#e1d1b1');
   line(ctx, 562, 243, 577, 307, '#eadbc0');
   line(ctx, 647, 247, 660, 311, '#eadbc0');
-  // Only the small head and the reaching hand show; there are still no names
-  // or portrait details. The hand's interaction anchor follows the gesture.
-  disc(ctx, 479, 239, 15, '#e3bf99');
-  polygon(ctx, [[468,227],[475,223],[485,225],[492,231],[494,241],[485,235],[481,230]], '#c6a580');
-  line(ctx, 467, 238, 472, 239, '#a98d70');
-  rect(ctx, 465, 244, 4, 2, '#e9bfa1');
+  // A tucked cotton collar joins the little round face to the blanket. The
+  // sleeping face turns slightly toward us, with no dark adult hair silhouette.
+  polygon(ctx, [[489,247],[501,246],[512,254],[507,268],[489,262],[484,255]], '#eee1c6');
+  line(ctx, 493, 254, 506, 261, '#fff0d7');
+  disc(ctx, 463, 240, 3, '#e7c4a5');
+  disc(ctx, 495, 243, 3, '#e7c4a5');
+  disc(ctx, 479, 239, 17, '#ebc9a8');
+  disc(ctx, 477, 237, 15, '#f2d6b7');
+  disc(ctx, 469, 244, 6, '#f0d1b1');
+  disc(ctx, 488, 245, 6, '#efd0af');
+  // A few pale curled pixels of newborn hair leave the forehead soft and open.
+  rect(ctx, 474, 224, 4, 1, '#d6b995');
+  rect(ctx, 478, 225, 3, 1, '#d6b995');
+  rect(ctx, 480, 226, 1, 2, '#d6b995');
+  rect(ctx, 478, 227, 2, 1, '#d6b995');
+  rect(ctx, 486, 227, 2, 1, '#dfc4a0');
+  // Two tiny closed-eye arcs, a barely suggested nose, and relaxed mouth.
+  rect(ctx, 469, 238, 2, 1, '#c2a080');
+  rect(ctx, 471, 239, 3, 1, '#bd9a7b');
+  rect(ctx, 474, 238, 2, 1, '#c2a080');
+  rect(ctx, 482, 240, 2, 1, '#c2a080');
+  rect(ctx, 484, 241, 3, 1, '#bd9a7b');
+  rect(ctx, 487, 240, 2, 1, '#c2a080');
+  rect(ctx, 479, 243, 2, 2, '#e6bea0');
+  rect(ctx, 468, 244, 4, 2, '#e9bca9');
+  rect(ctx, 487, 246, 4, 2, '#e8baa6');
+  rect(ctx, 478, 249, 3, 1, '#cba38a');
+  rect(ctx, 479, 250, 2, 1, '#e2b79d');
   const { x: hx, y: hy } = ROOM_LAYOUT.hand;
   const retract = Math.round(clamp(settled, 0, 1) * 12);
   const reach = Math.round(Math.sin(time * .55) * 2 * (1 - settled));
-  polygon(ctx, [[499,258],[485,261],[hx+13+retract,hy+2],[hx+retract+reach,hy-3],[hx-5+retract+reach,hy],[hx+3+retract,hy+6],[482,269],[501,267]], '#e3be98');
-  line(ctx, hx-3+retract+reach, hy, hx-8+retract+reach, hy-6, '#edcfaa');
-  line(ctx, hx+retract+reach, hy-2, hx-1+retract+reach, hy-8, '#f0d3af');
-  line(ctx, hx+4+retract+reach, hy-1, hx+6+retract+reach, hy-6, '#eac8a2');
+  const handX = hx + retract + reach;
+  const open = Math.round((Math.sin(time * .6) + 1) * .5 * (1 - settled));
+  polygon(ctx, [[498,259],[485,262],[handX+7,hy],[handX,hy+3],[handX+7,hy+6],[484,269],[500,267]], '#edccaa');
+  disc(ctx, handX, hy + 1, 5, '#f1d4b3');
+  rect(ctx, handX - 6, hy - 1, 3, 2, '#f2d6b5');
+  rect(ctx, handX - 3, hy - 4 - open, 2, 4 + open, '#f2d6b5');
+  rect(ctx, handX + 1, hy - 4, 2, 3, '#f2d6b5');
+  rect(ctx, handX + 3, hy + 2, 2, 2, '#e7bf9f');
   // Near-side bars overlap the mattress edge, so this reads as a cot rather
   // than a raised platform. They do not cross the child's reaching hand.
   rect(ctx, left, 283, 8, 89, '#c6a276');

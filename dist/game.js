@@ -1,6 +1,6 @@
 import { drawLandscape, groundAt, drawTumbleweed } from './landscape.js';
 import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=warm-town';
-import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=cozy-room';
+import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=gentle-baby';
 import { Soundscape } from './sound.js';
 
 const $ = id => document.getElementById(id);
