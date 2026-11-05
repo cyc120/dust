@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211e19">
+  <meta name="description" content="你来了。风吹过荒芜的沙漠，一粒尘埃的一生从这里开始。像素叙事游戏《尘埃》第一幕。">
+  <title>尘埃 · 从荒芜沙漠走来</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23211e19'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23e8cda0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="experience" id="experience">
+    <header class="masthead">
+      <div class="identity"><h1>尘埃</h1><span class="identity-rule"></span><div class="chapter-label"><span>第一章</span><p>从荒芜沙漠走来</p></div></div>
+      <nav class="actions" aria-label="游戏设置">
+        <button class="icon-button" id="sound" aria-label="关闭风声" aria-pressed="true" title="风声开关（M）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg><span>风声</span><span class="sound-dot"></span></button>
+        <button class="icon-button" id="pause" aria-label="暂停旅程" aria-pressed="false" title="暂停（Esc）"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-path" d="M8 5v14M16 5v14"/></svg><span id="pause-label">暂停</span></button>
+        <span class="action-rule"></span>
+        <button class="icon-button compact" id="restart" aria-label="重新开始第一幕" title="重新开始"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
+        <button class="icon-button compact" id="fullscreen" aria-label="进入全屏" title="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+      </nav>
+    </header>
+
+    <section class="stage" id="stage" aria-label="荒芜沙漠，第一幕">
+      <canvas id="world" width="768" height="432" tabindex="0" aria-label="控制一粒尘埃：方向键或 WASD 移动，空格借风，Esc 暂停。触屏可拖动。"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="scene-note" id="scene-note"><span class="small-rule"></span><span>荒芜沙漠</span></div>
+      <div class="chapter-card" id="chapter-card" aria-hidden="true"><span>第 一 章</span><h2>从荒芜沙漠走来</h2><i></i></div>
+      <div class="whisper" id="whisper" aria-live="polite"></div>
+      <div class="dust-marker" id="dust-marker" aria-hidden="true"><span>你在这里</span><i></i></div>
+      <div class="wind-indicator" id="wind-indicator" aria-hidden="true"><svg viewBox="0 0 38 22"><path d="M1 6h25c7 0 7-8 1-5M1 11h32M9 16h13c7 0 7 8 1 5"/></svg><span>风向 · 东</span></div>
+      <div class="pause-screen" id="pause-screen" hidden><span>风会等你。</span><button id="resume">继续旅程 <span>→</span></button></div>
+      <div class="ending" id="ending" hidden><span class="ending-label">第 一 幕 · 完</span><h2>风还在往前。</h2><button id="replay">再走一遍 <span>↗</span></button></div>
+      <div class="curtain" id="curtain" aria-hidden="true"></div>
+    </section>
+
+    <footer class="footline">
+      <div class="act-status"><span class="status-dot"></span><span id="act-status">第一幕 · 风起</span><div class="progress" aria-hidden="true"><i id="progress-fill"></i></div></div>
+      <div class="controls"><span class="desktop-controls"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span>随风移动</span><b>·</b><kbd class="space-key">空格</kbd><span>借一阵风</span></span><span class="touch-controls">轻触并拖动，让风带你前行</span></div>
+      <span class="footer-mark">一粒尘埃，一段旅程。</span>
+    </footer>
+
+    <div class="touch-pad" aria-label="触屏控制"><button data-direction="left" aria-label="向左移动">←</button><button data-direction="up" aria-label="向上移动">↑</button><button data-direction="right" aria-label="向右移动">→</button><button data-direction="gust" aria-label="借一阵风">借风</button></div>
+  </main>
+
+  <button class="arrival" id="arrival" aria-label="启程，进入第一幕">
+    <span class="arrival-text" id="arrival-text">你来了。</span>
+    <span class="arrival-invite" id="arrival-invite"><i></i> 点击任意处，启程 <i></i></span>
+    <span class="arrival-footnote">建议戴上耳机 · 让风慢一点</span>
+  </button>
+  <noscript><div class="no-script">请启用 JavaScript，让风吹起来。</div></noscript>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
