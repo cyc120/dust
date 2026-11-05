@@ -1,6 +1,7 @@
 import { drawLandscape } from './landscape.js';
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+const smooth = n => n * n * (3 - 2 * n);
 const hash = n => {
   const x = Math.sin(n * 127.13 + 71.77) * 43758.5453;
   return x - Math.floor(x);
@@ -59,8 +60,42 @@ function pole(ctx, x, footY, height, faded = false) {
 
 // The little loose corner at this coordinate is deliberately brighter than the
 // coat around it, making a reachable target without adding a UI marker.
-export function roadsideTarget(time = 0) {
+export function roadsideTarget(time = 0, boardTime = 0) {
+  if (boardTime > 0) {
+    const pose = boardingPose(boardTime);
+    if (boardTime > 4.95) return { x: pose.busX + 325, y: 298 };
+    return { x: pose.manX - 16, y: pose.footY - 64 };
+  }
   return { x: 904 + Math.sin(time * 1.6) * 1.4, y: 286 + Math.sin(time * 1.15) * 1.2 };
+}
+
+// The bus comes from the left, travelling towards the town, and settles with its
+// front door beside the man. Times are seconds since boarding began.
+const BUS = { left: 620, length: 440, start: -60, door: 325 };
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+
+function boardingPose(t) {
+  const travel = BUS.left - BUS.start;
+  let busX = BUS.start + travel * easeOutCubic(clamp(t / 2.8));
+  if (t > 5.6) busX += (t - 5.6) * 320;
+  const open = clamp((t - 2.75) / .6) * (1 - clamp((t - 4.95) / .55));
+  const doorX = BUS.left + BUS.door;
+  let manX = 920, footY = 350, walking = false, alpha = 1, entering = 0, scale = 1;
+  if (t > 4.2) {
+    // He lifts onto the step first and only dissolves once he is past the jamb,
+    // so the move reads as walking in rather than a ghost fading at the door.
+    const p = smooth(clamp((t - 4.2) / .62));
+    manX = doorX + 2 + p * 9;
+    footY = 350 - 19 * p;
+    scale = 1 - .06 * p;
+    entering = p;
+    alpha = 1 - smooth(clamp((t - 4.78) / .3));
+  } else if (t > 3.4) {
+    const p = smooth(clamp((t - 3.4) / .8));
+    manX = 920 + (doorX - 920) * p;
+    walking = p < 1;
+  }
+  return { busX, open, manX, footY, walking, alpha, entering, doorX, scale };
 }
 
 function man(ctx, x, footY, { scale = 1, time = 0, walking = false, alpha = 1 } = {}) {
@@ -120,62 +155,121 @@ function man(ctx, x, footY, { scale = 1, time = 0, walking = false, alpha = 1 } 
   ctx.restore();
 }
 
-function bus(ctx, x, time, doorOpen) {
-  // x is the bus's left edge. The entrance stops beside the waiting person.
-  const y = 185;
-  rect(ctx, x + 12, 350, 322, 7, 'rgba(64, 53, 42, .19)');
-  rect(ctx, x + 7, y + 12, 337, 132, '#788d79');
-  rect(ctx, x + 16, y + 3, 312, 153, '#b9ba93');
-  rect(ctx, x + 9, y + 10, 330, 119, '#c8c6a1');
-  rect(ctx, x + 4, y + 52, 341, 90, '#8f9c80');
-  rect(ctx, x + 4, y + 96, 341, 11, '#c3b98b');
-  rect(ctx, x + 4, y + 108, 341, 30, '#6c826e');
-  rect(ctx, x + 16, y + 5, 312, 3, '#e2d6aa');
-  rect(ctx, x + 1, y + 135, 347, 10, '#5f705e');
-  // Wide windows with cool dim interiors and a handful of muted seat backs.
-  for (let i = 0; i < 5; i++) {
-    const wx = x + 79 + i * 45;
-    rect(ctx, wx, y + 22, 39, 55, '#61756a');
-    rect(ctx, wx + 3, y + 25, 33, 44, '#899787');
-    rect(ctx, wx + 4, y + 26, 31, 13, '#a6af96');
-    rect(ctx, wx + 6, y + 60, 12, 11, '#687a67');
-    rect(ctx, wx + 22, y + 58, 11, 13, '#637763');
-    rect(ctx, wx + 31, y + 24, 3, 48, '#aeb49b');
-    rect(ctx, wx + 2, y + 76, 36, 3, '#d0c6a0');
+function disc(ctx, cx, cy, radius, color) {
+  ctx.fillStyle = color;
+  for (let py = -Math.round(radius); py <= Math.round(radius); py++) {
+    const half = Math.floor(Math.sqrt(Math.max(0, radius * radius - py * py)));
+    ctx.fillRect(Math.round(cx - half), Math.round(cy + py), half * 2 + 1, 1);
   }
-  rect(ctx, x + 310, y + 22, 26, 57, '#677a70');
-  rect(ctx, x + 313, y + 25, 17, 24, '#9aa78f');
-  // The folding door opens slowly onto a small warm step.
-  rect(ctx, x + 21, y + 22, 47, 115, '#536658');
-  const opening = Math.round(30 * clamp(doorOpen));
-  rect(ctx, x + 24, y + 25, 18, 104, '#a6ac8d');
-  rect(ctx, x + 45, y + 25, 18, 104, '#939f85');
-  rect(ctx, x + 27, y + 29, 12, 52, '#718579');
-  rect(ctx, x + 48, y + 29, 12, 52, '#718579');
-  if (opening > 0) {
-    rect(ctx, x + 45 - opening / 2, y + 23, opening, 111, '#d5bb81');
-    rect(ctx, x + 45 - opening / 2, y + 23, opening, 67, '#ae986b');
-    rect(ctx, x + 45 - opening / 2, y + 124, opening, 5, '#ebe0b0');
-    rect(ctx, x + 45 - opening / 2 - 2, y + 133, opening + 4, 5, '#837a59');
-    rect(ctx, x + 45 - opening / 2 - 4, y + 140, opening + 8, 4, '#ada17a');
-  }
-  // Wheel arches are painted over the body; the hubs turn almost imperceptibly.
-  for (const wx of [x + 100, x + 290]) {
-    for (let py = -16; py < 17; py++) {
-      const half = Math.floor(Math.sqrt(Math.max(0, 17 * 17 - py * py)));
-      rect(ctx, wx - half, 342 + py, half * 2, 1, '#4a4d40');
-    }
-    circle(ctx, wx, 342, 10, '#79806c', 2);
-    rect(ctx, wx - 3, 339, 6, 6, '#a9ac8e');
-  }
-  rect(ctx, x + 1, y + 102, 6, 8, '#e0c997');
-  rect(ctx, x + 337, y + 101, 8, 7, '#9b6952');
-  rect(ctx, x + 330, y + 134, 13, 4, '#b3b59b');
-  rect(ctx, x + 15, y - 1, 12, 5, '#a8ad8d');
-  for (const dx of [142, 153, 217, 278]) rect(ctx, x + dx, y + 117 + hash(dx) * 10, 5, 1, '#a5ab87');
 }
 
-export function drawRoadside(ctx, { width = 768, height = 432, time = 0, cameraX = 0, boarding = 0 } = {}) {
+function bus(ctx, x, time, doorOpen) {
+  // x is the rear bumper. The bus faces right, towards the town, and its front
+  // door sits beside the waiting man. Wheels meet the curb line at y = 352.
+  x = Math.round(x);
+  const L = 440, top = 140, bottom = 340, ground = 352;
+  const open = clamp(doorOpen);
+
+  // A soft contact shadow keeps the wheels on the road rather than floating.
+  rect(ctx, x + 8, ground + 1, L - 16, 6, 'rgba(70, 56, 42, .17)');
+  rect(ctx, x + 34, ground + 5, L - 72, 2, 'rgba(70, 56, 42, .10)');
+
+  // Rear face, roof edge, bumpers and lights.
+  rect(ctx, x + 2, top + 12, 7, bottom - top - 22, '#96a088');
+  rect(ctx, x, top + 20, 5, bottom - top - 36, '#77856f');
+  rect(ctx, x + 3, 300, 3, 12, '#a06b52');
+  rect(ctx, x + 5, 318, 8, 18, '#8b9880');
+  rect(ctx, x + 6, top - 2, L - 12, 5, '#b7bd9d');
+  rect(ctx, x + 12, top - 2, L - 24, 2, '#e4dbb3');
+
+  // Warm cream body over a muted green skirt.
+  rect(ctx, x + 6, top + 3, L - 14, bottom - top - 9, '#cbc8a2');
+  rect(ctx, x + 10, top + 3, L - 24, 3, '#e6ddb6');
+  rect(ctx, x + 6, 288, L - 14, 9, '#dfd4a3');
+  rect(ctx, x + 6, 297, L - 14, bottom - 302, '#80927e');
+  rect(ctx, x + 6, bottom - 5, L - 14, 5, '#5d6c59');
+  // Front cap: windscreen pillar, headlight and indicator.
+  rect(ctx, x + L - 10, top + 8, 8, bottom - top - 17, '#aeb28f');
+  rect(ctx, x + L - 8, 320, 6, 16, '#909d84');
+  rect(ctx, x + L - 12, 302, 10, 11, '#e9dcae');
+  rect(ctx, x + L - 12, 288, 10, 5, '#c89a62');
+
+  // Passenger windows with dim interiors and a few seat backs.
+  for (let i = 0; i < 3; i++) {
+    const wx = x + 96 + i * 68;
+    rect(ctx, wx - 3, 155, 60, 88, '#6b7d6d');
+    rect(ctx, wx, 158, 54, 82, '#8a9a89');
+    rect(ctx, wx + 2, 160, 50, 25, '#a5ae94');
+    rect(ctx, wx + 4, 196, 20, 23, '#6f806f');
+    rect(ctx, wx + 30, 192, 18, 27, '#697a68');
+    rect(ctx, wx + 2, 229, 50, 6, '#c7bd98');
+    rect(ctx, wx + 26, 158, 3, 77, '#a9b199');
+  }
+  // The windscreen wraps further forward than the other panes.
+  rect(ctx, x + 372, 152, 58, 94, '#5f7264');
+  rect(ctx, x + 375, 156, 52, 86, '#93a290');
+  rect(ctx, x + 377, 158, 48, 24, '#aeb79c');
+  rect(ctx, x + 379, 202, 17, 34, '#6c7e6e');
+  rect(ctx, x + 400, 196, 22, 40, '#687a69');
+  line(ctx, x + 396, 156, x + 388, 240, '#b7bfa5', 2);
+  rect(ctx, x + 370, 248, 62, 8, '#c3ba94');
+  // A dark route board above the windscreen, without lettering to read.
+  rect(ctx, x + 382, 120, 48, 17, '#5d6c5b');
+  rect(ctx, x + 384, 122, 44, 13, '#77856f');
+  rect(ctx, x + 388, 126, 24, 2, '#d9cf9f');
+  rect(ctx, x + 388, 131, 14, 2, '#cabf91');
+  rect(ctx, x + 386, 134, 40, 3, '#8a9680');
+
+  // The front door opens onto a warm step, just wide enough for one person.
+  const dx = x + 292, dw = 66;
+  rect(ctx, dx - 2, 148, dw + 4, 192, '#4d5c50');
+  if (open > .01) {
+    rect(ctx, dx, 151, dw, 186, '#7c6644');
+    rect(ctx, dx + 2, 153, dw - 4, 182, '#a98a5c');
+    rect(ctx, dx + 4, 157, dw - 8, 170, '#c3a978');
+    rect(ctx, dx + 4, 157, dw - 8, 20, '#8d7149');
+    rect(ctx, dx + 4, 174, 3, 126, '#8f7349');
+    rect(ctx, dx + 42, 236, 18, 64, '#8a6c45');
+    rect(ctx, dx + 42, 236, 18, 5, '#b9986a');
+    rect(ctx, dx + 52, 158, 2, 166, '#e2cb98');
+    rect(ctx, dx + 4, 300, dw - 8, 30, '#9c7f55');
+    rect(ctx, dx + 4, 300, dw - 8, 3, '#65543a');
+    rect(ctx, dx + 2, 331, dw - 4, 8, '#ecdba9');
+    rect(ctx, dx - 4, 339, dw + 8, 6, '#d7c294');
+    rect(ctx, dx - 6, 345, dw + 12, 3, 'rgba(120, 92, 58, .28)');
+  }
+  const panel = Math.round(33 - 25 * open);
+  const leftX = dx + 1, rightX = dx + dw - 1 - panel;
+  for (const px of [leftX, rightX]) {
+    rect(ctx, px, 151, panel, 186, '#a4ab8b');
+    rect(ctx, px + 1, 153, panel - 2, 84, '#718577');
+    rect(ctx, px + 1, 240, panel - 2, 91, '#9aa184');
+    rect(ctx, px + 1, 236, panel - 2, 4, '#c4bb95');
+  }
+  if (open > .02) {
+    rect(ctx, leftX + panel, 153, 2, 184, '#f0dfae');
+    rect(ctx, rightX - 2, 153, 2, 184, '#f0dfae');
+  }
+
+  // Wheels sit in dark wells cut into the body, their hubs proud of the tyre.
+  for (const wx of [x + 102, x + 386]) {
+    for (let py = -22; py <= 8; py++) {
+      const half = Math.floor(Math.sqrt(22 * 22 - py * py));
+      rect(ctx, wx - half, 336 + py, half * 2, 1, '#4d5a4d');
+    }
+    disc(ctx, wx, 335, 17, '#3f4339');
+    disc(ctx, wx, 335, 12, '#7b8672');
+    disc(ctx, wx, 335, 6, '#aeb394');
+    rect(ctx, wx - 1, 329, 3, 12, '#6f7a67');
+    rect(ctx, wx + 2, 325, 1, 1, '#c9cfae');
+  }
+  // A roof vent and a couple of seams keep the long flank from reading flat.
+  rect(ctx, x + 130, 136, 26, 4, '#9aa58b');
+  rect(ctx, x + 236, 136, 26, 4, '#9aa58b');
+  for (const dx2 of [150, 218, 380]) rect(ctx, x + dx2, 276, 6, 1, '#b3b78f');
+}
+
+export function drawRoadside(ctx, { width = 768, height = 432, time = 0, cameraX = 0, boarding = false, boardingTime = 0 } = {}) {
   drawLandscape(ctx, { width, height, time, cameraX: cameraX * .65 + 610, wind: .7 });
   ctx.save();
   ctx.imageSmoothingEnabled = false;
@@ -214,23 +308,30 @@ export function drawRoadside(ctx, { width = 768, height = 432, time = 0, cameraX
   rect(ctx, 1057, 305, 30, 2, '#bd9664');
   rect(ctx, 1105, 316, 14, 6, '#bd9b70');
   rect(ctx, 1110, 317, 1, 4, '#6f654e');
-  man(ctx, 920, 350, { time });
-  const target = roadsideTarget(time);
-  rect(ctx, target.x - 2, target.y - 4, 6, 10, '#a2a183');
-  line(ctx, target.x - 2, target.y + 5, target.x + 4, target.y + 3, '#c1b08a');
-  if (boarding > 0) {
-    const approach = clamp(boarding / .65);
-    const ease = 1 - Math.pow(1 - approach, 3);
-    const busX = 1395 - ease * 520;
-    bus(ctx, busX, time, clamp((boarding - .58) / .25));
-    // The loose cloth is in the open doorway rather than disappearing under
-    // the bus body, so the attachment point remains readable throughout boarding.
-    if (boarding < .93) {
-      ctx.save(); ctx.globalAlpha *= clamp((.93 - boarding) / .15);
-      rect(ctx, target.x - 2, target.y - 4, 6, 10, '#a2a183');
-      line(ctx, target.x - 2, target.y + 5, target.x + 4, target.y + 3, '#c1b08a');
-      ctx.restore();
+  const pose = boarding ? boardingPose(boardingTime) : null;
+  if (pose) bus(ctx, pose.busX, time, pose.open);
+  if (!pose) {
+    man(ctx, 920, 350, { time });
+  } else if (pose.alpha > .01) {
+    if (pose.entering > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(pose.busX + 294, 151, 60, 186);
+      ctx.clip();
     }
+    man(ctx, pose.manX, pose.footY, { time, walking: pose.walking, alpha: pose.alpha, scale: pose.scale });
+    if (pose.entering > 0) ctx.restore();
+  }
+  // The loose corner of the coat stays on the coat while he walks to the door.
+  const cloth = pose
+    ? { x: pose.manX - 16, y: pose.footY - 64, alpha: pose.alpha }
+    : { ...roadsideTarget(time), alpha: 1 };
+  if (cloth.alpha > .01) {
+    ctx.save();
+    ctx.globalAlpha *= cloth.alpha;
+    rect(ctx, cloth.x - 2, cloth.y - 4, 6, 10, '#a2a183');
+    line(ctx, cloth.x - 2, cloth.y + 5, cloth.x + 4, cloth.y + 3, '#c1b08a');
+    ctx.restore();
   }
   ctx.restore();
 }

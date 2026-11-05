@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#211e19">
+  <title>尘埃 · 第二章：穿堂风</title>
+  <meta name="description" content="同一个家，六次风过。成为一粒尘埃，随穿堂风走过童年的天真、少年的懵懂与青春的叛逆。">
+  <link rel="preload" href="./fonts/wenkai.woff2?v=ink-brush" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=pad-center"><link rel="stylesheet" href="./chapter-two.css?v=home-1">
+</head>
+<body class="home-body">
+  <main class="experience home-experience">
+    <header class="masthead">
+      <div class="identity"><a class="home-wordmark" href="./index.html" aria-label="尘埃，返回第一章">尘埃</a><span class="identity-rule"></span><div class="chapter-label"><span>第二章</span><p>穿堂风</p></div></div>
+      <nav class="actions" aria-label="游戏设置">
+        <button class="icon-button" id="home-map-button" aria-label="巡视整个家"><span>巡视</span><span class="home-small-house" aria-hidden="true">⌂</span></button>
+        <button class="icon-button" id="home-sound" aria-pressed="false"><span>环境声</span><span class="home-sound-dot"></span></button>
+        <button class="icon-button" id="home-pause" aria-pressed="false"><span>暂停</span><span aria-hidden="true">Ⅱ</span></button>
+        <button class="icon-button compact" id="home-fullscreen" aria-label="全屏">⛶</button>
+      </nav>
+    </header>
+    <section class="stage home-stage indoor" id="home-stage" aria-label="第二章，穿堂风">
+      <canvas id="home-world" width="768" height="432" tabindex="0" aria-label="方向键或WASD移动尘埃，空格借风，E停留或走过门洞。手机可以拖动和使用摇杆。"></canvas>
+      <div class="vignette home-vignette" aria-hidden="true"></div>
+      <div class="home-location"><span id="home-place">孩子的卧室</span><i></i><span id="home-clock">春末 · 09:10</span></div>
+      <div id="home-act-card" class="home-act-card" aria-hidden="true"><span id="home-age-card">童年</span><h2 id="home-act-title">床底下有一条河</h2><i></i></div>
+      <div id="home-poem" class="home-poem" aria-hidden="true"></div>
+      <div id="home-hotspots" class="home-hotspots" aria-label="身边可以停留的地方"></div>
+      <div class="home-caption" id="home-caption" aria-live="polite"><span id="home-speaker"></span><p id="home-line"></p><button id="home-next" aria-label="继续下一句">继续 <span>↵</span></button></div>
+      <div class="home-room-toast" id="home-room-toast" aria-live="polite"></div>
+      <div class="home-curtain" id="home-curtain" aria-hidden="true"><span id="home-transition-text"></span></div>
+      <div class="home-intro" id="home-intro">
+        <span class="home-intro-kicker">第 二 章</span><h1>穿堂风</h1><p>窗开着。<br>风又进来了。</p>
+        <div class="home-intro-actions"><button id="home-start">随风进屋 <span>→</span></button><button id="home-continue" hidden>接着上次的风</button></div>
+        <span class="home-intro-controls">方向键 / WASD 移动　空格借风　E 停留<br><span>手机可拖动画面，或使用摇杆</span></span>
+      </div>
+      <div class="home-overlay" id="home-pause-screen" hidden>
+        <div class="home-overlay-head"><span>风会等你。</span><button id="home-resume">继续旅程 →</button></div>
+        <div id="home-act-list" class="home-act-list" aria-label="重访已经经历的片段"></div>
+        <div class="home-pause-bottom"><button id="home-restart">重新走过第二章</button><a href="./index.html">回到第一章</a></div>
+      </div>
+      <div class="home-overlay home-map" id="home-map" hidden>
+        <div class="home-overlay-head"><span>这个家</span><button id="home-map-close" aria-label="收起全屋导览">收起 ×</button></div>
+        <div class="home-map-plan" id="home-map-plan" aria-label="全屋房间导览"></div>
+        <p id="home-map-note">沿着风，经过一扇扇门。</p>
+      </div>
+      <div class="home-overlay home-ending" id="home-ending" hidden>
+        <span class="home-ending-kicker">第 二 章 · 完</span><h2>风又穿过了这个家。</h2><p>屋里的人，还在说话。</p>
+        <div><button id="home-stay">在这里，再待一会儿</button><button id="home-revisit">重访这些年 →</button></div>
+      </div>
+    </section>
+    <footer class="footline home-footline">
+      <div class="act-status"><span class="status-dot"></span><span id="home-status">一 · 床底下有一条河</span><div class="chapter-progress" id="home-progress" aria-label="六段成长"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="home-objective" id="home-objective">先在这束光里，停一会儿。</div>
+      <span class="footer-mark" id="home-wind">窗边 · 微风</span>
+    </footer>
+    <div class="home-touch" id="home-touch" aria-label="触屏操作">
+      <div class="home-stick" id="home-stick" role="group" aria-label="移动摇杆"><span id="home-stick-knob"></span></div>
+      <div class="home-touch-actions"><button id="home-gust" aria-label="借风">借风</button><button id="home-interact" aria-label="停留或通过门洞">停留</button></div>
+    </div>
+  </main>
+  <script type="module" src="./chapter-two.js?v=home-1"></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 import { drawLandscape, groundAt, drawTumbleweed, dustBirthPoint, drawMeteoriteOrigin } from './landscape.js?v=stellar-origin';
-import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=warm-town';
+import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=boarding-polish';
 import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=gentle-baby';
 import { Soundscape } from './sound.js';
-import { drawMeteorArrival, METEOR_ARRIVAL_DURATION } from './meteor-arrival.js?v=meteor-arrival';
+import { drawMeteorArrival, METEOR_ARRIVAL_DURATION } from './meteor-arrival.js?v=wide-sky';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world');
@@ -12,11 +12,13 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const numerals = ['一', '二', '三', '四', '五'];
-const ORIGIN = { spaceAt: 2.6, desertAt: 2.6 + METEOR_ARRIVAL_DURATION - 3.4, liftAt: 7, liftDuration: 5.4, titleAt: 5.8, titleUntil: 8.7, quoteAt: 10.7, quoteUntil: 17.1, controlAt: 12.4 };
+// brandAt/brandUntil are sceneTime; the rest are measured from desertAt, the
+// moment the arrival's final desert tail begins.
+const ORIGIN = { spaceAt: 2.6, desertAt: 2.6 + METEOR_ARRIVAL_DURATION - 3.4, brandAt: 3.0, brandUntil: 7.2, liftAt: 3.4, liftDuration: 2.6, titleAt: 3.4, titleUntil: 5.6, quoteAt: 5.8, quoteUntil: 10.6, controlAt: 5.8 };
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scenes = [
   { id: 'desert', name: '风里没有名字', place: '荒芜沙漠', width: 2150, start: [302, 278], cruise: 278, objective: '向右，去风吹来的地方。', wind: '风向 · 东' },
-  { id: 'roadside', name: '有人经过', place: '公路边', width: 1250, start: [92, 285], cruise: 284, target: () => roadsideTarget(state.sceneTime), action: '落在衣角', objective: '前面有人等车。靠近那片衣角。', wind: '风向 · 东' },
+  { id: 'roadside', name: '有人经过', place: '公路边', width: 1250, start: [92, 285], cruise: 284, target: () => roadsideTarget(state.sceneTime, state.phase === 'boarding' ? state.actionTime : 0), action: '落在衣角', objective: '前面有人等车。靠近那片衣角。', wind: '风向 · 东' },
   { id: 'pocket', name: '衣袋里的东西', place: '衣袋里', width: W, start: [126, 176], cruise: 245, target: () => ({ x: 563, y: 310 }), action: '停在木车旁', objective: '循着木头的轻响，靠近那辆小车。', wind: '车身 · 轻晃' },
   { id: 'town', name: '有人在等他', place: '沙漠边的小镇', width: 1900, start: [100, 270], cruise: 282, target: () => ({ x: 1640, y: 292 }), action: '随他进屋', objective: '跟着赶路的人，去那扇亮着灯的门。', wind: '暮风 · 东' },
   { id: 'room', name: '第一次停留', place: '一间小屋', width: W, start: [ROOM_LAYOUT.start.x, ROOM_LAYOUT.start.y], cruise: ROOM_LAYOUT.cruiseY, target: () => ({ x: ROOM_LAYOUT.toy.x, y: ROOM_LAYOUT.toy.y }), action: '落入轴缝', objective: '慢慢落下，找一个能停留的地方。', wind: '屋里 · 微风' },
@@ -36,6 +38,7 @@ const state = {
 };
 const dust = { ...dustBirthPoint(H), vx: 0, vy: 0, trail: [] };
 const pointer = { active: false, id: null, x: 0, y: 0 };
+const stick = { active: false, id: null, x: 0, y: 0, mag: 0 };
 const keys = new Set();
 let sound = null, last = performance.now(), trailClock = 0, lastCaption = '', lastObjective = '';
 
@@ -45,7 +48,13 @@ function saveJourney() {
   catch { $('save-note')?.remove(); }
 }
 function clearInput() {
-  keys.clear(); pointer.active = false; pointer.id = null; state.autoApproach = false;
+  keys.clear(); pointer.active = false; pointer.id = null; resetStick(); state.autoApproach = false;
+}
+function resetStick() {
+  stick.active = false; stick.id = null; stick.x = 0; stick.y = 0; stick.mag = 0;
+  $('joystick')?.classList.remove('engaged');
+  const knob = $('joystick-knob');
+  if (knob) knob.style.transform = 'translate(0px, 0px)';
 }
 function focusCanvas() { canvas.focus({ preventScroll: true }); }
 function enableSound() {
@@ -70,6 +79,13 @@ function updateOriginQuote() {
   $('origin-quote').classList.toggle('visible', visible);
   $('origin-quote').setAttribute('aria-hidden', String(!visible));
   if (age > ORIGIN.quoteUntil + 1.3 || state.scene !== 0) $('origin-quote').hidden = true;
+}
+function updateOriginTitle() {
+  const visible = state.scene === 0 && state.originStory && !state.transition
+    && state.sceneTime > ORIGIN.brandAt && state.sceneTime < ORIGIN.brandUntil;
+  $('origin-title').classList.toggle('visible', visible);
+  $('origin-title').setAttribute('aria-hidden', String(!visible));
+  if (state.scene !== 0 || state.sceneTime > ORIGIN.brandUntil + 2) $('origin-title').hidden = true;
 }
 function updateProgress() {
   [...$('chapter-progress').children].forEach((step, i) => {
@@ -105,6 +121,9 @@ function enterScene(index, { intro = false } = {}) {
   $('origin-quote').hidden = !state.originStory;
   $('origin-quote').classList.remove('visible');
   $('origin-quote').setAttribute('aria-hidden', 'true');
+  $('origin-title').hidden = !state.originStory;
+  $('origin-title').classList.remove('visible');
+  $('origin-title').setAttribute('aria-hidden', 'true');
   $('stage').dataset.scene = scene.id;
   $('stage').classList.toggle('indoor', index === 2 || index === 4);
   $('place').textContent = scene.place;
@@ -133,6 +152,8 @@ function transitionTo(index) {
   $('target').hidden = true; $('chapter-card').classList.remove('visible');
   $('origin-quote').hidden = true; $('origin-quote').classList.remove('visible');
   $('origin-quote').setAttribute('aria-hidden', 'true');
+  $('origin-title').hidden = true; $('origin-title').classList.remove('visible');
+  $('origin-title').setAttribute('aria-hidden', 'true');
 }
 function setPause(paused) {
   if (state.phase === 'waiting' || state.phase === 'finished') return;
@@ -189,8 +210,11 @@ function moveDust(dt) {
   state.gust = lerp(state.gust, pressingGust ? 1 : 0, 1 - Math.exp(-dt * 3));
   state.wind = 1 + Math.sin(state.worldTime * .37) * .28;
   const breeze = state.scene === 2 || state.scene === 4 ? 2.5 : 19;
-  let vx = breeze * state.wind + ax * 68 + state.gust * 37;
-  let vy = (scene.cruise - dust.y) * .12 + Math.sin(state.worldTime * .9) * 6 + ay * 54 - state.gust * 10;
+  const stickX = stick.active ? stick.x : 0;
+  const stickY = stick.active ? stick.y : 0;
+  const pull = stick.active ? stick.mag : 0;
+  let vx = breeze * state.wind + ax * 68 + stickX * (26 + 78 * pull) + state.gust * 37;
+  let vy = (scene.cruise - dust.y) * .12 + Math.sin(state.worldTime * .9) * 6 + ay * 54 + stickY * (22 + 56 * pull) - state.gust * 10;
   const target = targetPoint();
   if (pointer.active) {
     vx = clamp((pointer.x + state.cameraX - dust.x) * .85, -100, 100);
@@ -199,7 +223,7 @@ function moveDust(dt) {
     vx = clamp((target.x - dust.x) * .85, -105, 105);
     vy = clamp((target.y - dust.y) * .85, -65, 65);
     if (targetDistance() < 24) { interact(); return; }
-  } else if (target && targetDistance() < 105 && !ax && !ay && !pressingGust) {
+  } else if (target && targetDistance() < 105 && !ax && !ay && !stick.active && !pressingGust) {
     vx = (target.x - dust.x) * .8;
     vy = (target.y - dust.y) * .8;
   }
@@ -290,6 +314,10 @@ function update(dt) {
       dust.vx = 0; dust.vy = 0;
     }
     state.gust = lerp(state.gust, 0, dt * 2);
+    if (state.phase === 'boarding') {
+      // Settle the view on the doorway so the bus never feels jammed off-frame.
+      state.cameraX = lerp(state.cameraX, clamp(target.x - W * .40, 0, scenes[state.scene].width - W), 1 - Math.exp(-dt * 1.6));
+    }
     if (state.phase === 'boarding' && state.actionTime > 7.5) transitionTo(2);
     if (state.phase === 'attached' && state.actionTime > 4 && t > 21) transitionTo(3);
     if (state.phase === 'entering' && state.actionTime > 5.6) transitionTo(4);
@@ -306,6 +334,7 @@ function update(dt) {
   }
   if (state.phase === 'finished') { $('chapter-card').classList.remove('visible'); setCaption(); }
   updateOriginQuote();
+  updateOriginTitle();
   updateWorldUI();
   trailClock += dt;
   if (trailClock > .055 && state.phase !== 'finished') {
@@ -339,22 +368,75 @@ function updateWorldUI() {
 
 function drawDust() {
   if (state.phase === 'waiting' || (state.phase === 'intro' && originDesertTime() < ORIGIN.liftAt)) return;
+  // Once the man steps through the doorway the grain is inside the bus.
+  const enterFade = state.scene === 1 && state.phase === 'boarding'
+    ? clamp(1 - (state.actionTime - 4.8) / .7) : 1;
+  if (enterFade <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = enterFade;
   const x = Math.round(dust.x - state.cameraX), y = Math.round(dust.y);
+  const t = state.worldTime;
   for (const point of dust.trail) {
-    ctx.fillStyle = `rgba(255,238,187,${(1 - point.age / 1.6) * .4})`;
+    const fade = 1 - point.age / 1.6;
+    ctx.fillStyle = `rgba(255,238,187,${fade * .38})`;
     ctx.fillRect(Math.round(point.x - state.cameraX - point.age * 3), Math.round(point.y + point.age * 2), 1, 1);
+    if (fade > .62) {
+      ctx.fillStyle = `rgba(255,250,226,${(fade - .62) * .9})`;
+      ctx.fillRect(Math.round(point.x - state.cameraX - point.age * 3), Math.round(point.y + point.age * 2), 1, 1);
+    }
   }
-  const pulse = .8 + Math.sin(state.worldTime * 2.2) * .15;
-  const size = state.settled > .9 ? 1 : 3;
-  ctx.fillStyle = `rgba(255,224,151,${.045 * pulse})`; ctx.fillRect(x - 7, y - 7, 15, 15);
-  ctx.fillStyle = `rgba(255,235,182,${.1 * pulse})`; ctx.fillRect(x - 4, y - 4, 9, 9);
+  const pulse = .8 + Math.sin(t * 2.2) * .15;
+  const settled = state.settled > .9;
+  const size = settled ? 1 : 3;
+  // Layered pixel halo keeps the grain soft without breaking the pixel grid.
+  ctx.fillStyle = `rgba(255,224,151,${.035 * pulse})`; ctx.fillRect(x - 11, y - 11, 23, 23);
+  ctx.fillStyle = `rgba(255,224,151,${.06 * pulse})`; ctx.fillRect(x - 7, y - 7, 15, 15);
+  ctx.fillStyle = `rgba(255,236,184,${.12 * pulse})`; ctx.fillRect(x - 4, y - 4, 9, 9);
+  ctx.fillStyle = `rgba(255,243,203,${.2 * pulse})`; ctx.fillRect(x - 2, y - 2, 5, 5);
   ctx.fillStyle = '#fff3ce'; ctx.fillRect(x - Math.floor(size / 2), y - Math.floor(size / 2), size, size);
   ctx.fillStyle = '#fff9e6'; ctx.fillRect(x, y, 1, 1);
+  if (!settled) {
+    // Seven orbiting motes breathe in and out at different phases.
+    for (let i = 0; i < 7; i++) {
+      const angle = t * (.42 + i * .09) + i * 2.31;
+      const radius = 5 + (i % 3) * 3 + Math.sin(t * 1.5 + i) * 1.4;
+      const mx = Math.round(x + Math.cos(angle) * radius);
+      const my = Math.round(y + Math.sin(angle) * radius * .82 - 2);
+      const twinkle = Math.sin(t * 2.1 + i * 1.9);
+      if (twinkle < .28) continue;
+      const alpha = Math.pow(twinkle, 3) * .85;
+      ctx.fillStyle = `rgba(255,246,214,${alpha})`;
+      ctx.fillRect(mx, my, 1, 1);
+      if (twinkle > .84) {
+        ctx.fillStyle = `rgba(255,251,232,${alpha * .85})`;
+        ctx.fillRect(mx - 1, my, 3, 1); ctx.fillRect(mx, my - 1, 1, 3);
+      }
+    }
+    // A slow four-point glint when the grain turns in the light.
+    const glint = Math.sin(t * 1.15 + 1.3);
+    if (glint > .52) {
+      const alpha = (glint - .52) * 1.25;
+      ctx.fillStyle = `rgba(255,249,226,${alpha})`;
+      ctx.fillRect(x - 6, y, 13, 1);
+      ctx.fillRect(x, y - 6, 1, 13);
+      ctx.fillRect(x - 3, y - 3, 2, 2); ctx.fillRect(x + 2, y - 3, 2, 2);
+      ctx.fillRect(x - 3, y + 2, 2, 2); ctx.fillRect(x + 2, y + 2, 2, 2);
+    }
+    // Two faint embers drift up from the grain.
+    for (const offset of [.18, .63]) {
+      const life = (t * .55 + offset) % 1;
+      const alpha = Math.sin(life * Math.PI) * .4;
+      const sway = Math.sin(t * 2.4 + offset * 6) * (1 + life * 2);
+      ctx.fillStyle = `rgba(255,232,177,${alpha})`;
+      ctx.fillRect(Math.round(x + sway), Math.round(y - 4 - life * 13), 1, 1);
+    }
+  }
   if (state.gust > .1) {
     ctx.fillStyle = `rgba(255,239,190,${state.gust * .5})`;
     ctx.fillRect(x - 4, y, 2, 1); ctx.fillRect(x + 3, y, 2, 1);
     ctx.fillRect(x, y - 4, 1, 2); ctx.fillRect(x, y + 3, 1, 2);
   }
+  ctx.restore();
 }
 function draw() {
   ctx.imageSmoothingEnabled = false;
@@ -373,7 +455,7 @@ function draw() {
       }
     }
   } else if (state.scene === 1) {
-    drawRoadside(ctx, { ...options, boarding: state.phase === 'boarding' ? smooth(state.actionTime / 6.5) : 0 });
+    drawRoadside(ctx, { ...options, boarding: state.phase === 'boarding', boardingTime: state.actionTime });
   } else if (state.scene === 2) {
     drawPocket(ctx, { ...options, focus: state.phase === 'attached' ? 1 : clamp(1 - targetDistance() / 260, 0, 1) });
   } else if (state.scene === 3) {
@@ -409,12 +491,39 @@ $('touch-interact').addEventListener('click', interact);
 $('fullscreen').disabled = !document.fullscreenEnabled;
 $('fullscreen').addEventListener('click', async () => {
   try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await $('experience').requestFullscreen();
+    if (document.fullscreenElement) {
+      screen.orientation?.unlock?.();
+      await document.exitFullscreen();
+    } else {
+      await document.documentElement.requestFullscreen();
+    }
   } catch { /* Fullscreen may be restricted by the embedding browser. */ }
   if (!state.paused && state.phase !== 'waiting' && state.phase !== 'finished') focusCanvas();
 });
- document.addEventListener('fullscreenchange', () => $('fullscreen').setAttribute('aria-label', document.fullscreenElement ? '退出全屏' : '进入全屏'));
+let rotateHintTimer = null;
+function showRotateHint() {
+  if (!matchMedia('(hover:none) and (pointer:coarse)').matches) return;
+  if (matchMedia('(orientation:landscape)').matches) return;
+  const hint = $('rotate-hint');
+  if (!hint) return;
+  hint.classList.add('visible');
+  clearTimeout(rotateHintTimer);
+  rotateHintTimer = setTimeout(() => hint.classList.remove('visible'), 4200);
+}
+window.addEventListener('orientationchange', () => $('rotate-hint')?.classList.remove('visible'));
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) {
+    if (!screen.orientation?.lock) showRotateHint();
+    else {
+      try { screen.orientation.lock('landscape').catch(showRotateHint); }
+      catch { showRotateHint(); }
+    }
+  } else {
+    screen.orientation?.unlock?.();
+    $('rotate-hint')?.classList.remove('visible');
+  }
+  $('fullscreen').setAttribute('aria-label', document.fullscreenElement ? '退出全屏' : '进入全屏');
+});
 window.addEventListener('keydown', event => {
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
   if (state.phase === 'waiting') return;
@@ -444,7 +553,7 @@ canvas.addEventListener('pointermove', event => { if (pointer.active && pointer.
 for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(name, event => {
   if (pointer.id === event.pointerId) { pointer.active = false; pointer.id = null; }
 });
-const directions = { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', gust: 'gust' };
+const directions = { gust: 'gust' };
 for (const button of document.querySelectorAll('[data-direction]')) {
   button.addEventListener('pointerdown', event => {
     event.preventDefault();
@@ -452,6 +561,32 @@ for (const button of document.querySelectorAll('[data-direction]')) {
     keys.add(directions[button.dataset.direction]); state.autoApproach = false; button.setPointerCapture(event.pointerId);
   });
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(name, () => keys.delete(directions[button.dataset.direction]));
+}
+const joystick = $('joystick');
+if (joystick) {
+  const track = event => {
+    const rect = joystick.getBoundingClientRect();
+    const limit = rect.width * .27;
+    let dx = event.clientX - (rect.left + rect.width / 2);
+    let dy = event.clientY - (rect.top + rect.height / 2);
+    const distance = Math.hypot(dx, dy);
+    if (distance > limit) { dx *= limit / distance; dy *= limit / distance; }
+    stick.x = dx / limit; stick.y = dy / limit;
+    stick.mag = Math.min(1, distance / limit);
+    $('joystick-knob').style.transform = `translate(${dx}px, ${dy}px)`;
+  };
+  joystick.addEventListener('pointerdown', event => {
+    event.preventDefault();
+    if (state.phase !== 'playing' || state.paused || state.transition || stick.active) return;
+    stick.active = true; stick.id = event.pointerId; state.autoApproach = false;
+    joystick.classList.add('engaged');
+    joystick.setPointerCapture(event.pointerId);
+    track(event);
+  });
+  joystick.addEventListener('pointermove', event => { if (stick.active && stick.id === event.pointerId) track(event); });
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) joystick.addEventListener(name, event => {
+    if (stick.id === event.pointerId) resetStick();
+  });
 }
 $('stage').dataset.scene = 'desert';
 $('stage').dataset.phase = 'waiting';

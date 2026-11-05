@@ -7,7 +7,8 @@
   <meta name="description" content="我们来自于星辰，或者本身就是星辰。流星从外太空坠入荒漠，一粒尘埃从此出发，随一片衣角进城，在一间小屋里停留。像素叙事游戏《尘埃》第一章。">
   <title>尘埃 · 第一章：从荒芜沙漠走来</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23211e19'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23e8cda0'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=meteor-arrival">
+  <link rel="preload" href="./fonts/wenkai.woff2?v=ink-brush" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=pad-center">
 </head>
 <body>
   <main class="experience" id="experience">
@@ -22,10 +23,11 @@
       </nav>
     </header>
     <section class="stage" id="stage" aria-label="第一章，从荒芜沙漠走来">
-      <canvas id="world" width="768" height="432" tabindex="0" aria-label="方向键或 WASD 移动，空格借风，靠近亮点按 E 停留，Esc 暂停。触屏可拖动或轻触亮点。"></canvas>
+      <canvas id="world" width="768" height="432" tabindex="0" aria-label="方向键或 WASD 移动，空格借风，靠近亮点按 E 停留，Esc 暂停。触屏可用左下摇杆移动，推得越远走得越快，右下按键借风与停留，也可拖动画面或轻触亮点。"></canvas>
       <div class="vignette" aria-hidden="true"></div>
       <div class="scene-note" id="scene-note"><span class="small-rule"></span><span id="place">荒芜沙漠</span></div>
       <div class="chapter-card" id="chapter-card" aria-hidden="true"><span id="card-number">第 一 章</span><h2 id="card-title">从荒芜沙漠走来</h2><i></i></div>
+      <div class="origin-title" id="origin-title" aria-hidden="true" hidden><span>尘埃</span></div>
       <div class="origin-quote" id="origin-quote" aria-hidden="true" hidden><p>我们来自于星辰，<br>或者本身就是星辰。</p></div>
       <div class="objective" id="objective" aria-live="polite"><i></i><span id="objective-text">向右，去风吹来的地方。</span></div>
       <div class="whisper" id="whisper" aria-live="polite"><span id="speaker"></span><p id="line"></p></div>
@@ -40,23 +42,48 @@
       <div class="ending chapter-ending" id="ending" hidden>
         <span class="ending-label">第 一 章 · 完</span><h2>那天，风停在了门外。</h2>
         <p>一粒尘埃，终于有了可以停留的地方。</p>
-        <div class="ending-actions"><button id="stay">在这里，再待一会儿</button><button id="replay">从头出发 <span>↗</span></button></div>
+        <div class="ending-actions"><a class="chapter-two-link" href="./chapter-two.html">让风继续 · 第二章 <span>→</span></a><button id="stay">在这里，再待一会儿</button><button id="replay">从头出发 <span>↗</span></button></div>
       </div>
       <div class="curtain" id="curtain" aria-hidden="true"></div>
     </section>
     <footer class="footline">
       <div class="act-status"><span class="status-dot"></span><span id="act-status">一 · 风里没有名字</span><div class="chapter-progress" id="chapter-progress" aria-label="五段旅程"><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="controls"><span class="desktop-controls"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span>移动</span><b>·</b><kbd class="space-key">空格</kbd><span>借风</span><b>·</b><kbd>E</kbd><span>停留</span></span><span class="touch-controls">拖动随风 · 轻触亮点停留</span></div>
+      <div class="controls"><span class="desktop-controls"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span>移动</span><b>·</b><kbd class="space-key">空格</kbd><span>借风</span><b>·</b><kbd>E</kbd><span>停留</span></span><span class="touch-controls">左下摇杆移动 · 推得越远越快</span></div>
       <span class="footer-mark">一粒尘埃，一段旅程。</span>
     </footer>
-    <div class="touch-pad" aria-label="触屏控制"><button data-direction="left" aria-label="向左移动">←</button><button data-direction="up" aria-label="向上移动">↑</button><button data-direction="right" aria-label="向右移动">→</button><button data-direction="gust" aria-label="借一阵风">借风</button><button id="touch-interact" aria-label="停留" disabled>停留</button></div>
+    <div class="touch-pad" aria-label="触屏控制">
+      <div class="joystick" id="joystick" role="group" aria-label="移动摇杆，推得越远走得越快">
+        <span class="joystick-knob" id="joystick-knob"></span>
+      </div>
+      <div class="pad-actions">
+        <button data-direction="gust" aria-label="借一阵风">借风</button>
+        <button id="touch-interact" aria-label="停留" disabled>停留</button>
+      </div>
+    </div>
+    <div class="rotate-hint" id="rotate-hint" aria-live="polite">横过手机 · 视野更宽</div>
   </main>
   <div class="arrival" id="arrival">
-    <button class="arrival-start" id="start" aria-label="启程，进入第一章"><span class="arrival-text">你来了。</span><span class="arrival-invite"><i></i> 点击任意处，启程 <i></i></span></button>
+    <button class="arrival-start" id="start" aria-label="启程，进入第一章">
+      <span class="arrival-kicker">第 一 章 · 从荒芜沙漠走来</span>
+      <span class="arrival-lead">随风，走一段路。</span>
+      <span class="arrival-rule"></span>
+      <span class="arrival-guide desktop-guide">
+        <span class="guide-item"><b>移动</b><em>方向键 / WASD</em></span>
+        <span class="guide-item"><b>借风</b><em>按住空格</em></span>
+        <span class="guide-item"><b>停留</b><em>靠近微光，按 E</em></span>
+      </span>
+      <span class="arrival-guide touch-guide">
+        <span class="guide-item"><b>移动</b><em>按住左下摇杆，推得越远，走得越快</em></span>
+        <span class="guide-item"><b>借风</b><em>右下「借风」</em></span>
+        <span class="guide-item"><b>停留</b><em>靠近微光，点「停留」</em></span>
+      </span>
+      <span class="arrival-invite"><i></i> 点击任意处，启程 <i></i></span>
+    </button>
     <button class="continue-button" id="continue" hidden>接着上次的风 <span>→</span></button>
-    <span class="arrival-footnote">建议戴上耳机 · 让风慢一点</span>
+    <a class="chapter-two-entry" href="./chapter-two.html">第二章 · 穿堂风 <span>→</span></a>
+    <span class="arrival-footnote">戴上耳机，风会更近一些</span>
   </div>
   <noscript><div class="no-script">请启用 JavaScript，让风吹起来。</div></noscript>
-  <script type="module" src="./game.js?v=meteor-arrival"></script>
+  <script type="module" src="./game.js?v=boarding-polish"></script>
 </body>
 </html>
