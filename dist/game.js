@@ -1,242 +1,429 @@
 import { drawLandscape, groundAt, drawTumbleweed } from './landscape.js';
+import { drawRoadside, roadsideTarget, drawTown } from './outside.js';
+import { drawPocket, drawRoom } from './inside.js';
+import { Soundscape } from './sound.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world');
 const ctx = canvas.getContext('2d', { alpha: false });
 const W = canvas.width, H = canvas.height;
-const keys = new Set();
-const state = { phase: 'waiting', time: 0, worldTime: 0, playTime: 0, paused: false, muted: false, cameraX: 0, ended: false, wind: 1, gust: 0, distance: 0 };
-const dust = { x: 228, y: 300, vx: 0, vy: 0, trail: [] };
-const pointer = { active: false, id: null, x: 0, y: 0 };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
-let sound = null, last = performance.now(), trailClock = 0, markerWasShown = false;
+const numerals = ['一', '二', '三', '四', '五'];
+const scenes = [
+  { id: 'desert', name: '风里没有名字', place: '荒芜沙漠', width: 2150, start: [302, 278], cruise: 278, objective: '向右，去风吹来的地方。', wind: '风向 · 东' },
+  { id: 'roadside', name: '有人经过', place: '公路边', width: 1250, start: [92, 285], cruise: 284, target: () => roadsideTarget(state.sceneTime), action: '落在衣角', objective: '前面有人等车。靠近那片衣角。', wind: '风向 · 东' },
+  { id: 'pocket', name: '衣袋里的东西', place: '衣袋里', width: W, start: [126, 176], cruise: 245, target: () => ({ x: 563, y: 310 }), action: '停在木车旁', objective: '循着木头的轻响，靠近那辆小车。', wind: '车身 · 轻晃' },
+  { id: 'town', name: '有人在等他', place: '沙漠边的小镇', width: 1900, start: [100, 270], cruise: 282, target: () => ({ x: 1640, y: 292 }), action: '随他进屋', objective: '跟着赶路的人，去那扇亮着灯的门。', wind: '暮风 · 东' },
+  { id: 'room', name: '第一次停留', place: '一间小屋', width: W, start: [227, 196], cruise: 272, target: () => ({ x: 520, y: 323 }), action: '落入轴缝', objective: '慢慢落下，找一个能停留的地方。', wind: '屋里 · 微风' },
+];
+const SAVE_KEY = 'dust.chapter.one.v2';
+let saved = null;
+try {
+  const value = JSON.parse(localStorage.getItem(SAVE_KEY));
+  if (value && Number.isInteger(value.scene) && value.scene >= 0 && value.scene < scenes.length) saved = value;
+} catch { /* The journey remains playable without storage. */ }
+const state = {
+  scene: 0, phase: 'waiting', sceneTime: 0, actionTime: 0, worldTime: 0,
+  paused: false, muted: false, cameraX: 0, gust: 0, wind: 1,
+  transition: null, autoApproach: false, unlocked: clamp(saved?.unlocked ?? 0, 0, 4),
+  completed: false, settled: 0, touchedHand: false, handTime: -100,
+};
+const dust = { x: 228, y: 340, vx: 0, vy: 0, trail: [] };
+const pointer = { active: false, id: null, x: 0, y: 0 };
+const keys = new Set();
+let sound = null, last = performance.now(), trailClock = 0, lastCaption = '', lastObjective = '';
 
-class WindSound {
-  constructor() {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
-    this.context = new Audio();
-    const c = this.context;
-    this.master = c.createGain(); this.master.gain.value = 0;
-    this.master.connect(c.destination);
-    const buffer = c.createBuffer(1, c.sampleRate * 5, c.sampleRate);
-    const data = buffer.getChannelData(0);
-    let brown = 0;
-    for (let i = 0; i < data.length; i++) { brown = (brown + (Math.random() * 2 - 1) * .025) / 1.025; data[i] = brown * 3; }
-    this.source = c.createBufferSource(); this.source.buffer = buffer; this.source.loop = true;
-    this.filter = c.createBiquadFilter(); this.filter.type = 'lowpass'; this.filter.frequency.value = 1050;
-    const highpass = c.createBiquadFilter(); highpass.type = 'highpass'; highpass.frequency.value = 90;
-    this.source.connect(this.filter); this.filter.connect(highpass); highpass.connect(this.master); this.source.start();
-    this.context.resume().catch(() => {});
-  }
-  update(t, gust, paused, muted) {
-    if (!this.context) return;
-    const now = this.context.currentTime;
-    this.master.gain.setTargetAtTime(muted ? 0 : (paused ? .045 : .19 + Math.sin(t * .24) * .045 + gust * .1), now, .45);
-    this.filter.frequency.setTargetAtTime(790 + Math.sin(t * .18) * 300 + gust * 800, now, .6);
-  }
-  speak() {
-    if (!('speechSynthesis' in window) || state.muted) return;
-    try {
-      const line = new SpeechSynthesisUtterance('你来了。');
-      const voices = speechSynthesis.getVoices();
-      line.voice = voices.find(v => /zh[-_]CN/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang)) || null;
-      line.lang = 'zh-CN'; line.rate = .72; line.pitch = .83; line.volume = .65;
-      speechSynthesis.cancel(); speechSynthesis.speak(line);
-    } catch { /* The caption carries the narration if speech is unavailable. */ }
+function saveJourney() {
+  saved = { scene: state.scene, unlocked: state.unlocked, completed: state.completed };
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(saved)); }
+  catch { $('save-note')?.remove(); }
+}
+function clearInput() {
+  keys.clear(); pointer.active = false; pointer.id = null; state.autoApproach = false;
+}
+function focusCanvas() { canvas.focus({ preventScroll: true }); }
+function enableSound() {
+  try { sound ??= new Soundscape(); sound.resume(); } catch { sound = null; }
+}
+function setCaption(text = '', speaker = '') {
+  const signature = `${speaker}:${text}`;
+  if (signature !== lastCaption) {
+    $('line').textContent = text; $('speaker').textContent = speaker;
+    $('whisper').classList.toggle('visible', !!text); lastCaption = signature;
   }
 }
-
-function start() {
+function setObjective(text = '') {
+  if (text !== lastObjective) { $('objective-text').textContent = text; lastObjective = text; }
+  $('objective').classList.toggle('visible', !!text && state.phase === 'playing');
+}
+function updateProgress() {
+  [...$('chapter-progress').children].forEach((step, i) => {
+    step.classList.toggle('passed', i < state.scene || state.completed);
+    step.classList.toggle('current', i === state.scene && !state.completed);
+  });
+  $('chapter-progress').setAttribute('aria-label', state.completed ? '第一章已完成' : `第 ${state.scene + 1} 段，共五段`);
+  $('act-status').textContent = state.completed ? '第一章 · 已完成' : `${numerals[state.scene]} · ${scenes[state.scene].name}`;
+}
+function refreshSceneList() {
+  $('scene-list').replaceChildren(...scenes.map((scene, i) => {
+    const button = document.createElement('button');
+    button.textContent = `${numerals[i]}　${scene.name}`;
+    button.disabled = i > state.unlocked || !!state.transition;
+    button.classList.toggle('current', i === state.scene);
+    button.title = i > state.unlocked ? '尚未抵达' : '重访这个片段';
+    button.addEventListener('click', () => { setPause(false); transitionTo(i); });
+    return button;
+  }));
+}
+function enterScene(index, { intro = false } = {}) {
+  state.scene = index; state.phase = intro ? 'intro' : 'playing';
+  state.sceneTime = 0; state.actionTime = 0; state.gust = 0; state.cameraX = 0;
+  state.playTime = 0; state.walkerX = 155;
+  state.settled = 0; state.touchedHand = false; state.handTime = -100; state.completed = false;
+  state.unlocked = Math.max(state.unlocked, index);
+  if (!intro) { $('arrival').hidden = true; $('arrival').classList.remove('suspended'); }
+  clearInput();
+  const scene = scenes[index];
+  Object.assign(dust, { x: intro ? 228 : scene.start[0], y: intro ? groundAt(228, H) - 5 : scene.start[1], vx: 0, vy: 0, trail: [] });
+  $('stage').dataset.scene = scene.id;
+  $('stage').classList.toggle('indoor', index === 2 || index === 4);
+  $('place').textContent = scene.place;
+  $('card-number').textContent = index === 0 ? '第 一 章' : `第 ${numerals[index]} 幕`;
+  $('card-title').textContent = index === 0 ? '从荒芜沙漠走来' : scene.name;
+  $('wind-label').textContent = scene.wind;
+  $('ending').hidden = true; $('target').hidden = true;
+  $('dust-marker').classList.remove('visible');
+  $('scene-note').classList.toggle('visible', !intro);
+  $('wind-indicator').classList.toggle('visible', !intro);
+  setCaption(); setObjective(); updateProgress(); refreshSceneList(); saveJourney(); focusCanvas();
+}
+function start(resume = false) {
   if (state.phase !== 'waiting') return;
-  state.phase = 'intro'; state.time = 0;
-  $('arrival').classList.add('started'); $('arrival').disabled = true;
-  try { sound ??= new WindSound(); sound.context?.resume().catch(() => {}); sound.speak(); } catch { sound = null; }
-  canvas.focus({ preventScroll: true });
+  enableSound();
+  const checkpoint = resume && saved ? saved.scene : 0;
+  enterScene(checkpoint, { intro: !resume });
+  $('arrival').classList.add('started'); $('start').disabled = true;
+  if (resume) { $('arrival').hidden = true; state.phase = 'playing'; }
+  focusCanvas();
 }
-
+function transitionTo(index) {
+  if (state.transition) return;
+  state.transition = { to: index, elapsed: 0, switched: false };
+  clearInput(); setCaption(); setObjective();
+  $('target').hidden = true; $('chapter-card').classList.remove('visible');
+}
 function setPause(paused) {
-  if (state.phase === 'waiting' || state.ended) return;
-  state.paused = paused;
-  keys.clear(); pointer.active = false;
+  if (state.phase === 'waiting' || state.phase === 'finished') return;
+  state.paused = paused; clearInput();
+  $('arrival').classList.toggle('suspended', paused && state.phase === 'intro');
   $('pause-screen').hidden = !paused;
   $('pause').setAttribute('aria-pressed', String(paused));
   $('pause').setAttribute('aria-label', paused ? '继续旅程' : '暂停旅程');
   $('pause-label').textContent = paused ? '继续' : '暂停';
   $('pause-path').setAttribute('d', paused ? 'M8 5 19 12 8 19V5Z' : 'M8 5v14M16 5v14');
-  if (paused) $('resume').focus({ preventScroll: true }); else canvas.focus({ preventScroll: true });
+  if (paused) { refreshSceneList(); $('resume').focus({ preventScroll: true }); } else focusCanvas();
 }
-
 function toggleSound() {
   state.muted = !state.muted;
   $('sound').setAttribute('aria-pressed', String(!state.muted));
-  $('sound').setAttribute('aria-label', state.muted ? '打开风声' : '关闭风声');
-  if (state.muted && 'speechSynthesis' in window) speechSynthesis.cancel();
-  if (!state.muted) sound?.context?.resume().catch(() => {});
-  if (state.phase === 'playing' && !state.paused && !state.ended) canvas.focus({ preventScroll: true });
+  $('sound').setAttribute('aria-label', state.muted ? '打开环境声' : '关闭环境声');
+  if (!state.muted) sound?.resume();
+  if (state.phase !== 'waiting' && !state.paused && state.phase !== 'finished') focusCanvas();
 }
-
 function restart() {
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-  Object.assign(state, { phase: 'waiting', time: 0, worldTime: 0, playTime: 0, paused: false, cameraX: 0, ended: false, gust: 0, distance: 0 });
-  Object.assign(dust, { x: 228, y: groundAt(228, H) - 5, vx: 0, vy: 0, trail: [] });
-  keys.clear(); pointer.active = false; markerWasShown = false; trailClock = 0;
-  $('arrival').classList.remove('started', 'fading'); $('arrival').hidden = false; $('arrival').disabled = false;
-  $('pause-screen').hidden = true; $('ending').hidden = true;
+  state.paused = false; state.transition = null; state.worldTime = 0;
+  enterScene(0, { intro: true }); state.phase = 'waiting';
+  $('curtain').style.opacity = '0'; $('pause-screen').hidden = true;
   $('pause').setAttribute('aria-pressed', 'false'); $('pause').setAttribute('aria-label', '暂停旅程');
   $('pause-label').textContent = '暂停'; $('pause-path').setAttribute('d', 'M8 5v14M16 5v14');
-  ['scene-note', 'chapter-card', 'wind-indicator', 'dust-marker', 'whisper'].forEach(id => $(id).classList.remove('visible'));
-  $('act-status').textContent = '第一幕 · 风起'; $('progress-fill').style.width = '0%';
-  $('arrival').focus({ preventScroll: true });
+  $('arrival').hidden = false; $('arrival').classList.remove('started', 'fading', 'suspended');
+  $('start').disabled = false; $('continue').hidden = true;
+  $('start').focus({ preventScroll: true });
+}
+function targetPoint() { return state.completed ? null : scenes[state.scene].target?.() ?? null; }
+function targetDistance() { const p = targetPoint(); return p ? Math.hypot(p.x - dust.x, p.y - dust.y) : Infinity; }
+function interact() {
+  if (state.phase !== 'playing' || state.completed || state.paused || state.transition || targetDistance() > 96) return;
+  clearInput(); state.actionTime = 0;
+  state.phase = ['playing', 'boarding', 'attached', 'entering', 'settling'][state.scene];
+  setObjective(); $('target').hidden = true;
+}
+function finishChapter() {
+  state.phase = 'finished'; state.completed = true; state.settled = 1;
+  clearInput(); setCaption(); setObjective(); saveJourney(); updateProgress();
+  $('target').hidden = true; $('dust-marker').classList.remove('visible');
+  $('ending').hidden = false; $('stay').focus({ preventScroll: true });
 }
 
-function whisper(text, visible) { $('whisper').textContent = text; $('whisper').classList.toggle('visible', visible); }
+function floorAt(x) {
+  return state.scene === 0 ? groundAt(x, H) - 4 : [0, 346, 397, 366, 386][state.scene];
+}
+function moveDust(dt) {
+  const scene = scenes[state.scene];
+  const ax = (keys.has('ArrowRight') || keys.has('d') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('a') ? 1 : 0);
+  const ay = (keys.has('ArrowDown') || keys.has('s') ? 1 : 0) - (keys.has('ArrowUp') || keys.has('w') ? 1 : 0);
+  const pressingGust = keys.has(' ') || keys.has('gust');
+  state.gust = lerp(state.gust, pressingGust ? 1 : 0, 1 - Math.exp(-dt * 3));
+  state.wind = 1 + Math.sin(state.worldTime * .37) * .28;
+  const breeze = state.scene === 2 || state.scene === 4 ? 2.5 : 19;
+  let vx = breeze * state.wind + ax * 68 + state.gust * 37;
+  let vy = (scene.cruise - dust.y) * .12 + Math.sin(state.worldTime * .9) * 6 + ay * 54 - state.gust * 10;
+  const target = targetPoint();
+  if (pointer.active) {
+    vx = clamp((pointer.x + state.cameraX - dust.x) * .85, -100, 100);
+    vy = clamp((pointer.y - dust.y) * .85, -70, 70);
+  } else if (state.autoApproach && target) {
+    vx = clamp((target.x - dust.x) * .85, -105, 105);
+    vy = clamp((target.y - dust.y) * .85, -65, 65);
+    if (targetDistance() < 24) { interact(); return; }
+  } else if (target && targetDistance() < 105 && !ax && !ay && !pressingGust) {
+    vx = (target.x - dust.x) * .8;
+    vy = (target.y - dust.y) * .8;
+  }
+  dust.vx = lerp(dust.vx, vx, 1 - Math.exp(-dt * 2));
+  dust.vy = lerp(dust.vy, vy, 1 - Math.exp(-dt * 2));
+  dust.x = clamp(dust.x + dust.vx * dt, 18, scene.width - 20);
+  dust.y = clamp(dust.y + dust.vy * dt, 48, floorAt(dust.x));
+  if (dust.y >= floorAt(dust.x) && dust.vy > 0) dust.vy = 0;
+  state.cameraX = lerp(state.cameraX, clamp(dust.x - W * .39, 0, scene.width - W), 1 - Math.exp(-dt * 2.2));
+}
+
+function storyCaption() {
+  const t = state.sceneTime, s = state.scene;
+  if (s === 0) {
+    if (t > 20 && t < 25) return ['风把每一粒沙，都叫作远方。'];
+    if (dust.x > 1150 && dust.x < 1410) return ['沙丘之外，传来了一点别的声音。'];
+  }
+  if (s === 1) {
+    if (state.phase === 'boarding') return state.actionTime < 3.5 ? ['开往镇上的末班车，终于来了。'] : ['他把衣袋里的东西，又护紧了一些。'];
+    if (t < 5) return ['路边，有人正在等车。'];
+    if (dust.x > 600 && dust.x < 850) return ['鞋底补过。水壶里的水，已经不多了。'];
+  }
+  if (s === 2) {
+    if (t < 4) return ['衣袋里，有东西轻轻碰了一下。'];
+    if (t < 8.2) return ['给孩子做的？', '邻座'];
+    if (t < 13) return ['嗯。现在还不会玩，先放着。', '赶路的人'];
+    if (t < 18) return ['他的拇指，又摸过一遍木头边缘。'];
+    if (t < 23) return ['车窗外，沙丘慢慢变成了房屋。'];
+  }
+  if (s === 3) {
+    if (state.phase === 'entering') return state.actionTime < 2.7 ? ['先洗手。', '屋里的人'] : ['他应了一声，脚步放轻了。'];
+    if (t < 5) return ['镇上的灯，一盏盏亮了。'];
+    if (dust.x > 420 && dust.x < 650) return ['吃饭啦——', '远处的窗里'];
+    if (dust.x > 1000 && dust.x < 1220) return ['明天再修吧，先回来。', '巷子里'];
+  }
+  if (s === 4) {
+    if (state.phase === 'settling') return state.actionTime < 4.5 ? ['这里挡得住风。也听得见呼吸。'] : ['这一次，我没有再被吹走。'];
+    if (state.sceneTime - state.handTime < 5) return ['那只小手，没有抓住光里的尘埃。'];
+    if (t < 5) return ['他把小车，轻轻放在床边。'];
+    if (t < 10) return ['孩子伸出手，手指张开，又慢慢合拢。'];
+  }
+  return [];
+}
 
 function update(dt) {
   if (state.phase === 'waiting' || state.paused) return;
-  state.time += dt; state.worldTime += dt;
-  const t = state.time;
+  state.worldTime += dt;
+  if (state.transition) {
+    const tr = state.transition;
+    tr.elapsed += dt;
+    $('curtain').style.opacity = String(smooth(tr.elapsed < 1.2 ? tr.elapsed / 1.2 : (2.4 - tr.elapsed) / 1.2));
+    if (tr.elapsed >= 1.2 && !tr.switched) { tr.switched = true; enterScene(tr.to); }
+    if (tr.elapsed >= 2.4) { state.transition = null; $('curtain').style.opacity = '0'; focusCanvas(); }
+    return;
+  }
+  state.sceneTime += dt;
+  const t = state.sceneTime;
   if (state.phase === 'intro') {
     if (t > 2.4) $('arrival').classList.add('fading');
     if (t > 5.4) { $('arrival').hidden = true; $('scene-note').classList.add('visible'); }
     $('chapter-card').classList.toggle('visible', t > 6 && t < 10.7);
     if (t > 7) {
       const rise = smooth((t - 7) / 4.8);
-      dust.x = lerp(240, 302, rise); dust.y = groundAt(dust.x, H) - 5 - rise * 64 + Math.sin(t * 2) * rise * 3;
+      dust.x = lerp(240, 302, rise);
+      dust.y = groundAt(dust.x, H) - 5 - rise * 64 + Math.sin(t * 2) * rise * 3;
     }
     if (t > 12.4) {
-      state.phase = 'playing'; state.playTime = 0;
-      dust.vx = 13; dust.vy = -2;
-      $('wind-indicator').classList.add('visible');
-      canvas.focus({ preventScroll: true });
+      state.phase = 'playing'; state.playTime = 0; dust.vx = 15; dust.vy = -2;
+      $('wind-indicator').classList.add('visible'); focusCanvas();
     }
-  } else {
-    state.playTime += dt;
-    const pt = state.playTime;
-    const ax = (keys.has('ArrowRight') || keys.has('d') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('a') ? 1 : 0);
-    const ay = (keys.has('ArrowDown') || keys.has('s') ? 1 : 0) - (keys.has('ArrowUp') || keys.has('w') ? 1 : 0);
-    const gusting = keys.has(' ') || keys.has('gust');
-    state.gust = lerp(state.gust, gusting ? 1 : 0, 1 - Math.exp(-dt * 3));
-    state.wind = 1 + Math.sin(state.worldTime * .37) * .3;
-    let targetVx = 16 * state.wind + ax * 63 + state.gust * 40;
-    let targetVy = Math.sin(state.worldTime * .9) * 7 + 3 + ay * 48 - state.gust * 40;
-    if (pointer.active) {
-      targetVx += clamp((pointer.x + state.cameraX - dust.x) * .65, -85, 85);
-      targetVy += clamp((pointer.y - dust.y) * .65, -60, 60);
+  } else if (state.phase === 'playing') {
+    state.playTime = (state.playTime || 0) + dt;
+    moveDust(dt);
+    if (state.scene === 0 && dust.x > 1680) transitionTo(1);
+    if (state.scene === 4 && !state.touchedHand && Math.hypot(dust.x - 610, dust.y - 258) < 55) {
+      state.touchedHand = true; state.handTime = t;
     }
-    if (state.ended) { targetVx = 0; targetVy = Math.sin(state.worldTime) * 3; }
-    dust.vx = lerp(dust.vx, targetVx, 1 - Math.exp(-dt * 1.6));
-    dust.vy = lerp(dust.vy, targetVy, 1 - Math.exp(-dt * 1.5));
-    dust.x = clamp(dust.x + dust.vx * dt, 24, 2200);
-    const floor = groundAt(dust.x, H) - 4;
-    dust.y = clamp(dust.y + dust.vy * dt, 48, floor);
-    if (dust.y >= floor && dust.vy > 0) dust.vy = 0;
-    state.cameraX = lerp(state.cameraX, clamp(dust.x - W * .39, 0, 2400 - W), 1 - Math.exp(-dt * 1.8));
-    state.distance = Math.max(state.distance, dust.x - 302);
-    $('progress-fill').style.width = `${clamp(state.distance / 1350 * 100, 0, 100)}%`;
-    const markerVisible = pt > .4 && pt < 7 && !markerWasShown;
-    $('dust-marker').classList.toggle('visible', markerVisible);
-    if (pt >= 7) markerWasShown = true;
-    if (pt > 7.5 && pt < 13) whisper('试着借一阵风。', true);
-    else if (dust.x > 870 && dust.x < 1080 && !state.ended) whisper('有时，停一会儿也很好。', true);
-    else whisper('', false);
-    if (dust.x > 1650 && !state.ended) {
-      state.ended = true; $('ending').hidden = false; $('act-status').textContent = '第一幕 · 风仍在';
-      $('wind-indicator').classList.remove('visible'); $('dust-marker').classList.remove('visible');
-      whisper('', false); $('replay').focus({ preventScroll: true });
+    if (state.scene > 0) $('chapter-card').classList.toggle('visible', t > .8 && t < 4.6);
+    else $('chapter-card').classList.remove('visible');
+  } else if (state.phase !== 'finished') {
+    state.actionTime += dt;
+    const target = targetPoint();
+    if (target) {
+      dust.x = lerp(dust.x, target.x, 1 - Math.exp(-dt * 2));
+      dust.y = lerp(dust.y, target.y, 1 - Math.exp(-dt * 2));
+      dust.vx = 0; dust.vy = 0;
+    }
+    state.gust = lerp(state.gust, 0, dt * 2);
+    if (state.phase === 'boarding' && state.actionTime > 7.5) transitionTo(2);
+    if (state.phase === 'attached' && state.actionTime > 4 && t > 21) transitionTo(3);
+    if (state.phase === 'entering' && state.actionTime > 5.6) transitionTo(4);
+    if (state.phase === 'settling') {
+      state.settled = smooth(state.actionTime / 7);
+      if (state.actionTime > 7 && t > 13) finishChapter();
     }
   }
-  if (state.time > 7) {
-    trailClock += dt;
-    if (trailClock > .055) { dust.trail.push({ x: dust.x, y: dust.y, age: 0 }); trailClock = 0; }
-    for (const p of dust.trail) p.age += dt;
-    dust.trail = dust.trail.filter(p => p.age < 1.9);
+  if (state.phase !== 'intro' && !state.transition && state.phase !== 'finished') {
+    setCaption(...storyCaption());
+    let objective = scenes[state.scene].objective;
+    if (state.completed) objective = '你可以在这束光里，再停一会儿。';
+    setObjective(objective);
   }
-  const marker = $('dust-marker');
-  marker.style.left = `${(dust.x - state.cameraX) / W * 100}%`;
-  marker.style.top = `${(dust.y - 15) / H * 100}%`;
+  if (state.phase === 'finished') { $('chapter-card').classList.remove('visible'); setCaption(); }
+  updateWorldUI();
+  trailClock += dt;
+  if (trailClock > .055 && state.phase !== 'finished') {
+    dust.trail.push({ x: dust.x, y: dust.y, age: 0 }); trailClock = 0;
+  }
+  for (const point of dust.trail) point.age += dt;
+  dust.trail = dust.trail.filter(point => point.age < 1.6);
+}
+
+function updateWorldUI() {
+  $('stage').dataset.phase = state.phase;
+  $('dust-marker').style.left = `${(dust.x - state.cameraX) / W * 100}%`;
+  $('dust-marker').style.top = `${(dust.y - 15) / H * 100}%`;
+  $('dust-marker').classList.toggle('visible', state.scene === 0 && state.phase === 'playing' && state.playTime < 6);
+  const target = targetPoint();
+  const active = !!target && state.phase === 'playing' && !state.transition;
+  $('target').hidden = !active;
+  const near = active && targetDistance() < 96;
+  $('touch-interact').disabled = !near;
+  if (active) {
+    const screenX = target.x - state.cameraX;
+    $('target').style.left = `${screenX / W * 100}%`;
+    $('target').style.top = `${target.y / H * 100}%`;
+    $('target').style.visibility = screenX < 28 || screenX > W - 28 ? 'hidden' : 'visible';
+    $('target').classList.toggle('near', near);
+    $('target-caption').textContent = `${near ? 'E · ' : ''}${scenes[state.scene].action}`;
+    $('target').setAttribute('aria-label', `${near ? '停留：' : '靠近：'}${scenes[state.scene].action}`);
+  }
 }
 
 function drawDust() {
-  if (state.time < 7 || state.phase === 'waiting') return;
+  if (state.phase === 'waiting' || (state.phase === 'intro' && state.sceneTime < 7)) return;
   const x = Math.round(dust.x - state.cameraX), y = Math.round(dust.y);
-  for (const p of dust.trail) {
-    ctx.fillStyle = `rgba(255,238,187,${(1 - p.age / 1.9) * .46})`;
-    ctx.fillRect(Math.round(p.x - state.cameraX - p.age * 4), Math.round(p.y + p.age * 3), 1, 1);
+  for (const point of dust.trail) {
+    ctx.fillStyle = `rgba(255,238,187,${(1 - point.age / 1.6) * .4})`;
+    ctx.fillRect(Math.round(point.x - state.cameraX - point.age * 3), Math.round(point.y + point.age * 2), 1, 1);
   }
-  const pulse = .7 + Math.sin(state.worldTime * 2.2) * .2;
+  const pulse = .8 + Math.sin(state.worldTime * 2.2) * .15;
+  const size = state.settled > .9 ? 1 : 3;
   ctx.fillStyle = `rgba(255,224,151,${.045 * pulse})`; ctx.fillRect(x - 7, y - 7, 15, 15);
-  ctx.fillStyle = `rgba(255,235,182,${.09 * pulse})`; ctx.fillRect(x - 4, y - 4, 9, 9);
-  ctx.fillStyle = '#fff1c4'; ctx.fillRect(x - 1, y - 1, 3, 3);
-  ctx.fillStyle = '#fff8de'; ctx.fillRect(x, y, 1, 1);
+  ctx.fillStyle = `rgba(255,235,182,${.1 * pulse})`; ctx.fillRect(x - 4, y - 4, 9, 9);
+  ctx.fillStyle = '#fff3ce'; ctx.fillRect(x - Math.floor(size / 2), y - Math.floor(size / 2), size, size);
+  ctx.fillStyle = '#fff9e6'; ctx.fillRect(x, y, 1, 1);
   if (state.gust > .1) {
-    ctx.fillStyle = `rgba(255,239,190,${state.gust * .6})`;
-    ctx.fillRect(x - 4, y, 2, 1); ctx.fillRect(x + 3, y, 2, 1); ctx.fillRect(x, y - 4, 1, 2); ctx.fillRect(x, y + 3, 1, 2);
+    ctx.fillStyle = `rgba(255,239,190,${state.gust * .5})`;
+    ctx.fillRect(x - 4, y, 2, 1); ctx.fillRect(x + 3, y, 2, 1);
+    ctx.fillRect(x, y - 4, 1, 2); ctx.fillRect(x, y + 3, 1, 2);
   }
 }
-
 function draw() {
   ctx.imageSmoothingEnabled = false;
-  drawLandscape(ctx, { width: W, height: H, time: state.worldTime, cameraX: state.cameraX, wind: state.wind + state.gust });
-  if (state.time > 3.4) {
-    const t = state.time - 3.4;
-    const weedX = -50 + t * 86;
-    const sx = weedX - state.cameraX;
-    if (sx > -55 && sx < W + 55) {
-      const radius = 25, bounce = Math.abs(Math.sin(t * 2.2)) * 7 + Math.sin(t * .73) * 2;
-      drawTumbleweed(ctx, sx, groundAt(weedX, H) - radius - bounce, radius, t * 2.7, state.worldTime);
+  const options = { width: W, height: H, time: state.worldTime, cameraX: state.cameraX, wind: state.wind + state.gust };
+  if (state.scene === 0) {
+    drawLandscape(ctx, options);
+    const t = state.sceneTime - 3.4;
+    if (t > 0) {
+      const weedX = -50 + t * 86, screenX = weedX - state.cameraX;
+      if (screenX > -55 && screenX < W + 55) {
+        drawTumbleweed(ctx, screenX, groundAt(weedX, H) - 25 - Math.abs(Math.sin(t * 2.2)) * 7, 25, t * 2.7, state.worldTime);
+      }
     }
+  } else if (state.scene === 1) {
+    drawRoadside(ctx, { ...options, boarding: state.phase === 'boarding' ? smooth(state.actionTime / 6.5) : 0 });
+  } else if (state.scene === 2) {
+    drawPocket(ctx, { ...options, focus: state.phase === 'attached' ? 1 : clamp(1 - targetDistance() / 260, 0, 1) });
+  } else if (state.scene === 3) {
+    state.walkerX = Math.max(state.walkerX || 155, clamp(dust.x + 65, 155, 1640));
+    drawTown(ctx, { ...options, walkerX: state.walkerX, entered: state.phase === 'entering' ? smooth(state.actionTime / 4.6) : 0 });
+  } else {
+    drawRoom(ctx, { ...options, settled: state.settled });
   }
   drawDust();
 }
-
 function frame(now) {
   const dt = Math.min((now - last) / 1000, .05); last = now;
-  update(dt); draw(); sound?.update(state.worldTime, state.gust, state.paused || state.phase === 'waiting', state.muted);
+  update(dt); draw();
+  sound?.update(state.scene, state.worldTime, state.gust, state.paused || state.phase === 'waiting', state.muted);
   requestAnimationFrame(frame);
 }
 
-$('arrival').addEventListener('click', start);
+$('start').addEventListener('click', () => start(false));
+$('continue').hidden = !(saved && saved.scene > 0);
+$('continue').addEventListener('click', () => start(true));
 $('sound').addEventListener('click', toggleSound);
 $('pause').addEventListener('click', () => setPause(!state.paused));
 $('resume').addEventListener('click', () => setPause(false));
 $('restart').addEventListener('click', restart);
 $('replay').addEventListener('click', restart);
+$('stay').addEventListener('click', () => { $('ending').hidden = true; state.phase = 'playing'; focusCanvas(); });
+$('target').addEventListener('click', () => {
+  if (state.phase !== 'playing' || state.paused || state.transition) return;
+  if (targetDistance() <= 96) interact(); else { state.autoApproach = true; pointer.active = false; focusCanvas(); }
+});
+$('touch-interact').addEventListener('click', interact);
+$('fullscreen').disabled = !document.fullscreenEnabled;
 $('fullscreen').addEventListener('click', async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
     else await $('experience').requestFullscreen();
-  } catch { /* Some embedded browsers do not offer fullscreen. */ }
-  if (state.phase === 'playing' && !state.paused && !state.ended) canvas.focus({ preventScroll: true });
+  } catch { /* Fullscreen may be restricted by the embedding browser. */ }
+  if (!state.paused && state.phase !== 'waiting' && state.phase !== 'finished') focusCanvas();
 });
-document.addEventListener('fullscreenchange', () => $('fullscreen').setAttribute('aria-label', document.fullscreenElement ? '退出全屏' : '进入全屏'));
-window.addEventListener('keydown', e => {
-  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-  if (state.phase === 'waiting') {
-    if ((key === 'Enter' || key === ' ') && e.target === $('arrival')) { e.preventDefault(); start(); }
-    return;
-  }
-  if (key === 'Escape' && !document.fullscreenElement) { e.preventDefault(); if (!e.repeat) setPause(!state.paused); return; }
-  if (key === 'm') { if (!e.repeat) toggleSound(); return; }
+ document.addEventListener('fullscreenchange', () => $('fullscreen').setAttribute('aria-label', document.fullscreenElement ? '退出全屏' : '进入全屏'));
+window.addEventListener('keydown', event => {
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (state.phase === 'waiting') return;
+  if (key === 'Escape' && !document.fullscreenElement) { event.preventDefault(); if (!event.repeat) setPause(!state.paused); return; }
+  if (key === 'm') { if (!event.repeat) toggleSound(); return; }
+  if (state.paused || state.phase === 'finished' || state.transition) return;
+  if (key === 'e') { if (!event.repeat) interact(); return; }
   if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd', 'w', 's', ' '].includes(key)) {
-    if (e.target instanceof HTMLButtonElement && (key === ' ' || key === 'Enter')) return;
-    e.preventDefault(); if (!state.paused) keys.add(key);
+    if (event.target instanceof HTMLButtonElement && key === ' ') return;
+    event.preventDefault(); keys.add(key); state.autoApproach = false;
   }
 });
-window.addEventListener('keyup', e => keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key));
-window.addEventListener('blur', () => { keys.clear(); pointer.active = false; });
-document.addEventListener('visibilitychange', () => { if (document.hidden && state.phase !== 'waiting' && !state.ended) setPause(true); });
-function point(e) {
-  const rect = canvas.getBoundingClientRect(); pointer.x = (e.clientX - rect.left) / rect.width * W; pointer.y = (e.clientY - rect.top) / rect.height * H;
+window.addEventListener('keyup', event => keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key));
+window.addEventListener('blur', clearInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden && state.phase !== 'waiting' && state.phase !== 'finished') setPause(true); });
+function point(event) {
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = (event.clientX - rect.left) / rect.width * W;
+  pointer.y = (event.clientY - rect.top) / rect.height * H;
 }
-canvas.addEventListener('pointerdown', e => { if (state.phase !== 'playing' || state.paused || state.ended || pointer.active) return; pointer.active = true; pointer.id = e.pointerId; point(e); canvas.setPointerCapture(e.pointerId); canvas.focus({ preventScroll: true }); });
-canvas.addEventListener('pointermove', e => { if (pointer.active && pointer.id === e.pointerId) point(e); });
-for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(event, e => { if (pointer.id === e.pointerId) { pointer.active = false; pointer.id = null; } });
+canvas.addEventListener('pointerdown', event => {
+  if (state.phase !== 'playing' || state.paused || state.transition || pointer.active) return;
+  pointer.active = true; pointer.id = event.pointerId; state.autoApproach = false;
+  point(event); canvas.setPointerCapture(event.pointerId); focusCanvas();
+});
+canvas.addEventListener('pointermove', event => { if (pointer.active && pointer.id === event.pointerId) point(event); });
+for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(name, event => {
+  if (pointer.id === event.pointerId) { pointer.active = false; pointer.id = null; }
+});
 const directions = { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', gust: 'gust' };
 for (const button of document.querySelectorAll('[data-direction]')) {
-  button.addEventListener('pointerdown', e => { e.preventDefault(); keys.add(directions[button.dataset.direction]); button.setPointerCapture(e.pointerId); });
-  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(event, () => keys.delete(directions[button.dataset.direction]));
+  button.addEventListener('pointerdown', event => {
+    event.preventDefault();
+    if (state.phase !== 'playing' || state.paused || state.transition) return;
+    keys.add(directions[button.dataset.direction]); state.autoApproach = false; button.setPointerCapture(event.pointerId);
+  });
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(name, () => keys.delete(directions[button.dataset.direction]));
 }
+$('stage').dataset.scene = 'desert';
+$('stage').dataset.phase = 'waiting';
+updateProgress();
 requestAnimationFrame(frame);

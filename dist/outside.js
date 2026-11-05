@@ -1,0 +1,457 @@
+import { drawLandscape } from './landscape.js';
+
+const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+const hash = n => {
+  const x = Math.sin(n * 127.13 + 71.77) * 43758.5453;
+  return x - Math.floor(x);
+};
+const rect = (ctx, x, y, w, h, color) => {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+};
+
+function line(ctx, ax, ay, bx, by, color, width = 1) {
+  let x = Math.round(ax), y = Math.round(ay);
+  const endX = Math.round(bx), endY = Math.round(by);
+  const dx = Math.abs(endX - x), sx = x < endX ? 1 : -1;
+  const dy = -Math.abs(endY - y), sy = y < endY ? 1 : -1;
+  let error = dx + dy;
+  ctx.fillStyle = color;
+  for (let guard = 0; guard < 4000; guard++) {
+    ctx.fillRect(x, y, width, width);
+    if (x === endX && y === endY) break;
+    const e2 = error * 2;
+    if (e2 >= dy) { error += dy; x += sx; }
+    if (e2 <= dx) { error += dx; y += sy; }
+  }
+}
+
+function circle(ctx, cx, cy, radius, color, thickness = 1) {
+  const count = Math.max(20, Math.round(radius * 6));
+  let previous = [cx + radius, cy];
+  for (let i = 1; i <= count; i++) {
+    const angle = i / count * Math.PI * 2;
+    const current = [cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius];
+    line(ctx, ...previous, ...current, color, thickness);
+    previous = current;
+  }
+}
+
+function wire(ctx, ax, ay, bx, by, sag, color = '#6f6458') {
+  const steps = Math.ceil(Math.abs(bx - ax) / 6);
+  for (let i = 0; i < steps; i++) {
+    const t = i / steps, t2 = (i + 1) / steps;
+    line(ctx, ax + (bx - ax) * t, ay + (by - ay) * t + Math.sin(t * Math.PI) * sag,
+      ax + (bx - ax) * t2, ay + (by - ay) * t2 + Math.sin(t2 * Math.PI) * sag, color);
+  }
+}
+
+function pole(ctx, x, footY, height, faded = false) {
+  const top = footY - height;
+  rect(ctx, x - 2, top, 5, height, faded ? '#a18d78' : '#766352');
+  rect(ctx, x - 1, top + 5, 1, height - 5, faded ? '#b7a18b' : '#9a8163');
+  rect(ctx, x - 15, top + 13, 33, 4, faded ? '#a18d78' : '#766352');
+  for (const dx of [-12, 12]) {
+    rect(ctx, x + dx - 1, top + 8, 3, 6, '#a9a38a');
+    rect(ctx, x + dx - 2, top + 7, 5, 2, '#c3b9a0');
+  }
+}
+
+// The little loose corner at this coordinate is deliberately brighter than the
+// coat around it, making a reachable target without adding a UI marker.
+export function roadsideTarget(time = 0) {
+  return { x: 904 + Math.sin(time * 1.6) * 1.4, y: 286 + Math.sin(time * 1.15) * 1.2 };
+}
+
+function man(ctx, x, footY, { scale = 1, time = 0, walking = false, alpha = 1 } = {}) {
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.translate(Math.round(x), Math.round(footY));
+  ctx.scale(scale, scale);
+  const step = walking ? Math.sin(time * 7.2) * 5 : 0;
+  const bob = walking ? Math.abs(Math.sin(time * 7.2)) * 1.5 : Math.sin(time * 1.1) * 0.5;
+  rect(ctx, -20, -2, 43, 4, 'rgba(76, 55, 43, .17)');
+  // Patched trouser legs, with worn but carefully mended shoes.
+  rect(ctx, -12, -51, 11, 45 - Math.max(0, step), '#505953');
+  rect(ctx, 3, -51, 10, 45 + Math.min(0, step), '#45524e');
+  rect(ctx, -10, -32, 5, 13, '#59645a');
+  rect(ctx, 6, -37, 3, 16, '#5a6258');
+  rect(ctx, -15 - step * .25, -8 - Math.max(0, step), 15, 7, '#51483b');
+  rect(ctx, 2 + step * .25, -8 + Math.min(0, step), 19, 7, '#4d4439');
+  rect(ctx, -15 - step * .25, -3 - Math.max(0, step), 15, 2, '#ab8963');
+  rect(ctx, 3 + step * .25, -3 + Math.min(0, step), 17, 2, '#a48560');
+  rect(ctx, 11 + step * .25, -7 + Math.min(0, step), 5, 3, '#9e8060');
+  rect(ctx, 12 + step * .25, -7 + Math.min(0, step), 1, 3, '#c2a177');
+  // Neck, head, hair and cap are unembellished: a person, without an identity card.
+  rect(ctx, -4, -125 + bob, 10, 15, '#af825d');
+  rect(ctx, -9, -151 + bob, 22, 29, '#bd9470');
+  rect(ctx, 10, -143 + bob, 5, 14, '#bd9470');
+  rect(ctx, -9, -151 + bob, 7, 20, '#5b5141');
+  rect(ctx, -9, -157 + bob, 23, 10, '#626c5a');
+  rect(ctx, -13, -151 + bob, 31, 5, '#505c50');
+  rect(ctx, -7, -157 + bob, 18, 2, '#8b8c6a');
+  rect(ctx, 9, -137 + bob, 2, 2, '#64523f');
+  rect(ctx, 7, -126 + bob, 6, 2, '#9c7456');
+  // A broad blue-green work coat with an asymmetrical, wind-lifted hem.
+  rect(ctx, -15, -116 + bob, 31, 64, '#697367');
+  rect(ctx, -18, -106 + bob, 36, 47, '#697367');
+  rect(ctx, -18, -64 + bob, 14, 10, '#7d806b');
+  rect(ctx, -4, -67 + bob, 23, 11, '#626e62');
+  rect(ctx, -16, -112 + bob, 5, 39, '#848775');
+  rect(ctx, 6, -111 + bob, 4, 54, '#536258');
+  rect(ctx, -4, -116 + bob, 6, 13, '#a49572');
+  line(ctx, -5, -115 + bob, 3, -105 + bob, '#9b9a7b', 2);
+  line(ctx, 5, -115 + bob, 3, -105 + bob, '#424f48', 2);
+  for (let b = 0; b < 4; b++) rect(ctx, 4, -100 + b * 11 + bob, 2, 2, '#b4a484');
+  rect(ctx, -12, -88 + bob, 10, 2, '#4c5d52');
+  rect(ctx, -11, -85 + bob, 8, 9, '#717b6b');
+  // Relaxed arms and a brown canvas bag, its flask hung at the side.
+  rect(ctx, -22, -108 + bob, 7, 41, '#657163');
+  rect(ctx, -20, -69 + bob, 6, 9, '#b48b65');
+  rect(ctx, 17, -109 + bob, 8, 35, '#5c6a5e');
+  rect(ctx, 18, -78 + bob, 6, 10, '#b48b65');
+  line(ctx, -9, -112 + bob, 22, -69 + bob, '#9b805d', 3);
+  rect(ctx, 17, -76 + bob, 19, 25, '#8e7856');
+  rect(ctx, 17, -76 + bob, 19, 6, '#a38a63');
+  rect(ctx, 22, -66 + bob, 5, 8, '#b39b73');
+  rect(ctx, 32, -66 + bob, 9, 18, '#65766b');
+  rect(ctx, 34, -70 + bob, 5, 5, '#96856a');
+  rect(ctx, 33, -62 + bob, 2, 10, '#a3a68a');
+  ctx.restore();
+}
+
+function bus(ctx, x, time, doorOpen) {
+  // x is the bus's left edge. The entrance stops beside the waiting person.
+  const y = 185;
+  rect(ctx, x + 12, 350, 322, 7, 'rgba(64, 53, 42, .19)');
+  rect(ctx, x + 7, y + 12, 337, 132, '#788d79');
+  rect(ctx, x + 16, y + 3, 312, 153, '#b9ba93');
+  rect(ctx, x + 9, y + 10, 330, 119, '#c8c6a1');
+  rect(ctx, x + 4, y + 52, 341, 90, '#8f9c80');
+  rect(ctx, x + 4, y + 96, 341, 11, '#c3b98b');
+  rect(ctx, x + 4, y + 108, 341, 30, '#6c826e');
+  rect(ctx, x + 16, y + 5, 312, 3, '#e2d6aa');
+  rect(ctx, x + 1, y + 135, 347, 10, '#5f705e');
+  // Wide windows with cool dim interiors and a handful of muted seat backs.
+  for (let i = 0; i < 5; i++) {
+    const wx = x + 79 + i * 45;
+    rect(ctx, wx, y + 22, 39, 55, '#61756a');
+    rect(ctx, wx + 3, y + 25, 33, 44, '#899787');
+    rect(ctx, wx + 4, y + 26, 31, 13, '#a6af96');
+    rect(ctx, wx + 6, y + 60, 12, 11, '#687a67');
+    rect(ctx, wx + 22, y + 58, 11, 13, '#637763');
+    rect(ctx, wx + 31, y + 24, 3, 48, '#aeb49b');
+    rect(ctx, wx + 2, y + 76, 36, 3, '#d0c6a0');
+  }
+  rect(ctx, x + 310, y + 22, 26, 57, '#677a70');
+  rect(ctx, x + 313, y + 25, 17, 24, '#9aa78f');
+  // The folding door opens slowly onto a small warm step.
+  rect(ctx, x + 21, y + 22, 47, 115, '#536658');
+  const opening = Math.round(30 * clamp(doorOpen));
+  rect(ctx, x + 24, y + 25, 18, 104, '#a6ac8d');
+  rect(ctx, x + 45, y + 25, 18, 104, '#939f85');
+  rect(ctx, x + 27, y + 29, 12, 52, '#718579');
+  rect(ctx, x + 48, y + 29, 12, 52, '#718579');
+  if (opening > 0) {
+    rect(ctx, x + 45 - opening / 2, y + 23, opening, 111, '#d5bb81');
+    rect(ctx, x + 45 - opening / 2, y + 23, opening, 67, '#ae986b');
+    rect(ctx, x + 45 - opening / 2, y + 124, opening, 5, '#ebe0b0');
+    rect(ctx, x + 45 - opening / 2 - 2, y + 133, opening + 4, 5, '#837a59');
+    rect(ctx, x + 45 - opening / 2 - 4, y + 140, opening + 8, 4, '#ada17a');
+  }
+  // Wheel arches are painted over the body; the hubs turn almost imperceptibly.
+  for (const wx of [x + 100, x + 290]) {
+    for (let py = -16; py < 17; py++) {
+      const half = Math.floor(Math.sqrt(Math.max(0, 17 * 17 - py * py)));
+      rect(ctx, wx - half, 342 + py, half * 2, 1, '#4a4d40');
+    }
+    circle(ctx, wx, 342, 10, '#79806c', 2);
+    rect(ctx, wx - 3, 339, 6, 6, '#a9ac8e');
+  }
+  rect(ctx, x + 1, y + 102, 6, 8, '#e0c997');
+  rect(ctx, x + 337, y + 101, 8, 7, '#9b6952');
+  rect(ctx, x + 330, y + 134, 13, 4, '#b3b59b');
+  rect(ctx, x + 15, y - 1, 12, 5, '#a8ad8d');
+  for (const dx of [142, 153, 217, 278]) rect(ctx, x + dx, y + 117 + hash(dx) * 10, 5, 1, '#a5ab87');
+}
+
+export function drawRoadside(ctx, { width = 768, height = 432, time = 0, cameraX = 0, boarding = 0 } = {}) {
+  drawLandscape(ctx, { width, height, time, cameraX: cameraX * .65 + 610, wind: .7 });
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.translate(-Math.round(cameraX), 0);
+  // The desert slowly becomes a place people pass through.
+  rect(ctx, cameraX, 347, width, 7, '#b18a61');
+  rect(ctx, cameraX, 354, width, 60, '#9d8b6b');
+  rect(ctx, cameraX, 359, width, 2, '#b4a07b');
+  rect(ctx, cameraX, 414, width, 18, '#a97852');
+  for (let x = Math.floor(cameraX / 140) * 140; x < cameraX + width; x += 140) rect(ctx, x + 18, 385, 61, 3, '#c6b48c');
+  for (let i = 0; i < 75; i++) {
+    const x = i * 19 + hash(i) * 13;
+    if (x < cameraX - 10 || x > cameraX + width + 10) continue;
+    rect(ctx, x, 365 + hash(i + 71) * 40, 2 + hash(i + 53) * 3, 1, i % 2 ? '#ab9875' : '#8c7e62');
+  }
+  pole(ctx, 540, 347, 169, true);
+  pole(ctx, 1167, 347, 187, true);
+  wire(ctx, 552, 189, 1179, 171, 27, '#9a8b72');
+  // A faded enamel bus sign and a repaired bench.
+  rect(ctx, 1008, 206, 4, 143, '#7d7c62');
+  rect(ctx, 992, 185, 37, 54, '#727f69');
+  rect(ctx, 995, 188, 31, 48, '#c8c49b');
+  rect(ctx, 998, 191, 25, 3, '#e0d3a9');
+  rect(ctx, 1002, 199, 17, 11, '#84937a');
+  rect(ctx, 1005, 201, 11, 5, '#d6d1a9');
+  rect(ctx, 1003, 210, 3, 3, '#647560');
+  rect(ctx, 1014, 210, 3, 3, '#647560');
+  rect(ctx, 1000, 219, 21, 2, '#9f9f7f');
+  rect(ctx, 1004, 224, 13, 2, '#a5a384');
+  rect(ctx, 1041, 304, 94, 8, '#8d6e4a');
+  rect(ctx, 1041, 316, 94, 6, '#9c7c52');
+  rect(ctx, 1047, 322, 5, 28, '#6a6550');
+  rect(ctx, 1122, 322, 5, 28, '#6a6550');
+  rect(ctx, 1047, 294, 5, 27, '#6a6550');
+  rect(ctx, 1122, 294, 5, 27, '#6a6550');
+  rect(ctx, 1057, 305, 30, 2, '#bd9664');
+  rect(ctx, 1105, 316, 14, 6, '#bd9b70');
+  rect(ctx, 1110, 317, 1, 4, '#6f654e');
+  man(ctx, 920, 350, { time });
+  const target = roadsideTarget(time);
+  rect(ctx, target.x - 2, target.y - 4, 6, 10, '#a2a183');
+  line(ctx, target.x - 2, target.y + 5, target.x + 4, target.y + 3, '#c1b08a');
+  if (boarding > 0) {
+    const approach = clamp(boarding / .65);
+    const ease = 1 - Math.pow(1 - approach, 3);
+    const busX = 1395 - ease * 520;
+    bus(ctx, busX, time, clamp((boarding - .58) / .25));
+    // The loose cloth is in the open doorway rather than disappearing under
+    // the bus body, so the attachment point remains readable throughout boarding.
+    if (boarding < .93) {
+      ctx.save(); ctx.globalAlpha *= clamp((.93 - boarding) / .15);
+      rect(ctx, target.x - 2, target.y - 4, 6, 10, '#a2a183');
+      line(ctx, target.x - 2, target.y + 5, target.x + 4, target.y + 3, '#c1b08a');
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+function windowPane(ctx, x, y, w, h, warm = true, curtain = 0) {
+  rect(ctx, x - 3, y - 3, w + 6, h + 6, '#746b56');
+  rect(ctx, x - 1, y - 1, w + 2, h + 2, '#b19c76');
+  rect(ctx, x, y, w, h, warm ? '#d8b879' : '#8d9990');
+  rect(ctx, x + 2, y + 2, w - 4, h - 4, warm ? '#ecd39a' : '#a3ada0');
+  if (curtain) {
+    rect(ctx, x + 2, y + 2, Math.max(3, w * .22), h - 4, warm ? '#c49770' : '#9b9e8b');
+    rect(ctx, x + w - Math.max(3, w * .22) - 2, y + 2, Math.max(3, w * .22), h - 4, warm ? '#b78d69' : '#92988b');
+  }
+  rect(ctx, x + Math.floor(w / 2) - 1, y, 2, h, '#8f7c5f');
+  rect(ctx, x, y + Math.floor(h * .56), w, 2, '#8f7c5f');
+  rect(ctx, x - 5, y + h + 3, w + 10, 4, '#c7ad83');
+}
+
+function house(ctx, x, roofY, w, { wall = '#bb9c78', side = '#9e8567', variant = 0, warm = true } = {}) {
+  const floorY = 370;
+  rect(ctx, x + w, roofY + 7, 17, floorY - roofY - 7, side);
+  rect(ctx, x, roofY, w, floorY - roofY, wall);
+  rect(ctx, x - 5, roofY - 3, w + 10, 9, '#8d7860');
+  rect(ctx, x - 3, roofY - 3, w + 8, 3, '#d1b894');
+  rect(ctx, x + 3, roofY + 7, w - 6, 3, '#d0b28a');
+  rect(ctx, x, floorY - 16, w, 16, '#aa8b6b');
+  rect(ctx, x, floorY - 3, w + 17, 3, '#8c755b');
+  for (let i = 0; i < 18; i++) {
+    const px = x + 8 + hash(i + variant * 17) * (w - 16);
+    const py = roofY + 20 + hash(i + variant * 19 + 74) * (floorY - roofY - 35);
+    rect(ctx, px, py, 3 + hash(i + 40) * 8, 1, '#b29370');
+  }
+  // A simple painted drainpipe gives each facade a visible edge.
+  rect(ctx, x + w - 7, roofY + 8, 3, floorY - roofY - 12, '#9a8a70');
+  rect(ctx, x + w - 6, roofY + 9, 1, floorY - roofY - 14, '#c6b18e');
+  if (variant !== 5) {
+    const doorX = x + w * .65;
+    rect(ctx, doorX - 18, floorY - 104, 39, 104, '#756d59');
+    rect(ctx, doorX - 15, floorY - 101, 32, 100, '#8e8266');
+    rect(ctx, doorX - 11, floorY - 93, 24, 36, '#a89d7b');
+    rect(ctx, doorX + 9, floorY - 47, 2, 3, '#d8bf8b');
+    rect(ctx, doorX - 22, floorY - 2, 47, 4, '#c4ad88');
+    windowPane(ctx, x + 25, roofY + 52, 43, 45, warm, variant % 2);
+    if (w > 225) windowPane(ctx, x + 94, roofY + 52, 32, 45, !warm, 1);
+  }
+}
+
+function bicycle(ctx, x, y) {
+  const c = '#686957';
+  circle(ctx, x, y - 17, 16, c);
+  circle(ctx, x + 53, y - 17, 16, c);
+  for (const wheel of [x, x + 53]) {
+    line(ctx, wheel - 12, y - 26, wheel + 12, y - 8, '#a09677');
+    line(ctx, wheel - 12, y - 8, wheel + 12, y - 26, '#a09677');
+  }
+  line(ctx, x, y - 17, x + 22, y - 41, '#677467', 2);
+  line(ctx, x + 22, y - 41, x + 29, y - 17, '#677467', 2);
+  line(ctx, x + 29, y - 17, x, y - 17, '#677467', 2);
+  line(ctx, x + 29, y - 17, x + 44, y - 40, '#677467', 2);
+  line(ctx, x + 44, y - 40, x + 22, y - 41, '#677467', 2);
+  line(ctx, x + 42, y - 45, x + 53, y - 17, c, 2);
+  line(ctx, x + 42, y - 45, x + 47, y - 51, c, 2);
+  rect(ctx, x + 44, y - 53, 12, 3, '#5d6253');
+  rect(ctx, x + 15, y - 47, 16, 3, '#716450');
+  line(ctx, x + 22, y - 44, x + 21, y - 37, c, 2);
+  rect(ctx, x - 11, y - 39, 22, 3, '#8d876c');
+}
+
+function stool(ctx, x, footY, color = '#997653') {
+  rect(ctx, x - 12, footY - 22, 26, 5, color);
+  line(ctx, x - 9, footY - 17, x - 12, footY, '#826749', 3);
+  line(ctx, x + 10, footY - 17, x + 13, footY, '#826749', 3);
+  rect(ctx, x - 9, footY - 9, 21, 2, '#a5885c');
+  rect(ctx, x - 10, footY - 23, 22, 1, '#c0a073');
+}
+
+function clothesline(ctx, time) {
+  wire(ctx, 621, 232, 799, 229, 8, '#8e8064');
+  const items = [
+    { x: 648, y: 235, w: 25, h: 29, c: '#c2b49a' },
+    { x: 689, y: 237, w: 29, h: 35, c: '#919b8a' },
+    { x: 737, y: 235, w: 20, h: 34, c: '#ac8b77' },
+  ];
+  items.forEach((item, i) => {
+    const shift = Math.round(Math.sin(time * .8 + i) * 2);
+    rect(ctx, item.x, item.y, item.w, 10, item.c);
+    rect(ctx, item.x + 3 + shift, item.y + 10, item.w - 6, item.h - 10, item.c);
+    rect(ctx, item.x + 5 + shift, item.y + item.h - 3, item.w - 10, 2, '#b9ad91');
+    rect(ctx, item.x + 3, item.y - 2, 2, 5, '#8e7856');
+    rect(ctx, item.x + item.w - 5, item.y - 2, 2, 5, '#8e7856');
+  });
+}
+
+export function drawTown(ctx, { width = 768, height = 432, time = 0, cameraX = 0, walkerX = 120, entered = 0 } = {}) {
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  // The same sand-gold light, now turning peach and violet as the day ends.
+  const sky = ['#c3bdab', '#ccc1a9', '#d6c5aa', '#dec9a9', '#e5cba5', '#e9c99e'];
+  for (let i = 0; i < sky.length; i++) rect(ctx, 0, i * 45, width, 46, sky[i]);
+  rect(ctx, 0, 269, width, height - 269, '#c7ad86');
+  const sunX = width * .84 - cameraX * .025;
+  for (let y = -17; y <= 17; y += 2) {
+    const half = Math.floor(Math.sqrt(Math.max(0, 17 * 17 - y * y)));
+    rect(ctx, sunX - half, 169 + y, half * 2, 2, '#f0d5a5');
+  }
+  // Far hills and roofs are subdued enough to keep the inhabited street clear.
+  for (let x = -4; x < width + 4; x += 4) {
+    const y = 258 + Math.sin((x + cameraX * .12) / 142) * 11 + Math.sin((x + cameraX * .12) / 64) * 4;
+    rect(ctx, x, y, 4, height - y, '#b9a38a');
+  }
+  ctx.save();
+  ctx.translate(-Math.round(cameraX * .4), 0);
+  for (let i = -1; i < 10; i++) {
+    const bx = i * 215 + 42;
+    const by = 242 + hash(i + 12) * 27;
+    rect(ctx, bx, by, 162, 105, '#b4a087');
+    rect(ctx, bx - 2, by - 3, 166, 5, '#9a8b77');
+    rect(ctx, bx + 29, by + 29, 15, 22, '#a39075');
+    rect(ctx, bx + 84, by + 26, 17, 25, '#cab08a');
+  }
+  ctx.restore();
+  ctx.translate(-Math.round(cameraX), 0);
+  rect(ctx, cameraX, 347, width, 85, '#ad9271');
+  rect(ctx, cameraX, 371, width, 4, '#c3a682');
+  rect(ctx, cameraX, 375, width, 57, '#9d876d');
+  for (let i = 0; i < 160; i++) {
+    const x = i * 13 + hash(i + 19) * 9;
+    if (x < cameraX - 10 || x > cameraX + width + 10) continue;
+    rect(ctx, x, 381 + hash(i + 800) * 45, 2 + hash(i + 98) * 5, 1, '#ac9576');
+  }
+
+  house(ctx, -57, 224, 244, { wall: '#bfa583', side: '#a28e72', variant: 0, warm: false });
+  house(ctx, 224, 196, 232, { wall: '#c4a37f', side: '#aa896c', variant: 1 });
+  house(ctx, 491, 234, 169, { wall: '#b7a082', side: '#9d8d74', variant: 2, warm: false });
+  house(ctx, 800, 190, 251, { wall: '#c1a080', side: '#a58c6f', variant: 3 });
+  house(ctx, 1092, 208, 240, { wall: '#baa68a', side: '#a08f77', variant: 4 });
+  // A shallow alley between buildings, with a small back window and paving.
+  rect(ctx, 674, 292, 110, 77, '#9f9078');
+  rect(ctx, 693, 269, 72, 100, '#a48f75');
+  windowPane(ctx, 718, 287, 23, 29, true);
+  for (let i = 0; i < 4; i++) line(ctx, 675 + i * 5, 366 - i * 14, 782 - i * 5, 366 - i * 14, '#b4a085');
+  clothesline(ctx, time);
+
+  // The grocery shop is small and familiar: faded awning, crates, two stools.
+  rect(ctx, 241, 222, 139, 27, '#6e8170');
+  rect(ctx, 244, 225, 133, 21, '#798b76');
+  ctx.fillStyle = '#ded2a8'; ctx.font = '15px "Songti SC", serif'; ctx.textAlign = 'center';
+  ctx.fillText('杂 货', 310, 241);
+  rect(ctx, 236, 255, 151, 9, '#ab8964');
+  for (let i = 0; i < 10; i++) rect(ctx, 236 + i * 15, 264, 15, 10, i % 2 ? '#c1b38c' : '#7c8d76');
+  rect(ctx, 251, 281, 71, 79, '#7f8069');
+  rect(ctx, 257, 286, 59, 69, '#a9ac8d');
+  rect(ctx, 287, 286, 3, 70, '#7b8068');
+  rect(ctx, 257, 321, 59, 3, '#7b8068');
+  for (let i = 0; i < 3; i++) {
+    rect(ctx, 394 + i * 17, 347 - i * 12, 31, 19, '#9d7950');
+    rect(ctx, 397 + i * 17, 350 - i * 12, 25, 2, '#c09b6a');
+    rect(ctx, 397 + i * 17, 360 - i * 12, 25, 2, '#bd9662');
+    for (let f = 0; f < 4; f++) rect(ctx, 399 + i * 17 + f * 6, 342 - i * 12, 5, 7, i % 2 ? '#af8658' : '#9e8060');
+  }
+  stool(ctx, 205, 370);
+  stool(ctx, 1080, 370, '#9d7b59');
+  bicycle(ctx, 1251, 370);
+  // A few plants in repurposed tins: the town is lived in, never abandoned.
+  for (const [x, c] of [[472, '#888b6a'], [1060, '#8b9979'], [1425, '#a78962']]) {
+    rect(ctx, x, 354, 13, 16, c);
+    rect(ctx, x - 1, 352, 15, 3, '#b3a17a');
+    line(ctx, x + 6, 353, x + 5, 331, '#7f8a65', 2);
+    line(ctx, x + 5, 343, x - 4, 337, '#83916c', 2);
+    line(ctx, x + 6, 338, x + 14, 332, '#8e9b73', 2);
+  }
+
+  // The destination sits beyond one last low wall. It has no name or number.
+  house(ctx, 1450, 176, 310, { wall: '#c7a580', side: '#aa8a6a', variant: 5 });
+  windowPane(ctx, 1492, 240, 62, 58, true, 1);
+  windowPane(ctx, 1682, 241, 36, 51, true, 1);
+  rect(ctx, 1610, 232, 63, 138, '#8d7457');
+  rect(ctx, 1614, 236, 55, 133, '#e7c98d');
+  rect(ctx, 1618, 240, 47, 127, '#c7a86d');
+  rect(ctx, 1623, 243, 42, 123, '#e3c087');
+  // A partly opened leaf makes a bright vertical seam at the handle side.
+  rect(ctx, 1615, 237, 19, 130, '#917855');
+  rect(ctx, 1618, 241, 11, 119, '#a48b62');
+  rect(ctx, 1629, 297, 2, 4, '#dfc58d');
+  rect(ctx, 1608, 367, 67, 4, '#d6b489');
+  rect(ctx, 1603, 372, 77, 3, '#b69a75');
+  // The light reaches a little way into the lane, using stepped pixels.
+  for (let row = 0; row < 14; row++) {
+    rect(ctx, 1634 - row * 2, 375 + row, 30 + row * 5, 1, row < 7 ? '#b59c74' : '#ad9573');
+  }
+  rect(ctx, 1592, 228, 4, 141, '#a68b6c');
+  rect(ctx, 1586, 246, 16, 6, '#847b61');
+  rect(ctx, 1590, 252, 10, 13, '#dfc78b');
+  rect(ctx, 1588, 265, 14, 3, '#8f7c5d');
+  stool(ctx, 1570, 369, '#9f7b54');
+  // An unobtrusive little toy left beside the stool echoes the next room.
+  rect(ctx, 1550, 362, 19, 5, '#b99261');
+  rect(ctx, 1555, 357, 10, 6, '#c5a376');
+  rect(ctx, 1551, 367, 4, 3, '#756548');
+  rect(ctx, 1564, 367, 4, 3, '#756548');
+  rect(ctx, 1790, 311, 130, 59, '#b29b7c');
+  rect(ctx, 1788, 307, 134, 6, '#d0b18b');
+  for (let i = 0; i < 5; i++) rect(ctx, 1800 + i * 26, 337, 17, 2, '#a78e70');
+
+  // Overhead lines tie the sequence of otherwise separate homes together.
+  for (const x of [120, 765, 1350, 1848]) pole(ctx, x, 371, 225);
+  wire(ctx, 132, 159, 777, 159, 31);
+  wire(ctx, 777, 159, 1362, 159, 26);
+  wire(ctx, 1362, 159, 1860, 159, 25);
+  wire(ctx, 108, 166, 753, 166, 35, '#9b8b73');
+  wire(ctx, 753, 166, 1338, 166, 28, '#9b8b73');
+  wire(ctx, 1338, 166, 1836, 166, 28, '#9b8b73');
+
+  const intoHouse = clamp(entered);
+  const humanX = intoHouse > 0 ? walkerX + (1645 - walkerX) * intoHouse : walkerX;
+  man(ctx, humanX, 371 - intoHouse * 3, { scale: .78, time, walking: intoHouse < 1, alpha: 1 - intoHouse });
+  // Sparse specks stay visible around the illuminated entrance.
+  for (let i = 0; i < 12; i++) {
+    const x = 1603 + hash(i + 100) * 85 + Math.sin(time * .5 + i) * 4;
+    const y = 257 + hash(i + 200) * 105 + Math.sin(time * .7 + i * 3) * 3;
+    rect(ctx, x, y, 1, 1, '#e6c78b');
+  }
+  ctx.restore();
+}
