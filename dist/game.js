@@ -1,8 +1,9 @@
 import { drawLandscape, groundAt, drawTumbleweed, dustBirthPoint, drawMeteoriteOrigin } from './landscape.js?v=stellar-origin';
 import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=boarding-polish';
 import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=gentle-baby';
-import { Soundscape } from './sound.js';
+import { Soundscape } from './sound.js?v=score-2';
 import { drawMeteorArrival, METEOR_ARRIVAL_DURATION } from './meteor-arrival.js?v=wide-sky';
+import { initMemories } from './memories.js?v=score-1';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world');
@@ -31,7 +32,7 @@ try {
 } catch { /* The journey remains playable without storage. */ }
 const state = {
   scene: 0, phase: 'waiting', sceneTime: 0, actionTime: 0, worldTime: 0,
-  paused: false, muted: false, cameraX: 0, gust: 0, wind: 1,
+  paused: false, muted: saved?.muted ?? false, cameraX: 0, gust: 0, wind: 1,
   transition: null, autoApproach: false, unlocked: clamp(saved?.unlocked ?? 0, 0, 4),
   completed: false, settled: 0, touchedHand: false, handTime: -100,
   originStory: false,
@@ -40,15 +41,17 @@ const dust = { ...dustBirthPoint(H), vx: 0, vy: 0, trail: [] };
 const pointer = { active: false, id: null, x: 0, y: 0 };
 const stick = { active: false, id: null, x: 0, y: 0, mag: 0 };
 const keys = new Set();
-let sound = null, last = performance.now(), trailClock = 0, lastCaption = '', lastObjective = '';
+let sound = null, last = performance.now(), trailClock = 0, lastCaption = '', lastObjective = '', chapterMenuOpen = false;
+let memories = null, memoryIdle = 0;
 
 function saveJourney() {
-  saved = { scene: state.scene, unlocked: state.unlocked, completed: state.completed };
+  saved = { scene: state.scene, unlocked: state.unlocked, completed: state.completed, muted: state.muted };
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(saved)); }
   catch { $('save-note')?.remove(); }
 }
 function clearInput() {
   keys.clear(); pointer.active = false; pointer.id = null; resetStick(); state.autoApproach = false;
+  memoryIdle = 0;
 }
 function resetStick() {
   stick.active = false; stick.id = null; stick.x = 0; stick.y = 0; stick.mag = 0;
@@ -142,7 +145,7 @@ function start(resume = false) {
   const checkpoint = resume && saved ? saved.scene : 0;
   enterScene(checkpoint, { intro: !resume });
   $('arrival').classList.add('started'); $('start').disabled = true;
-  if (resume) { $('arrival').hidden = true; state.phase = 'playing'; }
+  if (resume) { $('arrival').hidden = true; state.phase = 'playing'; memories?.unlock('origin', { silent: true }); }
   focusCanvas();
 }
 function transitionTo(index) {
@@ -158,6 +161,8 @@ function transitionTo(index) {
 function setPause(paused) {
   if (state.phase === 'waiting' || state.phase === 'finished') return;
   state.paused = paused; clearInput();
+  sound?.setPaused(paused || chapterMenuOpen || document.hidden);
+  if (!paused) sound?.resume();
   $('arrival').classList.toggle('suspended', paused && state.phase === 'intro');
   $('pause-screen').hidden = !paused;
   $('pause').setAttribute('aria-pressed', String(paused));
@@ -166,14 +171,29 @@ function setPause(paused) {
   $('pause-path').setAttribute('d', paused ? 'M8 5 19 12 8 19V5Z' : 'M8 5v14M16 5v14');
   if (paused) { refreshSceneList(); $('resume').focus({ preventScroll: true }); } else focusCanvas();
 }
+function setChapterMenu(open) {
+  chapterMenuOpen = open;
+  $('chapter-menu').hidden = !open;
+  $('chapters').setAttribute('aria-expanded', String(open));
+  if (open) {
+    if (state.paused) setPause(false);
+    clearInput();
+    $('chapter-menu-close').focus({ preventScroll: true });
+  } else if (state.phase !== 'waiting') focusCanvas();
+  sound?.setPaused(open || state.paused || state.phase === 'waiting' || document.hidden);
+  if (!open && !state.paused) sound?.resume();
+}
 function toggleSound() {
   state.muted = !state.muted;
   $('sound').setAttribute('aria-pressed', String(!state.muted));
-  $('sound').setAttribute('aria-label', state.muted ? '打开环境声' : '关闭环境声');
+  $('sound').setAttribute('aria-label', state.muted ? '打开音乐与环境声' : '关闭音乐与环境声');
+  sound?.setMuted(state.muted);
   if (!state.muted) sound?.resume();
+  if (state.phase !== 'waiting') saveJourney();
   if (state.phase !== 'waiting' && !state.paused && state.phase !== 'finished') focusCanvas();
 }
 function restart() {
+  sound?.setPaused(true);
   state.paused = false; state.transition = null; state.worldTime = 0;
   enterScene(0, { intro: true }); state.phase = 'waiting';
   $('curtain').style.opacity = '0'; $('pause-screen').hidden = true;
@@ -188,12 +208,16 @@ function targetDistance() { const p = targetPoint(); return p ? Math.hypot(p.x -
 function interact() {
   if (state.phase !== 'playing' || state.completed || state.paused || state.transition || targetDistance() > 96) return;
   clearInput(); state.actionTime = 0;
+  if (state.scene === 1) memories?.unlock('waiting');
+  if (state.scene === 3) memories?.unlock('door');
   state.phase = ['playing', 'boarding', 'attached', 'entering', 'settling'][state.scene];
   setObjective(); $('target').hidden = true;
 }
 function finishChapter() {
   state.phase = 'finished'; state.completed = true; state.settled = 1;
   clearInput(); setCaption(); setObjective(); saveJourney(); updateProgress();
+  memories?.unlock('wheel');
+  memories?.noteChapterComplete();
   $('target').hidden = true; $('dust-marker').classList.remove('visible');
   $('ending').hidden = false; $('stay').focus({ preventScroll: true });
 }
@@ -268,7 +292,7 @@ function storyCaption() {
 }
 
 function update(dt) {
-  if (state.phase === 'waiting' || state.paused) return;
+  if (state.phase === 'waiting' || state.paused || chapterMenuOpen) return;
   state.worldTime += dt;
   if (state.transition) {
     const tr = state.transition;
@@ -294,15 +318,23 @@ function update(dt) {
     }
     if (age > ORIGIN.controlAt) {
       state.phase = 'playing'; state.playTime = 0; dust.vx = 15; dust.vy = -2;
+      memories?.unlock('origin');
       $('wind-indicator').classList.add('visible'); focusCanvas();
     }
   } else if (state.phase === 'playing') {
     state.playTime = (state.playTime || 0) + dt;
     moveDust(dt);
     if (state.scene === 0 && dust.x > 1680) transitionTo(1);
+    if (state.scene === 0 && dust.x > 1150 && dust.x < 1410) memories?.unlock('beyond');
+    if (state.scene === 3 && dust.x > 420 && dust.x < 650) memories?.noteWord('window');
+    if (state.scene === 3 && dust.x > 1000 && dust.x < 1220) memories?.noteWord('alley');
     if (state.scene === 4 && !state.touchedHand && Math.hypot(dust.x - ROOM_LAYOUT.hand.x, dust.y - ROOM_LAYOUT.hand.y) < 55) {
       state.touchedHand = true; state.handTime = t;
+      memories?.unlock('hand');
     }
+    const idle = !pointer.active && !stick.active && !keys.size;
+    memoryIdle = idle ? memoryIdle + dt : 0;
+    if (memoryIdle > 45) memories?.unlock('still');
     if (state.scene > 0) $('chapter-card').classList.toggle('visible', t > .8 && t < 4.6);
     else $('chapter-card').classList.remove('visible');
   } else if (state.phase !== 'finished') {
@@ -326,6 +358,7 @@ function update(dt) {
       if (state.actionTime > 7 && t > 13) finishChapter();
     }
   }
+  if (state.scene === 2 && t > 13) memories?.unlock('car');
   if (state.phase !== 'intro' && !state.transition && state.phase !== 'finished') {
     setCaption(...storyCaption());
     let objective = scenes[state.scene].objective;
@@ -470,7 +503,12 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, .05); last = now;
   update(dt); draw();
   const quietSpace = state.scene === 0 && state.originStory && state.sceneTime < ORIGIN.spaceAt + 2;
-  sound?.update(state.scene, state.worldTime, state.gust, state.paused || state.phase === 'waiting' || quietSpace, state.muted);
+  sound?.update(state.scene, state.worldTime, state.gust, state.paused || chapterMenuOpen || state.phase === 'waiting' || quietSpace || document.hidden, state.muted, {
+    origin: meteorArriving(), dialogue: lastCaption !== ':' && lastCaption !== '',
+    completed: state.completed, transition: !!state.transition,
+    progress: state.scene === 0 && state.originStory ? clamp(state.sceneTime / (ORIGIN.desertAt + 10), 0, 1)
+      : state.scene === 4 ? state.settled : clamp(dust.x / scenes[state.scene].width, 0, 1),
+  });
   requestAnimationFrame(frame);
 }
 
@@ -480,9 +518,13 @@ $('continue').addEventListener('click', () => start(true));
 $('sound').addEventListener('click', toggleSound);
 $('pause').addEventListener('click', () => setPause(!state.paused));
 $('resume').addEventListener('click', () => setPause(false));
+$('chapters').addEventListener('click', () => setChapterMenu(true));
+$('chapter-menu-close').addEventListener('click', () => setChapterMenu(false));
+$('chapter-menu-stay').addEventListener('click', () => setChapterMenu(false));
+$('chapter-menu').addEventListener('click', event => { if (event.target === $('chapter-menu')) setChapterMenu(false); });
 $('restart').addEventListener('click', restart);
 $('replay').addEventListener('click', restart);
-$('stay').addEventListener('click', () => { $('ending').hidden = true; state.phase = 'playing'; focusCanvas(); });
+$('stay').addEventListener('click', () => { memories?.unlock('stay'); $('ending').hidden = true; state.phase = 'playing'; focusCanvas(); });
 $('target').addEventListener('click', () => {
   if (state.phase !== 'playing' || state.paused || state.transition) return;
   if (targetDistance() <= 96) interact(); else { state.autoApproach = true; pointer.active = false; focusCanvas(); }
@@ -526,6 +568,10 @@ document.addEventListener('fullscreenchange', () => {
 });
 window.addEventListener('keydown', event => {
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (chapterMenuOpen) {
+    if (key === 'Escape') { event.preventDefault(); if (!event.repeat) setChapterMenu(false); }
+    return;
+  }
   if (state.phase === 'waiting') return;
   if (key === 'Escape' && !document.fullscreenElement) { event.preventDefault(); if (!event.repeat) setPause(!state.paused); return; }
   if (key === 'm') { if (!event.repeat) toggleSound(); return; }
@@ -538,7 +584,14 @@ window.addEventListener('keydown', event => {
 });
 window.addEventListener('keyup', event => keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key));
 window.addEventListener('blur', clearInput);
-document.addEventListener('visibilitychange', () => { if (document.hidden && state.phase !== 'waiting' && state.phase !== 'finished') setPause(true); });
+document.addEventListener('visibilitychange', () => {
+  sound?.setPaused(document.hidden || state.paused || chapterMenuOpen || state.phase === 'waiting');
+  if (document.hidden && state.phase !== 'waiting' && state.phase !== 'finished') setPause(true);
+});
+window.addEventListener('pagehide', event => {
+  if (event.persisted) sound?.setPaused(true);
+  else sound?.dispose();
+});
 function point(event) {
   const rect = canvas.getBoundingClientRect();
   pointer.x = (event.clientX - rect.left) / rect.width * W;
@@ -591,4 +644,24 @@ if (joystick) {
 $('stage').dataset.scene = 'desert';
 $('stage').dataset.phase = 'waiting';
 updateProgress();
+let memoryWasPlaying = false;
+memories = initMemories({
+  isMuted: () => state.muted,
+  playChime: () => sound?.music?.accent(),
+  onOpen() {
+    memoryWasPlaying = state.phase !== 'waiting' && state.phase !== 'finished' && !state.paused;
+    if (memoryWasPlaying) setPause(true);
+  },
+  onClose() {
+    if (memoryWasPlaying) {
+      memoryWasPlaying = false;
+      setPause(false);
+      return false;
+    }
+  },
+});
+// Read-only diagnostics for checking the mix and its lifecycle.
+window.__dustAudio = { snapshot: () => sound?.snapshot() ?? null };
+$('sound').setAttribute('aria-pressed', String(!state.muted));
+$('sound').setAttribute('aria-label', state.muted ? '打开音乐与环境声' : '关闭音乐与环境声');
 requestAnimationFrame(frame);

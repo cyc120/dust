@@ -1092,6 +1092,7 @@ kbd {
 /* Phones held sideways: the stage grows to the full height and the controls float over it. */
 @media(orientation:landscape) and (max-height:560px) {
   html,body { height:100%; overflow:hidden; }
+  .continue-button { top:calc(50% + 118px); }
   .experience {
     max-width:none;
     width:100%;
@@ -1220,7 +1221,169 @@ kbd {
 }
 
 /* The wind continues into the same home. */
-.chapter-two-entry{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:12px;letter-spacing:2px;color:#c4ad83;text-decoration:none;padding:10px 12px;z-index:4;white-space:nowrap}
+.chapter-two-entry{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));font-family:var(--serif);font-size:12px;letter-spacing:2px;color:#c4ad83;text-decoration:none;padding:10px 12px;z-index:4;white-space:nowrap}
 .chapter-two-entry span{margin-left:12px}.arrival.started .chapter-two-entry{display:none}
 .chapter-two-link{font-family:var(--serif);font-size:12px;letter-spacing:1px;color:#f1d6a1;text-decoration:none;padding:10px 0;border-bottom:1px solid #d9b87866}
-@media(max-width:650px){.chapter-two-entry{bottom:44px;font-size:10px}.chapter-two-link{font-size:10px}.ending-actions{flex-wrap:wrap;justify-content:center;gap:12px 24px}}
+@media(max-width:650px){.chapter-two-entry{font-size:10px;padding:8px 4px}.arrival-footnote{left:max(24px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));transform:none;text-align:left}.chapter-two-link{font-size:10px}.ending-actions{flex-wrap:wrap;justify-content:center;gap:12px 24px}}
+
+/* Directory: choose a chapter. */
+.chapter-menu {
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:#14120ee0;
+  backdrop-filter:blur(6px)
+}
+.chapter-menu[hidden] {
+  display:none
+}
+.chapter-menu-card {
+  width:min(560px,100%);
+  max-height:calc(100% - 12px);
+  overflow:auto;
+  padding:26px 34px 20px;
+  border:1px solid #443a2b;
+  background:#211e19;
+  box-shadow:0 28px 70px #00000099
+}
+.chapter-menu-head {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px
+}
+.chapter-menu-head>span {
+  font-family:var(--serif);
+  font-size:20px;
+  letter-spacing:8px;
+  color:#e8cda0
+}
+.chapter-menu-head>button {
+  padding:8px 0 8px 14px;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#8f8371;
+  transition:color .2s
+}
+.chapter-menu-head>button:hover {
+  color:#f6dfb7
+}
+.chapter-menu-item {
+  width:100%;
+  display:grid;
+  grid-template-columns:54px minmax(0,1fr) auto;
+  align-items:baseline;
+  gap:16px;
+  padding:17px 4px;
+  border:0;
+  border-top:1px solid #3a3227;
+  background:none;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .2s
+}
+.chapter-menu-item:last-of-type {
+  border-bottom:1px solid #3a3227
+}
+.chapter-menu-item:hover {
+  background:#2b251c
+}
+.chapter-menu-index {
+  font-size:10px;
+  letter-spacing:3px;
+  color:#a5936b;
+  white-space:nowrap
+}
+.chapter-menu-name {
+  font-family:var(--serif);
+  font-size:clamp(19px,2.2vw,24px);
+  letter-spacing:3px;
+  color:#eadab8;
+  white-space:nowrap
+}
+.chapter-menu-note {
+  font-size:10px;
+  letter-spacing:1px;
+  color:#8f8371;
+  white-space:nowrap
+}
+.chapter-menu-item.current {
+  cursor:default
+}
+.chapter-menu-item.current .chapter-menu-name {
+  color:#f0dcb6
+}
+.chapter-menu-item.current .chapter-menu-note {
+  color:#d8bd8a
+}
+.chapter-menu-foot {
+  margin:16px 0 2px;
+  text-align:center;
+  font-family:var(--serif);
+  font-size:11px;
+  letter-spacing:2px;
+  color:#716958
+}
+@media(max-width:520px) {
+  .chapter-menu {
+    padding:14px
+  }
+  .chapter-menu-card {
+    padding:20px 18px 16px
+  }
+  .chapter-menu-head>span {
+    font-size:18px;
+    letter-spacing:6px
+  }
+  .chapter-menu-item {
+    grid-template-columns:44px minmax(0,1fr);
+    gap:10px;
+    row-gap:6px;
+    padding:14px 2px
+  }
+  .chapter-menu-name {
+    font-size:19px;
+    letter-spacing:2px
+  }
+  .chapter-menu-note {
+    grid-column:2;
+    font-size:9px
+  }
+}
+@media(orientation:landscape) and (max-height:560px) {
+  .chapter-menu {
+    padding:10px
+  }
+  .chapter-menu-card {
+    padding:14px 22px 12px
+  }
+  .chapter-menu-head {
+    margin-bottom:8px
+  }
+  .chapter-menu-item {
+    padding:11px 2px
+  }
+  .chapter-menu-foot {
+    margin-top:8px;
+    font-size:10px
+  }
+}
+
+/* Keep the directory readable on the short landscape bar. */
+@media(orientation:landscape) and (max-height:560px) {
+  .actions {
+    gap:4px
+  }
+}
+.chapter-menu button:focus-visible,.chapter-menu a:focus-visible {
+  outline:1px solid #c9ac79;
+  outline-offset:2px
+}

@@ -1,46 +1,99 @@
-// Environmental textures only. No recorded voices or speech APIs.
+import { AdaptiveScore, fade } from './music.js?v=score-2';
+
+// Wind, cloth and the original score share one output and one user gesture.
 export class Soundscape {
   constructor() {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) return;
     const c = this.context = new Audio();
-    this.master = c.createGain();
-    this.master.gain.value = 0;
-    this.master.connect(c.destination);
-    const buffer = c.createBuffer(1, c.sampleRate * 6, c.sampleRate);
+    this.muted = false; this.paused = true; this.disposed = false;
+    this.targets = new Map();
+    this.master = c.createGain(); this.master.gain.value = 0;
+    const limiter = this.limiter = c.createDynamicsCompressor();
+    limiter.threshold.value = -12; limiter.knee.value = 12;
+    limiter.ratio.value = 4; limiter.attack.value = .006; limiter.release.value = .3;
+    this.master.connect(limiter); limiter.connect(c.destination);
+    this.wind = c.createGain(); this.wind.gain.value = 0; this.wind.connect(this.master);
+    const buffer = c.createBuffer(1, c.sampleRate * 7, c.sampleRate);
     const data = buffer.getChannelData(0);
-    let brown = 0;
+    let brown = 0, seed = 713;
     for (let i = 0; i < data.length; i++) {
-      brown = (brown + (Math.random() * 2 - 1) * .02) / 1.025;
-      data[i] = brown * 2.8;
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      brown = (brown + (seed / 2147483648 - 1) * .02) / 1.025;
+      data[i] = brown * 2.2;
     }
+    const first = data[0], last = data[data.length - 1];
+    for (let i = 0; i < data.length; i++) data[i] -= first + (last - first) * i / (data.length - 1);
     this.source = c.createBufferSource();
     this.source.buffer = buffer;
     this.source.loop = true;
     this.filter = c.createBiquadFilter();
     this.filter.type = 'lowpass';
     this.filter.frequency.value = 660;
-    const highpass = c.createBiquadFilter();
+    const highpass = this.highpass = c.createBiquadFilter();
     highpass.type = 'highpass';
-    highpass.frequency.value = 65;
+    highpass.frequency.value = 90;
     this.source.connect(this.filter);
     this.filter.connect(highpass);
-    highpass.connect(this.master);
+    highpass.connect(this.wind);
     this.source.start();
-    this.context.resume().catch(() => {});
+    this.music = new AdaptiveScore(c, this.master);
   }
 
-  update(scene, time, gust, quiet, muted) {
-    if (!this.context) return;
-    const c = this.context, now = c.currentTime;
-    const levels = [.11, .095, .09, .055, .023];
-    const filters = [680, 610, 210, 490, 320];
-    const movement = Math.sin(time * .27) * .018;
-    const volume = muted ? 0 : ((levels[scene] + movement + gust * .045) * (quiet ? .24 : 1));
-    this.master.gain.setTargetAtTime(Math.max(0, volume), now, .6);
-    this.filter.frequency.setTargetAtTime(filters[scene] + Math.sin(time * .18) * 80 + gust * 350, now, .6);
-    this.source.playbackRate.setTargetAtTime(scene === 2 ? .72 : 1, now, 1);
+  output() {
+    if (!this.context || this.disposed) return;
+    const on = !this.muted && !this.paused;
+    fade(this.master.gain, on ? 1 : 0, this.context.currentTime, on ? .7 : .045);
   }
 
-  resume() { this.context?.resume().catch(() => {}); }
+  setMuted(value) {
+    if (this.muted === !!value) return;
+    this.muted = !!value; this.music?.setMuted(this.muted); this.output();
+  }
+
+  setPaused(value) {
+    if (this.paused === !!value) return;
+    this.paused = !!value; this.music?.setPaused(this.paused); this.output();
+  }
+
+  target(param, value, seconds = .6, threshold = .0005) {
+    if (Math.abs((this.targets.get(param) ?? Infinity) - value) < threshold) return;
+    this.targets.set(param, value);
+    fade(param, value, this.context.currentTime, seconds);
+  }
+
+  update(scene, time, gust, quiet, muted, {
+    origin = false, dialogue = false, completed = false, transition = false, progress = 0,
+  } = {}) {
+    if (!this.context || this.disposed) return;
+    this.setMuted(muted); this.setPaused(quiet || document.hidden);
+    const levels = [.085, .066, .035, .038, .012];
+    const filters = [680, 610, 230, 490, 300];
+    const movement = 1 + Math.sin(time * .27) * .14;
+    const wind = Math.min(1, ([.48, .34, .07, .27, .035][scene] * movement + gust * .6) * (origin ? .24 : 1));
+    this.mix = { wind, progress, origin, completed };
+    this.target(this.wind.gain, levels[scene] * movement + gust * (scene === 4 ? .008 : .035));
+    this.target(this.filter.frequency, filters[scene] + Math.sin(time * .18) * 45 + gust * 240, .6, 3);
+    this.target(this.source.playbackRate, scene === 2 ? .72 : 1, 1);
+    const key = origin ? 'cosmos' : completed ? 'afterglow' : ['horizon', 'roadside', 'pocket', 'town', 'shelter'][scene];
+    this.music.update(key, { muted: this.muted, paused: this.paused, dialogue,
+      level: transition ? .28 : scene === 4 ? .82 : 1,
+      tone: scene === 2 ? 1600 : scene === 4 ? 2000 : 3100,
+      space: scene === 0 ? .4 : scene === 2 ? .12 : .24,
+      wind, progress, intimacy: scene === 2 ? .65 : scene === 4 ? .85 : 0,
+      tension: scene === 1 ? progress * .2 : 0, ending: completed });
+  }
+
+  resume() { if (!this.disposed) this.context?.resume().catch(() => {}); }
+
+  snapshot() { return { ...this.music?.snapshot(), mix: this.mix, output: this.master?.gain.value ?? 0 }; }
+
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true; this.music?.dispose();
+    try { this.source?.stop(); } catch { /* already stopped */ }
+    for (const node of [this.source, this.filter, this.highpass, this.wind, this.master, this.limiter]) node?.disconnect();
+    this.targets?.clear();
+    this.context?.close().catch(() => {});
+  }
 }

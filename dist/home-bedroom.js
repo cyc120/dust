@@ -1,16 +1,52 @@
-import { C, rect, line, poly, disc, grain, lamp, figure, clamp } from './home-pixels.js';
+import { C, rect, line, poly, disc, grain, lamp, figure, pixelHead, clamp } from './home-pixels.js?v=doors-1';
 import { drawWoodenCar } from './inside.js';
 
-// This is the same room throughout the chapter. These are drawing-space
-// anchors, not measurements or a second copy of the house's floor plan.
-export const BEDROOM_ANCHORS = Object.freeze({
-  ports: Object.freeze([{ id: 'to-hall', to: 'hall', x: 728, y: 258, label: '去走廊' }]),
-  rest: Object.freeze({ x: 35, y: 98 }),
-  focus: Object.freeze({ x: 340, y: 282 }),
-  start: Object.freeze({ x: 416, y: 335 }),
-  desk: Object.freeze({ x: 232, y: 276 }),
-  river: Object.freeze({ x: 286, y: 393 }),
+// Drawing and interaction share these dimensions. Surface coordinates describe
+// the painted upper outline; the movement layer places the grain above it.
+export const BEDROOM_LAYOUT = Object.freeze({
+  floorY: 420,
+  door: Object.freeze({ x: 685, top: 40, floorY: 353 }),
+  wardrobe: Object.freeze({ x: -24, top: 110, width: 58, height: 294, depth: 26 }),
+  windowSill: Object.freeze({ x: 51, y: 222, width: 187 }),
+  toy: Object.freeze({ x: 416, y: 335, scale: .16 }),
 });
+const wardrobeRoofY = BEDROOM_LAYOUT.wardrobe.top - Math.round(BEDROOM_LAYOUT.wardrobe.depth * .55);
+
+export const BEDROOM_ANCHORS = Object.freeze({
+  ports: Object.freeze([{ id: 'to-hall', to: 'hall', x: 728, y: 258, floorY: BEDROOM_LAYOUT.door.floorY, label: '去走廊' }]),
+  rest: Object.freeze({ x: 35, y: wardrobeRoofY - 2 }),
+  focus: Object.freeze({ x: 313, y: 318 }),
+  start: Object.freeze({ x: BEDROOM_LAYOUT.toy.x, y: BEDROOM_LAYOUT.toy.y }),
+  desk: Object.freeze({ x: 232, y: 276 }),
+  river: Object.freeze({ x: 252, y: 382 }),
+  floorWork: Object.freeze({ x: 356, y: 383 }),
+});
+
+export function bedroomSurfaces(act = 0) {
+  const young = act === 0, left = young ? 430 : 414, right = young ? 630 : 631;
+  const deskTop = act === 1 ? 298 : 284, bedsideX = young ? 365 : 349, bedsideWidth = young ? 52 : 58;
+  const { wardrobe, windowSill, door } = BEDROOM_LAYOUT;
+  const surfaces = [
+    { id: 'floor', x1: 22, x2: 746, y1: BEDROOM_LAYOUT.floorY, y2: BEDROOM_LAYOUT.floorY },
+    { id: 'wardrobe', x1: 22, x2: wardrobe.x + wardrobe.width + wardrobe.depth, y1: wardrobeRoofY, y2: wardrobeRoofY },
+    { id: 'window-sill', x1: windowSill.x, x2: windowSill.x + windowSill.width, y1: windowSill.y, y2: windowSill.y },
+    { id: 'door-frame', x1: door.x, x2: 746, y1: door.top, y2: door.top },
+    { id: 'bedside-near', x1: bedsideX, x2: bedsideX + 18, y1: 343, y2: 333 },
+    { id: 'bedside', x1: bedsideX + 18, x2: bedsideX + bedsideWidth + 18, y1: 333, y2: 333 },
+    { id: 'bed-head-near', x1: left - 6, x2: left + 40, y1: 258, y2: 233 },
+    { id: 'bed-head', x1: left + 40, x2: left + 46, y1: 233, y2: 233 },
+    { id: 'bed', x1: left + 46, x2: right + 46, y1: 303, y2: 303 },
+  ];
+  if (act > 0) surfaces.push(
+    { id: 'desk-near', x1: 56, x2: 80, y1: deskTop, y2: deskTop - 13 },
+    { id: 'desk', x1: 80, x2: 287, y1: deskTop - 13, y2: deskTop - 13 },
+  );
+  if (young) {
+    const edge = [[168,409],[186,382],[220,380],[253,385],[294,380],[328,387],[365,386],[392,414]];
+    for (let i = 0; i < edge.length - 1; i++) surfaces.push({ id: 'river-blanket-' + i, x1: edge[i][0], x2: edge[i+1][0], y1: edge[i][1], y2: edge[i+1][1] });
+  }
+  return surfaces;
+}
 
 const hash = n => {
   const v = Math.sin(n * 71.17 + 17.83) * 4318.173;
@@ -48,6 +84,21 @@ function shadow(ctx, points, alpha = .12) {
   ctx.restore();
 }
 
+// All solid furniture uses the same shallow oblique depth axis. Front
+// edges stay horizontal; a back corner is always (+depth, -.55*depth).
+function furnitureBox(ctx, x, y, w, h, depth, front, side, top) {
+  const dy = Math.round(depth * .55);
+  poly(ctx, [[x+w,y],[x+w+depth,y-dy],[x+w+depth,y+h-dy],[x+w,y+h]], side);
+  rect(ctx, x, y, w, h, front);
+  poly(ctx, [[x,y],[x+depth,y-dy],[x+w+depth,y-dy],[x+w,y]], top);
+}
+
+function furnitureLeg(ctx, x, y, ground, width = 6, light = false) {
+  const front = light ? '#b89770' : '#ad895f';
+  furnitureBox(ctx, x, y, width, ground-y, 3, front, '#927451', '#cfb18a');
+  shadow(ctx, [[x-1,ground],[x+width+1,ground],[x+width+5,ground-2],[x+2,ground-2]], .14);
+}
+
 function roomShell(ctx, night) {
   rect(ctx, 0, 0, 768, 432, night ? '#c9c2af' : '#e8ddc9');
   rect(ctx, 0, 0, 768, 22, night ? '#bcb5a2' : '#ded1b8');
@@ -59,11 +110,13 @@ function roomShell(ctx, night) {
   rect(ctx, 0, 346, 678, 2, '#ddc49b');
   rect(ctx, 0, 353, 768, 79, '#bd9f79');
   rect(ctx, 0, 353, 768, 2, '#d8bd98');
-  for (const y of [374, 404]) line(ctx, 0, y, 768, y, '#a78c69');
-  for (let i = -1; i < 9; i++) {
-    const x = i * 103 + 31;
-    line(ctx, x, 354, x - 34, 432, '#b09370');
-    line(ctx, x + 1, 354, x - 33, 432, '#d2b28b');
+  // The floor shares the furniture's parallel depth axis rather than
+  // converging towards a different vanishing point in every row.
+  for (const y of [377, 404]) line(ctx, 0, y, 768, y, '#ad916e');
+  for (let i = -2; i < 9; i++) {
+    const x = i * 112 + 31;
+    line(ctx, x, 432, x + 142, 354, '#b09470');
+    line(ctx, x + 1, 432, x + 143, 354, '#d0b18a');
   }
   for (let i = 0; i < 24; i++) {
     const y = 360 + hash(i + 60) * 69;
@@ -121,10 +174,11 @@ function windowAndCurtains(ctx, act, time, night, doorOpen) {
   rect(ctx, 139, 50, 1, 171, '#ebd6b2');
   rect(ctx, 55, 137, 177, 5, '#bba17c');
   rect(ctx, 55, 137, 177, 1, '#ead4ae');
-  const gap = act === 5 ? 0 : act === 2 ? 3 : 5;
+  // Centimetre-sized drawing gaps follow each act's opening table.
+  const gap = [6, 8, 3, 5, 3, 0][act];
   rect(ctx, 226 - gap, 53, gap, 165, night ? '#778183' : '#8c9a93');
   rect(ctx, 222 - gap, 91, 3, 12, '#c4b494');
-  rect(ctx, 51, 222, 187, 7, '#e7cfaa');
+  rect(ctx, BEDROOM_LAYOUT.windowSill.x, BEDROOM_LAYOUT.windowSill.y, BEDROOM_LAYOUT.windowSill.width, 7, '#e7cfaa');
   rect(ctx, 45, 229, 199, 5, '#c8a87e');
   line(ctx, 48, 230, 238, 230, '#ebd5b2');
   line(ctx, 68, 225, 126, 225, '#f4e2bf');
@@ -193,10 +247,12 @@ function wallDetails(ctx, act, night) {
   disc(ctx, cx, cy + 1, 17, '#bda483');
   disc(ctx, cx, cy, 14, night ? '#ded4bb' : '#f2e8d0');
   for (const [dx,dy] of [[0,-11],[11,0],[0,11],[-11,0]]) rect(ctx,cx+dx,cy+dy,1,2,'#ad9979');
-  const hours = [8.2, 15.6, 17.3, 16.2, 22.4, 9.2];
-  const a = hours[act] / 12 * Math.PI * 2 - Math.PI / 2;
-  line(ctx, cx, cy, cx + Math.cos(a) * 7, cy + Math.sin(a) * 7, '#8f7c60');
-  line(ctx, cx, cy, cx + Math.cos(a * 3) * 10, cy + Math.sin(a * 3) * 10, '#a38e6d');
+  const [hour, minute] = night ? (act === 1 ? [19, 10] : [22, 10]) :
+    [[9, 10], [16, 20], [17, 10], [16, 40], [18, 20], [8, 40]][act];
+  const hourAngle = ((hour % 12) + minute / 60) / 12 * Math.PI * 2 - Math.PI / 2;
+  const minuteAngle = minute / 60 * Math.PI * 2 - Math.PI / 2;
+  line(ctx, cx, cy, cx + Math.cos(hourAngle) * 7, cy + Math.sin(hourAngle) * 7, '#8f7c60');
+  line(ctx, cx, cy, cx + Math.cos(minuteAngle) * 10, cy + Math.sin(minuteAngle) * 10, '#a38e6d');
   rect(ctx, cx-1, cy-1, 2, 2, '#8c785d');
   if (act < 2) {
     rect(ctx, 470, 89, 58, 45, '#d5c7a8');
@@ -218,146 +274,186 @@ function wallDetails(ctx, act, night) {
 
 function bed(ctx, act) {
   const young = act === 0;
-  const left = young ? 425 : 407, right = young ? 660 : 674;
-  shadow(ctx, [[left+8,397],[right-3,396],[right+16,412],[left-2,414]], .16);
-  rect(ctx, left+5, 260, 9, 145, '#a7835c');
-  rect(ctx, left+10, 254, 39, 12, '#c7a67a');
-  rect(ctx, left+11, 258, 5, 66, '#d7b98c');
-  line(ctx, left+17, 265, left+44, 265, '#b79164');
-  poly(ctx, [[left+12,314],[left+32,296],[right-17,296],[right,320],[right,351],[left+12,351]], '#d6c5a5');
-  poly(ctx, [[left+13,314],[left+35,302],[right-19,302],[right-2,320],[left+13,333]], '#f3e9d1');
-  rect(ctx, left+13, 334, right-left-12, 12, '#e2d6bc');
-  line(ctx, left+15, 337, right-3, 337, '#c3b69b');
-  poly(ctx, [[left+23,309],[left+40,297],[left+83,300],[left+96,317],[left+77,328],[left+31,324]], '#fff1d8');
-  line(ctx, left+32, 322, left+76, 326, '#ded1b5');
-  const blanket = act < 2 ? '#c4cbbb' : '#adbbaa';
-  const blanketLight = act < 2 ? '#dce0cc' : '#c6d0bc';
-  poly(ctx, [[left+91,307],[left+122,303],[right-18,308],[right-1,326],[right-1,365],[left+81,361],[left+84,333]], blanket);
-  poly(ctx, [[left+97,311],[left+125,307],[right-22,312],[right-8,328],[right-8,357],[left+89,353]], blanketLight);
-  line(ctx, left+92, 351, right-8, 356, '#9daa95', 3);
-  line(ctx, left+128, 310, left+137, 350, '#b0bdac');
-  line(ctx, right-39, 316, right-28, 354, '#b5c1ae');
-  for (let x = left+111; x < right-22; x += 32) rect(ctx, x, 329 + (x%3), 5, 1, '#e0e5d1');
-  rect(ctx, left+8, 359, right-left-4, 12, '#b18b5e');
-  rect(ctx, left+9, 358, right-left-6, 2, '#d3b386');
-  rect(ctx, left+12, 371, 9, 33, '#a37e55');
-  rect(ctx, right-14, 371, 9, 33, '#a37e55');
-  ctx.save();
-  ctx.globalAlpha = .23;
-  poly(ctx, [[left+10,402],[left+24,402],[left+28,406],[left+8,406]], '#796046');
-  poly(ctx, [[right-17,402],[right-3,402],[right+1,406],[right-19,406]], '#796046');
-  ctx.restore();
-  line(ctx, left+17, 384, right-10, 384, '#ad8960', 4);
-  grain(ctx, left+20, 363, right-left-34, 5, 22);
+  const left = young ? 430 : 414, right = young ? 630 : 631;
+  const width = right-left, depth = 46, dy = 25, ground = 405;
+  shadow(ctx, [[left-5,ground],[right+8,ground],[right+depth+12,ground-dy+2],[left+depth-3,ground-dy+2]], .085);
+
+  // Rear feet are translated by exactly the same depth as the mattress.
+  furnitureLeg(ctx, left+8+depth, 360-dy, ground-dy, 7);
+  furnitureLeg(ctx, right-12+depth, 360-dy, ground-dy, 7);
+  furnitureBox(ctx, left+3+depth, 349-dy, width-6, 12, 3, '#ad875c', '#97724c', '#c7a579');
+  furnitureLeg(ctx, left+8, 359, ground, 7, true);
+  furnitureLeg(ctx, right-12, 359, ground, 7, true);
+
+  // A complete, thick head panel spans the bed's depth, not an isolated L.
+  const hx = left-6;
+  furnitureBox(ctx, hx, 258, 6, 105, depth, '#c5a074', '#b28d63', '#ddc298');
+  poly(ctx, [[hx+11,265],[hx+46,246],[hx+46,325],[hx+11,344]], '#c5a57b');
+  line(ctx, hx+12, 266, hx+45, 248, '#d9bb91');
+  line(ctx, hx+11, 343, hx+45, 325, '#a8845b');
+  furnitureBox(ctx, left-1, 348, width+2, 15, depth, '#b99569', '#a58258', '#d6b58a');
+  line(ctx, left+2, 351, right-2, 351, '#d0ae80');
+  grain(ctx, left+8, 353, width-18, 6, 22);
+
+  // Four mattress corners share one plane, with a shallow cotton side wall.
+  furnitureBox(ctx, left, 329, width, 15, depth, '#e2d6bd', '#cfc3a9', '#f2e8d3');
+  line(ctx, left+2, 340, right-1, 340, '#c9bea6');
+  line(ctx, right, 340, right+depth-2, 316, '#bbaf97');
+  line(ctx, left+4, 328, right-3, 328, '#fbf0db');
+
+  // A softly filled pillow has a rounded seam and a raised centre, not the
+  // right-angled front and side walls of another wooden box.
+  const px = left+13, py = 324, pw = young ? 55 : 64, pd = 32, pdy = 18;
+  shadow(ctx,[[px+3,py+4],[px+pw-2,py+4],[px+pw+pd+2,py-pdy+5],[px+pd+2,py-pdy+5]],.045);
+  poly(ctx,[[px+1,py-1],[px+pw,py-1],[px+pw,py+1],[px+pw-4,py+4],[px+4,py+4],[px+1,py+2]],'#e7dcc5');
+  poly(ctx,[[px+pw-1,py-2],[px+pw+pd-1,py-pdy+1],[px+pw+pd-2,py-pdy+4],[px+pw-3,py+3]],'#e5dac3');
+  poly(ctx,[[px+3,py],[px+pw-4,py],[px+pw,py-2],[px+pw+pd-1,py-pdy+2],[px+pw+pd-5,py-pdy],[px+pd+4,py-pdy],[px+pd,py-pdy+2],[px,py-3]],'#f8efda');
+  poly(ctx,[[px+7,py-3],[px+pw-6,py-3],[px+pw+pd-7,py-pdy+3],[px+pd+7,py-pdy+3]],'#fff4e0');
+  line(ctx,px+7,py+2,px+pw-8,py+2,'#dfd3bb');
+
+  const fold = left+(young?79:87), blanket = act<2?'#bec9b3':'#b6c3ac';
+  const blanketTop = act<2?'#d7dfc8':'#cad5be';
+  const far=328-dy;
+  poly(ctx,[[right+1,329],[right+depth,far+1],[right+depth+1,far+4],[right+depth+1,337],[right+depth-2,341],[right+4,364],[right+1,361]],'#acb9a1');
+  poly(ctx,[[fold+1,328],[right-1,328],[right+1,331],[right+1,360],[right-2,365],[right-12,366],[right-29,363],[fold+8,363],[fold+3,360]],blanket);
+  poly(ctx,[[fold+2,328],[right-2,328],[right+1,326],[right+depth+1,far+2],[right+depth-2,far],[fold+depth+4,far],[fold+depth+1,far+2],[fold,326]],blanketTop);
+  poly(ctx,[[fold+3,327],[fold+depth+3,far+1],[fold+depth+8,far+1],[fold+8,327]],'#e2e7d3');
+  line(ctx,fold+8,359,right-29,360,'#a8b69c');
+  line(ctx,right-29,360,right-5,362,'#a8b69c');
+  line(ctx,right+5,360,right+depth-3,339,'#9cab93');
+  line(ctx,fold+31,332,fold+33,351,'#b0bea5');
+  line(ctx,right-23,333,right-21,352,'#aebda4');
+  // Only two quiet creases follow the mattress plane; the cloth is not tiled.
+  line(ctx,fold+31,325,fold+48,316,'#b8c7ad');
+  line(ctx,fold+48,316,fold+depth+27,far+3,'#b8c7ad');
+  line(ctx,fold+58,318,right-8,319,'#d7dfc6');
+  line(ctx,right-8,319,right+14,317,'#d7dfc6');
   if (young) {
-    // Just a short low guard remains; this is no longer a newborn's cot.
-    rect(ctx, left+5, 321, 6, 65, '#b99366');
-    rect(ctx, left+69, 330, 5, 49, '#b99366');
-    line(ctx, left+9, 328, left+71, 336, '#d1b181', 5);
-    line(ctx, left+12, 331, left+69, 338, '#e3c798');
+    furnitureBox(ctx, left+8, 318, 4, 44, 3, '#bc976b', '#a7835b', '#ddbd91');
+    furnitureBox(ctx, left+67, 318, 4, 44, 3, '#bc976b', '#a7835b', '#ddbd91');
+    furnitureBox(ctx, left+10, 318, 60, 5, 3, '#d0ad7e', '#ac865c', '#e5cba3');
   }
-  if (act === 3) paper(ctx, right-61, 312, 35, 18, 1);
+  if (act === 3) paper(ctx, right-61, 321, 35, 18, 1);
   if (act >= 3) {
-    // Everyday jacket on a bed corner, rather than a wall of teenage symbols.
-    poly(ctx, [[right-20,347],[right-3,348],[right+1,380],[right-8,385],[right-15,368],[right-24,380],[right-31,375]], '#aaa89b');
-    line(ctx, right-15, 353, right-11, 376, '#c0beae');
+    poly(ctx, [[right-21,344],[right-4,343],[right+3,374],[right-6,380],[right-14,365],[right-22,376],[right-29,371]], '#a8aa9b');
+    line(ctx, right-15, 349, right-10, 371, '#c3c6b4');
   }
 }
 
 function bedside(ctx, act, time, night) {
-  const x = act === 0 ? 371 : 353, w = 54, top = 340;
-  shadow(ctx, [[x+2,402],[x+w,402],[x+w+8,411],[x-1,411]], .13);
-  poly(ctx, [[x,top],[x+5,top-6],[x+w-3,top-6],[x+w,top]], '#e0bf94');
-  rect(ctx, x, top, w, 5, '#cba576');
-  rect(ctx, x+3, top+5, w-6, 55, '#bd9669');
-  rect(ctx, x+7, top+10, w-14, 22, '#cca87d');
-  line(ctx, x+8, top+32, x+w-8, top+32, '#ad865d');
-  rect(ctx, x+23, top+18, 11, 3, '#ab845c');
-  rect(ctx, x+23, top+18, 10, 1, '#e1bf91');
-  rect(ctx, x+8, top+38, w-16, 13, '#c8a579');
-  rect(ctx, x+5, top+59, 6, 9, '#9f7a51');
-  rect(ctx, x+w-12, top+59, 6, 9, '#9f7a51');
-  line(ctx, x+11, top+47, x+37, top+47, '#d7b78a');
+  const x = act===0?365:349, w = act===0?52:58, top = 343, depth = 18, dy = 10;
+  shadow(ctx, [[x-2,405],[x+w+3,405],[x+w+depth+6,397],[x+depth-3,397]], .085);
+  furnitureLeg(ctx, x+5+depth, 390-dy, 405-dy, 5);
+  furnitureLeg(ctx, x+w-10+depth, 390-dy, 405-dy, 5);
+  furnitureLeg(ctx, x+5, 391, 405, 5, true);
+  furnitureLeg(ctx, x+w-10, 391, 405, 5, true);
+  furnitureBox(ctx, x+2, top+4, w-4, 49, depth-2, '#c3a073', '#a9875f', '#cfad80');
+  furnitureBox(ctx, x, top, w, 4, depth, '#c6a073', '#b08c61', '#e0c49c');
+  line(ctx, x+1, top, x+w-2, top, '#ecd2ad');
+  rect(ctx, x+7, top+9, w-14, 20, '#cfac7f');
+  line(ctx, x+8, top+29, x+w-8, top+29, '#ae895d');
+  rect(ctx, x+w/2-6, top+17, 12, 3, '#a88258');
+  rect(ctx, x+w/2-5, top+17, 10, 1, '#e5c69b');
+  rect(ctx, x+7, top+34, w-14, 13, '#b69469');
+  rect(ctx, x+9, top+35, w-18, 10, '#d0ae80');
+  line(ctx, x+10, top+45, x+w-9, top+45, '#a78156');
   if (act === 0) {
-    lamp(ctx, 385, top, night);
-    drawWoodenCar(ctx, 416, 338, .16, 0);
+    lamp(ctx, 385, 340, night);
+    drawWoodenCar(ctx, BEDROOM_LAYOUT.toy.x, BEDROOM_LAYOUT.toy.y, BEDROOM_LAYOUT.toy.scale, 0);
   } else {
-    // The lamp moved to the desk once reading became part of daily life.
-    rect(ctx, x+14, top-3, 22, 3, '#b2b598');
-    rect(ctx, x+15, top-5, 20, 2, '#e9e0c7');
+    furnitureBox(ctx, x+12, 340, 25, 3, 6, '#d8d7bf', '#abae96', '#e9e7d0');
+    line(ctx, x+14, 341, x+35, 341, '#b4b89d');
   }
 }
 
 function paper(ctx, x, y, w = 35, h = 18, style = 0) {
-  poly(ctx, [[x,y],[x+w-3,y-2],[x+w,y+h-2],[x+2,y+h]], '#c8bea5');
-  poly(ctx, [[x,y-2],[x+w-3,y-3],[x+w-1,y+h-4],[x+1,y+h-2]], '#f1e9d3');
-  for (let i = 0; i < 3; i++) line(ctx, x+5, y+3+i*4, x+w-8-(i%2)*4, y+2+i*4, style ? '#b5b19e' : '#c6c1ad');
-  if (style) rect(ctx, x+6, y+11, w-16, 1, '#a9b19a');
+  const depth = Math.max(5,Math.round(h*.65)), dy = Math.round(depth*.55);
+  furnitureBox(ctx, x, y, w, 1, depth, '#d3c9af', '#c7bea5', '#f2ead5');
+  for (let i=0; i<3; i++) {
+    const yy=y-2-i*2, offset=Math.round((2+i*2)/.55);
+    line(ctx,x+4+offset,yy,x+w-6-(i%2)*3+offset,yy,style?'#aeb6a0':'#c1c1ab');
+  }
+  if(style && dy>5) line(ctx,x+depth-1,y-dy+2,x+w+depth-8,y-dy+2,'#b6c1a6');
+}
+
+// Supports are behind the sitter. The tabletop is drawn later in front of
+// the resting hands; a rear leg must never be painted across a person's shin.
+function deskSupports(ctx, act) {
+  if(act===0) return;
+  const top=act===1?298:284, depth=24, dy=13, ground=401;
+  shadow(ctx, [[59,ground],[263,ground],[295,ground-dy+2],[77,ground-dy+2]], .07);
+  furnitureLeg(ctx, 68+depth, top+7-dy, ground-dy, 7);
+  furnitureLeg(ctx, 245+depth, top+7-dy, ground-dy, 7);
+  furnitureBox(ctx, 72+depth, top+63-dy, 176, 4, 3, '#ae8a61', '#95754e', '#c5a67d');
+  furnitureLeg(ctx, 68, top+7, ground, 7, true);
+  furnitureLeg(ctx, 245, top+7, ground, 7, true);
 }
 
 function chair(ctx, act) {
   if (act === 0) return;
   const x = act >= 4 ? 300 : act >= 2 ? 286 : 281;
   const seat = act === 1 ? 355 : 343;
-  shadow(ctx, [[x-19,404],[x+29,404],[x+35,412],[x-23,412]], .1);
-  rect(ctx, x+22, seat-67, 6, 126, '#a5825a');
-  rect(ctx, x+16, seat-68, 14, 8, '#bb986d');
-  rect(ctx, x+18, seat-58, 7, 39, '#c1a177');
-  rect(ctx, x-21, seat, 49, 7, '#b49165');
-  rect(ctx, x-21, seat, 48, 2, '#d9bd92');
-  rect(ctx, x-18, seat+7, 6, 399-seat-4, '#9d7c57');
-  rect(ctx, x+17, seat+7, 6, 399-seat-4, '#9d7c57');
-  line(ctx, x-15, seat+32, x+20, seat+32, '#ae8a61', 3);
+  const depth=16, dy=9, ground=401;
+  shadow(ctx, [[x-23,ground],[x+29,ground],[x+48,ground-dy+2],[x-4,ground-dy+2]], .065);
+  furnitureLeg(ctx,x-19+depth,seat+4-dy,ground-dy,5);
+  furnitureLeg(ctx,x+20+depth,seat+4-dy,ground-dy,5);
+  furnitureBox(ctx,x+20,seat-58,5,58,depth,'#b58f63','#a17e55','#d7b88e');
+  poly(ctx,[[x+26,seat-49],[x+36,seat-55],[x+36,seat-22],[x+26,seat-16]],'#c5a77c');
+  line(ctx,x+27,seat-48,x+35,seat-53,'#dfc49b');
+  furnitureLeg(ctx,x-19,seat+4,ground,5,true);
+  furnitureLeg(ctx,x+20,seat+4,ground,5,true);
+  furnitureBox(ctx,x-17,seat+29,37,3,2,'#b28d61','#9c7a52','#c8a97f');
+  furnitureBox(ctx,x-22,seat,49,5,depth,'#bc976a','#a58055','#ddbf96');
+  line(ctx,x-20,seat,x+24,seat,'#ead1ac');
 }
 
 function desk(ctx, act, time, night, action) {
   if (act === 0) return;
   const top = act === 1 ? 298 : 284;
-  shadow(ctx, [[59,400],[272,400],[286,415],[49,414]], .11);
-  rect(ctx, 73, top+8, 8, 398-top-8, '#ac885d');
-  rect(ctx, 249, top+8, 8, 398-top-8, '#a78259');
-  rect(ctx, 78, top+49, 174, 7, '#b38f63');
-  rect(ctx, 83, top+12, 58, 29, '#cba77a');
-  line(ctx, 84, top+40, 140, top+40, '#ad875e');
-  rect(ctx, 107, top+22, 13, 3, '#af895e');
-  rect(ctx, 108, top+22, 11, 1, '#dfbf90');
-  poly(ctx, [[56,top],[68,top-11],[263,top-11],[275,top]], '#dec29a');
-  rect(ctx, 56, top, 219, 7, '#bc9567');
-  line(ctx, 57, top, 273, top, '#efdab6');
-  grain(ctx, 65, top+2, 195, 3, 9);
-  rect(ctx, 66, top-9, 177, 1, '#e9cfa8');
+  const width=207, depth=24;
+  furnitureBox(ctx,56,top+6,width,7,depth,'#b28c60','#9d7b53','#c6a278');
+  furnitureBox(ctx,81,top+13,59,26,8,'#c7a478','#ac8a61','#d2b387');
+  line(ctx,83,top+38,138,top+38,'#aa845a');
+  rect(ctx,104,top+23,13,3,'#a98258');
+  line(ctx,106,top+23,115,top+23,'#e1c095');
+  furnitureBox(ctx,56,top,width,6,depth,'#c09a6e','#ac865b','#e0c39b');
+  line(ctx,57,top,261,top,'#efd8b5');
+  line(ctx,263,top,286,top-13,'#d1af82');
+  line(ctx,83,top-10,265,top-10,'#e9d0aa');
+  line(ctx,78,top-5,135,top-5,'#d6b58a');
+  shadow(ctx,[[77,top-4],[97,top-4],[102,top-7],[82,top-7]],.08);
   lamp(ctx, 87, top-5, night || act === 2 || act === 4);
   // Cable stays behind a leg, with no wire lying across the player's path.
-  line(ctx, 85, top+8, 85, 368, '#9f8d71');
-  line(ctx, 85, 368, 79, 371, '#9f8d71');
+  line(ctx,85,top+13,85,365,'#9f8d71');
+  line(ctx,85,365,91,365,'#9f8d71');
   if (act === 1) {
-    paper(ctx, 167, top-12, 50, 19);
-    rect(ctx, 224, top-7, 18, 2, '#a39976');
-    rect(ctx, 225, top-8, 13, 1, '#c5b18b');
-    rect(ctx, 205, top-14, 6, 3, '#d8b9a3');
+    paper(ctx,167,top-3,50,19);
+    line(ctx,230,top-4,247,top-4,'#a39976',2);
+    line(ctx,232,top-5,243,top-5,'#d0bb94');
+    furnitureBox(ctx,216,top-3,6,2,4,'#d7bda6','#bba38c','#ecdbc4');
   } else if (act === 2) {
-    paper(ctx, 144, top-12, 51, 20);
-    rect(ctx, 206, top-10, 19, 9, '#767c74');
-    rect(ctx, 208, top-9, 15, 6, '#b7c6b7');
-    if (Math.sin(time*.7) > .78 && /phone|message|call|focus|listen/.test(action)) rect(ctx, 209, top-8, 11, 1, '#e4e9d6');
-    line(ctx, 232, top-8, 247, top-9, '#9d987b');
+    paper(ctx,144,top-3,51,20);
+    furnitureBox(ctx,206,top-2,19,2,7,'#747e73','#667066','#9dafa1');
+    poly(ctx,[[209,top-3],[214,top-6],[229,top-6],[224,top-3]],'#bacabe');
+    if(Math.sin(time*.7)>.78&&/phone|message|call|focus|listen/.test(action)) line(ctx,215,top-5,224,top-5,'#e5ebd8');
+    line(ctx,238,top-5,253,top-5,'#9d987b');
   } else if (act === 3) {
-    paper(ctx, 145, top-12, 44, 18, 1);
-    paper(ctx, 186, top-8, 43, 17);
-    line(ctx, 244, top-12, 251, top-17, '#817f70', 2);
-    line(ctx, 251, top-17, 260, top-12, '#817f70', 2);
-    rect(ctx, 241, top-12, 4, 8, '#92978a');
-    rect(ctx, 258, top-12, 4, 8, '#92978a');
+    paper(ctx,145,top-4,44,18,1);
+    paper(ctx,190,top-1,43,17);
+    line(ctx,244,top-5,251,top-10,'#817f70',2);
+    line(ctx,251,top-10,260,top-5,'#817f70',2);
+    furnitureBox(ctx,241,top-3,4,3,3,'#8e9788','#7d877a','#b1baa7');
+    furnitureBox(ctx,258,top-3,4,3,3,'#8e9788','#7d877a','#b1baa7');
   } else {
     const tidy = act === 5 || /sort|tidy|整理/.test(action);
-    for (let i = 0; i < 3; i++) paper(ctx, 133+i, top-15-i*2, 38, 18, 1);
-    for (let i = 0; i < 2; i++) paper(ctx, 196+i*(tidy?0:5), top-12-i*2, 42, 18);
-    line(ctx, 242, top-9, 258, top-12, '#92947b', 2);
-    if (!tidy) paper(ctx, 218, top-5, 35, 15);
+    for(let i=0;i<3;i++) paper(ctx,133+i,top-3-i,38,18,1);
+    for(let i=0;i<2;i++) paper(ctx,196+i*(tidy?0:5),top-2-i,42,18);
+    line(ctx,246,top-5,260,top-5,'#92947b',2);
+    if(!tidy) paper(ctx,218,top,35,15);
   }
   // Paper only lifts a pixel; no object trembles in a permanent animation.
   if (/page|flip|read|翻/.test(action) && Math.sin(time*1.2) > .8) {
-    poly(ctx, [[173,top-11],[183,top-16],[190,top-10]], '#faf0d8');
+    poly(ctx,[[180,top-4],[189,top-10],[194,top-4]],'#faf0d8');
   }
 }
 
@@ -378,34 +474,69 @@ function riverBlanket(ctx, act) {
 function kneelingChild(ctx, x, feet, age, time) {
   const c = actorContext();
   if (c) {
-    paintKneeling(c, 70, 167, time);
+    paintKneeling(c, 70, 167, time, age);
     copyActor(ctx, x, feet, age===4?1:1.14);
-  } else paintKneeling(ctx, x, feet, time);
+  } else paintKneeling(ctx, x, feet, time, age);
 }
 
-function paintKneeling(ctx, x, feet, time) {
+function paintKneeling(ctx, x, feet, time, age = 4) {
   ctx.save();
   ctx.translate(Math.round(x), Math.round(feet));
-  shadow(ctx, [[-24,0],[47,0],[56,5],[-27,7]], .10);
-  poly(ctx, [[-16,-37],[10,-33],[18,-17],[5,-6],[-21,-9]], '#8e9d87');
-  poly(ctx, [[8,-30],[25,-27],[38,-10],[29,-3],[10,-8]], '#a6b296');
-  rect(ctx, -22, -7, 28, 7, '#9b8b70');
-  rect(ctx, 27, -5, 21, 6, '#9b8b70');
-  poly(ctx, [[-15,-60],[5,-66],[22,-56],[29,-30],[6,-22],[-14,-30]], '#d2c18e');
-  line(ctx, -10, -51, -7, -30, '#e6d6a7', 2);
-  disc(ctx, 16, -76 + Math.sin(time*.6)*.4, 15, '#e5bf9b');
-  disc(ctx, 17, -77, 13, '#efd0aa');
-  disc(ctx, 4, -73, 3, '#e4bc98');
-  poly(ctx, [[2,-80],[5,-88],[13,-93],[24,-90],[30,-84],[30,-78],[24,-80],[17,-85],[8,-82],[5,-71],[1,-72]], '#75644e');
-  rect(ctx, 23, -76, 2, 2, '#8e775f');
-  rect(ctx, 29, -71, 2, 1, '#c39b7a');
-  rect(ctx, 24, -67, 3, 1, '#bd9276');
-  rect(ctx, 25, -71, 4, 2, '#e4b59c');
-  line(ctx, 17, -52, 30, -35, '#e4bf96', 6);
-  line(ctx, 30, -35, 45, -20, '#edcba4', 5);
-  disc(ctx, 46, -19, 3, '#f0d2ac');
-  line(ctx, -9, -48, -17, -26, '#c8b780', 6);
-  disc(ctx, -17, -22, 3, '#e7c29a');
+  const skin='#ecd9b8', skinLit='#f0e0c4', skinShade='#d7c6a6';
+  const cloth='#bec8b4', clothLit='#cbd3c0', clothShade='#abb8a3';
+  const pants='#adb8a4', pantsLit='#c0c9b5', pantsShade='#9eaa98';
+  shadow(ctx, [[-23,0],[37,-1],[48,3],[36,6],[-24,5]], .065);
+
+  // Folded knees support the weight; the small cloth shoes follow the feet.
+  poly(ctx, [[-13,-34],[1,-33],[7,-23],[-3,-15],[-16,-15],[-22,-23]], pantsShade);
+  poly(ctx, [[-17,-21],[-7,-19],[-8,-8],[-18,-5],[-23,-9]], skinShade);
+  poly(ctx, [[-23,-7],[-15,-8],[-7,-5],[-4,-2],[-6,0],[-24,0],[-25,-2]], '#bdc5b3');
+  line(ctx, -22, -5, -12, -5, '#d8ddca');
+  line(ctx, -23, 0, -6, 0, '#e1e0cd');
+
+  poly(ctx, [[-3,-35],[11,-34],[26,-27],[30,-21],[24,-14],[9,-14],[-1,-21]], pants);
+  poly(ctx, [[4,-32],[12,-31],[24,-26],[25,-22],[16,-21],[7,-24]], pantsLit);
+  line(ctx, 9, -20, 19, -18, pantsShade);
+  poly(ctx, [[22,-17],[26,-14],[23,-8],[18,-5],[13,-7],[15,-12]], skin);
+  poly(ctx, [[15,-7],[22,-8],[29,-5],[32,-1],[30,1],[14,1],[11,-1]], '#c7ccbb');
+  line(ctx, 17, -5, 26, -4, '#e1e3d1');
+  line(ctx, 14, 0, 30, 0, '#e1e0cd');
+
+  // One pixel of breathing moves head, neck and shoulders together.
+  const breath = Math.round(Math.sin(time * .8) * .6);
+  ctx.save();
+  ctx.translate(0, breath);
+
+  // The farther arm rests beside the knee rather than hanging as a stick.
+  poly(ctx, [[-13,-52],[-18,-46],[-21,-34],[-19,-29],[-15,-31],[-15,-40],[-8,-48]], skinShade);
+  poly(ctx, [[-20,-33],[-16,-31],[-15,-22],[-12,-19],[-13,-16],[-18,-17],[-21,-23]], skin);
+  line(ctx, -17, -20, -14, -18, skinShade);
+
+  // The selected character style uses three quiet cotton tones, not outlines.
+  poly(ctx, [[-10,-59],[0,-64],[11,-65],[22,-60],[28,-49],[23,-43],[18,-44],[19,-29],[7,-24],[-12,-28],[-16,-45]], cloth);
+  poly(ctx, [[-12,-48],[-7,-49],[-7,-32],[7,-28],[18,-30],[18,-26],[7,-22],[-12,-27]], clothShade);
+  poly(ctx, [[-10,-59],[0,-63],[4,-59],[1,-49],[-8,-47],[-15,-50]], clothLit);
+  poly(ctx, [[17,-61],[24,-57],[28,-49],[23,-44],[18,-46],[14,-54]], clothShade);
+  line(ctx, -9, -47, -3, -47, clothLit);
+  line(ctx, 19, -45, 25, -47, clothLit);
+  line(ctx, -6, -53, -4, -34, clothLit);
+  poly(ctx, [[2,-62],[9,-67],[18,-66],[23,-60],[18,-55],[9,-55]], '#dedcc7');
+
+  // A visible neck joins the forward-leaning head to the shoulder line.
+  poly(ctx, [[10,-69],[20,-68],[20,-61],[16,-57],[10,-58],[7,-62]], skinShade);
+  poly(ctx, [[13,-68],[20,-67],[19,-61],[15,-59],[11,-60]], skin);
+  // Standing, seated and kneeling versions now share the very same face.
+  pixelHead(ctx,18,-78,{age,role:'child',facing:1,time,mood:'curious',look:'down'});
+
+  // The near arm bends at the elbow, then narrows into a small open palm.
+  poly(ctx, [[21,-47],[25,-48],[29,-42],[34,-34],[32,-30],[28,-31],[24,-39]], skinShade);
+  poly(ctx, [[23,-46],[25,-46],[28,-40],[31,-34],[29,-33],[26,-38]], skinLit);
+  poly(ctx, [[30,-34],[34,-33],[39,-26],[43,-21],[41,-17],[37,-20],[32,-27]], skin);
+  line(ctx, 33, -31, 41, -21, skinLit, 2);
+  poly(ctx, [[40,-22],[44,-21],[48,-17],[48,-15],[45,-13],[42,-15],[39,-19]], skinLit);
+  line(ctx, 44, -18, 47, -15, skinShade);
+  line(ctx, 42, -21, 45, -19, skinLit, 2);
+  ctx.restore();
   ctx.restore();
 }
 
@@ -415,23 +546,25 @@ function people(ctx, act, time, beat, action, doorOpen) {
     if (/river|blanket|play|毯|河/.test(action) || beat >= 2) {
       kneelingChild(ctx, 294, 410, 4, time);
     } else {
-      figure(ctx, 355, 405, {height:148,age:4,pose:'reach',facing:-1,shirt:'#d3c18b',trousers:'#9aa88e',time});
+      figure(ctx, 355, 405, {height:148,age:4,role:'child',pose:'reach',facing:-1,shirt:'#bec8b4',trousers:'#adb8a4',mood:'curious',time});
       if (/blow|吹/.test(action)) {
-        disc(ctx, 343, 285, 3, '#e7bda0');
-        line(ctx, 338, 289, 335, 289, '#c59f7e');
+        rect(ctx,342,285,2,1,'#d7c6a6');
+        line(ctx,338,289,335,289,'#b8a68a');
       }
     }
     return;
   }
-  if (act === 1 && /floor|why|地|问/.test(action)) {
+  // At eight the first scene is already on the floor before its dialogue
+  // starts. A hotspot must never make the child jump down from the chair.
+  if (act === 1) {
     paper(ctx, 333, 391, 48, 16);
     kneelingChild(ctx, 292, 411, 8, time);
     return;
   }
   if (act === 3 && /privacy|argue|papers|parent|争|纸/.test(action)) {
-    figure(ctx, 297, 405, {height:239,age:16,pose:'reach',facing:-1,shirt:'#aab9ae',trousers:'#8c9387',time});
+    figure(ctx, 297, 405, {height:239,age:16,role:'child',pose:'reach',facing:1,shirt:'#aab9ae',trousers:'#8c9387',mood:'reserved',time});
     if (doorOpen) {
-      figure(ctx, 375, 407, {height:245,age:42,pose:'reach',facing:-1,shirt:'#c5c0a5',trousers:'#909589',time});
+      figure(ctx, 375, 407, {height:245,age:42,role:'mother',pose:'reach',facing:-1,shirt:'#bac5b2',trousers:'#909589',mood:'calm',time});
       paper(ctx, 305, 255, 37, 20, 1);
     }
     return;
@@ -439,21 +572,29 @@ function people(ctx, act, time, beat, action, doorOpen) {
   const height = [148,184,220,239,245,245][act];
   const age = [4,8,13,16,18,18][act];
   const seatedX = act >= 4 ? 304 : act >= 2 ? 291 : 286;
-  figure(ctx, seatedX, 401, {height,age,pose:/look|wait|phone|message|call/.test(action)?'sit':'write',facing:-1,shirt:act===1?'#cec393':act===2?'#b3c0b7':'#aebcac',trousers:'#8b9388',time});
+  const pose = /phone|message|call/.test(action)?'listen':/look|wait/.test(action)?'sit':/read/.test(action)?'read':'write';
+  const deskY = act===1?298:284;
+  // The body's age scale must not lift a writing hand off the fixed desk.
+  const handY = pose==='write'||pose==='read'?(deskY-401)*155/height:undefined;
+  figure(ctx, seatedX, 401, {height,age,role:'child',pose,facing:-1,shirt:act===1?'#bec8b4':act===2?'#b3c0b7':'#aebcac',trousers:act===1?'#adb8a4':'#8b9388',mood:act===1?'curious':act===2?'reserved':'calm',look:pose==='listen'?'down':undefined,time,handY});
 }
 
 function foregroundWardrobe(ctx) {
-  shadow(ctx, [[0,397],[45,396],[56,415],[0,419]], .16);
-  poly(ctx, [[-18,101],[30,91],[45,98],[45,405],[-18,413]], '#ae8a60');
-  poly(ctx, [[-18,101],[30,91],[45,98],[-2,108]], '#d0b188');
-  rect(ctx, 0, 106, 34, 295, '#b9956c');
-  line(ctx, 34, 106, 34, 397, '#92724e', 2);
-  line(ctx, 4, 112, 4, 392, '#ceb087');
-  rect(ctx, 24, 248, 4, 20, '#927552');
-  rect(ctx, 25, 250, 1, 14, '#e3c49a');
-  for (let y = 123; y < 382; y += 41) line(ctx, 9, y, 15, y+23, '#b28d61');
-  line(ctx, 1, 101, 38, 97, '#dfc49d');
-  rect(ctx, 25, 96, 11, 1, '#d7c4a7');
+  shadow(ctx,[[-24,410],[37,410],[67,397],[8,396]],.10);
+  const { x, top, width, height, depth } = BEDROOM_LAYOUT.wardrobe;
+  furnitureBox(ctx,x,top,width,height,depth,'#b7956b','#a3835b','#d5b990');
+  furnitureBox(ctx,-24,404,58,6,26,'#a98961','#93754f','#bda078');
+  rect(ctx,-18,117,45,279,'#bf9e74');
+  line(ctx,28,117,28,395,'#9c7c55');
+  line(ctx,1,118,1,394,'#b28f65');
+  line(ctx,30,113,30,399,'#d5b68c');
+  rect(ctx,19,248,4,19,'#977b57');
+  line(ctx,20,250,20,264,'#e0c39a');
+  for(let y=130;y<380;y+=43) line(ctx,8,y,13,y+23,'#b99569');
+  line(ctx,35,113,57,101,'#b89569');
+  line(ctx,35,394,57,382,'#98774f');
+  line(ctx,2,109,56,95,'#e3cba8');
+  rect(ctx,27,98,13,1,'#d9c7aa');
 }
 
 function lightAndMotes(ctx, act, time, night, doorOpen) {
@@ -511,6 +652,7 @@ export function drawBedroom(ctx, o = {}) {
   riverBlanket(ctx, act);
   bed(ctx, act);
   bedside(ctx, act, time, night);
+  deskSupports(ctx, act);
   chair(ctx, act);
   people(ctx, act, time, beat, action, doorOpen);
   // The desk edge overlaps the seated forearms, so hands really rest on it.

@@ -1,7 +1,162 @@
-// Environmental textures only: no recorded voices or speech APIs.
+import { AdaptiveScore } from './music.js?v=score-2';
+
+const ACT_CUES = ['river', 'questions', 'adolescence', 'threshold', 'distance', 'homecoming'];
+const ROOM_LEVELS = { bedroom: 1, hall: .68, living: .88, kitchen: .72, balcony: .8, parents: .4, bath: .32 };
+const AIR_LEVELS = { bedroom: .022, hall: .014, living: .019, kitchen: .025, balcony: .043, parents: .011, bath: .014 };
+
+// A quiet score and local household textures share one output, including cues.
 export class HomeSound {
- constructor(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.c=new A();this.master=c.createGain();this.master.gain.value=0;this.master.connect(c.destination);const b=c.createBuffer(1,c.sampleRate*5,c.sampleRate);let v=0;const d=b.getChannelData(0);for(let i=0;i<d.length;i++){v=(v+(Math.random()*2-1)*.025)/1.03;d[i]=v*2;}this.buffer=b;this.source=c.createBufferSource();this.source.buffer=b;this.source.loop=true;this.filter=c.createBiquadFilter();this.filter.type='lowpass';this.filter.frequency.value=420;this.source.connect(this.filter);this.filter.connect(this.master);this.source.start();}
- resume(){this.c?.resume().catch(()=>{});}
- update(room,time,{muted=false,quiet=false,night=false,gust=0}={}){if(!this.c)return;const levels={bedroom:.035,hall:.023,living:.03,kitchen:.042,balcony:.065,parents:.018,bath:.024},t=this.c.currentTime;this.master.gain.setTargetAtTime(muted||quiet?0:(levels[room]||.03)*(night?.65:1)*(1+gust*.35),t,.65);this.filter.frequency.setTargetAtTime((room==='balcony'?850:room==='kitchen'?560:360)+Math.sin(time*.18)*45,t,.5);}
- cue(kind,muted=false){if(!this.c||muted)return;const c=this.c,t=c.currentTime,src=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();src.buffer=this.buffer;f.type='lowpass';f.frequency.value=kind==='door'?200:kind==='paper'?1800:650;src.connect(f);f.connect(g);g.connect(c.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='door'?.045:.018,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+(kind==='door'?.24:.14));src.start(t,Math.random()*2);src.stop(t+.3);src.onended=()=>{src.disconnect();g.disconnect();f.disconnect();};}
+  constructor() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    this.muted = false;
+    this.paused = true;
+    this.disposed = false;
+    this.cues = new Set();
+    this.targets = new Map();
+    if (!Audio) return;
+    const c = this.c = new Audio();
+    this.master = c.createGain();
+    this.master.gain.value = 0;
+    this.master.connect(c.destination);
+    this.air = c.createGain();
+    this.air.gain.value = 0;
+    this.air.connect(this.master);
+    this.effects = c.createGain();
+    this.effects.gain.value = 1;
+    this.effects.connect(this.master);
+    this.music = new AdaptiveScore(c, this.master);
+
+    const b = this.buffer = c.createBuffer(1, c.sampleRate * 8, c.sampleRate);
+    const d = b.getChannelData(0);
+    let brown = 0;
+    for (let i = 0; i < d.length; i++) {
+      brown = (brown + (Math.random() * 2 - 1) * .025) / 1.03;
+      d[i] = brown * 2;
+    }
+    // Equal endpoints avoid a click each time the texture loops.
+    const first = d[0], last = d[d.length - 1];
+    for (let i = 0; i < d.length; i++) d[i] -= first + (last - first) * i / (d.length - 1);
+    this.source = c.createBufferSource();
+    this.source.buffer = b;
+    this.source.loop = true;
+    this.filter = c.createBiquadFilter();
+    this.filter.type = 'lowpass';
+    this.filter.frequency.value = 420;
+    this.highpass = c.createBiquadFilter();
+    this.highpass.type = 'highpass';
+    this.highpass.frequency.value = 95;
+    this.source.connect(this.filter);
+    this.filter.connect(this.highpass);
+    this.highpass.connect(this.air);
+    this.source.start();
+  }
+
+  target(param, value, seconds = .5) {
+    if (!this.c || this.disposed || !Number.isFinite(value)) return;
+    if (Math.abs((this.targets.get(param) ?? Infinity) - value) < .002) return;
+    this.targets.set(param, value);
+    const now = this.c.currentTime;
+    if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
+    else {
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(param.value, now);
+    }
+    param.setTargetAtTime(value, now, seconds);
+  }
+
+  resume() {
+    if (!this.c || this.disposed || this.c.state === 'closed') return;
+    this.c.resume().catch(() => {});
+  }
+
+  setMuted(value) {
+    if (value && !this.muted) this.releaseCues();
+    this.muted = !!value;
+    this.music?.setMuted(this.muted);
+    if (this.master) this.target(this.master.gain, this.muted || this.paused ? 0 : 1, .025);
+  }
+
+  setPaused(value) {
+    if (value && !this.paused) this.releaseCues();
+    this.paused = !!value;
+    this.music?.setPaused(this.paused);
+    if (this.master) this.target(this.master.gain, this.muted || this.paused ? 0 : 1, .035);
+  }
+
+  update(room, time, {
+    muted = false, quiet = false, night = false, gust = 0, act = 0,
+    dialogue = false, doorOpen = true, completed = false, transition = false, progress = 0,
+  } = {}) {
+    if (!this.c || this.disposed) return;
+    this.setMuted(muted);
+    this.setPaused(quiet || document.hidden);
+    const closed = room === 'bedroom' && !doorOpen;
+    const breeze = .76 + Math.sin(time * .21) * .16 + Math.sin(time * .071) * .08;
+    const exposure = room === 'balcony' ? .62 : room === 'hall' ? .2 : .28;
+    const wind = Math.min(1, (exposure * breeze + Math.max(0, gust) * .65 + (act === 5 ? .12 : 0)) *
+      (closed ? .28 : 1) * (night ? .6 : 1));
+    const tension = !night && (act === 4 ? .62 : act === 3 && !doorOpen ? .42 : act === 2 ? .18 : 0);
+    this.mix = { wind, progress, tension, night, closed };
+    const air = (AIR_LEVELS[room] ?? .019) * (night ? .58 : 1) * (closed ? .62 : 1);
+    this.target(this.air.gain, air * (.8 + wind * .65), .65);
+    this.target(this.filter.frequency,
+      (room === 'balcony' ? 760 : room === 'kitchen' ? 490 : closed ? 250 : 360) + wind * 170, .65);
+    this.music.update(completed ? 'afterglow' : night ? 'night' : ACT_CUES[act] ?? 'river', {
+      muted: this.muted, paused: this.paused, dialogue,
+      level: (ROOM_LEVELS[room] ?? .8) * (closed ? .63 : 1) * (transition ? .72 : 1),
+      tone: closed ? 800 : room === 'parents' || room === 'bath' ? 1500 : night ? 2000 : 2600,
+      space: room === 'balcony' ? .32 : room === 'bath' ? .17 : .24,
+      wind, progress, tension, intimacy: night ? .9 : closed ? .75 : room === 'parents' ? .6 : .15,
+      ending: completed,
+    });
+  }
+
+  cue(kind, muted = false) {
+    if (!this.c || this.disposed || muted || this.muted || this.paused || document.hidden || this.c.state !== 'running') return;
+    const c = this.c, t = c.currentTime, source = c.createBufferSource();
+    const gain = c.createGain(), filter = c.createBiquadFilter();
+    source.buffer = this.buffer;
+    filter.type = 'bandpass';
+    filter.frequency.value = kind === 'door' ? 180 : kind === 'paper' ? 1400 : 570;
+    filter.Q.value = .6;
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.effects);
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(kind === 'door' ? .04 : .018, t + .025);
+    gain.gain.exponentialRampToValueAtTime(.0001, t + (kind === 'door' ? .3 : .19));
+    const voice = { source, gain, filter };
+    this.cues.add(voice);
+    source.onended = () => {
+      source.disconnect(); gain.disconnect(); filter.disconnect();
+      this.cues.delete(voice);
+    };
+    source.start(t, Math.random() * 3);
+    source.stop(t + .35);
+  }
+
+  snapshot() {
+    return { muted: this.muted, paused: this.paused, state: this.c?.state ?? 'unavailable', mix: this.mix,
+      score: this.music?.snapshot() ?? null };
+  }
+
+  releaseCues() {
+    for (const voice of this.cues) {
+      voice.source.onended = null;
+      try { voice.source.stop(); } catch { /* It may already have ended. */ }
+      voice.source.disconnect(); voice.gain.disconnect(); voice.filter.disconnect();
+    }
+    this.cues.clear();
+  }
+
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.music?.dispose();
+    this.releaseCues();
+    try { this.source?.stop(); } catch { /* It may already have ended. */ }
+    for (const node of [this.source, this.filter, this.highpass, this.air, this.effects, this.master]) node?.disconnect();
+    this.targets.clear();
+    this.c?.close().catch(() => {});
+  }
 }
