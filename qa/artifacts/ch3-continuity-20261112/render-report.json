@@ -1,0 +1,858 @@
+{
+  "checks": [
+    {
+      "name": "髋部在椅面上方0—3px",
+      "passed": true,
+      "details": {
+        "hip": {
+          "x": 158,
+          "y": 363
+        },
+        "seat": 365
+      }
+    },
+    {
+      "name": "人物与椅子共用脚底地面",
+      "passed": true,
+      "details": {
+        "person": 418,
+        "chair": 418
+      }
+    },
+    {
+      "name": "坐姿双手位于桌面上方",
+      "passed": true,
+      "details": {
+        "near": {
+          "x": 216,
+          "y": 312
+        },
+        "far": {
+          "x": 188,
+          "y": 310
+        },
+        "desk": 318
+      }
+    },
+    {
+      "name": "四个独立上床下桌床位",
+      "passed": true,
+      "details": [
+        {
+          "id": "A",
+          "x": 28,
+          "y": 183,
+          "mattressY": 207,
+          "railY": 173,
+          "scale": 1,
+          "w": 226,
+          "floor": 418,
+          "deskY": 318,
+          "far": false
+        },
+        {
+          "id": "B",
+          "x": 492,
+          "y": 183,
+          "mattressY": 207,
+          "railY": 173,
+          "scale": 1,
+          "w": 206,
+          "floor": 418,
+          "deskY": 318,
+          "far": false
+        },
+        {
+          "id": "C",
+          "x": 272,
+          "y": 219,
+          "mattressY": 232,
+          "railY": 214,
+          "scale": 0.54,
+          "w": 105,
+          "floor": 346,
+          "deskY": 292,
+          "far": true
+        },
+        {
+          "id": "D",
+          "x": 385,
+          "y": 219,
+          "mattressY": 232,
+          "railY": 214,
+          "scale": 0.54,
+          "w": 105,
+          "floor": 346,
+          "deskY": 292,
+          "far": true
+        }
+      ]
+    },
+    {
+      "name": "床垫与成人同尺度且远近一致：A",
+      "passed": true,
+      "details": {
+        "height": 211,
+        "adult": 212
+      }
+    },
+    {
+      "name": "床垫与成人同尺度且远近一致：B",
+      "passed": true,
+      "details": {
+        "height": 211,
+        "adult": 212
+      }
+    },
+    {
+      "name": "床垫与成人同尺度且远近一致：C",
+      "passed": true,
+      "details": {
+        "height": 211.1111111111111,
+        "adult": 212
+      }
+    },
+    {
+      "name": "床垫与成人同尺度且远近一致：D",
+      "passed": true,
+      "details": {
+        "height": 211.1111111111111,
+        "adult": 212
+      }
+    },
+    {
+      "name": "站立左手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 46.131132075471704,
+        "fore": 45.32358490566038,
+        "expected": {
+          "upper": 46.131132075471704,
+          "fore": 45.32358490566038
+        }
+      }
+    },
+    {
+      "name": "站立右手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 46.131132075471676,
+        "fore": 45.323584905660404,
+        "expected": {
+          "upper": 46.131132075471704,
+          "fore": 45.32358490566038
+        }
+      }
+    },
+    {
+      "name": "站立接触目标可达",
+      "passed": true,
+      "details": {
+        "near": false,
+        "far": false
+      }
+    },
+    {
+      "name": "写字左手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 43.00000000000001,
+        "fore": 38.000000000000014,
+        "expected": {
+          "upper": 43,
+          "fore": 38
+        }
+      }
+    },
+    {
+      "name": "写字右手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 42.99999999999998,
+        "fore": 37.99999999999996,
+        "expected": {
+          "upper": 43,
+          "fore": 38
+        }
+      }
+    },
+    {
+      "name": "写字接触目标可达",
+      "passed": true,
+      "details": {
+        "near": false,
+        "far": false
+      }
+    },
+    {
+      "name": "打包左手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 43.40566037735851,
+        "fore": 38.358490566037766,
+        "expected": {
+          "upper": 43.405660377358494,
+          "fore": 38.35849056603774
+        }
+      }
+    },
+    {
+      "name": "打包右手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 43.4056603773585,
+        "fore": 38.35849056603778,
+        "expected": {
+          "upper": 43.405660377358494,
+          "fore": 38.35849056603774
+        }
+      }
+    },
+    {
+      "name": "打包接触目标可达",
+      "passed": true,
+      "details": {
+        "near": false,
+        "far": false
+      }
+    },
+    {
+      "name": "递床单左手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 45.69999999999998,
+        "fore": 44.9,
+        "expected": {
+          "upper": 45.7,
+          "fore": 44.9
+        }
+      }
+    },
+    {
+      "name": "递床单右手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 45.70000000000002,
+        "fore": 44.899999999999984,
+        "expected": {
+          "upper": 45.7,
+          "fore": 44.9
+        }
+      }
+    },
+    {
+      "name": "递床单接触目标可达",
+      "passed": true,
+      "details": {
+        "near": false,
+        "far": false
+      }
+    },
+    {
+      "name": "调灯左手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 43,
+        "fore": 37.99999999999999,
+        "expected": {
+          "upper": 43,
+          "fore": 38
+        }
+      }
+    },
+    {
+      "name": "调灯右手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 42.99999999999998,
+        "fore": 37.99999999999996,
+        "expected": {
+          "upper": 43,
+          "fore": 38
+        }
+      }
+    },
+    {
+      "name": "调灯接触目标可达",
+      "passed": true,
+      "details": {
+        "near": false,
+        "far": false
+      }
+    },
+    {
+      "name": "扶杯左手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 43.00000000000001,
+        "fore": 38.000000000000014,
+        "expected": {
+          "upper": 43,
+          "fore": 38
+        }
+      }
+    },
+    {
+      "name": "扶杯右手臂保持肢段长度",
+      "passed": true,
+      "details": {
+        "upper": 43.00000000000002,
+        "fore": 38.00000000000002,
+        "expected": {
+          "upper": 43,
+          "fore": 38
+        }
+      }
+    },
+    {
+      "name": "扶杯接触目标可达",
+      "passed": true,
+      "details": {
+        "near": false,
+        "far": false
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：start",
+      "passed": true,
+      "details": {
+        "x": 82,
+        "y": 201
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：rest",
+      "passed": true,
+      "details": {
+        "x": 35,
+        "y": 94
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：suitcase",
+      "passed": true,
+      "details": {
+        "x": 350,
+        "y": 388
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：blanket",
+      "passed": true,
+      "details": {
+        "x": 580,
+        "y": 315
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：pack",
+      "passed": true,
+      "details": {
+        "x": 350,
+        "y": 388
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：morning",
+      "passed": true,
+      "details": {
+        "x": 161,
+        "y": 128
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：marks",
+      "passed": true,
+      "details": {
+        "x": 684,
+        "y": 192
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：breakfast",
+      "passed": true,
+      "details": {
+        "x": 188,
+        "y": 276
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：homeKey",
+      "passed": true,
+      "details": {
+        "x": 482,
+        "y": 329
+      }
+    },
+    {
+      "name": "第1幕锚点在画布内：cuff",
+      "passed": true,
+      "details": {
+        "x": 330,
+        "y": 334
+      }
+    },
+    {
+      "name": "第2幕锚点在画布内：start",
+      "passed": true,
+      "details": {
+        "x": 88,
+        "y": 386
+      }
+    },
+    {
+      "name": "第2幕锚点在画布内：sheep",
+      "passed": true,
+      "details": {
+        "x": 335,
+        "y": 280
+      }
+    },
+    {
+      "name": "第2幕锚点在画布内：herder",
+      "passed": true,
+      "details": {
+        "x": 614,
+        "y": 252
+      }
+    },
+    {
+      "name": "第2幕锚点在画布内：cows",
+      "passed": true,
+      "details": {
+        "x": 524,
+        "y": 250
+      }
+    },
+    {
+      "name": "第2幕锚点在画布内：sun",
+      "passed": true,
+      "details": {
+        "x": 432,
+        "y": 204
+      }
+    },
+    {
+      "name": "第2幕锚点在画布内：heart",
+      "passed": true,
+      "details": {
+        "x": 432,
+        "y": 204
+      }
+    },
+    {
+      "name": "第2幕锚点在画布内：leave",
+      "passed": true,
+      "details": {
+        "x": 103,
+        "y": 389
+      }
+    },
+    {
+      "name": "第3幕锚点在画布内：start",
+      "passed": true,
+      "details": {
+        "x": 718,
+        "y": 222
+      }
+    },
+    {
+      "name": "第3幕锚点在画布内：rest",
+      "passed": true,
+      "details": {
+        "x": 736,
+        "y": 93
+      }
+    },
+    {
+      "name": "第3幕锚点在画布内：roommate",
+      "passed": true,
+      "details": {
+        "x": 700,
+        "y": 286
+      }
+    },
+    {
+      "name": "第3幕锚点在画布内：outlet",
+      "passed": true,
+      "details": {
+        "x": 207,
+        "y": 289
+      }
+    },
+    {
+      "name": "第3幕锚点在画布内：bunk",
+      "passed": true,
+      "details": {
+        "x": 170,
+        "y": 205
+      }
+    },
+    {
+      "name": "第3幕锚点在画布内：call",
+      "passed": true,
+      "details": {
+        "x": 113,
+        "y": 305
+      }
+    },
+    {
+      "name": "第3幕锚点在画布内：meal",
+      "passed": true,
+      "details": {
+        "x": 738,
+        "y": 250
+      }
+    },
+    {
+      "name": "第4幕锚点在画布内：start",
+      "passed": true,
+      "details": {
+        "x": 237,
+        "y": 231
+      }
+    },
+    {
+      "name": "第4幕锚点在画布内：rest",
+      "passed": true,
+      "details": {
+        "x": 340,
+        "y": 153
+      }
+    },
+    {
+      "name": "第4幕锚点在画布内：lamp",
+      "passed": true,
+      "details": {
+        "x": 74,
+        "y": 283
+      }
+    },
+    {
+      "name": "第4幕锚点在画布内：cup",
+      "passed": true,
+      "details": {
+        "x": 204,
+        "y": 307
+      }
+    },
+    {
+      "name": "第4幕锚点在画布内：rack",
+      "passed": true,
+      "details": {
+        "x": 363,
+        "y": 199
+      }
+    },
+    {
+      "name": "第4幕锚点在画布内：alarm",
+      "passed": true,
+      "details": {
+        "x": 101,
+        "y": 196
+      }
+    },
+    {
+      "name": "第4幕锚点在画布内：door",
+      "passed": true,
+      "details": {
+        "x": 736,
+        "y": 245
+      }
+    },
+    {
+      "name": "第5幕锚点在画布内：start",
+      "passed": true,
+      "details": {
+        "x": 341,
+        "y": 152
+      }
+    },
+    {
+      "name": "第5幕锚点在画布内：rest",
+      "passed": true,
+      "details": {
+        "x": 235,
+        "y": 231
+      }
+    },
+    {
+      "name": "第5幕锚点在画布内：coat",
+      "passed": true,
+      "details": {
+        "x": 362,
+        "y": 200
+      }
+    },
+    {
+      "name": "第5幕锚点在画布内：laptop",
+      "passed": true,
+      "details": {
+        "x": 176,
+        "y": 302
+      }
+    },
+    {
+      "name": "第5幕锚点在画布内：phone",
+      "passed": true,
+      "details": {
+        "x": 111,
+        "y": 305
+      }
+    },
+    {
+      "name": "第5幕锚点在画布内：confide",
+      "passed": true,
+      "details": {
+        "x": 111,
+        "y": 305
+      }
+    },
+    {
+      "name": "第5幕锚点在画布内：meal",
+      "passed": true,
+      "details": {
+        "x": 176,
+        "y": 306
+      }
+    },
+    {
+      "name": "第5幕锚点在画布内：takeout",
+      "passed": true,
+      "details": {
+        "x": 176,
+        "y": 306
+      }
+    },
+    {
+      "name": "第6幕锚点在画布内：start",
+      "passed": true,
+      "details": {
+        "x": 235,
+        "y": 231
+      }
+    },
+    {
+      "name": "第6幕锚点在画布内：call",
+      "passed": true,
+      "details": {
+        "x": 111,
+        "y": 305
+      }
+    },
+    {
+      "name": "第6幕锚点在画布内：result",
+      "passed": true,
+      "details": {
+        "x": 111,
+        "y": 305
+      }
+    },
+    {
+      "name": "第6幕锚点在画布内：keys",
+      "passed": true,
+      "details": {
+        "x": 204,
+        "y": 305
+      }
+    },
+    {
+      "name": "第6幕锚点在画布内：coat",
+      "passed": true,
+      "details": {
+        "x": 676,
+        "y": 258
+      }
+    },
+    {
+      "name": "第6幕锚点在画布内：window",
+      "passed": true,
+      "details": {
+        "x": 340,
+        "y": 153
+      }
+    },
+    {
+      "name": "第6幕锚点在画布内：umbrella",
+      "passed": true,
+      "details": {
+        "x": 700,
+        "y": 276
+      }
+    },
+    {
+      "name": "第6幕锚点在画布内：leave",
+      "passed": true,
+      "details": {
+        "x": 736,
+        "y": 271
+      }
+    },
+    {
+      "name": "实际绘图：scene-act1",
+      "passed": true,
+      "details": {
+        "colors": 325
+      }
+    },
+    {
+      "name": "实际绘图：scene-act2",
+      "passed": true,
+      "details": {
+        "colors": 70
+      }
+    },
+    {
+      "name": "实际绘图：scene-act3",
+      "passed": true,
+      "details": {
+        "colors": 195
+      }
+    },
+    {
+      "name": "实际绘图：scene-act4",
+      "passed": true,
+      "details": {
+        "colors": 141
+      }
+    },
+    {
+      "name": "实际绘图：scene-act5",
+      "passed": true,
+      "details": {
+        "colors": 137
+      }
+    },
+    {
+      "name": "实际绘图：scene-act6",
+      "passed": true,
+      "details": {
+        "colors": 170
+      }
+    },
+    {
+      "name": "实际绘图：home-morning",
+      "passed": true,
+      "details": {
+        "colors": 323
+      }
+    },
+    {
+      "name": "实际绘图：dorm-lamp-adjusted",
+      "passed": true,
+      "details": {
+        "colors": 140
+      }
+    },
+    {
+      "name": "实际绘图：dorm-morning",
+      "passed": true,
+      "details": {
+        "colors": 161
+      }
+    },
+    {
+      "name": "实际绘图：dorm-call-computer-closed",
+      "passed": true,
+      "details": {
+        "colors": 135
+      }
+    },
+    {
+      "name": "实际绘图：dorm-weekend",
+      "passed": true,
+      "details": {
+        "colors": 161
+      }
+    },
+    {
+      "name": "实际绘图：dorm-away-for-meal",
+      "passed": true,
+      "details": {
+        "colors": 108
+      }
+    },
+    {
+      "name": "实际绘图：dorm-left",
+      "passed": true,
+      "details": {
+        "colors": 135
+      }
+    },
+    {
+      "name": "实际绘图：sunrise-start",
+      "passed": true,
+      "details": {
+        "colors": 64
+      }
+    },
+    {
+      "name": "实际绘图：sunrise-later",
+      "passed": true,
+      "details": {
+        "colors": 72
+      }
+    },
+    {
+      "name": "实际绘图：travel-station",
+      "passed": true,
+      "details": {
+        "colors": 73
+      }
+    },
+    {
+      "name": "实际绘图：travel-train",
+      "passed": true,
+      "details": {
+        "colors": 53
+      }
+    },
+    {
+      "name": "实际绘图：travel-arrival",
+      "passed": true,
+      "details": {
+        "colors": 54
+      }
+    },
+    {
+      "name": "实际绘图：travel-bus",
+      "passed": true,
+      "details": {
+        "colors": 61
+      }
+    },
+    {
+      "name": "实际绘图：travel-checkin",
+      "passed": true,
+      "details": {
+        "colors": 74
+      }
+    },
+    {
+      "name": "实际绘图：travel-stairs",
+      "passed": true,
+      "details": {
+        "colors": 49
+      }
+    }
+  ],
+  "contacts": {
+    "seated": {
+      "seatY": 365,
+      "feetY": 418,
+      "deskY": 318
+    },
+    "sheetHand": {
+      "x": 243,
+      "y": 274
+    },
+    "lampHand": {
+      "x": 87,
+      "y": 281
+    },
+    "cupHand": {
+      "x": 203,
+      "y": 306
+    }
+  }
+}

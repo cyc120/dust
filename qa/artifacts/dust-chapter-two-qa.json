@@ -1,0 +1,1205 @@
+{
+  "checks": [
+    {
+      "type": "segment",
+      "act": 0,
+      "room": "bedroom",
+      "segment": 1,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 321.307716280637,
+        "y": 324.19471970475684
+      },
+      "support": null,
+      "velocity": {
+        "x": 4.9657847647734386,
+        "y": 2.67335004517703
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "to-hall",
+          "to": "hall",
+          "x": 728,
+          "y": 258,
+          "floorY": 353,
+          "label": "去走廊"
+        },
+        {
+          "kind": "story",
+          "id": "story-blanket-river",
+          "x": 252,
+          "y": 382,
+          "label": "停在薄毯旁"
+        }
+      ],
+      "unlocked": 0,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 0,
+      "room": "bedroom",
+      "segment": 2,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 258.99166160653834,
+        "y": 382.26930956017827
+      },
+      "support": "river-blanket-3",
+      "velocity": {
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "to-hall",
+          "to": "hall",
+          "x": 728,
+          "y": 258,
+          "floorY": 353,
+          "label": "去走廊"
+        }
+      ],
+      "unlocked": 0,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 0,
+      "room": "living",
+      "segment": 3,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 525.1832222824362,
+        "y": 277.21676249132344
+      },
+      "support": null,
+      "velocity": {
+        "x": 1.8357206176571386,
+        "y": 3.9982694989054073
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "l-h",
+          "to": "hall",
+          "x": 653,
+          "y": 221,
+          "floorY": 345,
+          "label": "走廊"
+        },
+        {
+          "kind": "port",
+          "id": "l-k",
+          "to": "kitchen",
+          "x": 729,
+          "y": 322,
+          "floorY": 377,
+          "label": "厨房"
+        },
+        {
+          "kind": "port",
+          "id": "l-b",
+          "to": "balcony",
+          "x": 82,
+          "y": 250,
+          "floorY": 333,
+          "label": "阳台"
+        },
+        {
+          "kind": "rest",
+          "id": "rest",
+          "x": 190,
+          "y": 116,
+          "label": "让光慢慢走过去"
+        }
+      ],
+      "unlocked": 0,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "visit",
+      "room": "kitchen"
+    },
+    {
+      "type": "visit",
+      "room": "balcony"
+    },
+    {
+      "type": "visit",
+      "room": "parents"
+    },
+    {
+      "type": "visit",
+      "room": "bath"
+    },
+    {
+      "type": "segment",
+      "act": 1,
+      "room": "bedroom",
+      "segment": 1,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 363.6875703233348,
+        "y": 387.8834076907636
+      },
+      "support": null,
+      "velocity": {
+        "x": 5.6534004062579335,
+        "y": 4.126139083306615
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "to-hall",
+          "to": "hall",
+          "x": 728,
+          "y": 258,
+          "floorY": 353,
+          "label": "去走廊"
+        }
+      ],
+      "unlocked": 1,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "questions",
+          "title": "灯下问星",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 1,
+      "room": "balcony",
+      "segment": 2,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 399.28732456431857,
+        "y": 242.0500655622619
+      },
+      "support": null,
+      "velocity": {
+        "x": -6.358385126314848,
+        "y": 3.3502873766064196
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "b-l",
+          "to": "living",
+          "x": 690,
+          "y": 275,
+          "floorY": 359,
+          "label": "回屋里"
+        }
+      ],
+      "unlocked": 1,
+      "completed": false,
+      "awaitingNight": true,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "questions",
+          "title": "灯下问星",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 1,
+      "room": "living",
+      "segment": 3,
+      "night": true,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 523.6279992657242,
+        "y": 280.8107472338969
+      },
+      "support": null,
+      "velocity": {
+        "x": 6.362462243812333,
+        "y": 5.4134656277162865
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "l-h",
+          "to": "hall",
+          "x": 653,
+          "y": 221,
+          "floorY": 345,
+          "label": "走廊"
+        },
+        {
+          "kind": "port",
+          "id": "l-k",
+          "to": "kitchen",
+          "x": 729,
+          "y": 322,
+          "floorY": 377,
+          "label": "厨房"
+        },
+        {
+          "kind": "port",
+          "id": "l-b",
+          "to": "balcony",
+          "x": 82,
+          "y": 250,
+          "floorY": 333,
+          "label": "阳台"
+        },
+        {
+          "kind": "rest",
+          "id": "rest",
+          "x": 190,
+          "y": 116,
+          "label": "等另一阵风"
+        }
+      ],
+      "unlocked": 1,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "night",
+          "title": "留下的饭",
+          "muted": false,
+          "paused": false,
+          "layers": 2,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 2,
+      "room": "bedroom",
+      "segment": 1,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 240.50081733858752,
+        "y": 280.17874738430453
+      },
+      "support": null,
+      "velocity": {
+        "x": 5.797154789053829,
+        "y": 2.9857606394843
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "to-hall",
+          "to": "hall",
+          "x": 728,
+          "y": 258,
+          "floorY": 353,
+          "label": "去走廊"
+        }
+      ],
+      "unlocked": 2,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "adolescence",
+          "title": "留在半句话里",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 2,
+      "room": "hall",
+      "segment": 2,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 279.57376527128764,
+        "y": 233.5824002363451
+      },
+      "support": null,
+      "velocity": {
+        "x": 8.647092662418531,
+        "y": 0.11860618747943019
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "h-a",
+          "to": "bedroom",
+          "x": 114,
+          "y": 288,
+          "floorY": 384,
+          "label": "卧室",
+          "exitX": 206,
+          "exitY": 360
+        },
+        {
+          "kind": "port",
+          "id": "h-p",
+          "to": "parents",
+          "x": 550,
+          "y": 258,
+          "floorY": 342,
+          "label": "父母的房间"
+        },
+        {
+          "kind": "port",
+          "id": "h-t",
+          "to": "bath",
+          "x": 695,
+          "y": 306,
+          "floorY": 402,
+          "label": "洗手间"
+        },
+        {
+          "kind": "port",
+          "id": "h-l",
+          "to": "living",
+          "x": 365,
+          "y": 371,
+          "floorY": 420,
+          "label": "客厅"
+        }
+      ],
+      "unlocked": 2,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "adolescence",
+          "title": "留在半句话里",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 2,
+      "room": "living",
+      "segment": 3,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 530.0710415299495,
+        "y": 279.19808592652566
+      },
+      "support": null,
+      "velocity": {
+        "x": 5.9032070386613205,
+        "y": 2.4323912699764145
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "l-h",
+          "to": "hall",
+          "x": 653,
+          "y": 221,
+          "floorY": 345,
+          "label": "走廊"
+        },
+        {
+          "kind": "port",
+          "id": "l-k",
+          "to": "kitchen",
+          "x": 729,
+          "y": 322,
+          "floorY": 377,
+          "label": "厨房"
+        },
+        {
+          "kind": "port",
+          "id": "l-b",
+          "to": "balcony",
+          "x": 82,
+          "y": 250,
+          "floorY": 333,
+          "label": "阳台"
+        },
+        {
+          "kind": "rest",
+          "id": "rest",
+          "x": 190,
+          "y": 116,
+          "label": "在这里歇一会儿"
+        }
+      ],
+      "unlocked": 2,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "adolescence",
+          "title": "留在半句话里",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 3,
+      "room": "bedroom",
+      "segment": 1,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 239.46962086462867,
+        "y": 277.9727707016584
+      },
+      "support": null,
+      "velocity": {
+        "x": 5.583268062012119,
+        "y": 2.278770908583656
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "to-hall",
+          "to": "hall",
+          "x": 728,
+          "y": 258,
+          "floorY": 353,
+          "label": "去走廊"
+        }
+      ],
+      "unlocked": 3,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "threshold",
+          "title": "门的两侧",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "pause",
+      "doorWaitDelta": 0
+    },
+    {
+      "type": "segment",
+      "act": 3,
+      "room": "hall",
+      "segment": 2,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": -0.040000000000582014,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 276.7649344599653,
+        "y": 300.358551411018
+      },
+      "support": null,
+      "velocity": {
+        "x": 11.597452073387775,
+        "y": 3.074120326725543
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "h-a",
+          "to": "bedroom",
+          "x": 114,
+          "y": 288,
+          "floorY": 384,
+          "label": "卧室",
+          "exitX": 206,
+          "exitY": 360
+        },
+        {
+          "kind": "port",
+          "id": "h-p",
+          "to": "parents",
+          "x": 550,
+          "y": 258,
+          "floorY": 342,
+          "label": "父母的房间"
+        },
+        {
+          "kind": "port",
+          "id": "h-t",
+          "to": "bath",
+          "x": 695,
+          "y": 306,
+          "floorY": 402,
+          "label": "洗手间"
+        },
+        {
+          "kind": "port",
+          "id": "h-l",
+          "to": "living",
+          "x": 365,
+          "y": 371,
+          "floorY": 420,
+          "label": "客厅"
+        }
+      ],
+      "unlocked": 3,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "threshold",
+          "title": "门的两侧",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 3,
+      "room": "kitchen",
+      "segment": 3,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": -0.040000000000582014,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 521.6171681775063,
+        "y": 262.6736394637862
+      },
+      "support": null,
+      "velocity": {
+        "x": 7.260439291166277,
+        "y": 4.731217982113058
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "k-l",
+          "to": "living",
+          "x": 74,
+          "y": 278,
+          "floorY": 353,
+          "label": "回客厅"
+        }
+      ],
+      "unlocked": 3,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "threshold",
+          "title": "门的两侧",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 4,
+      "room": "living",
+      "segment": 1,
+      "night": false,
+      "doorOpen": false,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 526.1243368055389,
+        "y": 278.6550026285302
+      },
+      "support": null,
+      "velocity": {
+        "x": 6.0717308065173885,
+        "y": 2.94519595238556
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "l-h",
+          "to": "hall",
+          "x": 653,
+          "y": 221,
+          "floorY": 345,
+          "label": "走廊"
+        },
+        {
+          "kind": "port",
+          "id": "l-k",
+          "to": "kitchen",
+          "x": 729,
+          "y": 322,
+          "floorY": 377,
+          "label": "厨房"
+        },
+        {
+          "kind": "port",
+          "id": "l-b",
+          "to": "balcony",
+          "x": 82,
+          "y": 250,
+          "floorY": 333,
+          "label": "阳台"
+        },
+        {
+          "kind": "rest",
+          "id": "rest",
+          "x": 190,
+          "y": 116,
+          "label": "等夜深一点"
+        }
+      ],
+      "unlocked": 4,
+      "completed": false,
+      "awaitingNight": true,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "distance",
+          "title": "一张纸的距离",
+          "muted": false,
+          "paused": false,
+          "layers": 2,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 4,
+      "room": "kitchen",
+      "segment": 2,
+      "night": true,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 521.6171681775063,
+        "y": 262.3592364442617
+      },
+      "support": null,
+      "velocity": {
+        "x": 7.260439291166277,
+        "y": 4.243906999530464
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "k-l",
+          "to": "living",
+          "x": 74,
+          "y": 278,
+          "floorY": 353,
+          "label": "回客厅"
+        },
+        {
+          "kind": "story",
+          "id": "story-late-supper",
+          "x": 520,
+          "y": 260,
+          "label": "在留下的饭旁停留"
+        }
+      ],
+      "unlocked": 4,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "night",
+          "title": "留下的饭",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 4,
+      "room": "kitchen",
+      "segment": 3,
+      "night": true,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 530.5438621931264,
+        "y": 269.9995220476183
+      },
+      "support": null,
+      "velocity": {
+        "x": 6.003971784869529,
+        "y": 5.920842423325884
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "k-l",
+          "to": "living",
+          "x": 74,
+          "y": 278,
+          "floorY": 353,
+          "label": "回客厅"
+        }
+      ],
+      "unlocked": 4,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "night",
+          "title": "留下的饭",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 5,
+      "room": "bedroom",
+      "segment": 1,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 236.02691865480054,
+        "y": 276.44381534749925
+      },
+      "support": null,
+      "velocity": {
+        "x": -6.576061245638055,
+        "y": 1.6168431828779979
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "to-hall",
+          "to": "hall",
+          "x": 728,
+          "y": 258,
+          "floorY": 353,
+          "label": "去走廊"
+        }
+      ],
+      "unlocked": 5,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "homecoming",
+          "title": "风又穿堂",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 5,
+      "room": "living",
+      "segment": 2,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 529.4285030562952,
+        "y": 278.4610644990099
+      },
+      "support": null,
+      "velocity": {
+        "x": 5.86316522101867,
+        "y": 3.529409199180463
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "l-h",
+          "to": "hall",
+          "x": 653,
+          "y": 221,
+          "floorY": 345,
+          "label": "走廊"
+        },
+        {
+          "kind": "port",
+          "id": "l-k",
+          "to": "kitchen",
+          "x": 729,
+          "y": 322,
+          "floorY": 377,
+          "label": "厨房"
+        },
+        {
+          "kind": "port",
+          "id": "l-b",
+          "to": "balcony",
+          "x": 82,
+          "y": 250,
+          "floorY": 333,
+          "label": "阳台"
+        }
+      ],
+      "unlocked": 5,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "homecoming",
+          "title": "风又穿堂",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "segment",
+      "act": 5,
+      "room": "balcony",
+      "segment": 3,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 401.0324722298564,
+        "y": 240.61731096796143
+      },
+      "support": null,
+      "velocity": {
+        "x": -8.41149857889948,
+        "y": 1.995035810793611
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "b-l",
+          "to": "living",
+          "x": 690,
+          "y": 275,
+          "floorY": 359,
+          "label": "回屋里"
+        }
+      ],
+      "unlocked": 5,
+      "completed": false,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "homecoming",
+          "title": "风又穿堂",
+          "muted": false,
+          "paused": false,
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "act": 5,
+      "room": "living",
+      "segment": 3,
+      "night": false,
+      "doorOpen": true,
+      "doorWait": 0,
+      "paused": false,
+      "transition": false,
+      "dialogue": null,
+      "position": {
+        "x": 190,
+        "y": 116
+      },
+      "support": "wall-seam",
+      "velocity": {
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "kind": "port",
+          "id": "l-h",
+          "to": "hall",
+          "x": 653,
+          "y": 221,
+          "floorY": 345,
+          "label": "走廊"
+        },
+        {
+          "kind": "port",
+          "id": "l-k",
+          "to": "kitchen",
+          "x": 729,
+          "y": 322,
+          "floorY": 377,
+          "label": "厨房"
+        },
+        {
+          "kind": "port",
+          "id": "l-b",
+          "to": "balcony",
+          "x": 82,
+          "y": 250,
+          "floorY": 333,
+          "label": "阳台"
+        },
+        {
+          "kind": "rest",
+          "id": "rest",
+          "x": 190,
+          "y": 116,
+          "label": "在这里停留"
+        }
+      ],
+      "unlocked": 5,
+      "completed": true,
+      "awaitingNight": false,
+      "audio": {
+        "muted": false,
+        "paused": false,
+        "state": "suspended",
+        "score": {
+          "cue": "afterglow",
+          "title": "光还在这里",
+          "muted": false,
+          "paused": false,
+          "layers": 2,
+          "voices": 0,
+          "cachedNotes": 0,
+          "state": "suspended"
+        }
+      }
+    },
+    {
+      "type": "layout",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "canvas": {
+        "x": 13,
+        "y": 272.5625,
+        "width": 364,
+        "height": 203.875,
+        "top": 272.5625,
+        "right": 377,
+        "bottom": 476.4375,
+        "left": 13
+      }
+    }
+  ],
+  "errors": []
+}

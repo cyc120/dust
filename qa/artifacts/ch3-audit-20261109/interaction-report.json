@@ -1,0 +1,292 @@
+{
+  "mobile": [
+    {
+      "label": "桌上的手机",
+      "bounds": {
+        "x": 95.265625,
+        "y": 383.21875,
+        "w": 44,
+        "h": 44
+      },
+      "center": {
+        "x": 117.265625,
+        "y": 405.21875
+      },
+      "hitAtCenter": "桌上的钥匙"
+    },
+    {
+      "label": "门边的外套",
+      "bounds": {
+        "x": 299.0625,
+        "y": 362.375,
+        "w": 44,
+        "h": 44
+      },
+      "center": {
+        "x": 321.0625,
+        "y": 384.375
+      },
+      "hitAtCenter": "门边的外套"
+    },
+    {
+      "label": "桌上的钥匙",
+      "bounds": {
+        "x": 83.890625,
+        "y": 383.21875,
+        "w": 44,
+        "h": 44
+      },
+      "center": {
+        "x": 105.890625,
+        "y": 405.21875
+      },
+      "hitAtCenter": "桌上的钥匙"
+    },
+    {
+      "label": "窗边",
+      "bounds": {
+        "x": 83.890625,
+        "y": 355.734375,
+        "w": 44,
+        "h": 44
+      },
+      "center": {
+        "x": 105.890625,
+        "y": 377.734375
+      },
+      "hitAtCenter": "窗边"
+    }
+  ],
+  "mobileClickResult": {
+    "act": 5,
+    "actId": "act6",
+    "started": true,
+    "actTime": 9,
+    "position": {
+      "x": 206.2,
+      "y": 284
+    },
+    "remaining": 4,
+    "targets": [
+      {
+        "kind": "story",
+        "id": "act6:call",
+        "label": "桌上的手机",
+        "x": 220,
+        "y": 284
+      },
+      {
+        "kind": "story",
+        "id": "act6:coat",
+        "label": "门边的外套",
+        "x": 650,
+        "y": 240
+      },
+      {
+        "kind": "story",
+        "id": "act6:keys",
+        "label": "桌上的钥匙",
+        "x": 196,
+        "y": 284
+      },
+      {
+        "kind": "story",
+        "id": "act6:window",
+        "label": "窗边",
+        "x": 196,
+        "y": 226
+      }
+    ],
+    "dialogue": {
+      "kind": "story",
+      "index": 0,
+      "text": "家里的那一把和宿舍的那一把，已经挂在同一个圈上。"
+    },
+    "witnessed": [],
+    "heartSeen": false,
+    "completed": false,
+    "paused": false,
+    "transition": false,
+    "ending": false,
+    "sceneReady": true,
+    "audio": null
+  },
+  "revisit": {
+    "act": 0,
+    "actId": "act1",
+    "started": true,
+    "actTime": 0.4,
+    "position": {
+      "x": 90,
+      "y": 80
+    },
+    "remaining": 0,
+    "targets": [
+      {
+        "kind": "rest",
+        "id": "act1:rest",
+        "label": "衣柜顶",
+        "x": 35,
+        "y": 90
+      }
+    ],
+    "dialogue": {
+      "kind": "opening",
+      "index": 0,
+      "text": "箱子摊在床尾的矮凳上。有人抱着一条厚毯子进来。"
+    },
+    "witnessed": [
+      "act1:suitcase",
+      "act1:blanket",
+      "act1:marks",
+      "act2:sheep",
+      "act2:herder",
+      "act2:sun",
+      "act3:roommate",
+      "act3:bunk",
+      "act3:outlet",
+      "act3:call",
+      "act4:lamp",
+      "act4:cup",
+      "act4:rack",
+      "act4:door",
+      "act5:coat",
+      "act5:laptop",
+      "act5:phone",
+      "act6:call",
+      "act6:coat",
+      "act6:keys",
+      "act6:window",
+      "heart",
+      "ending"
+    ],
+    "heartSeen": true,
+    "completed": true,
+    "paused": false,
+    "transition": false,
+    "ending": false,
+    "sceneReady": true,
+    "audio": {
+      "muted": true,
+      "paused": false,
+      "state": "suspended",
+      "score": {
+        "cue": "afterglow",
+        "title": "光还在这里",
+        "muted": true,
+        "paused": false,
+        "layers": 1,
+        "voices": 0,
+        "cachedNotes": 0,
+        "state": "suspended"
+      }
+    }
+  },
+  "revisitSave": {
+    "version": 1,
+    "act": 0,
+    "unlocked": 5,
+    "witnessed": [
+      "act1:suitcase",
+      "act1:blanket",
+      "act1:marks",
+      "act2:sheep",
+      "act2:herder",
+      "act2:sun",
+      "act3:roommate",
+      "act3:bunk",
+      "act3:outlet",
+      "act3:call",
+      "act4:lamp",
+      "act4:cup",
+      "act4:rack",
+      "act4:door",
+      "act5:coat",
+      "act5:laptop",
+      "act5:phone",
+      "act6:call",
+      "act6:coat",
+      "act6:keys",
+      "act6:window",
+      "heart",
+      "ending"
+    ],
+    "heartSeen": true,
+    "dust": {
+      "x": 90,
+      "y": 80
+    },
+    "completed": true,
+    "muted": true,
+    "actTime": 0,
+    "savedAt": 1794189931535
+  },
+  "afterResume": {
+    "act": 0,
+    "actId": "act1",
+    "started": true,
+    "actTime": 8,
+    "position": {
+      "x": 90,
+      "y": 80
+    },
+    "remaining": 0,
+    "targets": [
+      {
+        "kind": "rest",
+        "id": "act1:rest",
+        "label": "衣柜顶",
+        "x": 35,
+        "y": 90
+      }
+    ],
+    "dialogue": null,
+    "witnessed": [
+      "act1:suitcase",
+      "act1:blanket",
+      "act1:marks",
+      "act2:sheep",
+      "act2:herder",
+      "act2:sun",
+      "act3:roommate",
+      "act3:bunk",
+      "act3:outlet",
+      "act3:call",
+      "act4:lamp",
+      "act4:cup",
+      "act4:rack",
+      "act4:door",
+      "act5:coat",
+      "act5:laptop",
+      "act5:phone",
+      "act6:call",
+      "act6:coat",
+      "act6:keys",
+      "act6:window",
+      "heart",
+      "ending"
+    ],
+    "heartSeen": true,
+    "completed": true,
+    "paused": false,
+    "transition": false,
+    "ending": true,
+    "sceneReady": true,
+    "audio": {
+      "muted": true,
+      "paused": true,
+      "state": "suspended",
+      "score": {
+        "cue": "afterglow",
+        "title": "光还在这里",
+        "muted": true,
+        "paused": true,
+        "layers": 1,
+        "voices": 0,
+        "cachedNotes": 0,
+        "state": "suspended"
+      }
+    }
+  },
+  "method": "Isolated Chrome profile; prepared completed save for replay diagnostic; production source unchanged."
+}

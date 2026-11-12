@@ -2,8 +2,8 @@ import { AdaptiveScore } from './music.js?v=score-2';
 
 const ACT_CUES = ['departure', 'sunrise', 'dormitory', 'lamplight', 'rainletter', 'onward'];
 const ACT_LEVELS = [.78, .9, .76, .58, .64, .86];
-const AIR_LEVELS = [.018, .056, .021, .011, .034, .025];
-const RAIN_LEVELS = [0, 0, 0, .004, .05, .008];
+const AIR_LEVELS = [.018, .056, .021, .011, .022, .025];
+const RAIN_LEVELS = [0, 0, 0, 0, .004, 0];
 const TONES = [2100, 3200, 2600, 1200, 1550, 2900];
 const SPACES = [.18, .34, .23, .18, .2, .3];
 const WIND_STRENGTH = [.13, .7, .24, .09, .4, .32];
@@ -132,7 +132,7 @@ export class ChapterThreeSound {
     this.setPaused(quiet || document.hidden);
     const index = Math.max(0, Math.min(5, act));
     const travel = TRAVEL_MIX[panel];
-    const morning = phase === 'morning' || phase === 'day';
+    const morning = phase === 'morning' || phase === 'day' || phase === 'weekend';
     const naturalWind = WIND_STRENGTH[index] + Math.sin(time * .18) * .055
       + Math.sin(time * .47 + index) * .025;
     const wind = clamp((travel?.wind ?? naturalWind) + clamp(gust) * .48);
@@ -152,8 +152,9 @@ export class ChapterThreeSound {
     const openMorning = !travel && morning && (index === 0 || index === 3);
     const level = ACT_LEVELS[index] * (openMorning ? 1.12 : 1)
       * (index === 5 && flags.homeCallDone ? 1.06 : 1) * (transition ? .7 : 1);
-    const air = AIR_LEVELS[index] * (.78 + wind * .62) * (travel?.intimacy > .6 ? .72 : 1);
-    const rain = RAIN_LEVELS[index] * (index === 4 ? .82 + wind * .32 : morning ? .4 : 1);
+    const air = AIR_LEVELS[index] * (.78 + wind * .62) * (travel?.intimacy > .6 ? .72 : 1)
+      * (flags.callActive ? .65 : 1);
+    const rain = RAIN_LEVELS[index] * (.82 + wind * .32) * (flags.callActive ? .65 : 1);
     const tone = (travel?.tone ?? TONES[index]) + (openMorning ? 650 : 0) + wind * 260;
     const space = travel?.space ?? SPACES[index];
     this.mix = { phase, panel, wind, progress: development, tension, intimacy,

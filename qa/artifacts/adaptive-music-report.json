@@ -1,0 +1,5308 @@
+{
+  "checks": [
+    {
+      "name": "Twenty original cues include all six chapter-three scores",
+      "passed": true
+    },
+    {
+      "name": "cosmos metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 15",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 23",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 11",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 27",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 4",
+      "passed": true
+    },
+    {
+      "name": "cosmos event at beat 20",
+      "passed": true
+    },
+    {
+      "name": "horizon metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 3",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 12",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 27",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 44",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 50",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 56",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 20",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 40",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 20",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 40",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 4",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 8",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 28",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 44",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 10",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 30",
+      "passed": true
+    },
+    {
+      "name": "horizon event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "roadside metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 4",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 12",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 17",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 25",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 30",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 39",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 43",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 55",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 6",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 22",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 38",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 42",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 54",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 31",
+      "passed": true
+    },
+    {
+      "name": "roadside event at beat 58",
+      "passed": true
+    },
+    {
+      "name": "pocket metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 4",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 28",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 51",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 57",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 22",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 44",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 22",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 44",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 10",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 35",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 54",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 38",
+      "passed": true
+    },
+    {
+      "name": "pocket event at beat 60",
+      "passed": true
+    },
+    {
+      "name": "town metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 5",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 9",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 20",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 29",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 35",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 39",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 44",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 51",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 56",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 1",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 17",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 23",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 41",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 58",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 11",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 27",
+      "passed": true
+    },
+    {
+      "name": "town event at beat 45",
+      "passed": true
+    },
+    {
+      "name": "shelter metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 5",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 10",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 17",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 23",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 35",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 56",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 27",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 40",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 31",
+      "passed": true
+    },
+    {
+      "name": "shelter event at beat 59",
+      "passed": true
+    },
+    {
+      "name": "river metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 5",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 9",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 20",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 28",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 40",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 50",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 55",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 1",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 3",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 17",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 19",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 26",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 35",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 59",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 15",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 42",
+      "passed": true
+    },
+    {
+      "name": "river event at beat 60",
+      "passed": true
+    },
+    {
+      "name": "questions metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 3",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 6",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 11",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 25",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 40",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 54",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 59",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 34",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 50",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 34",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 50",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 8",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 20",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 23",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 35",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 43",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 14",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 29",
+      "passed": true
+    },
+    {
+      "name": "questions event at beat 57",
+      "passed": true
+    },
+    {
+      "name": "adolescence metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 4",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 9",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 28",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 54",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 22",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 44",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 22",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 44",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 25",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 47",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 58",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "adolescence event at beat 57",
+      "passed": true
+    },
+    {
+      "name": "threshold metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 3",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 15",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 30",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 25",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 25",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 11",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 53",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 38",
+      "passed": true
+    },
+    {
+      "name": "threshold event at beat 58",
+      "passed": true
+    },
+    {
+      "name": "distance metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 5",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 12",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 29",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 41",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 54",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 25",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 25",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 35",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 19",
+      "passed": true
+    },
+    {
+      "name": "distance event at beat 58",
+      "passed": true
+    },
+    {
+      "name": "homecoming metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 3",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 19",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 29",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 39",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 44",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 54",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 10",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 21",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 26",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 38",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 47",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 56",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 14",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 31",
+      "passed": true
+    },
+    {
+      "name": "homecoming event at beat 59",
+      "passed": true
+    },
+    {
+      "name": "night metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 6",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 51",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 27",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 30",
+      "passed": true
+    },
+    {
+      "name": "night event at beat 40",
+      "passed": true
+    },
+    {
+      "name": "afterglow metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "afterglow event at beat 4",
+      "passed": true
+    },
+    {
+      "name": "afterglow event at beat 11",
+      "passed": true
+    },
+    {
+      "name": "afterglow event at beat 22",
+      "passed": true
+    },
+    {
+      "name": "afterglow event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "afterglow event at beat 19",
+      "passed": true
+    },
+    {
+      "name": "afterglow event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "afterglow event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "afterglow event at beat 25",
+      "passed": true
+    },
+    {
+      "name": "departure metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 21",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 29",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 39",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 45",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 55",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 60",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 4",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 10",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 40",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 57",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 31",
+      "passed": true
+    },
+    {
+      "name": "departure event at beat 58",
+      "passed": true
+    },
+    {
+      "name": "sunrise metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 8",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 14",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 21",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 29",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 43",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 51",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 58",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 1",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 5",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 17",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 20",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 25",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 39",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 54",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 6",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 41",
+      "passed": true
+    },
+    {
+      "name": "sunrise event at beat 56",
+      "passed": true
+    },
+    {
+      "name": "dormitory metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 5",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 9",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 20",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 29",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 42",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 51",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 57",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 61",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 1",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 3",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 17",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 21",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 27",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 38",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 54",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 11",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 31",
+      "passed": true
+    },
+    {
+      "name": "dormitory event at beat 59",
+      "passed": true
+    },
+    {
+      "name": "lamplight metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 5",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 12",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 22",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 47",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 57",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 46",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 17",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 40",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 28",
+      "passed": true
+    },
+    {
+      "name": "lamplight event at beat 60",
+      "passed": true
+    },
+    {
+      "name": "rainletter metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 3",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 9",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 39",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 45",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 54",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 60",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 18",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 52",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 7",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 20",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 29",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 38",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 56",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 30",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 47",
+      "passed": true
+    },
+    {
+      "name": "rainletter event at beat 59",
+      "passed": true
+    },
+    {
+      "name": "onward metadata and five-part arrangement",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 2",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 6",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 11",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 24",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 29",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 36",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 43",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 51",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 58",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 62",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 0",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 16",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 32",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 48",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 1",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 4",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 9",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 17",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 22",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 33",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 39",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 49",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 55",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 61",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 13",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 27",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 45",
+      "passed": true
+    },
+    {
+      "name": "onward event at beat 59",
+      "passed": true
+    },
+    {
+      "name": "First chapter creates no audio before a gesture",
+      "passed": true
+    },
+    {
+      "name": "cosmos produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "cosmos",
+        "seconds": 49,
+        "peak": 0.004718250595033169,
+        "rms": 0.0007670016705744925,
+        "dc": -3.152747385741871e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "horizon produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "horizon",
+        "seconds": 82.84615384615384,
+        "peak": 0.019306829199194908,
+        "rms": 0.0023943930919929518,
+        "dc": -1.1809051871178607e-8,
+        "finite": true
+      }
+    },
+    {
+      "name": "roadside produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "roadside",
+        "seconds": 77.57142857142857,
+        "peak": 0.01835309900343418,
+        "rms": 0.002825993845429693,
+        "dc": -8.602459047889409e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "pocket produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "pocket",
+        "seconds": 80.11111111111111,
+        "peak": 0.014081086032092571,
+        "rms": 0.0017441297039155668,
+        "dc": 3.6058404157254927e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "town produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "town",
+        "seconds": 70.93548387096774,
+        "peak": 0.02624346874654293,
+        "rms": 0.003636108157712444,
+        "dc": -2.4808754689307715e-8,
+        "finite": true
+      }
+    },
+    {
+      "name": "shelter produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "shelter",
+        "seconds": 89,
+        "peak": 0.0073242937214672565,
+        "rms": 0.0009862612768276185,
+        "dc": 3.313620366195798e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "river produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "river",
+        "seconds": 69,
+        "peak": 0.025101060047745705,
+        "rms": 0.0035333969296615507,
+        "dc": 3.3511300461810682e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "questions produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "questions",
+        "seconds": 73,
+        "peak": 0.024457966908812523,
+        "rms": 0.0030685383789765958,
+        "dc": -2.0112785653879637e-8,
+        "finite": true
+      }
+    },
+    {
+      "name": "adolescence produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "adolescence",
+        "seconds": 80.11111111111111,
+        "peak": 0.013200421817600727,
+        "rms": 0.001832430606949679,
+        "dc": 1.0685627169884009e-8,
+        "finite": true
+      }
+    },
+    {
+      "name": "threshold produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "threshold",
+        "seconds": 75.20689655172414,
+        "peak": 0.009601307101547718,
+        "rms": 0.0010497334067696552,
+        "dc": 3.5140336504548385e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "distance produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "distance",
+        "seconds": 85.8,
+        "peak": 0.008599579334259033,
+        "rms": 0.0010417422265552177,
+        "dc": -3.5750935832193796e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "homecoming produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "homecoming",
+        "seconds": 75.20689655172414,
+        "peak": 0.019394850358366966,
+        "rms": 0.0025449658563124673,
+        "dc": 3.05927210567137e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "night produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "night",
+        "seconds": 89,
+        "peak": 0.005628211889415979,
+        "rms": 0.000778268143280513,
+        "dc": 9.293796555375545e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "afterglow produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "afterglow",
+        "seconds": 49,
+        "peak": 0.006415542680770159,
+        "rms": 0.0007845882271840649,
+        "dc": 2.3032508505609184e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "departure produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "departure",
+        "seconds": 82.84615384615384,
+        "peak": 0.017350561916828156,
+        "rms": 0.002323384411912084,
+        "dc": -7.874465336845535e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "sunrise produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "sunrise",
+        "seconds": 75.20689655172414,
+        "peak": 0.02154761366546154,
+        "rms": 0.0033164004453774772,
+        "dc": 5.080546618501989e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "dormitory produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "dormitory",
+        "seconds": 69,
+        "peak": 0.017188675701618195,
+        "rms": 0.003208751006089046,
+        "dc": 1.1848552780914255e-8,
+        "finite": true
+      }
+    },
+    {
+      "name": "lamplight produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "lamplight",
+        "seconds": 85.8,
+        "peak": 0.008161342702805996,
+        "rms": 0.0009750416510508417,
+        "dc": -4.421591080597767e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "rainletter produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "rainletter",
+        "seconds": 80.11111111111111,
+        "peak": 0.015800753608345985,
+        "rms": 0.0021978735774973294,
+        "dc": -1.5661529238173218e-8,
+        "finite": true
+      }
+    },
+    {
+      "name": "onward produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "onward",
+        "seconds": 70.93548387096774,
+        "peak": 0.02391899563372135,
+        "rms": 0.003490666294503233,
+        "dc": -2.3063805367837183e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "river-calm produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "river-calm",
+        "seconds": 68,
+        "arrangement": {
+          "melody": 0.916,
+          "harmony": 0.793,
+          "bass": 0.565,
+          "motion": 0.327,
+          "air": 0.16699999999999998
+        },
+        "peak": 0.021228471770882607,
+        "rms": 0.002786343949078593,
+        "dc": -6.443393112236592e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "river-wind produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "river-wind",
+        "seconds": 68,
+        "arrangement": {
+          "melody": 0.916,
+          "harmony": 0.793,
+          "bass": 0.565,
+          "motion": 0.907,
+          "air": 1.017
+        },
+        "peak": 0.02279754914343357,
+        "rms": 0.0031635594025970584,
+        "dc": -1.6479165167796953e-8,
+        "finite": true
+      }
+    },
+    {
+      "name": "river-dialogue produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "river-dialogue",
+        "seconds": 68,
+        "arrangement": {
+          "melody": 0.47632,
+          "harmony": 0.793,
+          "bass": 0.565,
+          "motion": 0.1814,
+          "air": 0.4881599999999999
+        },
+        "peak": 0.010479100979864597,
+        "rms": 0.001489812850841834,
+        "dc": -7.099667521487272e-10,
+        "finite": true
+      }
+    },
+    {
+      "name": "river-tension produces finite, audible, unclipped stereo samples",
+      "passed": true,
+      "details": {
+        "key": "river-tension",
+        "seconds": 68,
+        "arrangement": {
+          "melody": 0.458,
+          "harmony": 0.873,
+          "bass": 0.48024999999999995,
+          "motion": 0.27210000000000006,
+          "air": 1.017
+        },
+        "peak": 0.013913577422499657,
+        "rms": 0.002008130651579617,
+        "dc": -2.875413996407958e-9,
+        "finite": true
+      }
+    },
+    {
+      "name": "Wind raises the motion and air stems",
+      "passed": true,
+      "details": {
+        "calm": {
+          "melody": 0.916,
+          "harmony": 0.793,
+          "bass": 0.565,
+          "motion": 0.327,
+          "air": 0.16699999999999998
+        },
+        "wind": {
+          "melody": 0.916,
+          "harmony": 0.793,
+          "bass": 0.565,
+          "motion": 0.907,
+          "air": 1.017
+        }
+      }
+    },
+    {
+      "name": "Wind changes actual synthesized output",
+      "passed": true,
+      "details": {
+        "calm": 0.002786343949078593,
+        "wind": 0.0031635594025970584
+      }
+    },
+    {
+      "name": "Dialogue lowers melody and motion with audible output change",
+      "passed": true,
+      "details": {
+        "normal": {
+          "key": "river-wind",
+          "seconds": 68,
+          "arrangement": {
+            "melody": 0.916,
+            "harmony": 0.793,
+            "bass": 0.565,
+            "motion": 0.907,
+            "air": 1.017
+          },
+          "peak": 0.02279754914343357,
+          "rms": 0.0031635594025970584,
+          "dc": -1.6479165167796953e-8,
+          "finite": true
+        },
+        "dialogue": {
+          "key": "river-dialogue",
+          "seconds": 68,
+          "arrangement": {
+            "melody": 0.47632,
+            "harmony": 0.793,
+            "bass": 0.565,
+            "motion": 0.1814,
+            "air": 0.4881599999999999
+          },
+          "peak": 0.010479100979864597,
+          "rms": 0.001489812850841834,
+          "dc": -7.099667521487272e-10,
+          "finite": true
+        }
+      }
+    },
+    {
+      "name": "Tension withdraws the melody",
+      "passed": true,
+      "details": {
+        "normal": {
+          "melody": 0.916,
+          "harmony": 0.793,
+          "bass": 0.565,
+          "motion": 0.907,
+          "air": 1.017
+        },
+        "tension": {
+          "melody": 0.458,
+          "harmony": 0.873,
+          "bass": 0.48024999999999995,
+          "motion": 0.27210000000000006,
+          "air": 1.017
+        }
+      }
+    },
+    {
+      "name": "Night remains quieter than childhood",
+      "passed": true,
+      "details": {
+        "night": 0.000778268143280513,
+        "childhood": 0.0035333969296615507
+      }
+    },
+    {
+      "name": "Mix changes preserve the musical transport",
+      "passed": true
+    },
+    {
+      "name": "Rapid cue changes bound active graphs",
+      "passed": true
+    },
+    {
+      "name": "Pause freezes the musical clock",
+      "passed": true
+    },
+    {
+      "name": "Mute releases all scheduled voices",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "Four loop variants contain different events",
+      "passed": true,
+      "details": [
+        500,
+        512,
+        510,
+        512
+      ]
+    },
+    {
+      "name": "A delayed frame skips past notes",
+      "passed": true
+    },
+    {
+      "name": "Repeated disposal releases graphs and sample buffers",
+      "passed": true,
+      "details": {
+        "layers": 0,
+        "cached": 0,
+        "current": null
+      }
+    },
+    {
+      "name": "First chapter wind control reaches the arrangement",
+      "passed": true,
+      "details": {
+        "calm": {
+          "cue": "town",
+          "title": "灯火归途",
+          "muted": false,
+          "paused": false,
+          "wind": 0.27371611606698765,
+          "progress": 0.05375343146621114,
+          "tension": 0,
+          "intimacy": 0,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.4017689533712447,
+            "harmony": 0.6615798857505916,
+            "bass": 0.26631792216043537,
+            "motion": 0.05133772739389404,
+            "air": 0.1387689482942129
+          },
+          "layers": 1,
+          "voices": 4,
+          "cachedNotes": 4,
+          "state": "running",
+          "mix": {
+            "wind": 0.27371611606698765,
+            "progress": 0.05375343146621114,
+            "origin": false,
+            "completed": false
+          },
+          "output": 0.47634097933769226
+        },
+        "wind": {
+          "cue": "town",
+          "title": "灯火归途",
+          "muted": false,
+          "paused": false,
+          "wind": 0.8423348402884403,
+          "progress": 0.06663965211418153,
+          "tension": 0,
+          "intimacy": 0,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.4017689533712447,
+            "harmony": 0.6615798857505916,
+            "bass": 0.26631792216043537,
+            "motion": 0.10767678801933589,
+            "air": 0.37047473779012857
+          },
+          "layers": 1,
+          "voices": 5,
+          "cachedNotes": 5,
+          "state": "running",
+          "mix": {
+            "wind": 0.8423348402884403,
+            "progress": 0.06663965211418153,
+            "origin": false,
+            "completed": false
+          },
+          "output": 1
+        }
+      }
+    },
+    {
+      "name": "First chapter pause releases notes",
+      "passed": true
+    },
+    {
+      "name": "First chapter mute silences the master",
+      "passed": true
+    },
+    {
+      "name": "Second chapter creates no audio before start",
+      "passed": true
+    },
+    {
+      "name": "Second chapter wind control reaches the arrangement",
+      "passed": true,
+      "details": {
+        "calm": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "wind": 0.21682854169712382,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.1867386762845207,
+            "air": 0.20746959806064955
+          },
+          "layers": 1,
+          "voices": 4,
+          "cachedNotes": 4,
+          "state": "running"
+        },
+        "wind": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "wind": 0.8588274273597682,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.5252079737617698,
+            "air": 0.6982332447511465
+          },
+          "layers": 1,
+          "voices": 5,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "Second chapter pause releases notes",
+      "passed": true
+    },
+    {
+      "name": "Third chapter creates no audio before start",
+      "passed": true
+    },
+    {
+      "name": "Third chapter selects six dedicated cues",
+      "passed": true,
+      "details": [
+        "departure",
+        "sunrise",
+        "dormitory",
+        "lamplight",
+        "rainletter",
+        "onward"
+      ]
+    },
+    {
+      "name": "Third chapter wind control drives ambience and music together",
+      "passed": true,
+      "details": {
+        "calm": {
+          "muted": false,
+          "paused": false,
+          "state": "running",
+          "mix": {
+            "phase": "day",
+            "panel": "",
+            "wind": 0.26543807114606566,
+            "progress": 0.0013392857142857145,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.019836003686321775,
+            "rain": 0,
+            "level": 0.76,
+            "tone": 2669.013898497977,
+            "space": 0.23,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "dormitory",
+            "title": "四张床的新日常",
+            "muted": false,
+            "paused": false,
+            "wind": 0.26543807114606566,
+            "progress": 0.0013392857142857145,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.7296343542857143,
+              "harmony": 0.6564328035714285,
+              "bass": 0.21442306767142857,
+              "motion": 0.19174283889619625,
+              "air": 0.23065772622263198
+            },
+            "layers": 3,
+            "voices": 12,
+            "cachedNotes": 14,
+            "state": "running"
+          }
+        },
+        "wind": {
+          "muted": false,
+          "paused": false,
+          "state": "running",
+          "mix": {
+            "phase": "day",
+            "panel": "",
+            "wind": 0.7318351160639626,
+            "progress": 0.009523214285714288,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.025908493211152794,
+            "rain": 0,
+            "level": 0.76,
+            "tone": 2790.27713017663,
+            "space": 0.23,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "dormitory",
+            "title": "四张床的新日常",
+            "muted": false,
+            "paused": false,
+            "wind": 0.7318351160639626,
+            "progress": 0.009523214285714288,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.7296343542857143,
+              "harmony": 0.6564328035714285,
+              "bass": 0.21442306767142857,
+              "motion": 0.40883641840151147,
+              "air": 0.5603906336277564
+            },
+            "layers": 3,
+            "voices": 13,
+            "cachedNotes": 15,
+            "state": "running"
+          }
+        }
+      }
+    },
+    {
+      "name": "Sunrise continuously opens the same cue",
+      "passed": true,
+      "details": {
+        "dawn": {
+          "muted": false,
+          "paused": false,
+          "state": "running",
+          "mix": {
+            "phase": "dawn",
+            "panel": "",
+            "wind": 0.7210367746201973,
+            "progress": 0,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.06871439681481326,
+            "rain": 0,
+            "level": 0.9,
+            "tone": 3387.469561401251,
+            "space": 0.34,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "sunrise",
+            "title": "晨风把远方吹亮",
+            "muted": false,
+            "paused": false,
+            "wind": 0.7210367746201973,
+            "progress": 0,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.7296,
+              "harmony": 0.6564,
+              "bass": 0.21435648,
+              "motion": 0.40822218360116375,
+              "air": 0.554699037051854
+            },
+            "layers": 3,
+            "voices": 8,
+            "cachedNotes": 10,
+            "state": "running"
+          }
+        },
+        "sunrise": {
+          "muted": false,
+          "paused": false,
+          "state": "running",
+          "mix": {
+            "phase": "morning",
+            "panel": "",
+            "wind": 0.6441502583709529,
+            "progress": 1,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.06604489697063949,
+            "rain": 0,
+            "level": 0.9,
+            "tone": 3367.4790671764476,
+            "space": 0.34,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "sunrise",
+            "title": "晨风把远方吹亮",
+            "muted": false,
+            "paused": false,
+            "wind": 0.6441502583709529,
+            "progress": 1,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.96,
+              "harmony": 0.8764,
+              "bass": 0.66093248,
+              "motion": 0.6830510297341132,
+              "air": 0.6506351957740912
+            },
+            "layers": 3,
+            "voices": 8,
+            "cachedNotes": 10,
+            "state": "running"
+          }
+        }
+      }
+    },
+    {
+      "name": "Rain-night submission and call change tension and intimacy",
+      "passed": true,
+      "details": {
+        "late": {
+          "phase": "",
+          "panel": "",
+          "wind": 0.3810799376173018,
+          "progress": 0,
+          "tension": 0.72,
+          "intimacy": 0.24,
+          "air": 0.022357930349099994,
+          "rain": 0.003767782320150146,
+          "level": 0.64,
+          "tone": 1649.0807837804985,
+          "space": 0.2,
+          "dialogue": false,
+          "ending": false
+        },
+        "call": {
+          "phase": "",
+          "panel": "",
+          "wind": 0.4701358504503554,
+          "progress": 0,
+          "tension": 0.08,
+          "intimacy": 0.88,
+          "air": 0.01532222445009285,
+          "rain": 0.0025231530275746953,
+          "level": 0.64,
+          "tone": 1672.2353211170923,
+          "space": 0.2,
+          "dialogue": false,
+          "ending": false
+        },
+        "after": {
+          "phase": "",
+          "panel": "",
+          "wind": 0.39417077286759433,
+          "progress": 0,
+          "tension": 0.08,
+          "intimacy": 0.24,
+          "air": 0.022536489341913987,
+          "rain": 0.003784538589270521,
+          "level": 0.64,
+          "tone": 1652.4844009455746,
+          "space": 0.2,
+          "dialogue": false,
+          "ending": false
+        }
+      }
+    },
+    {
+      "name": "Travel panels have distinct musical mixes",
+      "passed": true,
+      "details": {
+        "station": {
+          "phase": "morning",
+          "panel": "station",
+          "wind": 0.26,
+          "progress": 0.72,
+          "tension": 0.3,
+          "intimacy": 0.48,
+          "air": 0.0169416,
+          "rain": 0,
+          "level": 0.78,
+          "tone": 2267.6,
+          "space": 0.28,
+          "dialogue": false,
+          "ending": false
+        },
+        "train": {
+          "phase": "morning",
+          "panel": "train",
+          "wind": 0.24,
+          "progress": 0.8,
+          "tension": 0.15,
+          "intimacy": 0.65,
+          "air": 0.012037248,
+          "rain": 0,
+          "level": 0.78,
+          "tone": 1562.4,
+          "space": 0.16,
+          "dialogue": false,
+          "ending": false
+        },
+        "arrival": {
+          "phase": "morning",
+          "panel": "arrival",
+          "wind": 0.52,
+          "progress": 0.94,
+          "tension": 0.12,
+          "intimacy": 0.18,
+          "air": 0.0198432,
+          "rain": 0,
+          "level": 0.78,
+          "tone": 3135.2,
+          "space": 0.32,
+          "dialogue": false,
+          "ending": false
+        },
+        "bus": {
+          "phase": "morning",
+          "panel": "bus",
+          "wind": 0.56,
+          "progress": 0.78,
+          "tension": 0.12,
+          "intimacy": 0.2,
+          "air": 0.020289599999999998,
+          "rain": 0,
+          "level": 0.78,
+          "tone": 2945.6,
+          "space": 0.2,
+          "dialogue": false,
+          "ending": false
+        },
+        "checkin": {
+          "phase": "morning",
+          "panel": "checkin",
+          "wind": 0.28,
+          "progress": 0.87,
+          "tension": 0.08,
+          "intimacy": 0.4,
+          "air": 0.017164799999999997,
+          "rain": 0,
+          "level": 0.78,
+          "tone": 2372.8,
+          "space": 0.18,
+          "dialogue": false,
+          "ending": false
+        },
+        "stairs": {
+          "phase": "morning",
+          "panel": "stairs",
+          "wind": 0.22,
+          "progress": 0.94,
+          "tension": 0.06,
+          "intimacy": 0.48,
+          "air": 0.016495199999999998,
+          "rain": 0,
+          "level": 0.78,
+          "tone": 2157.2,
+          "space": 0.17,
+          "dialogue": false,
+          "ending": false
+        }
+      }
+    },
+    {
+      "name": "Night train keeps its own filtered tone after morning departure",
+      "passed": true,
+      "details": {
+        "phase": "morning",
+        "panel": "train",
+        "wind": 0.24,
+        "progress": 0.8,
+        "tension": 0.15,
+        "intimacy": 0.65,
+        "air": 0.012037248,
+        "rain": 0,
+        "level": 0.78,
+        "tone": 1562.4,
+        "space": 0.16,
+        "dialogue": false,
+        "ending": false
+      }
+    },
+    {
+      "name": "Rain runs only during the story rain scene",
+      "passed": true,
+      "details": [
+        0,
+        0,
+        0,
+        0,
+        0.003767782320150146,
+        0
+      ]
+    },
+    {
+      "name": "Weekend daylight opens the night-room mix",
+      "passed": true,
+      "details": {
+        "night": {
+          "phase": "night",
+          "panel": "",
+          "wind": 0.09352800020149668,
+          "progress": 0,
+          "tension": 0.08,
+          "intimacy": 0.78,
+          "air": 0.009217860961374207,
+          "rain": 0,
+          "level": 0.58,
+          "tone": 1224.3172800523892,
+          "space": 0.18,
+          "dialogue": false,
+          "ending": false
+        },
+        "weekend": {
+          "phase": "weekend",
+          "panel": "",
+          "wind": 0.09352800020149668,
+          "progress": 0,
+          "tension": 0.08,
+          "intimacy": 0.24,
+          "air": 0.009217860961374207,
+          "rain": 0,
+          "level": 0.6496000000000001,
+          "tone": 1874.3172800523892,
+          "space": 0.18,
+          "dialogue": false,
+          "ending": false
+        }
+      }
+    },
+    {
+      "name": "Rapid third-chapter pause and mute clear short-effect tails",
+      "passed": true
+    },
+    {
+      "name": "Rapid home pause and mute clear short-effect tails",
+      "passed": true
+    },
+    {
+      "name": "Third chapter pause and mute release voices",
+      "passed": true
+    },
+    {
+      "name": "Third chapter repeated disposal frees graphs",
+      "passed": true
+    },
+    {
+      "name": "desert mixed wind and score render safely",
+      "passed": true,
+      "details": {
+        "key": "desert",
+        "seconds": 48,
+        "snapshots": [
+          {
+            "cue": "horizon",
+            "title": "沙丘之外",
+            "muted": false,
+            "paused": false,
+            "wind": 0.51,
+            "progress": 0.15,
+            "tension": 0,
+            "intimacy": 0,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.796,
+              "harmony": 0.683,
+              "bass": 0.315,
+              "motion": 0.4328,
+              "air": 0.5105
+            },
+            "layers": 1,
+            "voices": 10,
+            "cachedNotes": 10,
+            "state": "suspended",
+            "mix": {
+              "wind": 0.51,
+              "progress": 0.15,
+              "origin": false,
+              "completed": false
+            },
+            "output": 0
+          },
+          {
+            "cue": "horizon",
+            "title": "沙丘之外",
+            "muted": false,
+            "paused": false,
+            "wind": 1,
+            "progress": 0.65,
+            "tension": 0,
+            "intimacy": 0,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.916,
+              "harmony": 0.793,
+              "bass": 0.565,
+              "motion": 0.907,
+              "air": 1.017
+            },
+            "layers": 1,
+            "voices": 9,
+            "cachedNotes": 17,
+            "state": "suspended",
+            "mix": {
+              "wind": 1,
+              "progress": 0.65,
+              "origin": false,
+              "completed": false
+            },
+            "output": 1
+          },
+          {
+            "cue": "horizon",
+            "title": "沙丘之外",
+            "muted": false,
+            "paused": false,
+            "wind": 0.5574880960334511,
+            "progress": 0.9,
+            "tension": 0,
+            "intimacy": 0,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.50752,
+              "harmony": 0.8480000000000001,
+              "bass": 0.69,
+              "motion": 0.14906861913988032,
+              "air": 0.329215143181648
+            },
+            "layers": 1,
+            "voices": 10,
+            "cachedNotes": 19,
+            "state": "suspended",
+            "mix": {
+              "wind": 0.5574880960334511,
+              "progress": 0.9,
+              "origin": false,
+              "completed": false
+            },
+            "output": 1
+          }
+        ],
+        "peak": 0.055172551423311234,
+        "rms": 0.012003442682904339,
+        "dc": 8.191744736050621e-8,
+        "finite": true,
+        "music": {
+          "peak": 0.013265160843729973,
+          "rms": 0.0018444983341769309,
+          "dc": -6.752129237677676e-8,
+          "finite": true
+        },
+        "ambience": {
+          "peak": 0.04020288959145546,
+          "rms": 0.008497683272442812,
+          "dc": 3.592453513571563e-7,
+          "finite": true
+        },
+        "ambienceToMusicRms": 4.607043072356434,
+        "stages": [
+          {
+            "start": 2,
+            "end": 14,
+            "music": {
+              "peak": 0.013265160843729973,
+              "rms": 0.0025313861753190393,
+              "dc": 8.798847733082483e-8,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.031402312219142914,
+              "rms": 0.007621661619207204,
+              "dc": 0.0000019124831014104005,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.0485103502869606,
+              "rms": 0.011099631275952612,
+              "dc": 0.0000020864216713565077,
+              "finite": true
+            }
+          },
+          {
+            "start": 18,
+            "end": 30,
+            "music": {
+              "peak": 0.011022470891475677,
+              "rms": 0.0019110057594860454,
+              "dc": 6.00451022871179e-8,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.04020288959145546,
+              "rms": 0.009547275160384706,
+              "dc": 1.9326997882096464e-9,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.055172551423311234,
+              "rms": 0.013453996899691546,
+              "dc": 5.867140131584487e-7,
+              "finite": true
+            }
+          },
+          {
+            "start": 34,
+            "end": 46,
+            "music": {
+              "peak": 0.003313693916425109,
+              "rms": 0.0006560014886790583,
+              "dc": -5.8050142845202844e-9,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.03444812446832657,
+              "rms": 0.008309666376453492,
+              "dc": -0.0000020573257665534122,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.04990288242697716,
+              "rms": 0.011517568224249434,
+              "dc": -6.744072842388057e-7,
+              "finite": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "home mixed wind and score render safely",
+      "passed": true,
+      "details": {
+        "key": "home",
+        "seconds": 48,
+        "snapshots": [
+          {
+            "muted": false,
+            "paused": false,
+            "state": "suspended",
+            "mix": {
+              "wind": 0.3653,
+              "progress": 0.15,
+              "tension": 0,
+              "night": false,
+              "closed": false
+            },
+            "score": {
+              "cue": "homecoming",
+              "title": "风又穿堂",
+              "muted": false,
+              "paused": false,
+              "wind": 0.3653,
+              "progress": 0.15,
+              "tension": 0,
+              "intimacy": 0.15,
+              "dialogue": false,
+              "ending": false,
+              "arrangement": {
+                "melody": 0.796,
+                "harmony": 0.683,
+                "bass": 0.2961,
+                "motion": 0.320091895,
+                "air": 0.34797949000000006
+              },
+              "layers": 1,
+              "voices": 10,
+              "cachedNotes": 9,
+              "state": "suspended"
+            }
+          },
+          {
+            "muted": false,
+            "paused": false,
+            "state": "suspended",
+            "mix": {
+              "wind": 0.9934087675169583,
+              "progress": 0.65,
+              "tension": 0,
+              "night": false,
+              "closed": false
+            },
+            "score": {
+              "cue": "homecoming",
+              "title": "风又穿堂",
+              "muted": false,
+              "paused": false,
+              "wind": 0.9934087675169583,
+              "progress": 0.65,
+              "tension": 0,
+              "intimacy": 0.15,
+              "dialogue": false,
+              "ending": false,
+              "arrangement": {
+                "melody": 0.916,
+                "harmony": 0.793,
+                "bass": 0.5310999999999999,
+                "motion": 0.8286649756341493,
+                "air": 0.9082349122456942
+              },
+              "layers": 1,
+              "voices": 9,
+              "cachedNotes": 15,
+              "state": "suspended"
+            }
+          },
+          {
+            "muted": false,
+            "paused": false,
+            "state": "suspended",
+            "mix": {
+              "wind": 0.4013679648028352,
+              "progress": 0.9,
+              "tension": 0,
+              "night": false,
+              "closed": false
+            },
+            "score": {
+              "cue": "homecoming",
+              "title": "风又穿堂",
+              "muted": false,
+              "paused": false,
+              "wind": 0.4013679648028352,
+              "progress": 0.9,
+              "tension": 0,
+              "intimacy": 0.15,
+              "dialogue": true,
+              "ending": false,
+              "arrangement": {
+                "melody": 0.50752,
+                "harmony": 0.8480000000000001,
+                "bass": 0.6486,
+                "motion": 0.12015459249396576,
+                "air": 0.23843528041632195
+              },
+              "layers": 1,
+              "voices": 8,
+              "cachedNotes": 20,
+              "state": "suspended"
+            }
+          }
+        ],
+        "peak": 0.018915878608822823,
+        "rms": 0.0027556423185887188,
+        "dc": -9.83756942198399e-8,
+        "finite": true,
+        "music": {
+          "peak": 0.014399304054677486,
+          "rms": 0.0016715429287409963,
+          "dc": -2.1433067199188192e-9,
+          "finite": true
+        },
+        "ambience": {
+          "peak": 0.012918227352201939,
+          "rms": 0.002184913072385316,
+          "dc": -9.621240350919451e-8,
+          "finite": true
+        },
+        "ambienceToMusicRms": 1.3071235173307751,
+        "stages": [
+          {
+            "start": 2,
+            "end": 14,
+            "music": {
+              "peak": 0.012141210027039051,
+              "rms": 0.0020073682249071197,
+              "dc": -7.716857846707126e-8,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.009303003549575806,
+              "rms": 0.0019129353740295575,
+              "dc": 5.441888035253537e-7,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.014993228018283844,
+              "rms": 0.0027608591476146666,
+              "dc": 4.670205418021804e-7,
+              "finite": true
+            }
+          },
+          {
+            "start": 18,
+            "end": 30,
+            "music": {
+              "peak": 0.014399304054677486,
+              "rms": 0.001742015516034788,
+              "dc": 1.2492035101818386e-9,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.012918227352201939,
+              "rms": 0.00266725606885772,
+              "dc": 6.645561591950103e-7,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.018915878608822823,
+              "rms": 0.0032079305383448356,
+              "dc": 6.658050791201557e-7,
+              "finite": true
+            }
+          },
+          {
+            "start": 34,
+            "end": 46,
+            "music": {
+              "peak": 0.0060028452426195145,
+              "rms": 0.0009801639540519425,
+              "dc": -5.801781224299105e-8,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.009508855640888214,
+              "rms": 0.001963153024293258,
+              "dc": 5.614896828637443e-7,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.011201055720448494,
+              "rms": 0.002189020103069864,
+              "dc": 5.034717032986376e-7,
+              "finite": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sunrise mixed wind and score render safely",
+      "passed": true,
+      "details": {
+        "key": "sunrise",
+        "seconds": 48,
+        "snapshots": [
+          {
+            "muted": false,
+            "paused": false,
+            "state": "suspended",
+            "mix": {
+              "phase": "dawn",
+              "panel": "",
+              "wind": 0.7594367746201973,
+              "progress": 0.08,
+              "tension": 0.08,
+              "intimacy": 0.24,
+              "air": 0.07004764481481326,
+              "rain": 0,
+              "level": 0.9,
+              "tone": 3397.453561401251,
+              "space": 0.34,
+              "dialogue": false,
+              "ending": false
+            },
+            "score": {
+              "cue": "sunrise",
+              "title": "晨风把远方吹亮",
+              "muted": false,
+              "paused": false,
+              "wind": 0.7594367746201973,
+              "progress": 0.08,
+              "tension": 0.08,
+              "intimacy": 0.24,
+              "dialogue": false,
+              "ending": false,
+              "arrangement": {
+                "melody": 0.748032,
+                "harmony": 0.6739999999999999,
+                "bass": 0.25008255999999995,
+                "motion": 0.4513811990251637,
+                "air": 0.5940621090518539
+              },
+              "layers": 1,
+              "voices": 10,
+              "cachedNotes": 10,
+              "state": "suspended"
+            }
+          },
+          {
+            "muted": false,
+            "paused": false,
+            "state": "suspended",
+            "mix": {
+              "phase": "dawn",
+              "panel": "",
+              "wind": 1,
+              "progress": 0.52,
+              "tension": 0.08,
+              "intimacy": 0.24,
+              "air": 0.0784,
+              "rain": 0,
+              "level": 0.9,
+              "tone": 3460,
+              "space": 0.34,
+              "dialogue": false,
+              "ending": false
+            },
+            "score": {
+              "cue": "sunrise",
+              "title": "晨风把远方吹亮",
+              "muted": false,
+              "paused": false,
+              "wind": 1,
+              "progress": 0.52,
+              "tension": 0.08,
+              "intimacy": 0.24,
+              "dialogue": false,
+              "ending": false,
+              "arrangement": {
+                "melody": 0.849408,
+                "harmony": 0.7707999999999999,
+                "bass": 0.44657600000000003,
+                "motion": 0.7027105791999999,
+                "air": 0.83144448
+              },
+              "layers": 1,
+              "voices": 8,
+              "cachedNotes": 14,
+              "state": "suspended"
+            }
+          },
+          {
+            "muted": false,
+            "paused": false,
+            "state": "suspended",
+            "mix": {
+              "phase": "morning",
+              "panel": "",
+              "wind": 0.7027704666856845,
+              "progress": 1,
+              "tension": 0.08,
+              "intimacy": 0.24,
+              "air": 0.06808019060332697,
+              "rain": 0,
+              "level": 0.9,
+              "tone": 3382.720321338278,
+              "space": 0.34,
+              "dialogue": false,
+              "ending": false
+            },
+            "score": {
+              "cue": "sunrise",
+              "title": "晨风把远方吹亮",
+              "muted": false,
+              "paused": false,
+              "wind": 0.7027704666856845,
+              "progress": 1,
+              "tension": 0.08,
+              "intimacy": 0.24,
+              "dialogue": false,
+              "ending": false,
+              "arrangement": {
+                "melody": 0.96,
+                "harmony": 0.8764,
+                "bass": 0.66093248,
+                "motion": 0.7027105791999999,
+                "air": 0.6923305775441937
+              },
+              "layers": 1,
+              "voices": 9,
+              "cachedNotes": 22,
+              "state": "suspended"
+            }
+          }
+        ],
+        "peak": 0.03558105602860451,
+        "rms": 0.007302479468381582,
+        "dc": -3.612880574983894e-7,
+        "finite": true,
+        "music": {
+          "peak": 0.01521986909210682,
+          "rms": 0.0023305387083004114,
+          "dc": -2.9084377342784014e-9,
+          "finite": true
+        },
+        "ambience": {
+          "peak": 0.03690091893076897,
+          "rms": 0.006922072739418191,
+          "dc": -3.5832322892431534e-7,
+          "finite": true
+        },
+        "ambienceToMusicRms": 2.970159952617239,
+        "stages": [
+          {
+            "start": 2,
+            "end": 14,
+            "music": {
+              "peak": 0.012804709374904633,
+              "rms": 0.002360779371773035,
+              "dc": 2.4229691741406436e-7,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.032925110310316086,
+              "rms": 0.006766302235578087,
+              "dc": 0.0000016186449636731854,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.03287806734442711,
+              "rms": 0.007166239192723401,
+              "dc": 0.0000018609424116095379,
+              "finite": true
+            }
+          },
+          {
+            "start": 18,
+            "end": 30,
+            "music": {
+              "peak": 0.01521986909210682,
+              "rms": 0.002616942406391865,
+              "dc": 3.388893651130955e-8,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.03690091893076897,
+              "rms": 0.007598529855012676,
+              "dc": 0.000001720653249474809,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.03538217768073082,
+              "rms": 0.008043386313138523,
+              "dc": 0.000001754542477245565,
+              "finite": true
+            }
+          },
+          {
+            "start": 34,
+            "end": 46,
+            "music": {
+              "peak": 0.013906494714319706,
+              "rms": 0.0026154568619630057,
+              "dc": 6.676556879063138e-8,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.032015860080718994,
+              "rms": 0.006621920754591844,
+              "dc": 0.000001637937803028409,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.03454224765300751,
+              "rms": 0.007119324525874633,
+              "dc": 0.0000017047037781215597,
+              "finite": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rain mixed wind and score render safely",
+      "passed": true,
+      "details": {
+        "key": "rain",
+        "seconds": 48,
+        "snapshots": [
+          {
+            "muted": false,
+            "paused": false,
+            "state": "suspended",
+            "mix": {
+              "phase": "night",
+              "panel": "",
+              "wind": 0.5010799376173019,
+              "progress": 0.2,
+              "tension": 0.72,
+              "intimacy": 0.24,
+              "air": 0.023994730349099994,
+              "rain": 0.003921382320150146,
+              "level": 0.64,
+              "tone": 1680.2807837804985,
+              "space": 0.2,
+              "dialogue": false,
+              "ending": false
+            },
+            "score": {
+              "cue": "rainletter",
+              "title": "雨声里的那句问候",
+              "muted": false,
+              "paused": false,
+              "wind": 0.5010799376173019,
+              "progress": 0.2,
+              "tension": 0.72,
+              "intimacy": 0.24,
+              "dialogue": false,
+              "ending": false,
+              "arrangement": {
+                "melody": 0.51712,
+                "harmony": 0.7516,
+                "bass": 0.27416512,
+                "motion": 0.192285155161851,
+                "air": 0.42837293802843446
+              },
+              "layers": 1,
+              "voices": 9,
+              "cachedNotes": 9,
+              "state": "suspended"
+            }
+          },
+          {
+            "muted": false,
+            "paused": false,
+            "state": "suspended",
+            "mix": {
+              "phase": "night",
+              "panel": "",
+              "wind": 0.4309837732486571,
+              "progress": 0.65,
+              "tension": 0.08,
+              "intimacy": 0.88,
+              "air": 0.014975102133622594,
+              "rain": 0.002490578499342883,
+              "level": 0.64,
+              "tone": 1662.0557810446508,
+              "space": 0.2,
+              "dialogue": true,
+              "ending": false
+            },
+            "score": {
+              "cue": "rainletter",
+              "title": "雨声里的那句问候",
+              "muted": false,
+              "paused": false,
+              "wind": 0.4309837732486571,
+              "progress": 0.65,
+              "tension": 0.08,
+              "intimacy": 0.88,
+              "dialogue": true,
+              "ending": false,
+              "arrangement": {
+                "melody": 0.45726720000000004,
+                "harmony": 0.7994,
+                "bass": 0.36172655999999986,
+                "motion": 0.056208936306603605,
+                "air": 0.10281015400135755
+              },
+              "layers": 1,
+              "voices": 8,
+              "cachedNotes": 16,
+              "state": "suspended"
+            }
+          },
+          {
+            "muted": false,
+            "paused": false,
+            "state": "suspended",
+            "mix": {
+              "phase": "night",
+              "panel": "",
+              "wind": 0.41565207051031555,
+              "progress": 0.9,
+              "tension": 0.08,
+              "intimacy": 0.24,
+              "air": 0.022829494241760704,
+              "rain": 0.003812034650253204,
+              "level": 0.64,
+              "tone": 1658.069538332682,
+              "space": 0.2,
+              "dialogue": false,
+              "ending": false
+            },
+            "score": {
+              "cue": "rainletter",
+              "title": "雨声里的那句问候",
+              "muted": false,
+              "paused": false,
+              "wind": 0.41565207051031555,
+              "progress": 0.9,
+              "tension": 0.08,
+              "intimacy": 0.24,
+              "dialogue": false,
+              "ending": false,
+              "arrangement": {
+                "melody": 0.9369599999999999,
+                "harmony": 0.8544,
+                "bass": 0.61627488,
+                "motion": 0.5433209731885613,
+                "air": 0.4730466047125772
+              },
+              "layers": 1,
+              "voices": 7,
+              "cachedNotes": 21,
+              "state": "suspended"
+            }
+          }
+        ],
+        "peak": 0.016089048236608505,
+        "rms": 0.0029682811771645137,
+        "dc": -1.0520746243689097e-7,
+        "finite": true,
+        "music": {
+          "peak": 0.008449725806713104,
+          "rms": 0.0008016900059079812,
+          "dc": 6.565245310663879e-9,
+          "finite": true
+        },
+        "ambience": {
+          "peak": 0.016057297587394714,
+          "rms": 0.002855979732814976,
+          "dc": -1.1175207449395004e-7,
+          "finite": true
+        },
+        "ambienceToMusicRms": 3.562448966268875,
+        "stages": [
+          {
+            "start": 2,
+            "end": 14,
+            "music": {
+              "peak": 0.005579896736890078,
+              "rms": 0.0009050208445468359,
+              "dc": -5.133886369386905e-8,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.013974933885037899,
+              "rms": 0.003145824896895135,
+              "dc": 6.225190387401843e-7,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.014286329969763756,
+              "rms": 0.003275965469723696,
+              "dc": 5.711799149015207e-7,
+              "finite": true
+            }
+          },
+          {
+            "start": 18,
+            "end": 30,
+            "music": {
+              "peak": 0.0027658508624881506,
+              "rms": 0.0005799271823021844,
+              "dc": -2.6456808423317807e-9,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.009691350162029266,
+              "rms": 0.0024126241931431286,
+              "dc": 4.1984387460540044e-7,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.010578048415482044,
+              "rms": 0.002478035983371302,
+              "dc": 4.1719837778527354e-7,
+              "finite": true
+            }
+          },
+          {
+            "start": 34,
+            "end": 46,
+            "music": {
+              "peak": 0.008449725806713104,
+              "rms": 0.0011377824126435853,
+              "dc": 6.5808228190788126e-9,
+              "finite": true
+            },
+            "ambience": {
+              "peak": 0.016057297587394714,
+              "rms": 0.0030789306661548107,
+              "dc": 6.268041513237676e-7,
+              "finite": true
+            },
+            "mix": {
+              "peak": 0.016089048236608505,
+              "rms": 0.003284669188329901,
+              "dc": 6.333846382524655e-7,
+              "finite": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rain ambience stays within four times the score RMS in the mixed scene",
+      "passed": true,
+      "details": {
+        "music": 0.0008016900059079812,
+        "ambience": 0.002855979732814976,
+        "ratio": 3.562448966268875
+      }
+    },
+    {
+      "name": "The call draws the rain ambience down",
+      "passed": true,
+      "details": [
+        {
+          "start": 2,
+          "ambience": 0.003145824896895135,
+          "music": 0.0009050208445468359
+        },
+        {
+          "start": 18,
+          "ambience": 0.0024126241931431286,
+          "music": 0.0005799271823021844
+        },
+        {
+          "start": 34,
+          "ambience": 0.0030789306661548107,
+          "music": 0.0011377824126435853
+        }
+      ]
+    },
+    {
+      "name": "No browser runtime exceptions",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "renders": [
+    {
+      "key": "cosmos",
+      "seconds": 49,
+      "peak": 0.004718250595033169,
+      "rms": 0.0007670016705744925,
+      "dc": -3.152747385741871e-9,
+      "finite": true
+    },
+    {
+      "key": "horizon",
+      "seconds": 82.84615384615384,
+      "peak": 0.019306829199194908,
+      "rms": 0.0023943930919929518,
+      "dc": -1.1809051871178607e-8,
+      "finite": true
+    },
+    {
+      "key": "roadside",
+      "seconds": 77.57142857142857,
+      "peak": 0.01835309900343418,
+      "rms": 0.002825993845429693,
+      "dc": -8.602459047889409e-9,
+      "finite": true
+    },
+    {
+      "key": "pocket",
+      "seconds": 80.11111111111111,
+      "peak": 0.014081086032092571,
+      "rms": 0.0017441297039155668,
+      "dc": 3.6058404157254927e-9,
+      "finite": true
+    },
+    {
+      "key": "town",
+      "seconds": 70.93548387096774,
+      "peak": 0.02624346874654293,
+      "rms": 0.003636108157712444,
+      "dc": -2.4808754689307715e-8,
+      "finite": true
+    },
+    {
+      "key": "shelter",
+      "seconds": 89,
+      "peak": 0.0073242937214672565,
+      "rms": 0.0009862612768276185,
+      "dc": 3.313620366195798e-9,
+      "finite": true
+    },
+    {
+      "key": "river",
+      "seconds": 69,
+      "peak": 0.025101060047745705,
+      "rms": 0.0035333969296615507,
+      "dc": 3.3511300461810682e-9,
+      "finite": true
+    },
+    {
+      "key": "questions",
+      "seconds": 73,
+      "peak": 0.024457966908812523,
+      "rms": 0.0030685383789765958,
+      "dc": -2.0112785653879637e-8,
+      "finite": true
+    },
+    {
+      "key": "adolescence",
+      "seconds": 80.11111111111111,
+      "peak": 0.013200421817600727,
+      "rms": 0.001832430606949679,
+      "dc": 1.0685627169884009e-8,
+      "finite": true
+    },
+    {
+      "key": "threshold",
+      "seconds": 75.20689655172414,
+      "peak": 0.009601307101547718,
+      "rms": 0.0010497334067696552,
+      "dc": 3.5140336504548385e-9,
+      "finite": true
+    },
+    {
+      "key": "distance",
+      "seconds": 85.8,
+      "peak": 0.008599579334259033,
+      "rms": 0.0010417422265552177,
+      "dc": -3.5750935832193796e-9,
+      "finite": true
+    },
+    {
+      "key": "homecoming",
+      "seconds": 75.20689655172414,
+      "peak": 0.019394850358366966,
+      "rms": 0.0025449658563124673,
+      "dc": 3.05927210567137e-9,
+      "finite": true
+    },
+    {
+      "key": "night",
+      "seconds": 89,
+      "peak": 0.005628211889415979,
+      "rms": 0.000778268143280513,
+      "dc": 9.293796555375545e-9,
+      "finite": true
+    },
+    {
+      "key": "afterglow",
+      "seconds": 49,
+      "peak": 0.006415542680770159,
+      "rms": 0.0007845882271840649,
+      "dc": 2.3032508505609184e-9,
+      "finite": true
+    },
+    {
+      "key": "departure",
+      "seconds": 82.84615384615384,
+      "peak": 0.017350561916828156,
+      "rms": 0.002323384411912084,
+      "dc": -7.874465336845535e-9,
+      "finite": true
+    },
+    {
+      "key": "sunrise",
+      "seconds": 75.20689655172414,
+      "peak": 0.02154761366546154,
+      "rms": 0.0033164004453774772,
+      "dc": 5.080546618501989e-9,
+      "finite": true
+    },
+    {
+      "key": "dormitory",
+      "seconds": 69,
+      "peak": 0.017188675701618195,
+      "rms": 0.003208751006089046,
+      "dc": 1.1848552780914255e-8,
+      "finite": true
+    },
+    {
+      "key": "lamplight",
+      "seconds": 85.8,
+      "peak": 0.008161342702805996,
+      "rms": 0.0009750416510508417,
+      "dc": -4.421591080597767e-9,
+      "finite": true
+    },
+    {
+      "key": "rainletter",
+      "seconds": 80.11111111111111,
+      "peak": 0.015800753608345985,
+      "rms": 0.0021978735774973294,
+      "dc": -1.5661529238173218e-8,
+      "finite": true
+    },
+    {
+      "key": "onward",
+      "seconds": 70.93548387096774,
+      "peak": 0.02391899563372135,
+      "rms": 0.003490666294503233,
+      "dc": -2.3063805367837183e-9,
+      "finite": true
+    },
+    {
+      "key": "river-calm",
+      "seconds": 68,
+      "arrangement": {
+        "melody": 0.916,
+        "harmony": 0.793,
+        "bass": 0.565,
+        "motion": 0.327,
+        "air": 0.16699999999999998
+      },
+      "peak": 0.021228471770882607,
+      "rms": 0.002786343949078593,
+      "dc": -6.443393112236592e-9,
+      "finite": true
+    },
+    {
+      "key": "river-wind",
+      "seconds": 68,
+      "arrangement": {
+        "melody": 0.916,
+        "harmony": 0.793,
+        "bass": 0.565,
+        "motion": 0.907,
+        "air": 1.017
+      },
+      "peak": 0.02279754914343357,
+      "rms": 0.0031635594025970584,
+      "dc": -1.6479165167796953e-8,
+      "finite": true
+    },
+    {
+      "key": "river-dialogue",
+      "seconds": 68,
+      "arrangement": {
+        "melody": 0.47632,
+        "harmony": 0.793,
+        "bass": 0.565,
+        "motion": 0.1814,
+        "air": 0.4881599999999999
+      },
+      "peak": 0.010479100979864597,
+      "rms": 0.001489812850841834,
+      "dc": -7.099667521487272e-10,
+      "finite": true
+    },
+    {
+      "key": "river-tension",
+      "seconds": 68,
+      "arrangement": {
+        "melody": 0.458,
+        "harmony": 0.873,
+        "bass": 0.48024999999999995,
+        "motion": 0.27210000000000006,
+        "air": 1.017
+      },
+      "peak": 0.013913577422499657,
+      "rms": 0.002008130651579617,
+      "dc": -2.875413996407958e-9,
+      "finite": true
+    }
+  ],
+  "previews": [
+    {
+      "path": "/Users/caicai/尘埃/first-act/试听/荒漠-风起与停留.wav",
+      "key": "desert",
+      "seconds": 48,
+      "snapshots": [
+        {
+          "cue": "horizon",
+          "title": "沙丘之外",
+          "muted": false,
+          "paused": false,
+          "wind": 0.51,
+          "progress": 0.15,
+          "tension": 0,
+          "intimacy": 0,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.796,
+            "harmony": 0.683,
+            "bass": 0.315,
+            "motion": 0.4328,
+            "air": 0.5105
+          },
+          "layers": 1,
+          "voices": 10,
+          "cachedNotes": 10,
+          "state": "suspended",
+          "mix": {
+            "wind": 0.51,
+            "progress": 0.15,
+            "origin": false,
+            "completed": false
+          },
+          "output": 0
+        },
+        {
+          "cue": "horizon",
+          "title": "沙丘之外",
+          "muted": false,
+          "paused": false,
+          "wind": 1,
+          "progress": 0.65,
+          "tension": 0,
+          "intimacy": 0,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.916,
+            "harmony": 0.793,
+            "bass": 0.565,
+            "motion": 0.907,
+            "air": 1.017
+          },
+          "layers": 1,
+          "voices": 9,
+          "cachedNotes": 17,
+          "state": "suspended",
+          "mix": {
+            "wind": 1,
+            "progress": 0.65,
+            "origin": false,
+            "completed": false
+          },
+          "output": 1
+        },
+        {
+          "cue": "horizon",
+          "title": "沙丘之外",
+          "muted": false,
+          "paused": false,
+          "wind": 0.5574880960334511,
+          "progress": 0.9,
+          "tension": 0,
+          "intimacy": 0,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.50752,
+            "harmony": 0.8480000000000001,
+            "bass": 0.69,
+            "motion": 0.14906861913988032,
+            "air": 0.329215143181648
+          },
+          "layers": 1,
+          "voices": 10,
+          "cachedNotes": 19,
+          "state": "suspended",
+          "mix": {
+            "wind": 0.5574880960334511,
+            "progress": 0.9,
+            "origin": false,
+            "completed": false
+          },
+          "output": 1
+        }
+      ],
+      "peak": 0.055172551423311234,
+      "rms": 0.012003442682904339,
+      "dc": 8.191744736050621e-8,
+      "finite": true,
+      "music": {
+        "peak": 0.013265160843729973,
+        "rms": 0.0018444983341769309,
+        "dc": -6.752129237677676e-8,
+        "finite": true
+      },
+      "ambience": {
+        "peak": 0.04020288959145546,
+        "rms": 0.008497683272442812,
+        "dc": 3.592453513571563e-7,
+        "finite": true
+      },
+      "ambienceToMusicRms": 4.607043072356434,
+      "stages": [
+        {
+          "start": 2,
+          "end": 14,
+          "music": {
+            "peak": 0.013265160843729973,
+            "rms": 0.0025313861753190393,
+            "dc": 8.798847733082483e-8,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.031402312219142914,
+            "rms": 0.007621661619207204,
+            "dc": 0.0000019124831014104005,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.0485103502869606,
+            "rms": 0.011099631275952612,
+            "dc": 0.0000020864216713565077,
+            "finite": true
+          }
+        },
+        {
+          "start": 18,
+          "end": 30,
+          "music": {
+            "peak": 0.011022470891475677,
+            "rms": 0.0019110057594860454,
+            "dc": 6.00451022871179e-8,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.04020288959145546,
+            "rms": 0.009547275160384706,
+            "dc": 1.9326997882096464e-9,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.055172551423311234,
+            "rms": 0.013453996899691546,
+            "dc": 5.867140131584487e-7,
+            "finite": true
+          }
+        },
+        {
+          "start": 34,
+          "end": 46,
+          "music": {
+            "peak": 0.003313693916425109,
+            "rms": 0.0006560014886790583,
+            "dc": -5.8050142845202844e-9,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.03444812446832657,
+            "rms": 0.008309666376453492,
+            "dc": -0.0000020573257665534122,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.04990288242697716,
+            "rms": 0.011517568224249434,
+            "dc": -6.744072842388057e-7,
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/caicai/尘埃/first-act/试听/穿堂风-由远及近.wav",
+      "key": "home",
+      "seconds": 48,
+      "snapshots": [
+        {
+          "muted": false,
+          "paused": false,
+          "state": "suspended",
+          "mix": {
+            "wind": 0.3653,
+            "progress": 0.15,
+            "tension": 0,
+            "night": false,
+            "closed": false
+          },
+          "score": {
+            "cue": "homecoming",
+            "title": "风又穿堂",
+            "muted": false,
+            "paused": false,
+            "wind": 0.3653,
+            "progress": 0.15,
+            "tension": 0,
+            "intimacy": 0.15,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.796,
+              "harmony": 0.683,
+              "bass": 0.2961,
+              "motion": 0.320091895,
+              "air": 0.34797949000000006
+            },
+            "layers": 1,
+            "voices": 10,
+            "cachedNotes": 9,
+            "state": "suspended"
+          }
+        },
+        {
+          "muted": false,
+          "paused": false,
+          "state": "suspended",
+          "mix": {
+            "wind": 0.9934087675169583,
+            "progress": 0.65,
+            "tension": 0,
+            "night": false,
+            "closed": false
+          },
+          "score": {
+            "cue": "homecoming",
+            "title": "风又穿堂",
+            "muted": false,
+            "paused": false,
+            "wind": 0.9934087675169583,
+            "progress": 0.65,
+            "tension": 0,
+            "intimacy": 0.15,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.916,
+              "harmony": 0.793,
+              "bass": 0.5310999999999999,
+              "motion": 0.8286649756341493,
+              "air": 0.9082349122456942
+            },
+            "layers": 1,
+            "voices": 9,
+            "cachedNotes": 15,
+            "state": "suspended"
+          }
+        },
+        {
+          "muted": false,
+          "paused": false,
+          "state": "suspended",
+          "mix": {
+            "wind": 0.4013679648028352,
+            "progress": 0.9,
+            "tension": 0,
+            "night": false,
+            "closed": false
+          },
+          "score": {
+            "cue": "homecoming",
+            "title": "风又穿堂",
+            "muted": false,
+            "paused": false,
+            "wind": 0.4013679648028352,
+            "progress": 0.9,
+            "tension": 0,
+            "intimacy": 0.15,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.50752,
+              "harmony": 0.8480000000000001,
+              "bass": 0.6486,
+              "motion": 0.12015459249396576,
+              "air": 0.23843528041632195
+            },
+            "layers": 1,
+            "voices": 8,
+            "cachedNotes": 20,
+            "state": "suspended"
+          }
+        }
+      ],
+      "peak": 0.018915878608822823,
+      "rms": 0.0027556423185887188,
+      "dc": -9.83756942198399e-8,
+      "finite": true,
+      "music": {
+        "peak": 0.014399304054677486,
+        "rms": 0.0016715429287409963,
+        "dc": -2.1433067199188192e-9,
+        "finite": true
+      },
+      "ambience": {
+        "peak": 0.012918227352201939,
+        "rms": 0.002184913072385316,
+        "dc": -9.621240350919451e-8,
+        "finite": true
+      },
+      "ambienceToMusicRms": 1.3071235173307751,
+      "stages": [
+        {
+          "start": 2,
+          "end": 14,
+          "music": {
+            "peak": 0.012141210027039051,
+            "rms": 0.0020073682249071197,
+            "dc": -7.716857846707126e-8,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.009303003549575806,
+            "rms": 0.0019129353740295575,
+            "dc": 5.441888035253537e-7,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.014993228018283844,
+            "rms": 0.0027608591476146666,
+            "dc": 4.670205418021804e-7,
+            "finite": true
+          }
+        },
+        {
+          "start": 18,
+          "end": 30,
+          "music": {
+            "peak": 0.014399304054677486,
+            "rms": 0.001742015516034788,
+            "dc": 1.2492035101818386e-9,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.012918227352201939,
+            "rms": 0.00266725606885772,
+            "dc": 6.645561591950103e-7,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.018915878608822823,
+            "rms": 0.0032079305383448356,
+            "dc": 6.658050791201557e-7,
+            "finite": true
+          }
+        },
+        {
+          "start": 34,
+          "end": 46,
+          "music": {
+            "peak": 0.0060028452426195145,
+            "rms": 0.0009801639540519425,
+            "dc": -5.801781224299105e-8,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.009508855640888214,
+            "rms": 0.001963153024293258,
+            "dc": 5.614896828637443e-7,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.011201055720448494,
+            "rms": 0.002189020103069864,
+            "dc": 5.034717032986376e-7,
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/caicai/尘埃/first-act/试听/远方-草原日出.wav",
+      "key": "sunrise",
+      "seconds": 48,
+      "snapshots": [
+        {
+          "muted": false,
+          "paused": false,
+          "state": "suspended",
+          "mix": {
+            "phase": "dawn",
+            "panel": "",
+            "wind": 0.7594367746201973,
+            "progress": 0.08,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.07004764481481326,
+            "rain": 0,
+            "level": 0.9,
+            "tone": 3397.453561401251,
+            "space": 0.34,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "sunrise",
+            "title": "晨风把远方吹亮",
+            "muted": false,
+            "paused": false,
+            "wind": 0.7594367746201973,
+            "progress": 0.08,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.748032,
+              "harmony": 0.6739999999999999,
+              "bass": 0.25008255999999995,
+              "motion": 0.4513811990251637,
+              "air": 0.5940621090518539
+            },
+            "layers": 1,
+            "voices": 10,
+            "cachedNotes": 10,
+            "state": "suspended"
+          }
+        },
+        {
+          "muted": false,
+          "paused": false,
+          "state": "suspended",
+          "mix": {
+            "phase": "dawn",
+            "panel": "",
+            "wind": 1,
+            "progress": 0.52,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.0784,
+            "rain": 0,
+            "level": 0.9,
+            "tone": 3460,
+            "space": 0.34,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "sunrise",
+            "title": "晨风把远方吹亮",
+            "muted": false,
+            "paused": false,
+            "wind": 1,
+            "progress": 0.52,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.849408,
+              "harmony": 0.7707999999999999,
+              "bass": 0.44657600000000003,
+              "motion": 0.7027105791999999,
+              "air": 0.83144448
+            },
+            "layers": 1,
+            "voices": 8,
+            "cachedNotes": 14,
+            "state": "suspended"
+          }
+        },
+        {
+          "muted": false,
+          "paused": false,
+          "state": "suspended",
+          "mix": {
+            "phase": "morning",
+            "panel": "",
+            "wind": 0.7027704666856845,
+            "progress": 1,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.06808019060332697,
+            "rain": 0,
+            "level": 0.9,
+            "tone": 3382.720321338278,
+            "space": 0.34,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "sunrise",
+            "title": "晨风把远方吹亮",
+            "muted": false,
+            "paused": false,
+            "wind": 0.7027704666856845,
+            "progress": 1,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.96,
+              "harmony": 0.8764,
+              "bass": 0.66093248,
+              "motion": 0.7027105791999999,
+              "air": 0.6923305775441937
+            },
+            "layers": 1,
+            "voices": 9,
+            "cachedNotes": 22,
+            "state": "suspended"
+          }
+        }
+      ],
+      "peak": 0.03558105602860451,
+      "rms": 0.007302479468381582,
+      "dc": -3.612880574983894e-7,
+      "finite": true,
+      "music": {
+        "peak": 0.01521986909210682,
+        "rms": 0.0023305387083004114,
+        "dc": -2.9084377342784014e-9,
+        "finite": true
+      },
+      "ambience": {
+        "peak": 0.03690091893076897,
+        "rms": 0.006922072739418191,
+        "dc": -3.5832322892431534e-7,
+        "finite": true
+      },
+      "ambienceToMusicRms": 2.970159952617239,
+      "stages": [
+        {
+          "start": 2,
+          "end": 14,
+          "music": {
+            "peak": 0.012804709374904633,
+            "rms": 0.002360779371773035,
+            "dc": 2.4229691741406436e-7,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.032925110310316086,
+            "rms": 0.006766302235578087,
+            "dc": 0.0000016186449636731854,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.03287806734442711,
+            "rms": 0.007166239192723401,
+            "dc": 0.0000018609424116095379,
+            "finite": true
+          }
+        },
+        {
+          "start": 18,
+          "end": 30,
+          "music": {
+            "peak": 0.01521986909210682,
+            "rms": 0.002616942406391865,
+            "dc": 3.388893651130955e-8,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.03690091893076897,
+            "rms": 0.007598529855012676,
+            "dc": 0.000001720653249474809,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.03538217768073082,
+            "rms": 0.008043386313138523,
+            "dc": 0.000001754542477245565,
+            "finite": true
+          }
+        },
+        {
+          "start": 34,
+          "end": 46,
+          "music": {
+            "peak": 0.013906494714319706,
+            "rms": 0.0026154568619630057,
+            "dc": 6.676556879063138e-8,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.032015860080718994,
+            "rms": 0.006621920754591844,
+            "dc": 0.000001637937803028409,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.03454224765300751,
+            "rms": 0.007119324525874633,
+            "dc": 0.0000017047037781215597,
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/caicai/尘埃/first-act/试听/远方-雨夜与来电.wav",
+      "key": "rain",
+      "seconds": 48,
+      "snapshots": [
+        {
+          "muted": false,
+          "paused": false,
+          "state": "suspended",
+          "mix": {
+            "phase": "night",
+            "panel": "",
+            "wind": 0.5010799376173019,
+            "progress": 0.2,
+            "tension": 0.72,
+            "intimacy": 0.24,
+            "air": 0.023994730349099994,
+            "rain": 0.003921382320150146,
+            "level": 0.64,
+            "tone": 1680.2807837804985,
+            "space": 0.2,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "rainletter",
+            "title": "雨声里的那句问候",
+            "muted": false,
+            "paused": false,
+            "wind": 0.5010799376173019,
+            "progress": 0.2,
+            "tension": 0.72,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.51712,
+              "harmony": 0.7516,
+              "bass": 0.27416512,
+              "motion": 0.192285155161851,
+              "air": 0.42837293802843446
+            },
+            "layers": 1,
+            "voices": 9,
+            "cachedNotes": 9,
+            "state": "suspended"
+          }
+        },
+        {
+          "muted": false,
+          "paused": false,
+          "state": "suspended",
+          "mix": {
+            "phase": "night",
+            "panel": "",
+            "wind": 0.4309837732486571,
+            "progress": 0.65,
+            "tension": 0.08,
+            "intimacy": 0.88,
+            "air": 0.014975102133622594,
+            "rain": 0.002490578499342883,
+            "level": 0.64,
+            "tone": 1662.0557810446508,
+            "space": 0.2,
+            "dialogue": true,
+            "ending": false
+          },
+          "score": {
+            "cue": "rainletter",
+            "title": "雨声里的那句问候",
+            "muted": false,
+            "paused": false,
+            "wind": 0.4309837732486571,
+            "progress": 0.65,
+            "tension": 0.08,
+            "intimacy": 0.88,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.45726720000000004,
+              "harmony": 0.7994,
+              "bass": 0.36172655999999986,
+              "motion": 0.056208936306603605,
+              "air": 0.10281015400135755
+            },
+            "layers": 1,
+            "voices": 8,
+            "cachedNotes": 16,
+            "state": "suspended"
+          }
+        },
+        {
+          "muted": false,
+          "paused": false,
+          "state": "suspended",
+          "mix": {
+            "phase": "night",
+            "panel": "",
+            "wind": 0.41565207051031555,
+            "progress": 0.9,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.022829494241760704,
+            "rain": 0.003812034650253204,
+            "level": 0.64,
+            "tone": 1658.069538332682,
+            "space": 0.2,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "rainletter",
+            "title": "雨声里的那句问候",
+            "muted": false,
+            "paused": false,
+            "wind": 0.41565207051031555,
+            "progress": 0.9,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.9369599999999999,
+              "harmony": 0.8544,
+              "bass": 0.61627488,
+              "motion": 0.5433209731885613,
+              "air": 0.4730466047125772
+            },
+            "layers": 1,
+            "voices": 7,
+            "cachedNotes": 21,
+            "state": "suspended"
+          }
+        }
+      ],
+      "peak": 0.016089048236608505,
+      "rms": 0.0029682811771645137,
+      "dc": -1.0520746243689097e-7,
+      "finite": true,
+      "music": {
+        "peak": 0.008449725806713104,
+        "rms": 0.0008016900059079812,
+        "dc": 6.565245310663879e-9,
+        "finite": true
+      },
+      "ambience": {
+        "peak": 0.016057297587394714,
+        "rms": 0.002855979732814976,
+        "dc": -1.1175207449395004e-7,
+        "finite": true
+      },
+      "ambienceToMusicRms": 3.562448966268875,
+      "stages": [
+        {
+          "start": 2,
+          "end": 14,
+          "music": {
+            "peak": 0.005579896736890078,
+            "rms": 0.0009050208445468359,
+            "dc": -5.133886369386905e-8,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.013974933885037899,
+            "rms": 0.003145824896895135,
+            "dc": 6.225190387401843e-7,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.014286329969763756,
+            "rms": 0.003275965469723696,
+            "dc": 5.711799149015207e-7,
+            "finite": true
+          }
+        },
+        {
+          "start": 18,
+          "end": 30,
+          "music": {
+            "peak": 0.0027658508624881506,
+            "rms": 0.0005799271823021844,
+            "dc": -2.6456808423317807e-9,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.009691350162029266,
+            "rms": 0.0024126241931431286,
+            "dc": 4.1984387460540044e-7,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.010578048415482044,
+            "rms": 0.002478035983371302,
+            "dc": 4.1719837778527354e-7,
+            "finite": true
+          }
+        },
+        {
+          "start": 34,
+          "end": 46,
+          "music": {
+            "peak": 0.008449725806713104,
+            "rms": 0.0011377824126435853,
+            "dc": 6.5808228190788126e-9,
+            "finite": true
+          },
+          "ambience": {
+            "peak": 0.016057297587394714,
+            "rms": 0.0030789306661548107,
+            "dc": 6.268041513237676e-7,
+            "finite": true
+          },
+          "mix": {
+            "peak": 0.016089048236608505,
+            "rms": 0.003284669188329901,
+            "dc": 6.333846382524655e-7,
+            "finite": true
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "transport": {
+    "preservesTransport": true,
+    "bounded": true,
+    "freezesClock": true,
+    "mutedVoices": 0,
+    "varies": true,
+    "variantCounts": [
+      500,
+      512,
+      510,
+      512
+    ],
+    "noPastBurst": true,
+    "disposed": {
+      "layers": 0,
+      "cached": 0,
+      "current": null
+    }
+  },
+  "adapters": {
+    "cues": [
+      "departure",
+      "sunrise",
+      "dormitory",
+      "lamplight",
+      "rainletter",
+      "onward"
+    ],
+    "rainLevels": [
+      0,
+      0,
+      0,
+      0,
+      0.003767782320150146,
+      0
+    ],
+    "nightLamp": {
+      "phase": "night",
+      "panel": "",
+      "wind": 0.09352800020149668,
+      "progress": 0,
+      "tension": 0.08,
+      "intimacy": 0.78,
+      "air": 0.009217860961374207,
+      "rain": 0,
+      "level": 0.58,
+      "tone": 1224.3172800523892,
+      "space": 0.18,
+      "dialogue": false,
+      "ending": false
+    },
+    "weekendLamp": {
+      "phase": "weekend",
+      "panel": "",
+      "wind": 0.09352800020149668,
+      "progress": 0,
+      "tension": 0.08,
+      "intimacy": 0.24,
+      "air": 0.009217860961374207,
+      "rain": 0,
+      "level": 0.6496000000000001,
+      "tone": 1874.3172800523892,
+      "space": 0.18,
+      "dialogue": false,
+      "ending": false
+    },
+    "dawn": {
+      "muted": false,
+      "paused": false,
+      "state": "running",
+      "mix": {
+        "phase": "dawn",
+        "panel": "",
+        "wind": 0.7210367746201973,
+        "progress": 0,
+        "tension": 0.08,
+        "intimacy": 0.24,
+        "air": 0.06871439681481326,
+        "rain": 0,
+        "level": 0.9,
+        "tone": 3387.469561401251,
+        "space": 0.34,
+        "dialogue": false,
+        "ending": false
+      },
+      "score": {
+        "cue": "sunrise",
+        "title": "晨风把远方吹亮",
+        "muted": false,
+        "paused": false,
+        "wind": 0.7210367746201973,
+        "progress": 0,
+        "tension": 0.08,
+        "intimacy": 0.24,
+        "dialogue": false,
+        "ending": false,
+        "arrangement": {
+          "melody": 0.7296,
+          "harmony": 0.6564,
+          "bass": 0.21435648,
+          "motion": 0.40822218360116375,
+          "air": 0.554699037051854
+        },
+        "layers": 3,
+        "voices": 8,
+        "cachedNotes": 10,
+        "state": "running"
+      }
+    },
+    "sunrise": {
+      "muted": false,
+      "paused": false,
+      "state": "running",
+      "mix": {
+        "phase": "morning",
+        "panel": "",
+        "wind": 0.6441502583709529,
+        "progress": 1,
+        "tension": 0.08,
+        "intimacy": 0.24,
+        "air": 0.06604489697063949,
+        "rain": 0,
+        "level": 0.9,
+        "tone": 3367.4790671764476,
+        "space": 0.34,
+        "dialogue": false,
+        "ending": false
+      },
+      "score": {
+        "cue": "sunrise",
+        "title": "晨风把远方吹亮",
+        "muted": false,
+        "paused": false,
+        "wind": 0.6441502583709529,
+        "progress": 1,
+        "tension": 0.08,
+        "intimacy": 0.24,
+        "dialogue": false,
+        "ending": false,
+        "arrangement": {
+          "melody": 0.96,
+          "harmony": 0.8764,
+          "bass": 0.66093248,
+          "motion": 0.6830510297341132,
+          "air": 0.6506351957740912
+        },
+        "layers": 3,
+        "voices": 8,
+        "cachedNotes": 10,
+        "state": "running"
+      }
+    },
+    "continuous": true,
+    "late": {
+      "muted": false,
+      "paused": false,
+      "state": "running",
+      "mix": {
+        "phase": "",
+        "panel": "",
+        "wind": 0.3810799376173018,
+        "progress": 0,
+        "tension": 0.72,
+        "intimacy": 0.24,
+        "air": 0.022357930349099994,
+        "rain": 0.003767782320150146,
+        "level": 0.64,
+        "tone": 1649.0807837804985,
+        "space": 0.2,
+        "dialogue": false,
+        "ending": false
+      },
+      "score": {
+        "cue": "rainletter",
+        "title": "雨声里的那句问候",
+        "muted": false,
+        "paused": false,
+        "wind": 0.3810799376173018,
+        "progress": 0,
+        "tension": 0.72,
+        "intimacy": 0.24,
+        "dialogue": false,
+        "ending": false,
+        "arrangement": {
+          "melody": 0.4864,
+          "harmony": 0.7076,
+          "bass": 0.19352832,
+          "motion": 0.129600278361851,
+          "air": 0.31289453802843437
+        },
+        "layers": 3,
+        "voices": 7,
+        "cachedNotes": 10,
+        "state": "running"
+      }
+    },
+    "call": {
+      "muted": false,
+      "paused": false,
+      "state": "running",
+      "mix": {
+        "phase": "",
+        "panel": "",
+        "wind": 0.4701358504503554,
+        "progress": 0,
+        "tension": 0.08,
+        "intimacy": 0.88,
+        "air": 0.01532222445009285,
+        "rain": 0.0025231530275746953,
+        "level": 0.64,
+        "tone": 1672.2353211170923,
+        "space": 0.2,
+        "dialogue": false,
+        "ending": false
+      },
+      "score": {
+        "cue": "rainletter",
+        "title": "雨声里的那句问候",
+        "muted": false,
+        "paused": false,
+        "wind": 0.4701358504503554,
+        "progress": 0,
+        "tension": 0.08,
+        "intimacy": 0.88,
+        "dialogue": false,
+        "ending": false,
+        "arrangement": {
+          "melody": 0.7296,
+          "harmony": 0.6564,
+          "bass": 0.15365375999999997,
+          "motion": 0.17179125091270653,
+          "air": 0.1805655739097333
+        },
+        "layers": 3,
+        "voices": 7,
+        "cachedNotes": 10,
+        "state": "running"
+      }
+    },
+    "after": {
+      "muted": false,
+      "paused": false,
+      "state": "running",
+      "mix": {
+        "phase": "",
+        "panel": "",
+        "wind": 0.39417077286759433,
+        "progress": 0,
+        "tension": 0.08,
+        "intimacy": 0.24,
+        "air": 0.022536489341913987,
+        "rain": 0.003784538589270521,
+        "level": 0.64,
+        "tone": 1652.4844009455746,
+        "space": 0.2,
+        "dialogue": false,
+        "ending": false
+      },
+      "score": {
+        "cue": "rainletter",
+        "title": "雨声里的那句问候",
+        "muted": false,
+        "paused": false,
+        "wind": 0.39417077286759433,
+        "progress": 0,
+        "tension": 0.08,
+        "intimacy": 0.24,
+        "dialogue": false,
+        "ending": false,
+        "arrangement": {
+          "melody": 0.7296,
+          "harmony": 0.6564,
+          "bass": 0.21435648,
+          "motion": 0.2528799791944838,
+          "air": 0.3222057873252625
+        },
+        "layers": 3,
+        "voices": 7,
+        "cachedNotes": 10,
+        "state": "running"
+      }
+    },
+    "panels": {
+      "station": {
+        "phase": "morning",
+        "panel": "station",
+        "wind": 0.26,
+        "progress": 0.72,
+        "tension": 0.3,
+        "intimacy": 0.48,
+        "air": 0.0169416,
+        "rain": 0,
+        "level": 0.78,
+        "tone": 2267.6,
+        "space": 0.28,
+        "dialogue": false,
+        "ending": false
+      },
+      "train": {
+        "phase": "morning",
+        "panel": "train",
+        "wind": 0.24,
+        "progress": 0.8,
+        "tension": 0.15,
+        "intimacy": 0.65,
+        "air": 0.012037248,
+        "rain": 0,
+        "level": 0.78,
+        "tone": 1562.4,
+        "space": 0.16,
+        "dialogue": false,
+        "ending": false
+      },
+      "arrival": {
+        "phase": "morning",
+        "panel": "arrival",
+        "wind": 0.52,
+        "progress": 0.94,
+        "tension": 0.12,
+        "intimacy": 0.18,
+        "air": 0.0198432,
+        "rain": 0,
+        "level": 0.78,
+        "tone": 3135.2,
+        "space": 0.32,
+        "dialogue": false,
+        "ending": false
+      },
+      "bus": {
+        "phase": "morning",
+        "panel": "bus",
+        "wind": 0.56,
+        "progress": 0.78,
+        "tension": 0.12,
+        "intimacy": 0.2,
+        "air": 0.020289599999999998,
+        "rain": 0,
+        "level": 0.78,
+        "tone": 2945.6,
+        "space": 0.2,
+        "dialogue": false,
+        "ending": false
+      },
+      "checkin": {
+        "phase": "morning",
+        "panel": "checkin",
+        "wind": 0.28,
+        "progress": 0.87,
+        "tension": 0.08,
+        "intimacy": 0.4,
+        "air": 0.017164799999999997,
+        "rain": 0,
+        "level": 0.78,
+        "tone": 2372.8,
+        "space": 0.18,
+        "dialogue": false,
+        "ending": false
+      },
+      "stairs": {
+        "phase": "morning",
+        "panel": "stairs",
+        "wind": 0.22,
+        "progress": 0.94,
+        "tension": 0.06,
+        "intimacy": 0.48,
+        "air": 0.016495199999999998,
+        "rain": 0,
+        "level": 0.78,
+        "tone": 2157.2,
+        "space": 0.17,
+        "dialogue": false,
+        "ending": false
+      }
+    },
+    "paused": {
+      "muted": false,
+      "paused": true,
+      "state": "running",
+      "mix": {
+        "phase": "morning",
+        "panel": "stairs",
+        "wind": 0.22,
+        "progress": 0.94,
+        "tension": 0.06,
+        "intimacy": 0.48,
+        "air": 0.016495199999999998,
+        "rain": 0,
+        "level": 0.78,
+        "tone": 2157.2,
+        "space": 0.17,
+        "dialogue": false,
+        "ending": false
+      },
+      "score": {
+        "cue": "departure",
+        "title": "箱子里的一盏灯",
+        "muted": false,
+        "paused": true,
+        "wind": 0.22,
+        "progress": 0.94,
+        "tension": 0.06,
+        "intimacy": 0.48,
+        "dialogue": false,
+        "ending": false,
+        "arrangement": {
+          "melody": 0.956032,
+          "harmony": 0.8616,
+          "bass": 0.5691672,
+          "motion": 0.39823370239999994,
+          "air": 0.27361631999999997
+        },
+        "layers": 1,
+        "voices": 0,
+        "cachedNotes": 10,
+        "state": "running"
+      }
+    },
+    "muted": {
+      "muted": true,
+      "paused": false,
+      "state": "running",
+      "mix": {
+        "phase": "morning",
+        "panel": "stairs",
+        "wind": 0.22,
+        "progress": 0.94,
+        "tension": 0.06,
+        "intimacy": 0.48,
+        "air": 0.016495199999999998,
+        "rain": 0,
+        "level": 0.78,
+        "tone": 2157.2,
+        "space": 0.17,
+        "dialogue": false,
+        "ending": false
+      },
+      "score": {
+        "cue": "departure",
+        "title": "箱子里的一盏灯",
+        "muted": true,
+        "paused": false,
+        "wind": 0.22,
+        "progress": 0.94,
+        "tension": 0.06,
+        "intimacy": 0.48,
+        "dialogue": false,
+        "ending": false,
+        "arrangement": {
+          "melody": 0.956032,
+          "harmony": 0.8616,
+          "bass": 0.5691672,
+          "motion": 0.39823370239999994,
+          "air": 0.27361631999999997
+        },
+        "layers": 1,
+        "voices": 0,
+        "cachedNotes": 10,
+        "state": "running"
+      }
+    },
+    "pauseClearsCue": true,
+    "muteClearsCue": true,
+    "homePauseClearsCue": true,
+    "homeMuteClearsCue": true,
+    "disposed": true
+  }
+}
