@@ -9,7 +9,15 @@ const dir=fileURLToPath(new URL('./artifacts/ch3-continuity-20261112/',import.me
 await fs.mkdir(dir,{recursive:true});
 const report={checks:[],errors:[],screenshots:[],method:'Isolated Chrome profile; normal DOM input with QA-only clock advancement and positioning.'};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const target=await(await fetch(`${CDP}/json/new?about:blank%23chapter-three-regression`,{method:'PUT'})).json();
+const browserInfo=await(await fetch(`${CDP}/json/version`)).json();
+const browserSocket=new WebSocket(browserInfo.webSocketDebuggerUrl);
+await new Promise((resolve,reject)=>{browserSocket.onopen=resolve;browserSocket.onerror=reject;});
+let browserSequence=0;const browserPending=new Map();
+browserSocket.onmessage=event=>{const message=JSON.parse(event.data);const waiting=browserPending.get(message.id);if(waiting){browserPending.delete(message.id);message.error?waiting.reject(Error(JSON.stringify(message.error))):waiting.resolve(message.result);}};
+const browserCall=(method,params={})=>new Promise((resolve,reject)=>{const id=++browserSequence;browserPending.set(id,{resolve,reject});browserSocket.send(JSON.stringify({id,method,params}));});
+const {browserContextId}=await browserCall('Target.createBrowserContext');
+const {targetId}=await browserCall('Target.createTarget',{url:'about:blank',browserContextId,newWindow:true});
+const target=(await(await fetch(`${CDP}/json/list`)).json()).find(item=>item.id===targetId);
 const socket=new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});
 let sequence=0;const pending=new Map();
@@ -76,6 +84,19 @@ try{
   check('重访保留主线继续位置',duringReplay.act===main.act&&duringReplay.completed===main.completed,{main,duringReplay});
   await screenshot('replay-act1');
   await clickId('home-pause');await size(390,844,true);await wait(60);
+  await evaluate('sessionStorage.removeItem("dust.qa.return-pagehide");window.addEventListener("pagehide",()=>sessionStorage.setItem("dust.qa.return-pagehide","seen"),{once:true})');
+  await clickId('home-return-main');await tick(.2);
+  check('返回主线已进入转场', (await snapshot()).transition, await snapshot());
+  await navigate();
+  check('返回转场刷新触发真实pagehide',await evaluate('sessionStorage.getItem("dust.qa.return-pagehide")==="seen"'));
+  const afterPagehide=await evaluate('JSON.parse(localStorage.getItem("dust.chapter.three.v1"))');
+  check('返回转场前半刷新仍保存原主线',afterPagehide.act===main.act&&afterPagehide.completed===main.completed,{main,afterPagehide});
+  await clickId('home-continue');s=await snapshot();
+  check('返回转场刷新后继续原主线结尾',s.act===main.act&&s.completed&&s.ending&&!s.replaying,s);
+  await screenshot('return-transition-reload');
+  // Keep the ordinary return path covered as well as the interrupted return.
+  await clickId('home-revisit');await evaluate('document.querySelector("#home-act-list button").click()');await tick(3);
+  await clickId('home-pause');
   await clickId('home-return-main');await tick(3);s=await snapshot();
   check('竖屏暂停菜单可返回主线',!s.replaying&&s.act===5&&s.ending,s);
   await size(1440,1000,false);
@@ -100,5 +121,5 @@ try{
 finally{
   await fs.writeFile(`${dir}browser-report.json`,JSON.stringify(report,null,2));
   console.log(JSON.stringify({passed:report.checks.filter(c=>c.passed).length,failed:report.checks.filter(c=>!c.passed).length,errors:report.errors.length,failure:report.failure||null,report:`${dir}browser-report.json`},null,2));
-  socket.close();await fetch(`${CDP}/json/close/${target.id}`).catch(()=>{});
+  socket.close();await fetch(`${CDP}/json/close/${target.id}`).catch(()=>{});await browserCall('Target.disposeBrowserContext',{browserContextId});browserSocket.close();
 }

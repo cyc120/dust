@@ -1,7 +1,7 @@
 {
   "mode": "render-only",
-  "baseURL": "http://127.0.0.1:4182",
-  "cdpURL": "http://127.0.0.1:9245",
+  "baseURL": "http://127.0.0.1:4186",
+  "cdpURL": "http://127.0.0.1:9256",
   "expected": 84,
   "passed": 84,
   "failed": 0,

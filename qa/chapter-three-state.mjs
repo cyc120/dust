@@ -35,13 +35,14 @@ function fixture(rawSave = null, search = '?qa=1') {
   };
   element('home-progress').children = Array.from({ length: 6 }, () => new Element());
   const storage = new Map(rawSave ? [[SAVE_KEY, JSON.stringify(rawSave)]] : []);
+  const windowListeners = new Map();
   const context = vm.createContext({
     console, Math, Number, Date, JSON, Set, Map, URLSearchParams,
     location: { search }, performance: { now: () => 0 }, requestAnimationFrame() {},
     matchMedia: () => ({ matches: false }), HTMLButtonElement: Element,
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     document: { hidden: false, getElementById: element, querySelector: element, createElement: () => new Element(), addEventListener() {} },
-    window: { addEventListener() {} }, positionHotspots() {}, drawThreeScene() {},
+    window: { addEventListener(type, listener) { const listeners=windowListeners.get(type)||[];listeners.push(listener);windowListeners.set(type,listeners); } }, positionHotspots() {}, drawThreeScene() {},
     ChapterThreeSound: class {
       setMuted() {} setPaused() {} resume() {} cue() {} dispose() {} update() {} snapshot() { return {}; }
     },
@@ -63,7 +64,8 @@ function fixture(rawSave = null, search = '?qa=1') {
     }
     assert.equal(run('!!s.dialogue'), false, 'dialogue eventually finishes');
   };
-  return { run, tick, snapshot, saved, drain, element };
+  const dispatchWindow = (type,event={}) => { for(const listener of windowListeners.get(type)||[])listener(event); };
+  return { run, tick, snapshot, saved, drain, element, dispatchWindow };
 }
 
 const checks = [];
@@ -174,6 +176,54 @@ check('replay can supplement memories while leaving main position, flags, time, 
   const reloaded = fixture(stored); reloaded.run('test.start(true)');
   assert.equal(reloaded.snapshot().act, main.act);
   assert.equal(reloaded.snapshot().completed, false);
+});
+
+check('explicit saves throughout replay return keep the main position and unfinished dialogue', () => {
+  const f = fixture();
+  f.run('test.start(); test.changeAct(3); window.__dustThree.warp(ACTS[3].moments[0].x,ACTS[3].moments[0].y)');
+  f.tick(5.1);f.run('test.advanceDialogue()');f.tick(.8);f.run('test.save()');
+  const main = f.saved();
+  assert.equal(main.continuation.kind, 'story');
+  f.run('test.setPause(true); test.beginReplay(0)');f.tick(1.8);f.drain();
+  f.run('test.leaveReplay(); test.save()');
+  for (const elapsed of [.4,.4,.8]) {
+    for (const field of ['act','actTime','completed','dust','sceneFlags','occurred','continuation']) {
+      assert.deepEqual(f.saved()[field], main[field], `return preserves main ${field}`);
+    }
+    f.tick(elapsed);f.run('test.save()');
+  }
+  assert.equal(f.snapshot().transition, false);
+  assert.equal(f.snapshot().replaying, false);
+  assert.equal(f.snapshot().act, main.act);
+  assert.deepEqual(f.snapshot().position, main.dust);
+  assert.equal(f.snapshot().completed, false);
+  assert.equal(f.snapshot().dialogue.key, 'act4:lamp');
+  assert.equal(f.snapshot().dialogue.index, main.continuation.index);
+});
+
+check('pagehide before and after the return midpoint preserves a completed main ending', () => {
+  const f = fixture({version:2,act:5,unlocked:5,actTime:200,completed:true,dust:{x:235,y:231},
+    occurred:['act6:call','act6:result','act6:keys','act6:coat','act6:window'],witnessed:['ending']});
+  f.run('test.start(true)');
+  const main = f.saved();
+  f.element('home-revisit').click();f.run('test.beginReplay(0)');f.tick(1.8);f.drain();
+  f.run('test.leaveReplay()');
+  for (const elapsed of [0,.4,.4]) {
+    f.tick(elapsed);f.dispatchWindow('pagehide',{persisted:true});
+    assert.equal(f.saved().act, main.act);
+    assert.equal(f.saved().completed, true);
+    assert.deepEqual(f.saved().dust, main.dust);
+    const reloaded = fixture(f.saved());reloaded.run('test.start(true)');
+    assert.equal(reloaded.snapshot().act, main.act);
+    assert.equal(reloaded.snapshot().completed, true);
+    assert.equal(reloaded.snapshot().ending, true);
+    assert.deepEqual(reloaded.snapshot().position, main.dust);
+  }
+  f.tick(.8);
+  assert.equal(f.snapshot().transition, false);
+  assert.equal(f.snapshot().replaying, false);
+  assert.equal(f.snapshot().completed, true);
+  assert.equal(f.snapshot().ending, true);
 });
 
 check('a minute of uninterrupted gaze produces one inner moment; pause freezes it', () => {
@@ -302,6 +352,55 @@ check('an unfinished heart resumes its current sentence once and a completed hea
   const h = fixture(g.saved()); h.run('test.start(true)'); h.tick(70);
   assert.equal(h.snapshot().dialogue, null);
   assert.equal(h.snapshot().witnessed.filter(key => key === 'heart').length, 1);
+});
+
+check('ordinary story dialogue resumes the saved sentence without replaying the event', () => {
+  const f = fixture();
+  f.run('test.start(); test.changeAct(3); window.__dustThree.warp(ACTS[3].moments[0].x,ACTS[3].moments[0].y)');
+  f.tick(5.1);
+  f.run('test.advanceDialogue()');
+  f.tick(1.2);
+  f.run('test.save()');
+  const before = f.snapshot();
+  assert.equal(f.saved().continuation.kind, 'story');
+  const g = fixture(f.saved());
+  g.run('test.start(true)');
+  assert.equal(g.snapshot().dialogue.key, before.dialogue.key);
+  assert.equal(g.snapshot().dialogue.index, before.dialogue.index);
+  assert.equal(g.snapshot().dialogue.text, before.dialogue.text);
+  assert.ok(Math.abs(g.run('s.dialogue.elapsed') - 1.2) < .001);
+  g.drain();
+  assert.equal(g.snapshot().witnessed.filter(key => key === 'act4:lamp').length, 1);
+  const invalid = fixture({...f.saved(), continuation:{kind:'story',momentId:'unknown',index:0}});
+  invalid.run('test.start(true)');
+  assert.equal(invalid.snapshot().dialogue, null);
+});
+
+check('rest dialogue resumes at the supporting point where the listener woke', () => {
+  const f = fixture();
+  f.run('test.start(); test.changeAct(0); window.__dustThree.warp(744,24)');
+  f.tick(100);
+  f.run('const rest=test.currentTargets().find(t=>t.kind==="phaseRest"); window.__dustThree.warp(rest.x,rest.y); test.useTarget(rest)');
+  f.tick(3.3);
+  f.run('test.advanceDialogue(); test.save()');
+  const g = fixture(f.saved());
+  g.run('test.start(true)');
+  assert.equal(g.snapshot().dialogue.key, 'act1:morning');
+  assert.equal(g.snapshot().dialogue.x, g.snapshot().position.x);
+  assert.equal(g.snapshot().dialogue.y, g.snapshot().position.y);
+});
+
+check('a newly closed door projects grains to the interior and survives reload', () => {
+  const f = fixture();
+  f.run('test.start(); test.changeAct(2); window.__dustThree.warp(744,245); applyMoment(ACTS[2].moments.find(m=>m.id==="meal"),"act3:meal"); test.save()');
+  assert.equal(f.snapshot().position.x, 706);
+  assert.ok(f.run('!solidRects().some(r=>dust.x>r.x-2&&dust.x<r.x+r.w+2&&dust.y>r.y-2&&dust.y<r.y+r.h+2)'));
+  const g = fixture(f.saved());
+  g.run('test.start(true)');
+  assert.equal(g.snapshot().position.x, 706);
+  const legacy = fixture({...f.saved(), dust:{x:744,y:245}});
+  legacy.run('test.start(true)');
+  assert.equal(legacy.snapshot().position.x, 706);
 });
 
 check('old v2 saves recover unread full-sunrise heart lines without inventing an early-exit heart', () => {

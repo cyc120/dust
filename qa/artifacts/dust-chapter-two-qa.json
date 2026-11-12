@@ -12,13 +12,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 321.307716280637,
-        "y": 324.19471970475684
+        "x": 326.58313102774076,
+        "y": 328.0986091294378
       },
       "support": null,
       "velocity": {
-        "x": 4.9657847647734386,
-        "y": 2.67335004517703
+        "x": 5.9906723376082525,
+        "y": 3.194609451108643
       },
       "targets": [
         {
@@ -40,16 +40,38 @@
       ],
       "unlocked": 0,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.20851714519605669,
+          "progress": 0.3333333333333333,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "river",
           "title": "薄毯成河",
           "muted": false,
           "paused": false,
+          "wind": 0.20851714519605669,
+          "progress": 0.3333333333333333,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.84,
+            "harmony": 0.7233333333333334,
+            "bass": 0.3822666666666666,
+            "motion": 0.30199944837478476,
+            "air": 0.25997849154901165
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -69,8 +91,8 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 258.99166160653834,
-        "y": 382.26930956017827
+        "x": 259.1588537133843,
+        "y": 382.24892027885556
       },
       "support": "river-blanket-3",
       "velocity": {
@@ -90,16 +112,38 @@
       ],
       "unlocked": 0,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.19042558499625387,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "river",
           "title": "薄毯成河",
           "muted": false,
           "paused": false,
+          "wind": 0.19042558499625387,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.9199999999999999,
+            "harmony": 0.7966666666666666,
+            "bass": 0.5389333333333333,
+            "motion": 0.40727487382564553,
+            "air": 0.29816470329377415
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -119,13 +163,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 525.1832222824362,
-        "y": 277.21676249132344
+        "x": 529.9741064601103,
+        "y": 277.5841796765435
       },
       "support": null,
       "velocity": {
-        "x": 1.8357206176571386,
-        "y": 3.9982694989054073
+        "x": 5.854099435875076,
+        "y": 2.080519025188064
       },
       "targets": [
         {
@@ -143,7 +187,7 @@
           "to": "kitchen",
           "x": 729,
           "y": 322,
-          "floorY": 377,
+          "floorY": 359,
           "label": "厨房"
         },
         {
@@ -165,16 +209,38 @@
       ],
       "unlocked": 0,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.2627264344196408,
+          "progress": 1,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "river",
           "title": "薄毯成河",
           "muted": false,
           "paused": false,
+          "wind": 0.2627264344196408,
+          "progress": 1,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 1,
+            "harmony": 0.87,
+            "bass": 0.6956,
+            "motion": 0.5609270540647041,
+            "air": 0.4057410812131705
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -210,13 +276,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 363.6875703233348,
-        "y": 387.8834076907636
+        "x": 372.65192845130775,
+        "y": 395.1358993241385
       },
       "support": null,
       "velocity": {
-        "x": 5.6534004062579335,
-        "y": 4.126139083306615
+        "x": 5.998859925751532,
+        "y": 5.958612934693758
       },
       "targets": [
         {
@@ -231,16 +297,38 @@
       ],
       "unlocked": 1,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.23752564358908557,
+          "progress": 0.3333333333333333,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "questions",
           "title": "灯下问星",
           "muted": false,
           "paused": false,
+          "wind": 0.23752564358908557,
+          "progress": 0.3333333333333333,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.84,
+            "harmony": 0.7233333333333334,
+            "bass": 0.3822666666666666,
+            "motion": 0.3140662807464066,
+            "air": 0.2772867939999352
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -260,13 +348,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 399.28732456431857,
-        "y": 242.0500655622619
+        "x": 395.31977089068147,
+        "y": 247.55779162819348
       },
       "support": null,
       "velocity": {
-        "x": -6.358385126314848,
-        "y": 3.3502873766064196
+        "x": -5.056002049476399,
+        "y": 5.002181065410016
       },
       "targets": [
         {
@@ -281,16 +369,38 @@
       ],
       "unlocked": 1,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": true,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.42978261481384517,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "questions",
           "title": "灯下问星",
           "muted": false,
           "paused": false,
+          "wind": 0.42978261481384517,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.9199999999999999,
+            "harmony": 0.7966666666666666,
+            "bass": 0.5389333333333333,
+            "motion": 0.5360151405247083,
+            "air": 0.4828258807275704
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -310,13 +420,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 523.6279992657242,
-        "y": 280.8107472338969
+        "x": 531.5402567447087,
+        "y": 287.3766558294928
       },
       "support": null,
       "velocity": {
-        "x": 6.362462243812333,
-        "y": 5.4134656277162865
+        "x": 6.001959952648202,
+        "y": 4.086860090536025
       },
       "targets": [
         {
@@ -334,7 +444,7 @@
           "to": "kitchen",
           "x": 729,
           "y": 322,
-          "floorY": 377,
+          "floorY": 359,
           "label": "厨房"
         },
         {
@@ -356,16 +466,38 @@
       ],
       "unlocked": 1,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.16006162585528674,
+          "progress": 1,
+          "tension": false,
+          "night": true,
+          "closed": false
+        },
         "score": {
           "cue": "night",
           "title": "留下的饭",
           "muted": false,
           "paused": false,
+          "wind": 0.16006162585528674,
+          "progress": 1,
+          "tension": 0,
+          "intimacy": 0.9,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 1,
+            "harmony": 0.87,
+            "bass": 0.4735999999999999,
+            "motion": 0.27914472773857707,
+            "air": 0.1419862997889475
+          },
           "layers": 2,
           "voices": 0,
           "cachedNotes": 0,
@@ -385,13 +517,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 240.50081733858752,
-        "y": 280.17874738430453
+        "x": 250.8537614267866,
+        "y": 282.75328588339295
       },
       "support": null,
       "velocity": {
-        "x": 5.797154789053829,
-        "y": 2.9857606394843
+        "x": 5.9997287094905145,
+        "y": 3.4920406247882907
       },
       "targets": [
         {
@@ -406,16 +538,38 @@
       ],
       "unlocked": 2,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.20744512976664006,
+          "progress": 0.3333333333333333,
+          "tension": 0.18,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "adolescence",
           "title": "留在半句话里",
           "muted": false,
           "paused": false,
+          "wind": 0.20744512976664006,
+          "progress": 0.3333333333333333,
+          "tension": 0.18,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.7644,
+            "harmony": 0.7377333333333334,
+            "bass": 0.37194546666666656,
+            "motion": 0.2607893050559179,
+            "air": 0.25479537283670395
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -435,13 +589,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 279.57376527128764,
-        "y": 233.5824002363451
+        "x": 284.56703195940327,
+        "y": 235.49316978992996
       },
       "support": null,
       "velocity": {
-        "x": 8.647092662418531,
-        "y": 0.11860618747943019
+        "x": 6.140483298782577,
+        "y": 4.265907638762928
       },
       "targets": [
         {
@@ -485,16 +639,38 @@
       ],
       "unlocked": 2,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.1625053543033297,
+          "progress": 0.6666666666666666,
+          "tension": 0.18,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "adolescence",
           "title": "留在半句话里",
           "muted": false,
           "paused": false,
+          "wind": 0.1625053543033297,
+          "progress": 0.6666666666666666,
+          "tension": 0.18,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.8371999999999999,
+            "harmony": 0.8110666666666666,
+            "bass": 0.5243821333333333,
+            "motion": 0.343462679255148,
+            "air": 0.2776575440548502
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -514,13 +690,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 530.0710415299495,
-        "y": 279.19808592652566
+        "x": 541.7817035873278,
+        "y": 292.58208705188997
       },
       "support": null,
       "velocity": {
-        "x": 5.9032070386613205,
-        "y": 2.4323912699764145
+        "x": 5.999947216140442,
+        "y": 4.96102710248783
       },
       "targets": [
         {
@@ -538,7 +714,7 @@
           "to": "kitchen",
           "x": 729,
           "y": 322,
-          "floorY": 377,
+          "floorY": 359,
           "label": "厨房"
         },
         {
@@ -560,16 +736,38 @@
       ],
       "unlocked": 2,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.16676570514966754,
+          "progress": 1,
+          "tension": 0.18,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "adolescence",
           "title": "留在半句话里",
           "muted": false,
           "paused": false,
+          "wind": 0.16676570514966754,
+          "progress": 1,
+          "tension": 0.18,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.91,
+            "harmony": 0.8844,
+            "bass": 0.6768187999999999,
+            "motion": 0.4473083810464333,
+            "air": 0.3352667996062399
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -589,13 +787,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 239.46962086462867,
-        "y": 277.9727707016584
+        "x": 248.42401231961563,
+        "y": 281.46321381970694
       },
       "support": null,
       "velocity": {
-        "x": 5.583268062012119,
-        "y": 2.278770908583656
+        "x": 5.998629144553539,
+        "y": 2.605730964688032
       },
       "targets": [
         {
@@ -610,16 +808,38 @@
       ],
       "unlocked": 3,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.2406487391547286,
+          "progress": 0.3333333333333333,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "threshold",
           "title": "门的两侧",
           "muted": false,
           "paused": false,
+          "wind": 0.2406487391547286,
+          "progress": 0.3333333333333333,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.84,
+            "harmony": 0.7233333333333334,
+            "bass": 0.3822666666666666,
+            "motion": 0.319123502230237,
+            "air": 0.2845407208224621
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -643,13 +863,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 276.7649344599653,
-        "y": 300.358551411018
+        "x": 279.65876218935756,
+        "y": 301.2567053661613
       },
       "support": null,
       "velocity": {
-        "x": 11.597452073387775,
-        "y": 3.074120326725543
+        "x": 7.132629190806414,
+        "y": 2.041327447386305
       },
       "targets": [
         {
@@ -693,16 +913,38 @@
       ],
       "unlocked": 3,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.1133325587179922,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "threshold",
           "title": "门的两侧",
           "muted": false,
           "paused": false,
+          "wind": 0.1133325587179922,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.9199999999999999,
+            "harmony": 0.7966666666666666,
+            "bass": 0.5389333333333333,
+            "motion": 0.3655244105885399,
+            "air": 0.23827909098731412
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -722,13 +964,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 521.6171681775063,
-        "y": 262.6736394637862
+        "x": 525.5701591003509,
+        "y": 267.0898608644436
       },
       "support": null,
       "velocity": {
-        "x": 7.260439291166277,
-        "y": 4.731217982113058
+        "x": 6.102934740231623,
+        "y": 5.459247599403308
       },
       "targets": [
         {
@@ -743,16 +985,38 @@
       ],
       "unlocked": 3,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.23444829200087386,
+          "progress": 1,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "threshold",
           "title": "门的两侧",
           "muted": false,
           "paused": false,
+          "wind": 0.23444829200087386,
+          "progress": 1,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 1,
+            "harmony": 0.87,
+            "bass": 0.6956,
+            "motion": 0.5463031931089888,
+            "air": 0.3847650536504579
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -772,13 +1036,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 526.1243368055389,
-        "y": 278.6550026285302
+        "x": 536.1306829874748,
+        "y": 291.8442217905404
       },
       "support": null,
       "velocity": {
-        "x": 6.0717308065173885,
-        "y": 2.94519595238556
+        "x": 6.000091897662414,
+        "y": 4.226922382016421
       },
       "targets": [
         {
@@ -796,7 +1060,7 @@
           "to": "kitchen",
           "x": 729,
           "y": 322,
-          "floorY": 377,
+          "floorY": 359,
           "label": "厨房"
         },
         {
@@ -818,16 +1082,38 @@
       ],
       "unlocked": 4,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": true,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.25132190460996895,
+          "progress": 0.3333333333333333,
+          "tension": 0.62,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "distance",
           "title": "一张纸的距离",
           "muted": false,
           "paused": false,
+          "wind": 0.25132190460996895,
+          "progress": 0.3333333333333333,
+          "tension": 0.62,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.5795999999999999,
+            "harmony": 0.7729333333333334,
+            "bass": 0.3467158666666666,
+            "motion": 0.1820456155478958,
+            "air": 0.28814365880384396
+          },
           "layers": 2,
           "voices": 0,
           "cachedNotes": 0,
@@ -847,13 +1133,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 521.6171681775063,
-        "y": 262.3592364442617
+        "x": 525.3042030167658,
+        "y": 262.8392672328857
       },
       "support": null,
       "velocity": {
-        "x": 7.260439291166277,
-        "y": 4.243906999530464
+        "x": 6.107031894376941,
+        "y": 2.030317173935583
       },
       "targets": [
         {
@@ -875,16 +1161,38 @@
       ],
       "unlocked": 4,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.11364811175977632,
+          "progress": 0.6666666666666666,
+          "tension": false,
+          "night": true,
+          "closed": false
+        },
         "score": {
           "cue": "night",
           "title": "留下的饭",
           "muted": false,
           "paused": false,
+          "wind": 0.11364811175977632,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "intimacy": 0.9,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.9199999999999999,
+            "harmony": 0.7966666666666666,
+            "bass": 0.3669333333333332,
+            "motion": 0.2016266919882117,
+            "air": 0.10344770803816625
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -904,13 +1212,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 530.5438621931264,
-        "y": 269.9995220476183
+        "x": 542.8786247777308,
+        "y": 272.7289012515798
       },
       "support": null,
       "velocity": {
-        "x": 6.003971784869529,
-        "y": 5.920842423325884
+        "x": 6.000000887703176,
+        "y": 5.314803142245013
       },
       "targets": [
         {
@@ -925,16 +1233,38 @@
       ],
       "unlocked": 4,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.11876715038238225,
+          "progress": 1,
+          "tension": false,
+          "night": true,
+          "closed": false
+        },
         "score": {
           "cue": "night",
           "title": "留下的饭",
           "muted": false,
           "paused": false,
+          "wind": 0.11876715038238225,
+          "progress": 1,
+          "tension": 0,
+          "intimacy": 0.9,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 1,
+            "harmony": 0.87,
+            "bass": 0.4735999999999999,
+            "motion": 0.2667694894193918,
+            "air": 0.12805200959547777
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -954,13 +1284,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 236.02691865480054,
-        "y": 276.44381534749925
+        "x": 233.05799591544425,
+        "y": 278.8078608755961
       },
       "support": null,
       "velocity": {
-        "x": -6.576061245638055,
-        "y": 1.6168431828779979
+        "x": -1.750399938664199,
+        "y": 3.530442200293041
       },
       "targets": [
         {
@@ -975,16 +1305,38 @@
       ],
       "unlocked": 5,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.2825246231479522,
+          "progress": 0.3333333333333333,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "homecoming",
           "title": "风又穿堂",
           "muted": false,
           "paused": false,
+          "wind": 0.2825246231479522,
+          "progress": 0.3333333333333333,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.84,
+            "harmony": 0.7233333333333334,
+            "bass": 0.3822666666666666,
+            "motion": 0.3388059406363143,
+            "air": 0.31277262016542723
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -1004,13 +1356,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 529.4285030562952,
-        "y": 278.4610644990099
+        "x": 536.76532337233,
+        "y": 285.4329616794528
       },
       "support": null,
       "velocity": {
-        "x": 5.86316522101867,
-        "y": 3.529409199180463
+        "x": 5.998676409609828,
+        "y": 5.767465862594957
       },
       "targets": [
         {
@@ -1028,7 +1380,7 @@
           "to": "kitchen",
           "x": 729,
           "y": 322,
-          "floorY": 377,
+          "floorY": 359,
           "label": "厨房"
         },
         {
@@ -1043,16 +1395,38 @@
       ],
       "unlocked": 5,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.3534524739072804,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "homecoming",
           "title": "风又穿堂",
           "muted": false,
           "paused": false,
+          "wind": 0.3534524739072804,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.9199999999999999,
+            "harmony": 0.7966666666666666,
+            "bass": 0.5389333333333333,
+            "motion": 0.494431295057282,
+            "air": 0.42317925995281425
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -1072,13 +1446,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 401.0324722298564,
-        "y": 240.61731096796143
+        "x": 397.43480275200477,
+        "y": 244.96708999978756
       },
       "support": null,
       "velocity": {
-        "x": -8.41149857889948,
-        "y": 1.995035810793611
+        "x": -5.284399723250262,
+        "y": 5.594982970239207
       },
       "targets": [
         {
@@ -1093,16 +1467,38 @@
       ],
       "unlocked": 5,
       "completed": false,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.4889876668555862,
+          "progress": 1,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "homecoming",
           "title": "风又穿堂",
           "muted": false,
           "paused": false,
+          "wind": 0.4889876668555862,
+          "progress": 1,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 1,
+            "harmony": 0.87,
+            "bass": 0.6956,
+            "motion": 0.6838235616152476,
+            "air": 0.5820201457876886
+          },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
@@ -1146,7 +1542,7 @@
           "to": "kitchen",
           "x": 729,
           "y": 322,
-          "floorY": 377,
+          "floorY": 359,
           "label": "厨房"
         },
         {
@@ -1168,16 +1564,38 @@
       ],
       "unlocked": 5,
       "completed": true,
+      "replaying": false,
+      "preview": false,
       "awaitingNight": false,
       "audio": {
         "muted": false,
         "paused": false,
         "state": "suspended",
+        "mix": {
+          "wind": 0.30228178407037287,
+          "progress": 1,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
         "score": {
           "cue": "afterglow",
           "title": "光还在这里",
           "muted": false,
           "paused": false,
+          "wind": 0.30228178407037287,
+          "progress": 1,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": true,
+          "arrangement": {
+            "melody": 0.72,
+            "harmony": 0.87,
+            "bass": 0.6956,
+            "motion": 0.20401823798756713,
+            "air": 0.26236301146854935
+          },
           "layers": 2,
           "voices": 0,
           "cachedNotes": 0,
@@ -1186,20 +1604,116 @@
       }
     },
     {
+      "type": "revisit-preserves-main",
+      "act": 5,
+      "completed": true
+    },
+    {
+      "type": "mobile-return-main",
+      "passed": true
+    },
+    {
+      "type": "reload-completed",
+      "passed": true
+    },
+    {
       "type": "layout",
       "innerWidth": 390,
       "scrollWidth": 390,
       "canvas": {
         "x": 13,
-        "y": 272.5625,
+        "y": 272.8125,
         "width": 364,
         "height": 203.875,
-        "top": 272.5625,
+        "top": 272.8125,
         "right": 377,
-        "bottom": 476.4375,
+        "bottom": 476.6875,
         "left": 13
       }
+    },
+    {
+      "type": "preview-preserves-main",
+      "passed": true
     }
   ],
-  "errors": []
+  "errors": [],
+  "final": {
+    "act": 0,
+    "room": "bedroom",
+    "segment": 0,
+    "night": false,
+    "doorOpen": true,
+    "doorWait": 0,
+    "paused": false,
+    "transition": false,
+    "dialogue": null,
+    "position": {
+      "x": 360.50095218531385,
+      "y": 349.7542068126527
+    },
+    "support": null,
+    "velocity": {
+      "x": 5.999999999999957,
+      "y": 2.55102395992134
+    },
+    "targets": [
+      {
+        "kind": "port",
+        "id": "to-hall",
+        "to": "hall",
+        "x": 728,
+        "y": 258,
+        "floorY": 353,
+        "label": "去走廊"
+      },
+      {
+        "kind": "story",
+        "id": "story-little-stars",
+        "x": 313,
+        "y": 318,
+        "label": "靠近那只小手"
+      }
+    ],
+    "unlocked": 0,
+    "completed": false,
+    "replaying": false,
+    "preview": true,
+    "awaitingNight": false,
+    "audio": {
+      "muted": false,
+      "paused": false,
+      "state": "suspended",
+      "mix": {
+        "wind": 0.2595600466546346,
+        "progress": 0,
+        "tension": 0,
+        "night": false,
+        "closed": false
+      },
+      "score": {
+        "cue": "river",
+        "title": "薄毯成河",
+        "muted": false,
+        "paused": false,
+        "wind": 0.2595600466546346,
+        "progress": 0,
+        "tension": 0,
+        "intimacy": 0.15,
+        "dialogue": false,
+        "ending": false,
+        "arrangement": {
+          "melody": 0.76,
+          "harmony": 0.65,
+          "bass": 0.22559999999999997,
+          "motion": 0.2049879452673092,
+          "air": 0.24413661607557277
+        },
+        "layers": 1,
+        "voices": 0,
+        "cachedNotes": 0,
+        "state": "suspended"
+      }
+    }
+  },
+  "failure": null
 }

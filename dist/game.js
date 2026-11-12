@@ -28,7 +28,14 @@ const SAVE_KEY = 'dust.chapter.one.v2';
 let saved = null;
 try {
   const value = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (value && Number.isInteger(value.scene) && value.scene >= 0 && value.scene < scenes.length) saved = value;
+  if (value && Number.isInteger(value.scene) && value.scene >= 0 && value.scene < scenes.length) {
+    saved = {
+      scene: value.scene,
+      unlocked: Number.isInteger(value.unlocked) ? clamp(value.unlocked, value.scene, 4) : value.scene,
+      completed: value.scene === 4 && value.completed === true,
+      muted: value.muted === true,
+    };
+  }
 } catch { /* The journey remains playable without storage. */ }
 const state = {
   scene: 0, phase: 'waiting', sceneTime: 0, actionTime: 0, worldTime: 0,
@@ -43,9 +50,11 @@ const stick = { active: false, id: null, x: 0, y: 0, mag: 0 };
 const keys = new Set();
 let sound = null, last = performance.now(), trailClock = 0, lastCaption = '', lastObjective = '', chapterMenuOpen = false;
 let memories = null, memoryIdle = 0;
+let replayMain = null;
 
 function saveJourney() {
-  saved = { scene: state.scene, unlocked: state.unlocked, completed: state.completed, muted: state.muted };
+  const progress = replayMain?.state || state;
+  saved = { scene: progress.scene, unlocked: progress.unlocked, completed: progress.completed, muted: state.muted };
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(saved)); }
   catch { $('save-note')?.remove(); }
 }
@@ -105,11 +114,45 @@ function refreshSceneList() {
     button.disabled = i > state.unlocked || !!state.transition;
     button.classList.toggle('current', i === state.scene);
     button.title = i > state.unlocked ? '尚未抵达' : '重访这个片段';
-    button.addEventListener('click', () => { setPause(false); transitionTo(i); });
+    button.addEventListener('click', () => beginReplay(i));
     return button;
   }));
+  $('return-main').hidden = !replayMain;
 }
-function enterScene(index, { intro = false } = {}) {
+function beginReplay(index) {
+  if (state.transition || index > state.unlocked) return;
+  replayMain ??= { state: { ...state, paused: false }, dust: { ...dust, trail: dust.trail.map(point => ({ ...point })) } };
+  memories?.noteRevisit();
+  setPause(false);
+  transitionTo(index);
+}
+function leaveReplay() {
+  if (!replayMain || state.transition) return;
+  const muted = state.muted;
+  Object.assign(state, replayMain.state, { muted });
+  Object.assign(dust, replayMain.dust);
+  replayMain = null;
+  clearInput();
+  $('pause-screen').hidden = true;
+  $('pause').setAttribute('aria-pressed', 'false');
+  $('pause').setAttribute('aria-label', '暂停旅程');
+  $('pause-label').textContent = '暂停';
+  $('pause-path').setAttribute('d', 'M8 5v14M16 5v14');
+  $('ending').hidden = state.phase !== 'finished';
+  $('arrival').hidden = state.phase !== 'intro' || state.sceneTime > 2.8;
+  $('origin-quote').hidden = !state.originStory;
+  $('origin-title').hidden = !state.originStory;
+  $('stage').dataset.scene = scenes[state.scene].id;
+  $('stage').classList.toggle('indoor', state.scene === 2 || state.scene === 4);
+  $('place').textContent = scenes[state.scene].place;
+  $('card-number').textContent = state.scene === 0 ? '第 一 章' : `第 ${numerals[state.scene]} 幕`;
+  $('card-title').textContent = state.scene === 0 ? '从荒芜沙漠走来' : scenes[state.scene].name;
+  $('wind-label').textContent = scenes[state.scene].wind;
+  setCaption(); setObjective(); updateProgress(); refreshSceneList(); updateWorldUI(); saveJourney();
+  sound?.setPaused(chapterMenuOpen || document.hidden);
+  focusCanvas();
+}
+function enterScene(index, { intro = false, persist = true } = {}) {
   state.scene = index; state.phase = intro ? 'intro' : 'playing';
   state.sceneTime = 0; state.actionTime = 0; state.gust = 0; state.cameraX = 0;
   state.playTime = 0; state.walkerX = 155;
@@ -137,15 +180,21 @@ function enterScene(index, { intro = false } = {}) {
   $('dust-marker').classList.remove('visible');
   $('scene-note').classList.toggle('visible', !intro);
   $('wind-indicator').classList.toggle('visible', !intro);
-  setCaption(); setObjective(); updateProgress(); refreshSceneList(); saveJourney(); focusCanvas();
+  setCaption(); setObjective(); updateProgress(); refreshSceneList();
+  if (persist) saveJourney();
+  focusCanvas();
 }
 function start(resume = false) {
   if (state.phase !== 'waiting') return;
   enableSound();
-  const checkpoint = resume && saved ? saved.scene : 0;
-  enterScene(checkpoint, { intro: !resume });
+  const checkpoint = resume && saved ? { ...saved } : null;
+  enterScene(checkpoint?.scene || 0, { intro: !resume, persist: !checkpoint?.completed });
   $('arrival').classList.add('started'); $('start').disabled = true;
   if (resume) { $('arrival').hidden = true; state.phase = 'playing'; memories?.unlock('origin', { silent: true }); }
+  if (checkpoint?.completed) {
+    Object.assign(dust, { x: ROOM_LAYOUT.toy.x, y: ROOM_LAYOUT.toy.y });
+    finishChapter();
+  }
   focusCanvas();
 }
 function transitionTo(index) {
@@ -193,6 +242,7 @@ function toggleSound() {
   if (state.phase !== 'waiting' && !state.paused && state.phase !== 'finished') focusCanvas();
 }
 function restart() {
+  replayMain = null;
   sound?.setPaused(true);
   state.paused = false; state.transition = null; state.worldTime = 0;
   enterScene(0, { intro: true }); state.phase = 'waiting';
@@ -513,11 +563,12 @@ function frame(now) {
 }
 
 $('start').addEventListener('click', () => start(false));
-$('continue').hidden = !(saved && saved.scene > 0);
+$('continue').hidden = !saved;
 $('continue').addEventListener('click', () => start(true));
 $('sound').addEventListener('click', toggleSound);
 $('pause').addEventListener('click', () => setPause(!state.paused));
 $('resume').addEventListener('click', () => setPause(false));
+$('return-main').addEventListener('click', leaveReplay);
 $('chapters').addEventListener('click', () => setChapterMenu(true));
 $('chapter-menu-close').addEventListener('click', () => setChapterMenu(false));
 $('chapter-menu-stay').addEventListener('click', () => setChapterMenu(false));
@@ -662,6 +713,20 @@ memories = initMemories({
 });
 // Read-only diagnostics for checking the mix and its lifecycle.
 window.__dustAudio = { snapshot: () => sound?.snapshot() ?? null };
+window.__dustOne = { snapshot: () => ({
+  scene: state.scene, phase: state.phase, completed: state.completed, paused: state.paused,
+  unlocked: state.unlocked, replaying: !!replayMain, transition: !!state.transition,
+  position: { x: dust.x, y: dust.y }, target: targetPoint(),
+}) };
+if (new URLSearchParams(location.search).has('qa')) {
+  window.__dustOne.advance = seconds => {
+    let left = clamp(Number(seconds) || 0, 0, 1200);
+    while (left > .00001) { const step = Math.min(.05, left); update(step); left -= step; }
+    draw();
+    return window.__dustOne.snapshot();
+  };
+  window.__dustOne.warp = (x, y) => { Object.assign(dust, { x, y, vx: 0, vy: 0 }); updateWorldUI(); };
+}
 $('sound').setAttribute('aria-pressed', String(!state.muted));
 $('sound').setAttribute('aria-label', state.muted ? '打开音乐与环境声' : '关闭音乐与环境声');
 requestAnimationFrame(frame);

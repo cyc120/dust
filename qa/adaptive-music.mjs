@@ -84,8 +84,10 @@ async function until(expression, label) {
 }
 
 async function navigate(path, ready) {
+  const previousOrigin = await evaluate('performance.timeOrigin');
   await page.command('Page.navigate', { url: `${base}/dist/${path}` });
-  await until(ready, path);
+  await until(`performance.timeOrigin!==${previousOrigin}&&document.readyState==="complete"&&(${ready})`, path);
+  await page.command('Page.bringToFront');
 }
 
 async function click(id) {
@@ -103,6 +105,31 @@ async function gust(on) {
   await page.command('Input.dispatchKeyEvent', {
     type: on ? 'keyDown' : 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32,
   });
+}
+
+async function checkNativeBackground(label, snapshotExpression, resumeId) {
+  const {targetId: otherTarget} = await browser.command('Target.createTarget', {
+    url: 'about:blank', browserContextId, background: false,
+  });
+  try {
+    await browser.command('Target.activateTarget', {targetId: otherTarget});
+    await until('document.hidden', `${label} native background`);
+    await wait(180);
+    const hidden = await evaluate(snapshotExpression);
+    check(`${label} native background pauses and releases voices`, hidden.paused &&
+      (hidden.score?.voices ?? hidden.voices) === 0, hidden);
+    await browser.command('Target.activateTarget', {targetId});
+    await until('!document.hidden', `${label} native return`);
+    const returned = await evaluate(snapshotExpression);
+    check(`${label} returning waits for an explicit resume`, returned.paused, returned);
+    await click(resumeId);
+    await wait(180);
+    const resumed = await evaluate(snapshotExpression);
+    check(`${label} native return resumes through its normal button`, !resumed.paused &&
+      (resumed.score?.state ?? resumed.state) === 'running', resumed);
+  } finally {
+    await browser.command('Target.closeTarget', {targetId: otherTarget});
+  }
 }
 
 async function saveWav(key, name, metadata) {
@@ -135,7 +162,7 @@ try {
   const version = await (await fetch(`${endpoint}/json/version`)).json();
   browser = await CDP.connect(version.webSocketDebuggerUrl);
   ({ browserContextId } = await browser.command('Target.createBrowserContext'));
-  ({ targetId } = await browser.command('Target.createTarget', { url: 'about:blank', browserContextId }));
+  ({ targetId } = await browser.command('Target.createTarget', { url: 'about:blank', browserContextId, newWindow: true }));
   const target = (await (await fetch(`${endpoint}/json/list`)).json()).find(item => item.id === targetId);
   page = await CDP.connect(target.webSocketDebuggerUrl);
   page.onEvent = message => {
@@ -145,6 +172,7 @@ try {
   };
   await page.command('Runtime.enable');
   await page.command('Page.enable');
+  await page.command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await navigate('index.html', '!!window.__dustAudio');
   check('First chapter creates no audio before a gesture', await evaluate('window.__dustAudio.snapshot() === null'));
 
@@ -251,6 +279,7 @@ try {
   check('First chapter wind control reaches the arrangement', firstWind.cue==='town'&&
     firstWind.wind>firstCalm.wind+.15&&firstWind.arrangement.air>firstCalm.arrangement.air,
     {calm:firstCalm,wind:firstWind});
+  await checkNativeBackground('First chapter', 'window.__dustAudio.snapshot()', 'resume');
   await click('pause');await wait(180);
   check('First chapter pause releases notes', await evaluate('window.__dustAudio.snapshot().paused && window.__dustAudio.snapshot().voices===0'));
   await click('resume');await click('sound');await wait(180);
@@ -266,6 +295,7 @@ try {
   check('Second chapter wind control reaches the arrangement', secondWind.cue==='river'&&
     secondWind.wind>secondCalm.wind+.15&&secondWind.arrangement.motion>secondCalm.arrangement.motion,
     {calm:secondCalm,wind:secondWind});
+  await checkNativeBackground('Second chapter', 'window.__dustHome.snapshot().audio', 'home-resume');
   await click('home-pause');await wait(180);
   check('Second chapter pause releases notes', await evaluate('window.__dustHome.snapshot().audio.score.paused && window.__dustHome.snapshot().audio.score.voices===0'));
 
@@ -285,6 +315,7 @@ try {
   check('Third chapter wind control drives ambience and music together', thirdWind.mix.wind>thirdCalm.mix.wind+.15&&
     thirdWind.score.arrangement.air>thirdCalm.score.arrangement.air&&thirdWind.mix.air>thirdCalm.mix.air,
     {calm:thirdCalm,wind:thirdWind});
+  await checkNativeBackground('Third chapter', 'window.__dustThree.snapshot().audio', 'home-resume');
 
   report.adapters=await evaluate(`(async()=>{
     const {ChapterThreeSound}=await import('./chapter-three-sound.js?v=score-2');
@@ -298,7 +329,9 @@ try {
     sound.update(1,0,{gaze:0,phase:'dawn'});const dawn=sound.snapshot();const layer=sound.music.current;
     sound.update(1,64,{gaze:1,phase:'morning'});const sunrise=sound.snapshot();const continuous=layer===sound.music.current;
     sound.update(4,0,{flags:{assignmentLate:true,assignmentSent:false}});const late=sound.snapshot();
+    const rainBeforeCall=sound.targets.get(sound.rain.gain);
     sound.update(4,10,{flags:{assignmentLate:true,assignmentSent:true,callActive:true}});const call=sound.snapshot();
+    const rainDuringCall=sound.targets.get(sound.rain.gain);
     sound.update(4,20,{flags:{assignmentLate:true,assignmentSent:true,homeCallDone:true}});const after=sound.snapshot();
     const panels={};for(const panel of ['station','train','arrival','bus','checkin','stairs']){
       sound.update(0,0,{panel,phase:'morning'});panels[panel]=sound.snapshot().mix;
@@ -315,7 +348,7 @@ try {
     const homePauseClearsCue=home.cues.size===0&&homePauseCue?.source.onended===null;
     home.cue('door');const homeMuteCue=[...home.cues][0];home.setMuted(true);home.setMuted(false);
     const homeMuteClearsCue=home.cues.size===0&&homeMuteCue?.source.onended===null;home.dispose();
-    return {cues,rainLevels,nightLamp,weekendLamp,dawn,sunrise,continuous,late,call,after,panels,paused,muted,pauseClearsCue,muteClearsCue,
+    return {cues,rainLevels,nightLamp,weekendLamp,dawn,sunrise,continuous,late,call,after,rainBeforeCall,rainDuringCall,panels,paused,muted,pauseClearsCue,muteClearsCue,
       homePauseClearsCue,homeMuteClearsCue,disposed:sound.music.layers.size===0&&sound.cues.size===0};
   })()`);
   const adapters=report.adapters;
@@ -325,6 +358,10 @@ try {
   check('Rain-night submission and call change tension and intimacy', adapters.late.mix.tension>adapters.call.mix.tension&&
     adapters.call.mix.intimacy>adapters.after.mix.intimacy,
     {late:adapters.late.mix,call:adapters.call.mix,after:adapters.after.mix});
+  check('Quiet rain gain automation follows the call target',
+    Math.abs(adapters.rainDuringCall-adapters.call.mix.rain)<.0001&&
+    adapters.rainDuringCall<adapters.rainBeforeCall*.75,
+    {before:adapters.rainBeforeCall,during:adapters.rainDuringCall,requested:adapters.call.mix.rain});
   check('Travel panels have distinct musical mixes', new Set(Object.values(adapters.panels).map(mix=>
     JSON.stringify([mix.wind,mix.level,mix.tone,mix.intimacy]))).size>=4, adapters.panels);
   check('Night train keeps its own filtered tone after morning departure', adapters.panels.train.tone<1800,

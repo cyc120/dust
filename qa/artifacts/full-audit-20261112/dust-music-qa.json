@@ -1,0 +1,237 @@
+{
+  "checks": [
+    "no context before starting",
+    "user gesture unlocks cosmic score",
+    "pause stops output and releases voices",
+    "resume keeps score",
+    "mute stops output immediately",
+    "mute preference saved",
+    "chapter menu pauses score",
+    "closing menu resumes score",
+    "visible event preserves active output",
+    "scene 1 selects roadside",
+    "scene 2 selects pocket",
+    "scene 3 selects town",
+    "scene 4 selects shelter",
+    "cosmos: finite, audible, below clipping",
+    "horizon: finite, audible, below clipping",
+    "roadside: finite, audible, below clipping",
+    "pocket: finite, audible, below clipping",
+    "town: finite, audible, below clipping",
+    "shelter: finite, audible, below clipping",
+    "river: finite, audible, below clipping",
+    "questions: finite, audible, below clipping",
+    "adolescence: finite, audible, below clipping",
+    "threshold: finite, audible, below clipping",
+    "distance: finite, audible, below clipping",
+    "homecoming: finite, audible, below clipping",
+    "night: finite, audible, below clipping",
+    "afterglow: finite, audible, below clipping",
+    "departure: finite, audible, below clipping",
+    "sunrise: finite, audible, below clipping",
+    "dormitory: finite, audible, below clipping",
+    "lamplight: finite, audible, below clipping",
+    "rainletter: finite, audible, below clipping",
+    "onward: finite, audible, below clipping",
+    "night is substantially quieter than childhood",
+    "room mix preserves musical transport",
+    "rapid scene changes bound audio graphs",
+    "pause freezes musical time",
+    "mute releases scheduled voices",
+    "dispose releases graphs, voices and sample cache before context closes",
+    "no browser runtime errors"
+  ],
+  "rendered": [
+    {
+      "key": "cosmos",
+      "title": "星尘微光",
+      "peak": 0.003402487840503454,
+      "rms": 0.0005995257582468268,
+      "dc": -1.4836781223427801e-9,
+      "finite": true,
+      "occupied": 0.6876754807692308
+    },
+    {
+      "key": "horizon",
+      "title": "沙丘之外",
+      "peak": 0.011633763089776039,
+      "rms": 0.002054957646699094,
+      "dc": 8.230129882736673e-9,
+      "finite": true,
+      "occupied": 0.87434375
+    },
+    {
+      "key": "roadside",
+      "title": "候风的人",
+      "peak": 0.015342127531766891,
+      "rms": 0.002526989626855288,
+      "dc": -1.9517261501235074e-9,
+      "finite": true,
+      "occupied": 0.9016899038461539
+    },
+    {
+      "key": "pocket",
+      "title": "木纹里的回声",
+      "peak": 0.011882329359650612,
+      "rms": 0.0015285022247609505,
+      "dc": -8.988766688274204e-9,
+      "finite": true,
+      "occupied": 0.705608173076923
+    },
+    {
+      "key": "town",
+      "title": "灯火归途",
+      "peak": 0.020207086578011513,
+      "rms": 0.003065605384360472,
+      "dc": -3.2074233532081885e-9,
+      "finite": true,
+      "occupied": 0.9322860576923077
+    },
+    {
+      "key": "shelter",
+      "title": "风停在门外",
+      "peak": 0.0061638192273676395,
+      "rms": 0.0009782577495969231,
+      "dc": -1.5075440892053313e-9,
+      "finite": true,
+      "occupied": 0.7007572115384615
+    },
+    {
+      "key": "river",
+      "title": "薄毯成河",
+      "peak": 0.01955207623541355,
+      "rms": 0.0028518427930261693,
+      "dc": -1.631751939835025e-8,
+      "finite": true,
+      "occupied": 0.9181923076923076
+    },
+    {
+      "key": "questions",
+      "title": "灯下问星",
+      "peak": 0.01926455833017826,
+      "rms": 0.002372949170918719,
+      "dc": -2.5658710495086227e-8,
+      "finite": true,
+      "occupied": 0.9016129807692308
+    },
+    {
+      "key": "adolescence",
+      "title": "留在半句话里",
+      "peak": 0.010790570639073849,
+      "rms": 0.0016378949545744206,
+      "dc": 2.8977208443269063e-9,
+      "finite": true,
+      "occupied": 0.70753125
+    },
+    {
+      "key": "threshold",
+      "title": "门的两侧",
+      "peak": 0.008083674125373363,
+      "rms": 0.000992977121928222,
+      "dc": -1.1187440887132286e-10,
+      "finite": true,
+      "occupied": 0.47092307692307694
+    },
+    {
+      "key": "distance",
+      "title": "一张纸的距离",
+      "peak": 0.00708167115226388,
+      "rms": 0.0009535609682065513,
+      "dc": 2.168390496223898e-9,
+      "finite": true,
+      "occupied": 0.6033125
+    },
+    {
+      "key": "homecoming",
+      "title": "风又穿堂",
+      "peak": 0.014950443059206009,
+      "rms": 0.0022049825896327093,
+      "dc": 3.1176535481473547e-9,
+      "finite": true,
+      "occupied": 0.8578966346153846
+    },
+    {
+      "key": "night",
+      "title": "留下的饭",
+      "peak": 0.004748697392642498,
+      "rms": 0.0007058211141138304,
+      "dc": 1.470137144192124e-10,
+      "finite": true,
+      "occupied": 0.5692115384615385
+    },
+    {
+      "key": "afterglow",
+      "title": "光还在这里",
+      "peak": 0.005289234686642885,
+      "rms": 0.00068273375890136,
+      "dc": 1.3026856695199355e-9,
+      "finite": true,
+      "occupied": 0.5420865384615384
+    },
+    {
+      "key": "departure",
+      "title": "箱子里的一盏灯",
+      "peak": 0.01454685814678669,
+      "rms": 0.0021802934056523236,
+      "dc": 1.4530348392279414e-8,
+      "finite": true,
+      "occupied": 0.7917115384615384
+    },
+    {
+      "key": "sunrise",
+      "title": "晨风把远方吹亮",
+      "peak": 0.01513713225722313,
+      "rms": 0.002681045557346457,
+      "dc": 6.954375511792588e-10,
+      "finite": true,
+      "occupied": 0.8928100961538461
+    },
+    {
+      "key": "dormitory",
+      "title": "四张床的新日常",
+      "peak": 0.013292348012328148,
+      "rms": 0.0024302679226720033,
+      "dc": -2.050629887056905e-8,
+      "finite": true,
+      "occupied": 0.9604423076923077
+    },
+    {
+      "key": "lamplight",
+      "title": "熄灯以后还亮着",
+      "peak": 0.006748486310243607,
+      "rms": 0.000888641888145149,
+      "dc": 3.0231007004492916e-10,
+      "finite": true,
+      "occupied": 0.5336923076923077
+    },
+    {
+      "key": "rainletter",
+      "title": "雨声里的那句问候",
+      "peak": 0.01290391106158495,
+      "rms": 0.00161180582496469,
+      "dc": -5.051742487557201e-8,
+      "finite": true,
+      "occupied": 0.8912115384615384
+    },
+    {
+      "key": "onward",
+      "title": "带着晨光出门",
+      "peak": 0.0200726930052042,
+      "rms": 0.002965493024144239,
+      "dc": 5.065005516322719e-9,
+      "finite": true,
+      "occupied": 0.94409375
+    }
+  ],
+  "lifecycle": {
+    "roomKeepsLayer": true,
+    "bounded": true,
+    "frozen": true,
+    "mutedVoices": 0,
+    "layers": 0,
+    "cached": 0,
+    "disposedVoices": 0,
+    "currentCleared": true
+  },
+  "errors": []
+}

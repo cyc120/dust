@@ -9,34 +9,41 @@
         {
           "id": "home-chapters",
           "width": 44,
+          "height": 44,
           "display": "flex"
         },
         {
           "id": "home-memories",
           "width": 0,
+          "height": 0,
           "display": "none"
         },
         {
           "id": "home-map-button",
           "width": 44,
+          "height": 44,
           "display": "flex"
         },
         {
           "id": "home-sound",
           "width": 44,
+          "height": 44,
           "display": "flex"
         },
         {
           "id": "home-pause",
           "width": 44,
+          "height": 44,
           "display": "flex"
         },
         {
           "id": "home-fullscreen",
           "width": 0,
+          "height": 0,
           "display": "none"
         }
-      ]
+      ],
+      "passed": true
     },
     {
       "width": 844,
@@ -47,39 +54,47 @@
         {
           "id": "home-chapters",
           "width": 44,
+          "height": 44,
           "display": "flex"
         },
         {
           "id": "home-memories",
           "width": 66,
+          "height": 44,
           "display": "flex"
         },
         {
           "id": "home-map-button",
           "width": 44,
+          "height": 44,
           "display": "flex"
         },
         {
           "id": "home-sound",
           "width": 55,
+          "height": 44,
           "display": "flex"
         },
         {
           "id": "home-pause",
           "width": 44,
+          "height": 44,
           "display": "flex"
         },
         {
           "id": "home-fullscreen",
           "width": 44,
+          "height": 44,
           "display": "flex"
         }
-      ]
+      ],
+      "passed": true
     },
     {
       "firstChapter": "尘埃 · 第一章：从荒芜沙漠走来",
       "chapterTwoLink": "./chapter-two.html",
-      "canvas": true
+      "canvas": true,
+      "passed": true
     }
   ],
   "errors": []

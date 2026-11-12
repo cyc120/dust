@@ -1,0 +1,499 @@
+{
+  "pageUrl": "http://127.0.0.1:4187/dist/chapter-two.html",
+  "cdpPort": 9256,
+  "checks": [
+    {
+      "name": "No sound before user start",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Start unlocks river score",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "paused": false,
+        "state": "running",
+        "mix": {
+          "wind": 0.22418185292650858,
+          "progress": 0,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "wind": 0.22418185292650858,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.18683466100453686,
+            "air": 0.2076072756643108
+          },
+          "layers": 1,
+          "voices": 5,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "Pause stops voices",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "paused": true,
+        "state": "running",
+        "mix": {
+          "wind": 0.2242723026478709,
+          "progress": 0,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": true,
+          "wind": 0.2242723026478709,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.18683466100453686,
+            "air": 0.2076072756643108
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "Resume unpauses score",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "paused": false,
+        "state": "running",
+        "mix": {
+          "wind": 0.2269500166542307,
+          "progress": 0,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "wind": 0.2269500166542307,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.18683466100453686,
+            "air": 0.2076072756643108
+          },
+          "layers": 1,
+          "voices": 1,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "Mute stops voices",
+      "pass": true,
+      "detail": {
+        "muted": true,
+        "paused": false,
+        "state": "running",
+        "mix": {
+          "wind": 0.22933014308517488,
+          "progress": 0,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": true,
+          "paused": false,
+          "wind": 0.22933014308517488,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.18683466100453686,
+            "air": 0.2076072756643108
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "M restores sound and persists preference",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "paused": false,
+        "state": "running",
+        "mix": {
+          "wind": 0.23141899593424642,
+          "progress": 0,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "wind": 0.23141899593424642,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.18683466100453686,
+            "air": 0.2076072756643108
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "Map pauses music immediately",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "paused": true,
+        "state": "running",
+        "mix": {
+          "wind": 0.23141899593424642,
+          "progress": 0,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": true,
+          "wind": 0.23141899593424642,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.18683466100453686,
+            "air": 0.2076072756643108
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "Map close restores music",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "paused": false,
+        "state": "running",
+        "mix": {
+          "wind": 0.23150508791752133,
+          "progress": 0,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "wind": 0.23150508791752133,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.18683466100453686,
+            "air": 0.2076072756643108
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "Chapter menu pauses music immediately",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "paused": true,
+        "state": "running",
+        "mix": {
+          "wind": 0.23150508791752133,
+          "progress": 0,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": true,
+          "wind": 0.23150508791752133,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.18683466100453686,
+            "air": 0.2076072756643108
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "Chapter close restores music",
+      "pass": true,
+      "detail": {
+        "muted": false,
+        "paused": false,
+        "state": "running",
+        "mix": {
+          "wind": 0.23150508791752133,
+          "progress": 0,
+          "tension": 0,
+          "night": false,
+          "closed": false
+        },
+        "score": {
+          "cue": "river",
+          "title": "薄毯成河",
+          "muted": false,
+          "paused": false,
+          "wind": 0.23150508791752133,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.15,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.22559999999999997,
+            "motion": 0.18683466100453686,
+            "air": 0.2076072756643108
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 5,
+          "state": "running"
+        }
+      }
+    },
+    {
+      "name": "Room changes retain current music layer",
+      "pass": true,
+      "detail": {
+        "sameLayer": true
+      }
+    },
+    {
+      "name": "Closed bedroom is quieter",
+      "pass": true,
+      "detail": {
+        "openLevel": 0.1536,
+        "closedLevel": 0.09676799999999999
+      }
+    },
+    {
+      "name": "Six acts, night, ending select distinct cues",
+      "pass": true,
+      "detail": {
+        "cues": [
+          "river",
+          "questions",
+          "adolescence",
+          "threshold",
+          "distance",
+          "homecoming"
+        ],
+        "night": "night",
+        "ending": "afterglow"
+      }
+    },
+    {
+      "name": "Cues obey mute and pause",
+      "pass": true,
+      "detail": {
+        "muted": true,
+        "paused": true,
+        "enabled": true
+      }
+    },
+    {
+      "name": "Dispose closes context and frees graphs",
+      "pass": true,
+      "detail": {
+        "closed": true,
+        "layers": 0,
+        "cues": 0
+      }
+    },
+    {
+      "name": "No AudioContext degrades without error",
+      "pass": true,
+      "detail": {
+        "muted": true,
+        "paused": true,
+        "state": "unavailable",
+        "score": null
+      }
+    },
+    {
+      "name": "Hidden page stops audio before another frame and waits for resume",
+      "pass": true,
+      "detail": {
+        "immediate": true,
+        "gamePaused": true,
+        "requiresResume": true
+      }
+    },
+    {
+      "name": "Resume reschedules canceled future notes",
+      "pass": true,
+      "detail": {
+        "scheduled": [
+          {
+            "midi": 50,
+            "beat": 0
+          },
+          {
+            "midi": 38,
+            "beat": 0
+          },
+          {
+            "midi": 57,
+            "beat": 0.055
+          }
+        ],
+        "rescheduled": [
+          {
+            "midi": 50,
+            "beat": 0
+          },
+          {
+            "midi": 38,
+            "beat": 0
+          },
+          {
+            "midi": 57,
+            "beat": 0.055
+          }
+        ]
+      }
+    },
+    {
+      "name": "Score produces a measurable audio signal",
+      "pass": true,
+      "detail": {
+        "audible": 0.0020182136517532786,
+        "muted": 0,
+        "paused": 0
+      }
+    },
+    {
+      "name": "Mute silences actual output",
+      "pass": true,
+      "detail": {
+        "rms": 0
+      }
+    },
+    {
+      "name": "Pause silences actual output",
+      "pass": true,
+      "detail": {
+        "rms": 0
+      }
+    },
+    {
+      "name": "Pagehide disposes game audio immediately",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No browser runtime exceptions",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "failure": null
+}

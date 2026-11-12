@@ -5,7 +5,25 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 const base = process.env.BASE_URL || 'http://127.0.0.1:4185';
 const port = process.env.CDP_PORT || '9261';
-const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
+const version = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
+const browserSocket = new WebSocket(version.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => { browserSocket.onopen = resolve; browserSocket.onerror = reject; });
+let browserSequence = 0;
+const browserPending = new Map();
+browserSocket.onmessage = event => {
+  const message = JSON.parse(event.data), request = browserPending.get(message.id);
+  if (!request) return;
+  browserPending.delete(message.id);
+  message.error ? request.reject(new Error(JSON.stringify(message.error))) : request.resolve(message.result);
+};
+const browserCommand = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++browserSequence;
+  browserPending.set(id, {resolve, reject});
+  browserSocket.send(JSON.stringify({id, method, params}));
+});
+const {browserContextId} = await browserCommand('Target.createBrowserContext');
+const {targetId} = await browserCommand('Target.createTarget', {url:'about:blank', browserContextId, newWindow:true});
+const target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(item => item.id === targetId);
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
 let serial = 0;
@@ -39,8 +57,10 @@ async function until(expression, label) {
   throw new Error('Timeout: ' + label);
 }
 async function navigate(page = 'dist/index.html') {
+  const previousOrigin = await evaluate('performance.timeOrigin');
   await cdp('Page.navigate', { url: `${base}/${page}` });
-  await until('!!window.__dustAudio', 'game modules');
+  await until(`performance.timeOrigin!==${previousOrigin}&&document.readyState==="complete"&&!!window.__dustAudio`, 'game modules');
+  await cdp('Page.bringToFront');
 }
 async function click(selector) {
   const p = await evaluate(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
@@ -53,6 +73,7 @@ const output = new URL('../试听/', import.meta.url);
 
 try {
   await cdp('Runtime.enable'); await cdp('Page.enable');
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await navigate();
   await evaluate('localStorage.removeItem("dust.chapter.one.v2")'); await navigate();
   check('no context before starting', await snapshot() === null);
@@ -159,4 +180,6 @@ try {
 } finally {
   await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`).catch(() => {});
   ws.close(); clearInterval(keepAlive);
+  await browserCommand('Target.disposeBrowserContext', {browserContextId});
+  browserSocket.close();
 }

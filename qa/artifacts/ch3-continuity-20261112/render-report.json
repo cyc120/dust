@@ -284,11 +284,11 @@
       "name": "扶杯左手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 43.00000000000001,
-        "fore": 38.000000000000014,
+        "upper": 44.622169811320745,
+        "fore": 43.84103773584906,
         "expected": {
-          "upper": 43,
-          "fore": 38
+          "upper": 44.62216981132075,
+          "fore": 43.841037735849056
         }
       }
     },
@@ -296,11 +296,11 @@
       "name": "扶杯右手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 43.00000000000002,
-        "fore": 38.00000000000002,
+        "upper": 44.62216981132071,
+        "fore": 43.841037735849035,
         "expected": {
-          "upper": 43,
-          "fore": 38
+          "upper": 44.62216981132075,
+          "fore": 43.841037735849056
         }
       }
     },
@@ -492,8 +492,8 @@
       "name": "第3幕锚点在画布内：call",
       "passed": true,
       "details": {
-        "x": 113,
-        "y": 305
+        "x": 200,
+        "y": 125
       }
     },
     {
@@ -532,7 +532,7 @@
       "name": "第4幕锚点在画布内：cup",
       "passed": true,
       "details": {
-        "x": 204,
+        "x": 542,
         "y": 307
       }
     },
@@ -540,7 +540,7 @@
       "name": "第4幕锚点在画布内：rack",
       "passed": true,
       "details": {
-        "x": 363,
+        "x": 400,
         "y": 199
       }
     },
@@ -580,7 +580,7 @@
       "name": "第5幕锚点在画布内：coat",
       "passed": true,
       "details": {
-        "x": 362,
+        "x": 386,
         "y": 200
       }
     },
@@ -713,21 +713,21 @@
       "name": "实际绘图：scene-act4",
       "passed": true,
       "details": {
-        "colors": 141
+        "colors": 140
       }
     },
     {
       "name": "实际绘图：scene-act5",
       "passed": true,
       "details": {
-        "colors": 137
+        "colors": 140
       }
     },
     {
       "name": "实际绘图：scene-act6",
       "passed": true,
       "details": {
-        "colors": 170
+        "colors": 177
       }
     },
     {
@@ -738,45 +738,123 @@
       }
     },
     {
+      "name": "实际绘图：dorm-first-video",
+      "passed": true,
+      "details": {
+        "colors": 199
+      }
+    },
+    {
+      "name": "实际绘图：dorm-first-meal-away",
+      "passed": true,
+      "details": {
+        "colors": 143
+      }
+    },
+    {
+      "name": "实际绘图：dorm-cup-help",
+      "passed": true,
+      "details": {
+        "colors": 171
+      }
+    },
+    {
+      "name": "床帘位于前景人物516面部之后",
+      "passed": true,
+      "details": {
+        "actual": 61,
+        "expected": 61
+      }
+    },
+    {
+      "name": "床帘位于前景人物516发顶之后",
+      "passed": true,
+      "details": {
+        "actual": 36,
+        "expected": 34
+      }
+    },
+    {
+      "name": "床帘位于前景人物590面部之后",
+      "passed": true,
+      "details": {
+        "actual": 61,
+        "expected": 61
+      }
+    },
+    {
+      "name": "床帘位于前景人物590发顶之后",
+      "passed": true,
+      "details": {
+        "actual": 37,
+        "expected": 34
+      }
+    },
+    {
+      "name": "半幅床帘遮住卧床人物面部",
+      "passed": true,
+      "details": {
+        "skinPixels": 0
+      }
+    },
+    {
+      "name": "邻桌水杯处实际画出扶杯手掌",
+      "passed": true,
+      "details": {
+        "skinPixels": 57,
+        "contact": {
+          "x": 545,
+          "y": 307
+        }
+      }
+    },
+    {
+      "name": "扶杯手掌旁保留杯身",
+      "passed": true,
+      "details": {
+        "cupPixels": 62
+      }
+    },
+    {
       "name": "实际绘图：dorm-lamp-adjusted",
       "passed": true,
       "details": {
-        "colors": 140
+        "colors": 139
       }
     },
     {
       "name": "实际绘图：dorm-morning",
       "passed": true,
       "details": {
-        "colors": 161
+        "colors": 162
       }
     },
     {
       "name": "实际绘图：dorm-call-computer-closed",
       "passed": true,
       "details": {
-        "colors": 135
+        "colors": 138
       }
     },
     {
       "name": "实际绘图：dorm-weekend",
       "passed": true,
       "details": {
-        "colors": 161
+        "colors": 162
       }
     },
     {
       "name": "实际绘图：dorm-away-for-meal",
       "passed": true,
       "details": {
-        "colors": 108
+        "colors": 110
       }
     },
     {
       "name": "实际绘图：dorm-left",
       "passed": true,
       "details": {
-        "colors": 135
+        "colors": 142
       }
     },
     {
@@ -851,8 +929,8 @@
       "y": 281
     },
     "cupHand": {
-      "x": 203,
-      "y": 306
+      "x": 545,
+      "y": 307
     }
   }
 }

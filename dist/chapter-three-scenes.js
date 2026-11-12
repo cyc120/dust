@@ -2,8 +2,8 @@
 // joint-anchored figures, and a continuous first-person grassland sunrise.
 import { rect, line, poly, disc, PEOPLE } from './home-pixels.js?v=doors-1';
 import { drawBedroom } from './home-bedroom.js?v=doors-1';
-import { HOME, DORM, ANCHORS } from './chapter-three-geometry.js?v=chapter-three-continuity-20261112';
-import { drawChapterFigure } from './chapter-three-figures.js?v=chapter-three-continuity-20261112';
+import { HOME, DORM, ANCHORS, CONTACTS } from './chapter-three-geometry.js?v=full-audit-20261112';
+import { drawChapterFigure } from './chapter-three-figures.js?v=full-audit-20261112';
 
 const P={wall:'#e8ddc9',wallShade:'#d9cfb8',floor:'#bd9f79',floorLine:'#a88d6b',wood:'#b38c61',woodL:'#d7b98b',woodD:'#896d4e',paper:'#f0e6cf',sage:'#a9b69f',sageD:'#81917b',ink:'#625b53',night:'#75817c'};
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -31,15 +31,17 @@ export function sceneVisualState(act,st={}){
   const coatTaken=act===5&&!!(f.umbrellaTaken||f.leaving||takingCoat);
   const fetching=act===4&&((f.leavingForMeal&&!f.mealCollected)||(st.action==='takeout'&&(st.dialogueIndex||0)>=1));
   const away=(act===2&&!!f.firstMeal)||fetching||!!f.leaving;
+  const bedsideCall=act===2&&!away&&!!f.firstCallDone;
   const byDoor=act===5&&!!(st.action==='coat'||f.umbrellaTaken||f.leaving);
   const calling=!!((act===4||act===5)&&f.callActive&&!f.homeCallDone)||['call','phone','confide','result'].includes(st.action);
-  const open=act===2||act===5||(act===3&&!!f.doorOpened)||(act===4&&['takeout','mealArrived'].includes(st.action)&&(st.dialogueIndex||0)===0);
+  const open=(act===2&&!away)||act===5||(act===3&&!!f.doorOpened)||(act===4&&['takeout','mealArrived'].includes(st.action)&&(st.dialogueIndex||0)===0);
   const clockTime=act===2?[10,20]:act===3?(phase==='night'?[23,10]:phase==='weekend'?[10,20]:[7,10]):act===4?[19,40]:[7,40];
-  return {f,phase,night,rain,exitGone,coatTaken,fetching,away,byDoor,calling,open,clockTime,
-    seated:act>=3&&!away&&!byDoor,roommateVisible:act===5&&!exitGone&&!!(f.keysTogether||byDoor||st.action==='keys'||st.kind==='leave'),
+  return {f,phase,night,rain,exitGone,coatTaken,fetching,away,byDoor,calling,open,clockTime,bedsideCall,
+    seated:act>=3&&!away&&!byDoor&&st.action!=='cup',roommateVisible:act===5&&!exitGone&&!!(f.keysTogether||byDoor||st.action==='keys'||st.kind==='leave'),
     keysOnDesk:act===5&&!f.leaving,pairedKeys:!!f.keysTogether,
     umbrellaOnHook:act===5&&!f.umbrellaTaken&&!takingCoat&&!f.leaving,
-    phoneOnDesk:!away&&!(act===3&&f.alarmOnPillow)};
+    phoneOnDesk:!away&&!bedsideCall&&!(act===3&&f.alarmOnPillow),
+    rackX:f.rackMoved?370:330,cupX:f.cupSteady?542:522,lampRaised:act===5};
 }
 function floor(c,y,night=false){rect(c,0,y,768,432-y,night?'#a99b81':P.floor);line(c,0,y,768,y,night?'#c6b18b':'#d8bd98',2);for(const yy of[y+23,y+48,y+74])line(c,0,yy,768,yy,night?'#9c8b70':P.floorLine);for(let i=-3;i<11;i++)line(c,i*104,432,i*104+124,y,night?'#baa584':'#cfb18a');}
 function wall(c,night=false){rect(c,0,0,768,432,night?'#b8b6a6':P.wall);rect(c,0,0,768,20,night?'#aaa998':'#dcd0b8');rect(c,0,208,768,146,night?'#b2ae9c':'#dfd4be');line(c,0,351,768,351,night?'#b39f7c':'#b89970',3);}
@@ -155,9 +157,15 @@ function bunkDesk(c,u,night,phase,st){const d=u.far?6:10,wood=night?'#8b7858':'#
   if(u.id!=='A'){const dd={x:u.x+12,top:u.deskY,w:u.w-41,depth:u.far?5:10,floor:u.floor,scale:s};deskBase(c,dd,night);deskTop(c,dd,night);books(c,dd.x+5,dd.top-1,u.far?3:4,u.far?.7:1);phone(c,dd.x+dd.w-20,dd.top-4);chair(c,u.x+20,u.floor-53*s,u.floor,u.far?24:39,night);if(u.id==='B')folded(c,u.x+u.w-63,u.mattressY-6,41);if(u.id==='C')box(c,dd.x+dd.w-23,dd.top-10,15,9,3,'#92a69b','#71887e','#b6c9b8');if(u.id==='D')rect(c,dd.x+27,dd.top-3,19,2,'#e7ddc5');}
   // Individual A/B/C/D tags use the native pixel grid, not anti-aliased text.
   const glyphs={A:['010','101','111','101','101'],B:['110','101','110','101','110'],C:['011','100','100','100','011'],D:['110','101','101','101','110']};rect(c,u.x+10,bedY+13,10,9,night?'#a99d7e':'#e3d7b7');glyphs[u.id].forEach((row,yy)=>[...row].forEach((v,xx)=>{if(v==='1')rect(c,u.x+13+xx,bedY+15+yy,1,1,'#8b8167');}));
-  if(u.id==='B'&&phase===3){poly(c,[[u.x+4,railY],[u.x+23,railY],[u.x+22,u.mattressY+34],[u.x+13,u.mattressY+41],[u.x+5,u.mattressY+33]],'#a2aa93');for(let i=0;i<3;i++)line(c,u.x+9+i*5,railY+4,u.x+10+i*5,u.mattressY+32,'#b7bca3');}
 }
-function dormRack(c,phase,time,wet){const x=330,y=166,w=74;
+function bunkCurtain(c,u,night,handVisible){
+  const left=u.x+4,right=u.x+Math.round(u.w*.53),top=u.railY-5,bottom=u.mattressY+39;
+  poly(c,[[left,top],[right,top],[right-1,bottom-2],[right-8,bottom+2],[left+1,bottom]],night?'#9fa991':'#b6c1a7');
+  for(let x=left+7;x<right-5;x+=12)line(c,x,top+3,x-1,bottom-3,night?'#b4bca3':'#ced5bd');
+  line(c,right,top,right-1,bottom-2,night?'#8e9b84':'#a4b398');
+  if(handVisible){line(c,right-1,u.mattressY+7,right+10,u.mattressY+10,PEOPLE.skin,3);disc(c,right+11,u.mattressY+10,2,PEOPLE.skinLight);}
+}
+function dormRack(c,phase,time,wet,x){const y=166,w=74;
   // A wall-mounted rail with brackets; every garment hangs from a visible
   // hanger instead of floating as a cape.
   rect(c,x-5,y,4,10,'#8e937d');rect(c,x+w+1,y,4,10,'#8e937d');
@@ -175,11 +183,11 @@ function dormRack(c,phase,time,wet){const x=330,y=166,w=74;
     line(c,hx-4,y+10,hx-3+sway,y+len-2,mix(color,'#f1efd8',.25),1);
   };
   hanger(x+16,26,wet?'#78928c':'#bec9b1');
-  hanger(x+44,20,wet?'#a8b09a':'#d6dcc4');
+  if(!wet)hanger(x+44,20,'#d6dcc4');
   if(phase===5)hanger(x+60,16,'#c2c8b0');
   if(wet){alpha(c,.45,()=>{line(c,x+14,y+36,x+14,y+42,'#a9bcb5',1);line(c,x+21,y+38,x+21,y+44,'#a9bcb5',1);});}}
 function dormShelf(c,night){const b=DORM.shelf;box(c,b.x,b.y,b.w,b.h,5,night?'#8c7959':'#ae8c63','#776449','#ceb186');rect(c,b.x+3,b.y+4,b.w-6,b.h-8,night?'#777a61':'#c5b38a');for(let i=0;i<3;i++){const y=b.y+28+i*29;rect(c,b.x+2,y,b.w-4,3,night?'#9d8762':'#b79468');books(c,b.x+5,y,3,.75);}}
-function lamp(c,night,bent){const x=74,baseY=315,hx=bent?12:0;rect(c,x-9,baseY-3,19,3,night?'#b7986b':'#a98b62');line(c,x,baseY-3,x,baseY-30,'#b69a70',3);line(c,x,baseY-30,x+hx,baseY-40,'#b69a70',3);poly(c,[[x-10+hx,baseY-49],[x+9+hx,baseY-49],[x+14+hx,baseY-34],[x-14+hx,baseY-34]],night?'#c9ac79':'#bca47b');line(c,x-13+hx,baseY-34,x+13+hx,baseY-34,night?'#ffe6aa':'#e0c69a',2);if(night){c.save();c.beginPath();c.rect(DORM.desk.x,DORM.desk.top-13,DORM.desk.w+12,13);c.clip();alpha(c,.25,()=>oval(c,x+35+hx,314,bent?45:75,12,'#ffe1a0'));c.restore();alpha(c,.05,()=>oval(c,x+25,421,70,6,'#e3c48d'));}}
+function lamp(c,night,bent,raised){const x=74,baseY=raised?310:315,hx=bent?12:0;if(raised){box(c,x-15,310,31,5,3,'#b9a47c','#8c7b5e','#e2d6b6');line(c,x-12,313,x+13,313,'#eee5ce');}rect(c,x-9,baseY-3,19,3,night?'#b7986b':'#a98b62');line(c,x,baseY-3,x,baseY-30,'#b69a70',3);line(c,x,baseY-30,x+hx,baseY-40,'#b69a70',3);poly(c,[[x-10+hx,baseY-49],[x+9+hx,baseY-49],[x+14+hx,baseY-34],[x-14+hx,baseY-34]],night?'#c9ac79':'#bca47b');line(c,x-13+hx,baseY-34,x+13+hx,baseY-34,night?'#ffe6aa':'#e0c69a',2);if(night){c.save();c.beginPath();c.rect(DORM.desk.x,DORM.desk.top-13,DORM.desk.w+12,13);c.clip();alpha(c,.25,()=>oval(c,x+35+hx,314,bent?45:75,12,'#ffe1a0'));c.restore();alpha(c,.05,()=>oval(c,x+25,421,70,6,'#e3c48d'));}}
 function laptop(c,x,y,open){if(open){poly(c,[[x-20,y],[x+23,y],[x+28,y-4],[x-17,y-4]],'#87988d');poly(c,[[x-18,y-3],[x+22,y-3],[x+25,y-28],[x-14,y-28]],'#61776e');poly(c,[[x-14,y-7],[x+18,y-7],[x+20,y-24],[x-11,y-24]],'#b9cbb8');line(c,x-8,y-19,x+13,y-19,'#dce4cb');line(c,x-9,y-14,x+10,y-14,'#dce4cb');}else{box(c,x-20,y-4,44,4,4,'#7d9188','#61756d','#aabbb0');line(c,x-10,y-4,x+12,y-4,'#bdcabb');}}
 function door(c,open,night){const d=DORM.door;rect(c,d.x,d.y,d.w,d.floor-d.y,open?(night?'#6e7b73':'#d1d0bb'):(night?'#937e5c':'#bc9c70'));line(c,d.x-3,d.y-4,d.x-3,d.floor,'#b69b72',6);line(c,d.x-3,d.y-4,768,d.y-4,'#bca278',6);if(open){poly(c,[[d.x+4,d.y+6],[d.x+25,d.y+17],[d.x+25,d.floor],[d.x+4,d.floor-3]],night?'#9e8863':'#c6a67b');line(c,d.x+19,d.y+135,d.x+23,d.y+135,'#d6c199',2);}else{rect(c,d.x+9,d.y+16,d.w-18,d.floor-d.y-34,night?'#9b8762':'#c3a378');line(c,d.x+7,d.y+164,d.x+19,d.y+164,'#ded0a8',2);} }
 function coat(c,x,y,taken=false){if(taken)return;line(c,x-8,y-6,x,y-12,'#9d9e85');line(c,x,y-12,x+9,y-6,'#9d9e85');poly(c,[[x-14,y],[x-3,y-7],[x+8,y-3],[x+18,y+6],[x+16,y+41],[x+7,y+43],[x+5,y+60],[x-9,y+59],[x-11,y+36],[x-18,y+32]],'#6e817b');line(c,x,y-1,x+1,y+50,'#99a99a');}
@@ -243,11 +251,14 @@ function bunkSleeper(c,u,time){const x=u.x,y=u.mattressY,bob=Math.sin(time*1.3)>
   line(c,x+70,hy+2,x+84,hy+4,'#cbb094',1);
 }
 
-function drawDorm(c,st,act){const v=sceneVisualState(act,st),{f,night,rain,open,away,byDoor,seated,calling}=v;wall(c,night);floor(c,352,night);dormWindow(c,night,rain,st.time);clock(c,512,73,...v.clockTime,night);door(c,open,night);if(act>=3)dormRack(c,act,st.time,rain);
+function drawDorm(c,st,act){const v=sceneVisualState(act,st),{f,night,rain,open,away,byDoor,seated,calling}=v;wall(c,night);floor(c,352,night);dormWindow(c,night,rain,st.time);clock(c,512,73,...v.clockTime,night);door(c,open,night);if(act>=3)dormRack(c,act,st.time,rain,v.rackX);
   // Back pair first; the foreground pair overlap only their outside posts.
   for(const u of DORM.units.filter(u=>u.far))bunkDesk(c,u,night,act,st);
   for(const u of DORM.units.filter(u=>!u.far))bunkDesk(c,u,night,act,st);
   if(f.bedMade)bunkSheet(c,DORM.units[0]);
+  // Beds and their curtains stay behind everyone standing on the floor.
+  if(night)bunkSleeper(c,DORM.units[1],st.time);
+  if(act>=3)bunkCurtain(c,DORM.units[1],night,act===3&&st.action==='lamp');
   dormShelf(c,night);rect(c,202,281,11,15,night?'#b1b198':'#d6cfb4');rect(c,205,286,1,4,'#898d76');rect(c,209,286,1,4,'#898d76');if(f.chargerPlugged){line(c,208,296,208,302,'#8f9b83');line(c,208,302,113,302,'#8f9b83');}if(act===5){wallPeg(c,676,226);coat(c,676,236,v.coatTaken);wallPeg(c,699,242);if(v.umbrellaOnHook)hungUmbrella(c,699,242);}
   // One unobstructed central route to the door. Packing boxes stay underneath
   // their owner's desk rather than blocking the centre of the room.
@@ -256,9 +267,9 @@ function drawDorm(c,st,act){const v=sceneVisualState(act,st),{f,night,rain,open,
   let person;
   // The seated body goes down before the desk so the table occludes the lap;
   // only the hands are redrawn above the desktop afterwards.
-  if(seated){const lampAction=st.action==='lamp';const cupAction=st.action==='cup';const callAction=act===2&&st.action==='call';person={x:158,floorY:418,height:212,pose:calling?'call':'write',seatY:365,deskY:318,shirt:'#a8b59f',time:st.time,nearHand:callAction?{x:186,y:260}:cupAction?{x:203,y:308}:st.action==='keys'?{x:204,y:307}:{x:212,y:309},farHand:lampAction?{x:87,y:281}:undefined,phoneInHand:callAction};drawChapterFigure(c,person,'body');}
+  if(seated){const lampAction=st.action==='lamp';person={x:158,floorY:418,height:212,pose:calling?'call':'write',seatY:365,deskY:318,shirt:'#a8b59f',time:st.time,nearHand:st.action==='keys'?{x:204,y:307}:{x:212,y:309},farHand:lampAction?{x:87,y:281}:undefined};drawChapterFigure(c,person,'body');}
   deskBase(c,d,night);
-  if(act===2&&!f.firstMeal){const holding=!f.sheetPlaced&&!f.bedMade;person={x:252,floorY:418,height:212,shirt:'#a7b59e',pose:'idle',facing:-1,time:st.time,nearHand:holding?{x:277,y:289}:undefined,farHand:holding?{x:230,y:291}:undefined};
+  if(act===2&&!f.firstMeal){const holding=!f.sheetPlaced&&!f.bedMade;person=v.bedsideCall?{x:168,floorY:277,height:212,pose:'call',seatY:209,deskY:207,shirt:'#a7b59e',facing:1,time:st.time,nearHand:{x:200,y:125},farHand:{x:181,y:189},phoneInHand:true}:{x:252,floorY:418,height:212,shirt:'#a7b59e',pose:'idle',facing:-1,time:st.time,nearHand:holding?{x:277,y:289}:undefined,farHand:holding?{x:230,y:291}:undefined};
     if(holding){
       // Forearms stay behind the duvet; only the palms come over its face,
       // so the bundle reads as gripped at both edges instead of pierced.
@@ -272,15 +283,21 @@ function drawDorm(c,st,act){const v=sceneVisualState(act,st),{f,night,rain,open,
       poly(c,[[228,294],[238,302],[276,300],[283,292],[272,288],[252,294],[234,288]],'#d5cfb5');
       line(c,230,287,281,284,'#b4bfa9',2);line(c,240,272,241,299,'#d3cdb5');line(c,266,270,268,300,'#efe9d4');
       drawChapterFigure(c,person,'palms');
-    }else drawChapterFigure(c,person);
+    }else{drawChapterFigure(c,person);if(v.bedsideCall){const u=DORM.units[0];line(c,u.x+5,u.railY,u.x+u.w-5,u.railY,'#d7b88b',3);}}
     drawChapterFigure(c,{x:700,floorY:413,height:210,shirt:'#b9bea5',facing:-1,time:st.time});}
   deskTop(c,d,night);
+  if(act===3&&st.action==='cup'){
+    drawChapterFigure(c,{x:590,floorY:418,height:207,shirt:'#a8b59f',pose:'walk',facing:1,time:st.time});
+    person={x:516,floorY:418,height:207,shirt:'#b4bea5',facing:1,time:st.time,nearHand:CONTACTS.cupHand};
+    drawChapterFigure(c,person);
+  }
   // Everything on the desktop uses its actual top plane (y306..318).
   rect(c,194,310,42,2,P.paper);line(c,199,307,229,307,'#b6b69b');books(c,47,311,2,.8);cup(c,200,313,st.time);if(v.phoneOnDesk)phone(c,111,305,calling);
-  if(act===4){const laptopOpen=f.laptopOpen!==undefined?!!f.laptopOpen:!(f.assignmentSent||f.laptopClosed||calling||f.homeCallDone);laptop(c,f.mealCollected?152:177,313,laptopOpen);if(f.mealCollected)box(c,178,305,30,8,4,'#d5c49e','#a99673','#eee1bf');}if(act===2&&!f.firstMeal){keys(c,197,305);keys(c,220,305);}if(act===5){if(v.keysOnDesk){if(v.pairedKeys)keys(c,204,305,true);else{keys(c,196,305);keys(c,215,305);}}rect(c,161,310,19,2,'#d4c8a6');}if(act===3&&f.alarmOnPillow)phone(c,100,200);
-  const bent=!!(f.lampAdjusted||f.lampInward||st.action==='lamp');lamp(c,night||rain,bent);
+  if(act===4){const laptopOpen=f.laptopOpen!==undefined?!!f.laptopOpen:!(f.assignmentSent||f.laptopClosed||calling||f.homeCallDone);laptop(c,f.mealCollected?152:177,313,laptopOpen);if(f.mealCollected)box(c,178,305,30,8,4,'#d5c49e','#a99673','#eee1bf');}if(act===2){keys(c,197,305);if(!f.firstMeal)keys(c,220,305);}if(act===5){if(v.keysOnDesk){if(v.pairedKeys)keys(c,204,305,true);else{keys(c,196,305);keys(c,215,305);}}rect(c,161,310,19,2,'#d4c8a6');}if(act===3&&f.alarmOnPillow)phone(c,100,200);
+  if(act>=3)cup(c,v.cupX,313,st.time);
+  if(act===3&&st.action==='cup')drawChapterFigure(c,person,'palms');
+  const bent=!!(f.lampAdjusted||f.lampInward||st.action==='lamp');lamp(c,night||rain,bent,v.lampRaised);
   if(person&&seated){c.save();c.beginPath();c.rect(0,0,768,318);c.clip();drawChapterFigure(c,person,'hands');c.restore();if(person.pose==='write'&&!['lamp','cup','keys'].includes(st.action))line(c,person.nearHand.x,person.nearHand.y+1,person.nearHand.x+6,person.nearHand.y-3,'#797c67');}
-  if(night)bunkSleeper(c,DORM.units[1],st.time);
   // No sleeping roommate is drawn in act five; its empty workstations make
   // the quiet speakerphone call plausible.
   if(v.roommateVisible){

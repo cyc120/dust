@@ -91,9 +91,9 @@ export class ChapterThreeSound {
     return buffer;
   }
 
-  target(param, value, seconds = .5) {
+  target(param, value, seconds = .5, threshold = .002) {
     if (!this.c || this.disposed || !Number.isFinite(value)) return;
-    if (Math.abs((this.targets.get(param) ?? Infinity) - value) < .002) return;
+    if (Math.abs((this.targets.get(param) ?? Infinity) - value) < threshold) return;
     this.targets.set(param, value);
     const now = this.c.currentTime;
     if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
@@ -161,7 +161,7 @@ export class ChapterThreeSound {
       air, rain, level, tone, space, dialogue: !!dialogue, ending: !!completed };
     this.target(this.air.gain, air, .8);
     this.target(this.filter.frequency, 280 + wind * 360, .8);
-    this.target(this.rain.gain, rain, index === 4 ? .9 : 1.6);
+    this.target(this.rain.gain, rain, index === 4 ? .9 : 1.6, .0001);
     this.target(this.rainLow.frequency, flags.callActive ? 3700 : 5200, 1.1);
     this.music.update(completed ? 'afterglow' : ACT_CUES[index], {
       muted: this.muted,

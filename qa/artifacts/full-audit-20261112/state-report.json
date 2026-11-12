@@ -1,0 +1,38 @@
+[
+  {
+    "name": "chapter-one",
+    "file": "qa/chapter-one-state.mjs",
+    "chunk_id": "d598a7",
+    "wall_time_seconds": 0.000006042,
+    "exit_code": 0,
+    "original_token_count": 93,
+    "output": "completed checkpoint returns to the ending and retains completion\nreplaying multiple scenes preserves main progress and returns to the same position\nreplay of a completed chapter retains the saved ending after reload\ninvalid saved fields are normalized while a desert checkpoint can continue\nrestart ends replay and creates a fresh main checkpoint\n{\"passed\":5,\"failed\":0}\n"
+  },
+  {
+    "name": "chapter-two",
+    "file": "qa/chapter-two-geometry.mjs",
+    "chunk_id": "98e45a",
+    "wall_time_seconds": 0.000008833,
+    "exit_code": 0,
+    "original_token_count": 14,
+    "output": "{\n  \"passed\": 365,\n  \"failed\": 0,\n  \"failures\": []\n}\n"
+  },
+  {
+    "name": "chapter-three",
+    "file": "qa/chapter-three-state.mjs",
+    "chunk_id": "599a64",
+    "wall_time_seconds": 0.00000675,
+    "exit_code": 0,
+    "original_token_count": 499,
+    "output": "{\n  \"passed\": 22,\n  \"checks\": [\n    \"legacy progress migrates without restoring an early chapter as completed\",\n    \"missed events leave persistent results and permit progression without all memories\",\n    \"crossing the night boundary requires a rest and preserves the actual supporting point\",\n    \"completed lamp changes survive dialogue completion, save, and restore\",\n    \"walking away ends audible dialogue without collecting unseen lines\",\n    \"replay can supplement memories while leaving main position, flags, time, and completion intact\",\n    \"explicit saves throughout replay return keep the main position and unfinished dialogue\",\n    \"pagehide before and after the return midpoint preserves a completed main ending\",\n    \"a minute of uninterrupted gaze produces one inner moment; pause freezes it\",\n    \"early gaze exit requires a quiet minimum and does not invent the unseen inner moment\",\n    \"closed door blocks free movement and its open state permits passage\",\n    \"travel panels cannot be skipped in one burst and retain their ordered scenes\",\n    \"scene reconstruction resets temporary flags at each chapter, preserves lasting changes, and excludes future defaults\",\n    \"a saved travel panel restores its legal id, current sentence, reading time, and remaining route\",\n    \"an unfinished heart resumes its current sentence once and a completed heart stays completed on reload\",\n    \"ordinary story dialogue resumes the saved sentence without replaying the event\",\n    \"rest dialogue resumes at the supporting point where the listener woke\",\n    \"a newly closed door projects grains to the interior and survives reload\",\n    \"old v2 saves recover unread full-sunrise heart lines without inventing an early-exit heart\",\n    \"location and wind labels follow morning, weekend, and travel panels\",\n    \"weekend rest retains its action and chapter completion uses the current objective\",\n    \"resting until the weekend updates the scene and migrates earlier morning labels\"\n  ]\n}\n"
+  },
+  {
+    "name": "chapter-three-art",
+    "file": "qa/chapter-three-art-geometry.mjs",
+    "chunk_id": "a53ab1",
+    "wall_time_seconds": 0.000006166,
+    "exit_code": 0,
+    "original_token_count": 19,
+    "output": "{\n  \"passed\": 25,\n  \"failed\": 0,\n  \"poses\": 11,\n  \"renderBranches\": 12\n}\n"
+  }
+]

@@ -84,7 +84,7 @@ try {
   const version = await (await fetch(`${endpoint}/json/version`)).json();
   browser = await CDP.connect(version.webSocketDebuggerUrl);
   ({ browserContextId: contextId } = await browser.command('Target.createBrowserContext'));
-  ({ targetId } = await browser.command('Target.createTarget', { url: 'about:blank', browserContextId: contextId }));
+  ({ targetId } = await browser.command('Target.createTarget', { url: 'about:blank', browserContextId: contextId, newWindow: true }));
   const targets = await (await fetch(`${endpoint}/json/list`)).json();
   const target = targets.find(item => item.id === targetId);
   if (!target?.webSocketDebuggerUrl) throw new Error('Could not find temporary QA target');
@@ -97,6 +97,7 @@ try {
   };
   await page.command('Runtime.enable');
   await page.command('Page.enable');
+  await page.command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await page.command('Page.navigate', { url: pageUrl });
   const deadline = Date.now() + 12000;
   while (!await state()) {

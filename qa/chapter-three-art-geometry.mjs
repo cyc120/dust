@@ -17,10 +17,11 @@ const poses={
   blanket:{x:605,floorY:410,height:219,nearHand:{x:597,y:316},farHand:{x:570,y:316}},
   sheet:{x:270,floorY:418,height:212,nearHand:{x:270,y:273},farHand:CONTACTS.sheetHand},
   lamp:{...desk,farHand:CONTACTS.lampHand},
-  cup:{...desk,nearHand:CONTACTS.cupHand},
+  cup:{x:516,floorY:418,height:207,nearHand:CONTACTS.cupHand},
   bus:{x:446,floorY:414,height:212,nearHand:{x:491,y:234}},
   stairs:{x:390,floorY:306,height:211,nearHand:{x:416,y:218}},
   checkin:{x:485,floorY:415,height:211,nearHand:{x:441,y:308}},
+  video:{x:168,floorY:277,height:212,pose:'call',seatY:209,deskY:207,nearHand:{x:200,y:125},farHand:{x:181,y:189}},
 };
 for(const[name,options]of Object.entries(poses))check(`${name}: two fixed bone lengths and reachable prop`,()=>{
   const p=characterPose(options);
@@ -62,6 +63,27 @@ const fx=(act,...ids)=>Object.assign({},ACTS[act].initialEffects,...ids.map(id=>
 const view=(act,flags,extra={})=>sceneVisualState(act,{scene:{flags},...extra});
 check('first meal removes both newcomers from the room',()=>{
   assert.equal(view(2,fx(2,'meal')).away,true);
+  assert.equal(view(2,fx(2,'meal')).open,false);
+  assert.equal(view(2,fx(2,'meal')).phoneOnDesk,false);
+});
+check('the first video call sits on the loft and takes the phone off the desk',()=>{
+  const v=view(2,fx(2,'bunk','call'));
+  assert.equal(v.bedsideCall,true);
+  assert.equal(v.phoneOnDesk,false);
+  const p=characterPose(poses.video);
+  assert.ok(Math.abs(p.hip.y-DORM.units[0].mattressY)<1);
+  assert.deepEqual(ANCHORS[2].call,poses.video.nearHand);
+});
+check('negotiated objects change their visible position and the morning lamp rests on a book',()=>{
+  assert.ok(view(3,{rackMoved:true}).rackX>view(3,{}).rackX);
+  assert.ok(view(3,{cupSteady:true}).cupX>view(3,{}).cupX);
+  assert.equal(view(3,{}).lampRaised,false);
+  assert.equal(view(5,{}).lampRaised,true);
+});
+check('the reported cup contact belongs to the moved neighbour cup',()=>{
+  const v=view(3,{cupSteady:true},{action:'cup'}),p=characterPose(poses.cup);
+  near(p.nearHand.x,v.cupX+3,'hand touches the neighbour cup');
+  assert.ok(p.nearHand.y>=301&&p.nearHand.y<=313,'hand is within the cup height');
 });
 check('weekend remains daylight, clocks match chapter time',()=>{
   assert.equal(view(3,{}, {phase:'night'}).night,true);

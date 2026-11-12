@@ -1,8 +1,8 @@
-import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=chapter-three-continuity-20261112';
-import { ChapterThreeSound } from './chapter-three-sound.js?v=score-2';
-import { drawThreeScene } from './chapter-three-scenes.js?v=chapter-three-continuity-20261112';
+import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=full-audit-20261112';
+import { ChapterThreeSound } from './chapter-three-sound.js?v=full-audit-20261112';
+import { drawThreeScene } from './chapter-three-scenes.js?v=full-audit-20261112';
 import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
-import { COLLIDERS } from './chapter-three-geometry.js?v=chapter-three-continuity-20261112';
+import { COLLIDERS } from './chapter-three-geometry.js?v=full-audit-20261112';
 
 const $ = id => document.getElementById(id);
 const canvas = $('home-world');
@@ -65,11 +65,17 @@ function validContinuation(value, actIndex) {
     if (!panel) return null;
     lines = panel.lines;
   } else if (value.kind === 'heart' && actIndex === 1) lines = ACTS[1].heart.lines;
+  else if (value.kind === 'story') {
+    const moment = ACTS[actIndex].moments.find(item => item.id === value.momentId);
+    if (!moment) return null;
+    lines = moment.lines;
+  }
   else return null;
   if (!Array.isArray(lines) || !lines.length) return null;
   return {
     kind: value.kind,
     ...(value.kind === 'panel' ? { panelId: value.panelId } : {}),
+    ...(value.kind === 'story' ? { momentId: value.momentId } : {}),
     index: clamp(Number.isInteger(value.index) ? value.index : 0, 0, lines.length - 1),
     elapsed: Number.isFinite(value.elapsed) ? clamp(value.elapsed, 0, 3600) : 0,
   };
@@ -214,6 +220,8 @@ function progressRecord() {
       kind: 'panel', panelId: s.panel.id, index: s.dialogue.index, elapsed: s.dialogue.elapsed,
     } : s.dialogue?.kind === 'heart' ? {
       kind: 'heart', index: s.dialogue.index, elapsed: s.dialogue.elapsed,
+    } : s.dialogue?.kind === 'story' ? {
+      kind: 'story', momentId: s.dialogue.key.split(':')[1], index: s.dialogue.index, elapsed: s.dialogue.elapsed,
     } : null,
     savedAt: Date.now(),
   };
@@ -267,10 +275,19 @@ function restoreContinuation(raw) {
   if (continuation.kind === 'panel') {
     const next = clamp(s.act + 1, 0, ACTS.length - 1);
     playPanels(currentAct().outroPanels, () => commitActTransition(next), continuation);
-  } else {
+  } else if (continuation.kind === 'heart') {
     s.gaze = null;
     s.gazeComplete = true;
     beginHeart();
+    s.dialogue.index = continuation.index;
+    s.dialogue.elapsed = continuation.elapsed;
+  } else {
+    const moment = currentAct().moments.find(item => item.id === continuation.momentId);
+    const key = momentKey(currentAct(), moment);
+    if (!s.occurred.has(key) || s.heard.has(key) || s.missed.has(key)) return;
+    // A rest can put the listener away from the event's usual object anchor.
+    const at = moment.restRequired ? dust : moment;
+    beginMoment({ ...at, id: key, moment });
     s.dialogue.index = continuation.index;
     s.dialogue.elapsed = continuation.elapsed;
   }
@@ -339,6 +356,7 @@ function applyMoment(moment, key) {
   s.occurred.add(key);
   Object.assign(s.sceneFlags, moment.effects || {});
   if (moment.phase) s.phase = moment.phase;
+  Object.assign(dust, safePosition(dust.x, dust.y));
 }
 
 function updateTimeline() {
@@ -594,8 +612,6 @@ function leaveReplay() {
   if (!s.replaying || !s.replayMain || s.transition) return;
   const main = s.replayMain;
   if (s.paused) setPause(false);
-  s.replaying = false;
-  s.replayMain = null;
   transition(() => {
     restoreProgress(main.record);
     if (!main.record.continuation) {
@@ -605,6 +621,9 @@ function leaveReplay() {
     s.pendingOpening = main.pendingOpening;
     s.poemTime = main.poemTime;
     s.poemText = main.poemText;
+    // Keep the main checkpoint protected until its state is back in memory.
+    s.replaying = false;
+    s.replayMain = null;
     save();
   }, '回到上次停下的地方。', 1.5, () => {
     if (s.completed) showEnding();
@@ -942,8 +961,10 @@ function showEnding() {
 }
 
 function solidRects() {
+  const open = s.act === 2 ? !s.sceneFlags.firstMeal
+    : s.sceneFlags.doorOpened || s.sceneFlags.leaving || s.sceneFlags.leavingForMeal;
   return (COLLIDERS[s.act] || []).filter(rect => !(rect.x >= 700
-    && (s.sceneFlags.doorOpened || s.sceneFlags.leaving || s.sceneFlags.leavingForMeal)));
+    && open));
 }
 
 function safePosition(x, y) {
@@ -951,9 +972,12 @@ function safePosition(x, y) {
     const left = rect.x - 2, right = rect.x + rect.w + 2;
     const top = rect.y - 2, bottom = rect.y + rect.h + 2;
     if (x > left && x < right && y > top && y < bottom) {
-      const edges = [{ d: x - left, x: left, y }, { d: right - x, x: right, y },
-        { d: y - top, x, y: top }, { d: bottom - y, x, y: bottom }];
-      const nearestEdge = edges.sort((a, b) => a.d - b.d)[0];
+      const edges = [{ x: left, y }, { x: right, y }, { x, y: top }, { x, y: bottom }];
+      const legalEdges = edges.map(edge => ({ x: clamp(edge.x, BOUNDS.left, BOUNDS.right), y: clamp(edge.y, BOUNDS.top, BOUNDS.bottom) }))
+        .filter(edge => !solidRects().some(solid => edge.x > solid.x - 2 && edge.x < solid.x + solid.w + 2
+          && edge.y > solid.y - 2 && edge.y < solid.y + solid.h + 2));
+      const nearestEdge = legalEdges.sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
+      if (!nearestEdge) continue;
       x = nearestEdge.x; y = nearestEdge.y;
     }
   }

@@ -83,7 +83,7 @@ for (const [specifier, names] of Object.entries(bindings)) {
     imports[local] = module[original];
   }
 }
-function makeHarness(savedState = null) {
+function makeHarness(savedState = null, search = '') {
   const nodes = new Map();
   const noop = () => {};
   const classes = { toggle: noop, add: noop, remove: noop, contains: () => false };
@@ -101,20 +101,24 @@ function makeHarness(savedState = null) {
     hidden: false, getElementById: node, querySelector: node, querySelectorAll: () => [],
     createElement: () => node(Symbol()), addEventListener: noop,
   };
-  const memory = new Proxy({}, { get: () => noop });
+  const memoryCalls=[];
+  const memory = new Proxy({}, { get: (_target,key) => () => memoryCalls.push(key) });
+  const storage = new Map(savedState ? [['dust.chapter.two.v1',JSON.stringify(savedState)]] : []);
   const sandbox = {
     ...imports, document, console, URLSearchParams, Set, Map, Math, JSON, Number,
-    location: { search: '' }, performance: { now: () => 0 },
-    localStorage: { getItem: key => key === 'dust.chapter.two.v1' && savedState ? JSON.stringify(savedState) : null, setItem: noop },
+    location: { search }, performance: { now: () => 0 },
+    localStorage: { getItem: key => storage.get(key)??null, setItem: (key,value) => storage.set(key,value) },
     matchMedia: () => ({ matches: false }), requestAnimationFrame: noop,
     HTMLButtonElement: class {},
     HomeSound: class { setMuted() {} setPaused() {} resume() {} cue() {} },
-    initMemories: () => memory,
+    initMemories: () => {memoryCalls.push('init');return memory;},
   };
   sandbox.window = sandbox;
   sandbox.addEventListener = noop;
-  vm.runInNewContext(source + '\n globalThis.__audit = {s,dust,keys,move,update,changeAct,currentTargets,useTarget,canPass,pathTo};', sandbox, { filename: controllerURL.pathname });
+  vm.runInNewContext(source + '\n globalThis.__audit = {s,dust,keys,move,update,changeAct,currentTargets,useTarget,canPass,pathTo,start,save,beginReplay,leaveReplay,progressRecord,readProgress};', sandbox, { filename: controllerURL.pathname });
   const api = sandbox.__audit;
+  api.saved=()=>JSON.parse(storage.get('dust.chapter.two.v1')||'null');
+  api.node=node;api.memoryCalls=memoryCalls;
   api.s.started = true;
   api.s.birth = 0;
   return api;
@@ -226,6 +230,48 @@ check('fifth act begins with its bedroom door closed', () => {
   const a = makeHarness();
   a.changeAct(4);
   assert.equal(a.s.doorOpen, false);
+});
+
+check('preview sessions preserve the main save and avoid global memory writes', () => {
+  const saved={act:4,room:'kitchen',segment:2,unlocked:4,dust:{x:320,y:270},visited:['kitchen']};
+  const a=makeHarness(saved,'?act=2&room=living');
+  a.save();
+  assert.deepEqual(a.saved(),saved);
+  assert.equal(a.memoryCalls.length,0);
+});
+check('completed saves restore the ending and keep completion after the next save', () => {
+  const a=makeHarness({act:5,room:'living',segment:3,unlocked:5,completed:true,visited:['living'],dust:{x:190,y:116}});
+  a.s.started=false;a.start(true);a.save();
+  assert.equal(a.s.completed,true);
+  assert.equal(a.node('home-ending').hidden,false);
+  assert.equal(a.saved().completed,true);
+});
+check('malformed optional save fields preserve a valid continuation', () => {
+  const a=makeHarness({act:2,room:'unknown',segment:'oops',unlocked:'oops',completed:true,visited:{},dust:{x:300,y:200}});
+  a.changeAct(2,{resume:true});
+  assert.equal(a.s.room,'bedroom');assert.equal(a.s.segment,0);assert.equal(a.s.unlocked,2);
+  assert.equal(a.s.completed,false);near(a.dust.x,300,'valid saved x');near(a.dust.y,200,'valid saved y');
+});
+check('revisit writes preserve main progress and return restores its room, position, and dialogue', () => {
+  const a=makeHarness();
+  a.changeAct(4);Object.assign(a.s,{room:'kitchen',segment:2,night:true,action:'talk',beat:1,actTime:18});
+  a.s.visited.add('kitchen');Object.assign(a.dust,{x:300,y:230,support:null});
+  a.s.dialogue={kind:'story',lines:[{text:'还没说完的话。'}],index:0,elapsed:1,room:'kitchen',x:300,y:230};
+  a.save();const main=a.saved();
+  a.beginReplay(0);for(let i=0;i<60;i++)a.update(.04);
+  assert.equal(a.s.replaying,true);assert.equal(a.s.act,0);assert.deepEqual(a.saved(),main);
+  a.changeAct(1);a.save();assert.deepEqual(a.saved(),main);
+  a.leaveReplay();for(let i=0;i<100&&a.s.transition;i++)a.update(.04);
+  assert.equal(a.s.replaying,false);assert.equal(a.s.act,4);assert.equal(a.s.room,'kitchen');
+  near(a.dust.x,300,'return saved x');near(a.dust.y,230,'return saved y');
+  assert.equal(a.s.dialogue.lines[0].text,'还没说完的话。');assert.deepEqual(a.saved(),main);
+});
+check('returning from a completed revisit finishes its curtain and restores the ending', () => {
+  const a=makeHarness();a.changeAct(5);Object.assign(a.s,{segment:3,completed:true});a.save();
+  a.beginReplay(0);for(let i=0;i<60;i++)a.update(.04);
+  a.leaveReplay();for(let i=0;i<60;i++)a.update(.04);
+  assert.equal(a.s.transition,null);assert.equal(a.s.completed,true);
+  assert.equal(a.node('home-ending').hidden,false);assert.equal(a.saved().completed,true);
 });
 
 console.log(JSON.stringify({ passed: checks.length, failed: failures.length, failures }, null, 2));

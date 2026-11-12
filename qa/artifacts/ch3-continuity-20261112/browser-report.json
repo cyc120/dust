@@ -10,14 +10,14 @@
         "mix": {
           "phase": "night",
           "panel": "",
-          "wind": 0.1334187833230813,
+          "wind": 0.13342526738638893,
           "progress": 0,
           "tension": 0.3,
           "intimacy": 0.6,
-          "air": 0.015528953621885586,
+          "air": 0.015529025984032099,
           "rain": 0,
           "level": 0.78,
-          "tone": 2134.688883664001,
+          "tone": 2134.690569520461,
           "space": 0.18,
           "dialogue": true,
           "ending": false
@@ -27,7 +27,7 @@
           "title": "箱子里的一盏灯",
           "muted": false,
           "paused": false,
-          "wind": 0.1334187833230813,
+          "wind": 0.13342526738638893,
           "progress": 0,
           "tension": 0.3,
           "intimacy": 0.6,
@@ -37,8 +37,8 @@
             "melody": 0.33592,
             "harmony": 0.674,
             "bass": 0.17419199999999999,
-            "motion": 0.01646074654545154,
-            "air": 0.04564742228190425
+            "motion": 0.016461677040302033,
+            "air": 0.04565108274439226
           },
           "layers": 1,
           "voices": 4,
@@ -65,14 +65,14 @@
         "mix": {
           "phase": "night",
           "panel": "",
-          "wind": 0.1334187833230813,
+          "wind": 0.13342526738638893,
           "progress": 0,
           "tension": 0.3,
           "intimacy": 0.6,
-          "air": 0.015528953621885586,
+          "air": 0.015529025984032099,
           "rain": 0,
           "level": 0.78,
-          "tone": 2134.688883664001,
+          "tone": 2134.690569520461,
           "space": 0.18,
           "dialogue": true,
           "ending": false
@@ -82,7 +82,7 @@
           "title": "箱子里的一盏灯",
           "muted": false,
           "paused": true,
-          "wind": 0.1334187833230813,
+          "wind": 0.13342526738638893,
           "progress": 0,
           "tension": 0.3,
           "intimacy": 0.6,
@@ -92,8 +92,8 @@
             "melody": 0.33592,
             "harmony": 0.674,
             "bass": 0.17419199999999999,
-            "motion": 0.01646074654545154,
-            "air": 0.04564742228190425
+            "motion": 0.016461677040302033,
+            "air": 0.04565108274439226
           },
           "layers": 1,
           "voices": 4,
@@ -815,8 +815,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -824,8 +824,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -833,8 +833,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -842,8 +842,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -851,8 +851,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -860,8 +860,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -869,8 +869,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -878,8 +878,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -887,8 +887,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -896,8 +896,8 @@
       "name": "热点中心命中：床边的视频",
       "passed": true,
       "details": {
-        "x": 240.8046875,
-        "y": 674.953125,
+        "x": 394.640625,
+        "y": 356.625,
         "hit": "床边的视频"
       }
     },
@@ -1029,7 +1029,7 @@
       "name": "热点中心命中：邻桌的水杯",
       "passed": true,
       "details": {
-        "x": 401.71875,
+        "x": 999.375,
         "y": 678.4921875,
         "hit": "邻桌的水杯"
       }
@@ -1038,7 +1038,7 @@
       "name": "热点中心命中：邻桌的水杯",
       "passed": true,
       "details": {
-        "x": 401.71875,
+        "x": 999.375,
         "y": 678.4921875,
         "hit": "邻桌的水杯"
       }
@@ -1047,7 +1047,7 @@
       "name": "热点中心命中：邻桌的水杯",
       "passed": true,
       "details": {
-        "x": 401.71875,
+        "x": 999.375,
         "y": 678.4921875,
         "hit": "邻桌的水杯"
       }
@@ -1056,7 +1056,7 @@
       "name": "热点中心命中：邻桌的水杯",
       "passed": true,
       "details": {
-        "x": 401.71875,
+        "x": 999.375,
         "y": 678.4921875,
         "hit": "邻桌的水杯"
       }
@@ -1065,7 +1065,7 @@
       "name": "热点中心命中：邻桌的水杯",
       "passed": true,
       "details": {
-        "x": 401.71875,
+        "x": 999.375,
         "y": 678.4921875,
         "hit": "邻桌的水杯"
       }
@@ -1074,7 +1074,7 @@
       "name": "热点中心命中：邻桌的水杯",
       "passed": true,
       "details": {
-        "x": 401.71875,
+        "x": 999.375,
         "y": 678.4921875,
         "hit": "邻桌的水杯"
       }
@@ -1083,7 +1083,7 @@
       "name": "热点中心命中：邻桌的水杯",
       "passed": true,
       "details": {
-        "x": 401.71875,
+        "x": 999.375,
         "y": 678.4921875,
         "hit": "邻桌的水杯"
       }
@@ -1092,7 +1092,7 @@
       "name": "热点中心命中：邻桌的水杯",
       "passed": true,
       "details": {
-        "x": 401.71875,
+        "x": 999.375,
         "y": 678.4921875,
         "hit": "邻桌的水杯"
       }
@@ -1101,7 +1101,7 @@
       "name": "热点中心命中：邻桌的水杯",
       "passed": true,
       "details": {
-        "x": 401.71875,
+        "x": 999.375,
         "y": 678.4921875,
         "hit": "邻桌的水杯"
       }
@@ -1110,7 +1110,7 @@
       "name": "热点中心命中：窗前的小衣架",
       "passed": true,
       "details": {
-        "x": 682.8671875,
+        "x": 748.2890625,
         "y": 487.4921875,
         "hit": "窗前的小衣架"
       }
@@ -1119,7 +1119,7 @@
       "name": "热点中心命中：窗前的小衣架",
       "passed": true,
       "details": {
-        "x": 682.8671875,
+        "x": 748.2890625,
         "y": 487.4921875,
         "hit": "窗前的小衣架"
       }
@@ -1128,7 +1128,7 @@
       "name": "热点中心命中：窗前的小衣架",
       "passed": true,
       "details": {
-        "x": 682.8671875,
+        "x": 748.2890625,
         "y": 487.4921875,
         "hit": "窗前的小衣架"
       }
@@ -1137,7 +1137,7 @@
       "name": "热点中心命中：窗前的小衣架",
       "passed": true,
       "details": {
-        "x": 682.8671875,
+        "x": 748.2890625,
         "y": 487.4921875,
         "hit": "窗前的小衣架"
       }
@@ -1146,7 +1146,7 @@
       "name": "热点中心命中：窗前的小衣架",
       "passed": true,
       "details": {
-        "x": 682.8671875,
+        "x": 748.2890625,
         "y": 487.4921875,
         "hit": "窗前的小衣架"
       }
@@ -1155,7 +1155,7 @@
       "name": "热点中心命中：窗前的小衣架",
       "passed": true,
       "details": {
-        "x": 682.8671875,
+        "x": 748.2890625,
         "y": 487.4921875,
         "hit": "窗前的小衣架"
       }
@@ -1164,7 +1164,7 @@
       "name": "热点中心命中：窗前的小衣架",
       "passed": true,
       "details": {
-        "x": 682.8671875,
+        "x": 748.2890625,
         "y": 487.4921875,
         "hit": "窗前的小衣架"
       }
@@ -1387,7 +1387,7 @@
       "name": "热点中心命中：未干的外套",
       "passed": true,
       "details": {
-        "x": 681.09375,
+        "x": 723.53125,
         "y": 489.265625,
         "hit": "未干的外套"
       }
@@ -2440,14 +2440,14 @@
           "mix": {
             "phase": "morning",
             "panel": "",
-            "wind": 0.2715785376540482,
+            "wind": 0.26395218380345176,
             "progress": 1,
             "tension": 0.08,
             "intimacy": 0.24,
-            "air": 0.02370946733363775,
-            "rain": 0.0032,
+            "air": 0.023591258848953505,
+            "rain": 0,
             "level": 0.9116000000000001,
-            "tone": 2970.6104197900527,
+            "tone": 2968.6275677888975,
             "space": 0.3,
             "dialogue": false,
             "ending": true
@@ -2457,7 +2457,7 @@
             "title": "光还在这里",
             "muted": false,
             "paused": true,
-            "wind": 0.2715785376540482,
+            "wind": 0.26395218380345176,
             "progress": 1,
             "tension": 0.08,
             "intimacy": 0.24,
@@ -2467,8 +2467,8 @@
               "melody": 0.6911999999999999,
               "harmony": 0.8764,
               "bass": 0.66093248,
-              "motion": 0.17709555606846142,
-              "air": 0.23137942935754283
+              "motion": 0.1758270144815888,
+              "air": 0.2281247455774315
             },
             "layers": 3,
             "voices": 9,
@@ -2582,41 +2582,41 @@
           "paused": false,
           "state": "running",
           "mix": {
-            "phase": "morning",
+            "phase": "night",
             "panel": "",
-            "wind": 0.2715785376540482,
-            "progress": 1,
-            "tension": 0.08,
-            "intimacy": 0.24,
-            "air": 0.02370946733363775,
-            "rain": 0.0032,
-            "level": 0.9116000000000001,
-            "tone": 2970.6104197900527,
-            "space": 0.3,
-            "dialogue": false,
-            "ending": true
+            "wind": 0.11180670968816275,
+            "progress": 0,
+            "tension": 0.3,
+            "intimacy": 0.6,
+            "air": 0.015287762880119895,
+            "rain": 0,
+            "level": 0.78,
+            "tone": 2129.069744518922,
+            "space": 0.18,
+            "dialogue": true,
+            "ending": false
           },
           "score": {
-            "cue": "afterglow",
-            "title": "光还在这里",
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
             "muted": false,
             "paused": false,
-            "wind": 0.2715785376540482,
-            "progress": 1,
-            "tension": 0.08,
-            "intimacy": 0.24,
-            "dialogue": false,
-            "ending": true,
+            "wind": 0.11180670968816275,
+            "progress": 0,
+            "tension": 0.3,
+            "intimacy": 0.6,
+            "dialogue": true,
+            "ending": false,
             "arrangement": {
-              "melody": 0.6911999999999999,
-              "harmony": 0.8764,
-              "bass": 0.66093248,
-              "motion": 0.17709555606846142,
-              "air": 0.23137942935754283
+              "melody": 0.33592,
+              "harmony": 0.674,
+              "bass": 0.17419199999999999,
+              "motion": 0.015333597806801567,
+              "air": 0.04121334543124008
             },
-            "layers": 1,
-            "voices": 0,
-            "cachedNotes": 17,
+            "layers": 2,
+            "voices": 5,
+            "cachedNotes": 18,
             "state": "running"
           }
         }
@@ -2671,7 +2671,7 @@
           },
           "completed": true,
           "muted": false,
-          "actTime": 108.27,
+          "actTime": 108.28,
           "occurred": [
             "act1:suitcase",
             "act1:blanket",
@@ -2789,7 +2789,7 @@
           "gazeTime": 0,
           "gazeActive": false,
           "continuation": null,
-          "savedAt": 1794450176386
+          "savedAt": 1794476731681
         },
         "duringReplay": {
           "version": 2,
@@ -2836,7 +2836,7 @@
           },
           "completed": true,
           "muted": false,
-          "actTime": 108.27,
+          "actTime": 108.28,
           "occurred": [
             "act1:suitcase",
             "act1:blanket",
@@ -2954,7 +2954,698 @@
           "gazeTime": 0,
           "gazeActive": false,
           "continuation": null,
-          "savedAt": 1794450176464
+          "savedAt": 1794476731772
+        }
+      }
+    },
+    {
+      "name": "返回主线已进入转场",
+      "passed": true,
+      "details": {
+        "act": 0,
+        "actId": "act1",
+        "started": true,
+        "actTime": 0,
+        "phase": "night",
+        "scene": {
+          "packed": false,
+          "morning": false,
+          "breakfastReady": false,
+          "homeKeyTaken": false,
+          "cuffReady": false,
+          "attached": false,
+          "leaving": false,
+          "callActive": false,
+          "flags": {
+            "packed": false,
+            "morning": false,
+            "breakfastReady": false,
+            "homeKeyTaken": false,
+            "cuffReady": false,
+            "attached": false,
+            "leaving": false,
+            "callActive": false
+          },
+          "panel": null
+        },
+        "occurred": [],
+        "replaying": true,
+        "mainAct": 5,
+        "gazeTime": 0,
+        "position": {
+          "x": 82,
+          "y": 201
+        },
+        "remaining": 8,
+        "readyToAdvance": false,
+        "phaseRestPending": null,
+        "targets": [
+          {
+            "kind": "upcoming",
+            "id": "act1:suitcase",
+            "label": "箱子拐角",
+            "x": 350,
+            "y": 388
+          }
+        ],
+        "dialogue": null,
+        "witnessed": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "heart",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door",
+          "act5:coat",
+          "act5:laptop",
+          "act5:phone",
+          "act5:confide",
+          "act5:meal",
+          "act5:takeout",
+          "act5:mealArrived",
+          "act6:call",
+          "act6:result",
+          "act6:keys",
+          "act6:coat",
+          "act6:window",
+          "ending"
+        ],
+        "heartSeen": true,
+        "completed": false,
+        "paused": false,
+        "transition": true,
+        "ending": false,
+        "sceneReady": true,
+        "audio": {
+          "muted": false,
+          "paused": false,
+          "state": "running",
+          "mix": {
+            "phase": "night",
+            "panel": "",
+            "wind": 0.11168453055667646,
+            "progress": 0,
+            "tension": 0.3,
+            "intimacy": 0.6,
+            "air": 0.015286399361012509,
+            "rain": 0,
+            "level": 0.5459999999999999,
+            "tone": 2129.0379779447358,
+            "space": 0.18,
+            "dialogue": false,
+            "ending": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": false,
+            "wind": 0.11168453055667646,
+            "progress": 0,
+            "tension": 0.3,
+            "intimacy": 0.6,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.646,
+              "harmony": 0.674,
+              "bass": 0.17419199999999999,
+              "motion": 0.07663477099037823,
+              "air": 0.08580668795598068
+            },
+            "layers": 1,
+            "voices": 4,
+            "cachedNotes": 18,
+            "state": "running"
+          }
+        }
+      }
+    },
+    {
+      "name": "返回转场刷新触发真实pagehide",
+      "passed": true
+    },
+    {
+      "name": "返回转场前半刷新仍保存原主线",
+      "passed": true,
+      "details": {
+        "main": {
+          "version": 2,
+          "act": 5,
+          "unlocked": 5,
+          "witnessed": [
+            "act1:suitcase",
+            "act1:blanket",
+            "act1:pack",
+            "act1:morning",
+            "act1:marks",
+            "act1:breakfast",
+            "act1:homeKey",
+            "act1:cuff",
+            "heart",
+            "act3:roommate",
+            "act3:outlet",
+            "act3:bunk",
+            "act3:call",
+            "act3:meal",
+            "act4:lamp",
+            "act4:cup",
+            "act4:rack",
+            "act4:alarm",
+            "act4:door",
+            "act5:coat",
+            "act5:laptop",
+            "act5:phone",
+            "act5:confide",
+            "act5:meal",
+            "act5:takeout",
+            "act5:mealArrived",
+            "act6:call",
+            "act6:result",
+            "act6:keys",
+            "act6:coat",
+            "act6:window",
+            "ending"
+          ],
+          "heartSeen": true,
+          "dust": {
+            "x": 736.2,
+            "y": 271
+          },
+          "completed": true,
+          "muted": false,
+          "actTime": 108.28,
+          "occurred": [
+            "act1:suitcase",
+            "act1:blanket",
+            "act1:pack",
+            "act1:morning",
+            "act1:marks",
+            "act1:breakfast",
+            "act1:homeKey",
+            "act1:cuff",
+            "act2:sheep",
+            "act2:cows",
+            "act2:herder",
+            "act2:sun",
+            "act3:roommate",
+            "act3:outlet",
+            "act3:bunk",
+            "act3:call",
+            "act3:meal",
+            "act4:lamp",
+            "act4:cup",
+            "act4:rack",
+            "act4:alarm",
+            "act4:door",
+            "act5:coat",
+            "act5:laptop",
+            "act5:phone",
+            "act5:confide",
+            "act5:meal",
+            "act5:takeout",
+            "act5:mealArrived",
+            "act6:call",
+            "act6:result",
+            "act6:keys",
+            "act6:coat",
+            "act6:window"
+          ],
+          "missed": [
+            "act2:sheep",
+            "act2:cows",
+            "act2:herder",
+            "act2:sun"
+          ],
+          "acknowledged": [],
+          "heard": [
+            "act1:suitcase",
+            "act1:blanket",
+            "act1:pack",
+            "act1:morning",
+            "act1:marks",
+            "act1:breakfast",
+            "act1:homeKey",
+            "act1:cuff",
+            "act3:roommate",
+            "act3:outlet",
+            "act3:bunk",
+            "act3:call",
+            "act3:meal",
+            "act4:lamp",
+            "act4:cup",
+            "act4:rack",
+            "act4:alarm",
+            "act4:door",
+            "act5:coat",
+            "act5:laptop",
+            "act5:phone",
+            "act5:confide",
+            "act5:meal",
+            "act5:takeout",
+            "act5:mealArrived",
+            "act6:call",
+            "act6:result",
+            "act6:keys",
+            "act6:coat",
+            "act6:window"
+          ],
+          "restedPhases": [
+            "act1:morning",
+            "act4:alarm",
+            "act4:door"
+          ],
+          "sceneFlags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": false,
+            "leaving": true,
+            "callActive": false,
+            "dawnSeen": true,
+            "sheetPlaced": true,
+            "bedMade": true,
+            "firstMeal": false,
+            "chargerPlugged": true,
+            "firstCallDone": true,
+            "doorOpened": true,
+            "leavingForMeal": false,
+            "roommateAway": false,
+            "mealCollected": false,
+            "lampAdjusted": true,
+            "cupSteady": true,
+            "rackMoved": true,
+            "alarmOnPillow": true,
+            "takeoutOrdered": false,
+            "laptopOpen": false,
+            "assignmentSent": true,
+            "assignmentLate": true,
+            "coatWet": false,
+            "homeCallDone": true,
+            "umbrellaTaken": true,
+            "keysTogether": true
+          },
+          "phase": "morning",
+          "gazeComplete": false,
+          "gazeTime": 0,
+          "gazeActive": false,
+          "continuation": null,
+          "savedAt": 1794476731681
+        },
+        "afterPagehide": {
+          "version": 2,
+          "act": 5,
+          "unlocked": 5,
+          "witnessed": [
+            "act1:suitcase",
+            "act1:blanket",
+            "act1:pack",
+            "act1:morning",
+            "act1:marks",
+            "act1:breakfast",
+            "act1:homeKey",
+            "act1:cuff",
+            "heart",
+            "act3:roommate",
+            "act3:outlet",
+            "act3:bunk",
+            "act3:call",
+            "act3:meal",
+            "act4:lamp",
+            "act4:cup",
+            "act4:rack",
+            "act4:alarm",
+            "act4:door",
+            "act5:coat",
+            "act5:laptop",
+            "act5:phone",
+            "act5:confide",
+            "act5:meal",
+            "act5:takeout",
+            "act5:mealArrived",
+            "act6:call",
+            "act6:result",
+            "act6:keys",
+            "act6:coat",
+            "act6:window",
+            "ending"
+          ],
+          "heartSeen": true,
+          "dust": {
+            "x": 736.2,
+            "y": 271
+          },
+          "completed": true,
+          "muted": false,
+          "actTime": 108.28,
+          "occurred": [
+            "act1:suitcase",
+            "act1:blanket",
+            "act1:pack",
+            "act1:morning",
+            "act1:marks",
+            "act1:breakfast",
+            "act1:homeKey",
+            "act1:cuff",
+            "act2:sheep",
+            "act2:cows",
+            "act2:herder",
+            "act2:sun",
+            "act3:roommate",
+            "act3:outlet",
+            "act3:bunk",
+            "act3:call",
+            "act3:meal",
+            "act4:lamp",
+            "act4:cup",
+            "act4:rack",
+            "act4:alarm",
+            "act4:door",
+            "act5:coat",
+            "act5:laptop",
+            "act5:phone",
+            "act5:confide",
+            "act5:meal",
+            "act5:takeout",
+            "act5:mealArrived",
+            "act6:call",
+            "act6:result",
+            "act6:keys",
+            "act6:coat",
+            "act6:window"
+          ],
+          "missed": [
+            "act2:sheep",
+            "act2:cows",
+            "act2:herder",
+            "act2:sun"
+          ],
+          "acknowledged": [],
+          "heard": [
+            "act1:suitcase",
+            "act1:blanket",
+            "act1:pack",
+            "act1:morning",
+            "act1:marks",
+            "act1:breakfast",
+            "act1:homeKey",
+            "act1:cuff",
+            "act3:roommate",
+            "act3:outlet",
+            "act3:bunk",
+            "act3:call",
+            "act3:meal",
+            "act4:lamp",
+            "act4:cup",
+            "act4:rack",
+            "act4:alarm",
+            "act4:door",
+            "act5:coat",
+            "act5:laptop",
+            "act5:phone",
+            "act5:confide",
+            "act5:meal",
+            "act5:takeout",
+            "act5:mealArrived",
+            "act6:call",
+            "act6:result",
+            "act6:keys",
+            "act6:coat",
+            "act6:window"
+          ],
+          "restedPhases": [
+            "act1:morning",
+            "act4:alarm",
+            "act4:door"
+          ],
+          "sceneFlags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": false,
+            "leaving": true,
+            "callActive": false,
+            "dawnSeen": true,
+            "sheetPlaced": true,
+            "bedMade": true,
+            "firstMeal": false,
+            "chargerPlugged": true,
+            "firstCallDone": true,
+            "doorOpened": true,
+            "leavingForMeal": false,
+            "roommateAway": false,
+            "mealCollected": false,
+            "lampAdjusted": true,
+            "cupSteady": true,
+            "rackMoved": true,
+            "alarmOnPillow": true,
+            "takeoutOrdered": false,
+            "laptopOpen": false,
+            "assignmentSent": true,
+            "assignmentLate": true,
+            "coatWet": false,
+            "homeCallDone": true,
+            "umbrellaTaken": true,
+            "keysTogether": true
+          },
+          "phase": "morning",
+          "gazeComplete": false,
+          "gazeTime": 0,
+          "gazeActive": false,
+          "continuation": null,
+          "savedAt": 1794476731945
+        }
+      }
+    },
+    {
+      "name": "返回转场刷新后继续原主线结尾",
+      "passed": true,
+      "details": {
+        "act": 5,
+        "actId": "act6",
+        "started": true,
+        "actTime": 108.3,
+        "phase": "morning",
+        "scene": {
+          "packed": true,
+          "morning": true,
+          "breakfastReady": true,
+          "homeKeyTaken": true,
+          "cuffReady": true,
+          "attached": false,
+          "leaving": true,
+          "callActive": false,
+          "dawnSeen": true,
+          "sheetPlaced": true,
+          "bedMade": true,
+          "firstMeal": false,
+          "chargerPlugged": true,
+          "firstCallDone": true,
+          "doorOpened": true,
+          "leavingForMeal": false,
+          "roommateAway": false,
+          "mealCollected": false,
+          "lampAdjusted": true,
+          "cupSteady": true,
+          "rackMoved": true,
+          "alarmOnPillow": true,
+          "takeoutOrdered": false,
+          "laptopOpen": false,
+          "assignmentSent": true,
+          "assignmentLate": true,
+          "coatWet": false,
+          "homeCallDone": true,
+          "umbrellaTaken": true,
+          "keysTogether": true,
+          "flags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": false,
+            "leaving": true,
+            "callActive": false,
+            "dawnSeen": true,
+            "sheetPlaced": true,
+            "bedMade": true,
+            "firstMeal": false,
+            "chargerPlugged": true,
+            "firstCallDone": true,
+            "doorOpened": true,
+            "leavingForMeal": false,
+            "roommateAway": false,
+            "mealCollected": false,
+            "lampAdjusted": true,
+            "cupSteady": true,
+            "rackMoved": true,
+            "alarmOnPillow": true,
+            "takeoutOrdered": false,
+            "laptopOpen": false,
+            "assignmentSent": true,
+            "assignmentLate": true,
+            "coatWet": false,
+            "homeCallDone": true,
+            "umbrellaTaken": true,
+            "keysTogether": true
+          },
+          "panel": null
+        },
+        "occurred": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door",
+          "act5:coat",
+          "act5:laptop",
+          "act5:phone",
+          "act5:confide",
+          "act5:meal",
+          "act5:takeout",
+          "act5:mealArrived",
+          "act6:call",
+          "act6:result",
+          "act6:keys",
+          "act6:coat",
+          "act6:window"
+        ],
+        "replaying": false,
+        "mainAct": 5,
+        "gazeTime": 0,
+        "position": {
+          "x": 736.2,
+          "y": 271
+        },
+        "remaining": 0,
+        "readyToAdvance": true,
+        "phaseRestPending": null,
+        "targets": [
+          {
+            "kind": "leave",
+            "id": "act6:leave",
+            "label": "门口",
+            "x": 736,
+            "y": 271
+          }
+        ],
+        "dialogue": null,
+        "witnessed": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "heart",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door",
+          "act5:coat",
+          "act5:laptop",
+          "act5:phone",
+          "act5:confide",
+          "act5:meal",
+          "act5:takeout",
+          "act5:mealArrived",
+          "act6:call",
+          "act6:result",
+          "act6:keys",
+          "act6:coat",
+          "act6:window",
+          "ending"
+        ],
+        "heartSeen": true,
+        "completed": true,
+        "paused": false,
+        "transition": false,
+        "ending": true,
+        "sceneReady": true,
+        "audio": {
+          "muted": false,
+          "paused": true,
+          "state": "running",
+          "mix": {
+            "phase": "morning",
+            "panel": "",
+            "wind": 0.29602689313342156,
+            "progress": 1,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.024088416843568036,
+            "rain": 0,
+            "level": 0.9116000000000001,
+            "tone": 2976.9669922146895,
+            "space": 0.3,
+            "dialogue": false,
+            "ending": true
+          },
+          "score": {
+            "cue": "afterglow",
+            "title": "光还在这里",
+            "muted": false,
+            "paused": true,
+            "wind": 0.29602689313342156,
+            "progress": 1,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "dialogue": false,
+            "ending": true,
+            "arrangement": {
+              "melody": 0.6911999999999999,
+              "harmony": 0.8764,
+              "bass": 0.66093248,
+              "motion": 0.18116221180773123,
+              "air": 0.24181320512876403
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running"
+          }
         }
       }
     },
@@ -3133,41 +3824,41 @@
           "paused": true,
           "state": "running",
           "mix": {
-            "phase": "night",
+            "phase": "morning",
             "panel": "",
-            "wind": 0.11071794077116545,
-            "progress": 0,
-            "tension": 0.3,
-            "intimacy": 0.6,
-            "air": 0.015275612219006205,
+            "wind": 0.3788025194257933,
+            "progress": 1,
+            "tension": 0.08,
+            "intimacy": 0.24,
+            "air": 0.0253714390510998,
             "rain": 0,
-            "level": 0.5459999999999999,
-            "tone": 2128.786664600503,
-            "space": 0.18,
+            "level": 0.9116000000000001,
+            "tone": 2998.4886550507063,
+            "space": 0.3,
             "dialogue": false,
-            "ending": false
+            "ending": true
           },
           "score": {
-            "cue": "departure",
-            "title": "箱子里的一盏灯",
+            "cue": "afterglow",
+            "title": "光还在这里",
             "muted": false,
             "paused": true,
-            "wind": 0.11071794077116545,
-            "progress": 0,
-            "tension": 0.3,
-            "intimacy": 0.6,
+            "wind": 0.3788025194257933,
+            "progress": 1,
+            "tension": 0.08,
+            "intimacy": 0.24,
             "dialogue": false,
-            "ending": false,
+            "ending": true,
             "arrangement": {
-              "melody": 0.646,
-              "harmony": 0.674,
-              "bass": 0.17419199999999999,
-              "motion": 0.07633994625400356,
-              "air": 0.0853234348391649
+              "melody": 0.6911999999999999,
+              "harmony": 0.8764,
+              "bass": 0.66093248,
+              "motion": 0.19493082606145992,
+              "air": 0.2771391936103069
             },
-            "layers": 1,
-            "voices": 4,
-            "cachedNotes": 17,
+            "layers": 2,
+            "voices": 3,
+            "cachedNotes": 3,
             "state": "running"
           }
         }
@@ -3355,7 +4046,7 @@
             "tension": 0.08,
             "intimacy": 0.24,
             "air": 0.024088416843568036,
-            "rain": 0.0032,
+            "rain": 0,
             "level": 0.9116000000000001,
             "tone": 2976.9669922146895,
             "space": 0.3,
@@ -3579,7 +4270,7 @@
           },
           {
             "label": "邻桌的水杯",
-            "x": 379.71875,
+            "x": 977.375,
             "y": 656.4921875,
             "w": 44,
             "h": 44,
@@ -3605,7 +4296,7 @@
       "passed": true,
       "details": {
         "label": "邻桌的水杯",
-        "x": 379.71875,
+        "x": 977.375,
         "y": 656.4921875,
         "w": 44,
         "h": 44,
@@ -3967,7 +4658,7 @@
           },
           {
             "label": "邻桌的水杯",
-            "x": 167.6875,
+            "x": 247.8828125,
             "y": 395.0546875,
             "w": 44,
             "h": 44,
@@ -4005,7 +4696,7 @@
       "passed": true,
       "details": {
         "label": "邻桌的水杯",
-        "x": 167.6875,
+        "x": 247.8828125,
         "y": 395.0546875,
         "w": 44,
         "h": 44,
@@ -4017,7 +4708,7 @@
       "passed": true,
       "details": {
         "label": "邻桌的水杯",
-        "x": 167.6875,
+        "x": 247.8828125,
         "y": 395.0546875,
         "w": 44,
         "h": 44,
@@ -4415,7 +5106,7 @@
           },
           {
             "label": "邻桌的水杯",
-            "x": 251.1875,
+            "x": 530.2109375,
             "y": 231.984375,
             "w": 44,
             "h": 44,
@@ -4453,7 +5144,7 @@
       "passed": true,
       "details": {
         "label": "邻桌的水杯",
-        "x": 251.1875,
+        "x": 530.2109375,
         "y": 231.984375,
         "w": 44,
         "h": 44,
@@ -4465,7 +5156,7 @@
       "passed": true,
       "details": {
         "label": "邻桌的水杯",
-        "x": 251.1875,
+        "x": 530.2109375,
         "y": 231.984375,
         "w": 44,
         "h": 44,
@@ -4611,6 +5302,7 @@
     "first-person-sunrise.png",
     "completed.png",
     "replay-act1.png",
+    "return-transition-reload.png",
     "resume-main-ending.png",
     "desktop-act1.png",
     "desktop-act2.png",
