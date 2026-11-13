@@ -36,13 +36,28 @@ function fixture(rawSave = null, search = '?qa=1') {
   element('home-progress').children = Array.from({ length: 6 }, () => new Element());
   const storage = new Map(rawSave ? [[SAVE_KEY, JSON.stringify(rawSave)]] : []);
   const windowListeners = new Map();
+  // Shared persistence is exercised by memories-storage.mjs. This controller
+  // fixture supplies only the achievement API the shipped controller calls.
+  const initMemories = (options = {}) => {
+    const unlocked = new Set();
+    return {
+      unlock(id) {
+        const isNew = !unlocked.has(id);
+        unlocked.add(id);
+        return isNew;
+      },
+      open() { options.onOpen?.(); },
+      close() { options.onClose?.(); },
+      snapshot: () => ({ unlocked: [...unlocked], count: unlocked.size, total: 44 }),
+    };
+  };
   const context = vm.createContext({
     console, Math, Number, Date, JSON, Set, Map, URLSearchParams,
     location: { search }, performance: { now: () => 0 }, requestAnimationFrame() {},
     matchMedia: () => ({ matches: false }), HTMLButtonElement: Element,
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     document: { hidden: false, getElementById: element, querySelector: element, createElement: () => new Element(), addEventListener() {} },
-    window: { addEventListener(type, listener) { const listeners=windowListeners.get(type)||[];listeners.push(listener);windowListeners.set(type,listeners); } }, positionHotspots() {}, drawThreeScene() {},
+    window: { addEventListener(type, listener) { const listeners=windowListeners.get(type)||[];listeners.push(listener);windowListeners.set(type,listeners); } }, positionHotspots() {}, drawThreeScene() {}, initMemories,
     ChapterThreeSound: class {
       setMuted() {} setPaused() {} resume() {} cue() {} dispose() {} update() {} snapshot() { return {}; }
     },
@@ -245,15 +260,22 @@ check('a minute of uninterrupted gaze produces one inner moment; pause freezes i
   assert.notEqual(f.snapshot().dialogue?.kind, 'heart');
 });
 
-check('early gaze exit requires a quiet minimum and does not invent the unseen inner moment', () => {
+check('early gaze exit keeps the quiet minimum and reads the closing heart exactly once', () => {
   const f = fixture();
   f.run('test.start(); test.changeAct(1); test.beginGaze()');
   f.tick(7); f.run('test.endGaze()');
   assert.equal(f.run('!!s.gaze'), true);
+  assert.equal(f.snapshot().dialogue, null);
   f.tick(1.1); f.run('test.endGaze()');
   assert.equal(f.run('!!s.gaze'), false);
   assert.equal(f.snapshot().heartSeen, false);
-  assert.ok(f.run('s.poemTime > 0'), 'a short silent beat remains before departure');
+  assert.equal(f.snapshot().dialogue.kind, 'heart');
+  assert.equal(f.snapshot().witnessed.filter(key => key === 'heart').length, 0);
+  f.drain();
+  assert.equal(f.snapshot().heartSeen, true);
+  f.run('test.endGaze()');
+  f.tick(20);
+  assert.equal(f.snapshot().witnessed.filter(key => key === 'heart').length, 1);
 });
 
 check('closed door blocks free movement and its open state permits passage', () => {

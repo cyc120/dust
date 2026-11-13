@@ -124,11 +124,11 @@
       "name": "站立左手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 46.131132075471704,
-        "fore": 45.32358490566038,
+        "upper": 42.59811320754721,
+        "fore": 41.58867924528299,
         "expected": {
-          "upper": 46.131132075471704,
-          "fore": 45.32358490566038
+          "upper": 42.59811320754718,
+          "fore": 41.588679245283025
         }
       }
     },
@@ -136,11 +136,11 @@
       "name": "站立右手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 46.131132075471676,
-        "fore": 45.323584905660404,
+        "upper": 42.598113207547236,
+        "fore": 41.58867924528296,
         "expected": {
-          "upper": 46.131132075471704,
-          "fore": 45.32358490566038
+          "upper": 42.59811320754718,
+          "fore": 41.588679245283025
         }
       }
     },
@@ -156,7 +156,7 @@
       "name": "写字左手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 43.00000000000001,
+        "upper": 43.000000000000014,
         "fore": 38.000000000000014,
         "expected": {
           "upper": 43,
@@ -168,8 +168,8 @@
       "name": "写字右手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 42.99999999999998,
-        "fore": 37.99999999999996,
+        "upper": 42.999999999999986,
+        "fore": 37.99999999999998,
         "expected": {
           "upper": 43,
           "fore": 38
@@ -188,8 +188,8 @@
       "name": "打包左手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 43.40566037735851,
-        "fore": 38.358490566037766,
+        "upper": 43.40566037735847,
+        "fore": 38.358490566037716,
         "expected": {
           "upper": 43.405660377358494,
           "fore": 38.35849056603774
@@ -200,8 +200,8 @@
       "name": "打包右手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 43.4056603773585,
-        "fore": 38.35849056603778,
+        "upper": 43.40566037735848,
+        "fore": 38.358490566037744,
         "expected": {
           "upper": 43.405660377358494,
           "fore": 38.35849056603774
@@ -220,11 +220,11 @@
       "name": "递床单左手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 45.69999999999998,
-        "fore": 44.9,
+        "upper": 42.199999999999974,
+        "fore": 41.19999999999998,
         "expected": {
-          "upper": 45.7,
-          "fore": 44.9
+          "upper": 42.2,
+          "fore": 41.2
         }
       }
     },
@@ -232,11 +232,11 @@
       "name": "递床单右手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 45.70000000000002,
-        "fore": 44.899999999999984,
+        "upper": 42.200000000000024,
+        "fore": 41.20000000000002,
         "expected": {
-          "upper": 45.7,
-          "fore": 44.9
+          "upper": 42.2,
+          "fore": 41.2
         }
       }
     },
@@ -252,8 +252,8 @@
       "name": "调灯左手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 43,
-        "fore": 37.99999999999999,
+        "upper": 43.00000000000001,
+        "fore": 38.000000000000014,
         "expected": {
           "upper": 43,
           "fore": 38
@@ -264,8 +264,8 @@
       "name": "调灯右手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 42.99999999999998,
-        "fore": 37.99999999999996,
+        "upper": 42.999999999999986,
+        "fore": 37.99999999999998,
         "expected": {
           "upper": 43,
           "fore": 38
@@ -284,11 +284,11 @@
       "name": "扶杯左手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 44.622169811320745,
-        "fore": 43.84103773584906,
+        "upper": 41.204716981132044,
+        "fore": 40.22830188679244,
         "expected": {
-          "upper": 44.62216981132075,
-          "fore": 43.841037735849056
+          "upper": 41.20471698113207,
+          "fore": 40.22830188679245
         }
       }
     },
@@ -296,11 +296,11 @@
       "name": "扶杯右手臂保持肢段长度",
       "passed": true,
       "details": {
-        "upper": 44.62216981132071,
-        "fore": 43.841037735849035,
+        "upper": 41.20471698113206,
+        "fore": 40.22830188679239,
         "expected": {
-          "upper": 44.62216981132075,
-          "fore": 43.841037735849056
+          "upper": 41.20471698113207,
+          "fore": 40.22830188679245
         }
       }
     },
@@ -692,21 +692,21 @@
       "name": "实际绘图：scene-act1",
       "passed": true,
       "details": {
-        "colors": 325
+        "colors": 337
       }
     },
     {
       "name": "实际绘图：scene-act2",
       "passed": true,
       "details": {
-        "colors": 70
+        "colors": 71
       }
     },
     {
       "name": "实际绘图：scene-act3",
       "passed": true,
       "details": {
-        "colors": 195
+        "colors": 211
       }
     },
     {
@@ -720,74 +720,74 @@
       "name": "实际绘图：scene-act5",
       "passed": true,
       "details": {
-        "colors": 140
+        "colors": 141
       }
     },
     {
       "name": "实际绘图：scene-act6",
       "passed": true,
       "details": {
-        "colors": 177
+        "colors": 179
       }
     },
     {
       "name": "实际绘图：home-morning",
       "passed": true,
       "details": {
-        "colors": 323
+        "colors": 335
       }
     },
     {
       "name": "实际绘图：dorm-first-video",
       "passed": true,
       "details": {
-        "colors": 199
+        "colors": 211
       }
     },
     {
       "name": "实际绘图：dorm-first-meal-away",
       "passed": true,
       "details": {
-        "colors": 143
+        "colors": 144
       }
     },
     {
       "name": "实际绘图：dorm-cup-help",
       "passed": true,
       "details": {
-        "colors": 171
+        "colors": 174
       }
     },
     {
       "name": "床帘位于前景人物516面部之后",
       "passed": true,
       "details": {
-        "actual": 61,
-        "expected": 61
+        "total": 111,
+        "visible": 111
       }
     },
     {
       "name": "床帘位于前景人物516发顶之后",
       "passed": true,
       "details": {
-        "actual": 36,
-        "expected": 34
+        "total": 155,
+        "visible": 155
       }
     },
     {
       "name": "床帘位于前景人物590面部之后",
       "passed": true,
       "details": {
-        "actual": 61,
-        "expected": 61
+        "total": 368,
+        "visible": 368
       }
     },
     {
       "name": "床帘位于前景人物590发顶之后",
       "passed": true,
       "details": {
-        "actual": 37,
-        "expected": 34
+        "total": 211,
+        "visible": 211
       }
     },
     {
@@ -801,7 +801,7 @@
       "name": "邻桌水杯处实际画出扶杯手掌",
       "passed": true,
       "details": {
-        "skinPixels": 57,
+        "skinPixels": 83,
         "contact": {
           "x": 545,
           "y": 307
@@ -812,7 +812,7 @@
       "name": "扶杯手掌旁保留杯身",
       "passed": true,
       "details": {
-        "cupPixels": 62
+        "cupPixels": 36
       }
     },
     {
@@ -826,21 +826,21 @@
       "name": "实际绘图：dorm-morning",
       "passed": true,
       "details": {
-        "colors": 162
+        "colors": 164
       }
     },
     {
       "name": "实际绘图：dorm-call-computer-closed",
       "passed": true,
       "details": {
-        "colors": 138
+        "colors": 141
       }
     },
     {
       "name": "实际绘图：dorm-weekend",
       "passed": true,
       "details": {
-        "colors": 162
+        "colors": 164
       }
     },
     {
@@ -854,14 +854,14 @@
       "name": "实际绘图：dorm-left",
       "passed": true,
       "details": {
-        "colors": 142
+        "colors": 143
       }
     },
     {
       "name": "实际绘图：sunrise-start",
       "passed": true,
       "details": {
-        "colors": 64
+        "colors": 65
       }
     },
     {
@@ -875,28 +875,28 @@
       "name": "实际绘图：travel-station",
       "passed": true,
       "details": {
-        "colors": 73
+        "colors": 86
       }
     },
     {
       "name": "实际绘图：travel-train",
       "passed": true,
       "details": {
-        "colors": 53
+        "colors": 52
       }
     },
     {
       "name": "实际绘图：travel-arrival",
       "passed": true,
       "details": {
-        "colors": 54
+        "colors": 53
       }
     },
     {
       "name": "实际绘图：travel-bus",
       "passed": true,
       "details": {
-        "colors": 61
+        "colors": 56
       }
     },
     {
@@ -910,7 +910,7 @@
       "name": "实际绘图：travel-stairs",
       "passed": true,
       "details": {
-        "colors": 49
+        "colors": 48
       }
     }
   ],

@@ -3,7 +3,7 @@
 import { rect, line, poly, disc, PEOPLE } from './home-pixels.js?v=doors-1';
 import { drawBedroom } from './home-bedroom.js?v=doors-1';
 import { HOME, DORM, ANCHORS, CONTACTS } from './chapter-three-geometry.js?v=full-audit-20261112';
-import { drawChapterFigure } from './chapter-three-figures.js?v=full-audit-20261112';
+import { drawChapterFigure } from './chapter-three-figures.js?v=proportions2-20261113';
 
 const P={wall:'#e8ddc9',wallShade:'#d9cfb8',floor:'#bd9f79',floorLine:'#a88d6b',wood:'#b38c61',woodL:'#d7b98b',woodD:'#896d4e',paper:'#f0e6cf',sage:'#a9b69f',sageD:'#81917b',ink:'#625b53',night:'#75817c'};
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -82,7 +82,7 @@ function drawHome(c,st){
   if(!f.homeKeyTaken&&morning)keys(c,482,329);
   if(f.attached)travelJacket(c,427,333);
   const holding=st.action==='blanket';
-  const family={...HOME.family,floorY:HOME.family.floor,older:true,shirt:'#bac5b2',pants:'#909589',time:st.time,facing:-1};
+  const family={...HOME.family,floorY:HOME.family.floor,older:true,shirt:'#b3ab8e',pants:'#8a8371',time:st.time,facing:-1};
   drawChapterFigure(c,{...family,x:holding?605:650,nearHand:holding?{x:597,y:316}:undefined,farHand:holding?{x:570,y:316}:undefined});
   if(holding){
     folded(c,565,309,42);
@@ -267,9 +267,9 @@ function drawDorm(c,st,act){const v=sceneVisualState(act,st),{f,night,rain,open,
   let person;
   // The seated body goes down before the desk so the table occludes the lap;
   // only the hands are redrawn above the desktop afterwards.
-  if(seated){const lampAction=st.action==='lamp';person={x:158,floorY:418,height:212,pose:calling?'call':'write',seatY:365,deskY:318,shirt:'#a8b59f',time:st.time,nearHand:st.action==='keys'?{x:204,y:307}:{x:212,y:309},farHand:lampAction?{x:87,y:281}:undefined};drawChapterFigure(c,person,'body');}
+  if(seated){const lampAction=st.action==='lamp';person={x:158,floorY:418,height:212,pose:calling?'call':'write',seatY:365,deskY:318,shirt:'#a8b59f',pants:'#8b9388',time:st.time,nearHand:st.action==='keys'?{x:204,y:307}:{x:212,y:309},farHand:lampAction?{x:87,y:281}:undefined};drawChapterFigure(c,person,'body');}
   deskBase(c,d,night);
-  if(act===2&&!f.firstMeal){const holding=!f.sheetPlaced&&!f.bedMade;person=v.bedsideCall?{x:168,floorY:277,height:212,pose:'call',seatY:209,deskY:207,shirt:'#a7b59e',facing:1,time:st.time,nearHand:{x:200,y:125},farHand:{x:181,y:189},phoneInHand:true}:{x:252,floorY:418,height:212,shirt:'#a7b59e',pose:'idle',facing:-1,time:st.time,nearHand:holding?{x:277,y:289}:undefined,farHand:holding?{x:230,y:291}:undefined};
+  if(act===2&&!f.firstMeal){const holding=!f.sheetPlaced&&!f.bedMade;person=v.bedsideCall?{x:168,floorY:277,height:212,pose:'call',seatY:209,deskY:207,shirt:'#a7b59e',pants:'#8b9388',facing:1,time:st.time,nearHand:{x:200,y:125},farHand:{x:181,y:189},phoneInHand:true}:{x:252,floorY:418,height:212,shirt:'#a7b59e',pants:'#8b9388',pose:'idle',facing:-1,time:st.time,nearHand:holding?{x:277,y:289}:undefined,farHand:holding?{x:230,y:291}:undefined};
     if(holding){
       // Forearms stay behind the duvet; only the palms come over its face,
       // so the bundle reads as gripped at both edges instead of pierced.
@@ -284,11 +284,11 @@ function drawDorm(c,st,act){const v=sceneVisualState(act,st),{f,night,rain,open,
       line(c,230,287,281,284,'#b4bfa9',2);line(c,240,272,241,299,'#d3cdb5');line(c,266,270,268,300,'#efe9d4');
       drawChapterFigure(c,person,'palms');
     }else{drawChapterFigure(c,person);if(v.bedsideCall){const u=DORM.units[0];line(c,u.x+5,u.railY,u.x+u.w-5,u.railY,'#d7b88b',3);}}
-    drawChapterFigure(c,{x:700,floorY:413,height:210,shirt:'#b9bea5',facing:-1,time:st.time});}
+    drawChapterFigure(c,{x:700,floorY:413,height:210,style:'roomie',shirt:'#b7ad94',pants:'#6d7568',facing:-1,time:st.time});}
   deskTop(c,d,night);
   if(act===3&&st.action==='cup'){
-    drawChapterFigure(c,{x:590,floorY:418,height:207,shirt:'#a8b59f',pose:'walk',facing:1,time:st.time});
-    person={x:516,floorY:418,height:207,shirt:'#b4bea5',facing:1,time:st.time,nearHand:CONTACTS.cupHand};
+    drawChapterFigure(c,{x:590,floorY:418,height:207,shirt:'#a8b59f',pants:'#8b9388',pose:'walk',facing:1,time:st.time});
+    person={x:516,floorY:418,height:207,style:'roomie',shirt:'#b7ad94',pants:'#6d7568',facing:1,time:st.time,nearHand:CONTACTS.cupHand};
     drawChapterFigure(c,person);
   }
   // Everything on the desktop uses its actual top plane (y306..318).
@@ -302,14 +302,14 @@ function drawDorm(c,st,act){const v=sceneVisualState(act,st),{f,night,rain,open,
   // the quiet speakerphone call plausible.
   if(v.roommateVisible){
     const rx=f.leaving?680:688;
-    drawChapterFigure(c,{x:rx,floorY:413,height:210,pose:f.leaving?'walk':'idle',shirt:'#b0bba3',backpack:true,facing:1,time:st.time});
+    drawChapterFigure(c,{x:rx,floorY:413,height:210,style:'roomie',shirt:'#b7ad94',pants:'#6d7568',pose:f.leaving?'walk':'idle',backpack:true,facing:1,time:st.time});
     if(byDoor||st.kind==='leave'){
       const px=f.leaving?724:730,facing=f.leaving?1:-1;
       if(f.umbrellaTaken||v.coatTaken)carriedUmbrella(c,px+24,346);
-      drawChapterFigure(c,{x:px,floorY:413,height:212,pose:f.leaving?'walk':'idle',shirt:v.coatTaken?'#6e817b':'#a8b59f',backpack:true,facing,time:st.time});
+      drawChapterFigure(c,{x:px,floorY:413,height:212,pose:f.leaving?'walk':'idle',shirt:v.coatTaken?'#6e817b':'#a8b59f',pants:'#8b9388',backpack:true,facing,time:st.time});
     }
   }
-  if(act===4&&st.action==='coat'&&st.dialogueIndex<5)drawChapterFigure(c,{x:690,floorY:414,height:207,shirt:'#b4bea5',backpack:true,facing:-1,time:st.time});
+  if(act===4&&st.action==='coat'&&st.dialogueIndex<5)drawChapterFigure(c,{x:690,floorY:414,height:207,shirt:'#a8b59f',pants:'#8b9388',backpack:true,facing:-1,time:st.time});
   if(act===4&&(f.mealArrived||f.mealCollected)){box(c,286,392,24,23,4,'#c6ae80','#a58c64','#e4d2ad');line(c,292,390,300,390,'#9c8a67');}
   // Daylight is local; night keeps a readable cool ambient value. Neither
   // branch draws a lamp cone through a solid tabletop.
@@ -320,12 +320,25 @@ function drawDorm(c,st,act){const v=sceneVisualState(act,st),{f,night,rain,open,
 
 function panelBase(c){rect(c,0,0,768,432,'#d9d5bf');rect(c,0,299,768,133,'#b2ad96');for(let i=0;i<8;i++)line(c,i*112,432,i*112+45,299,'#c9c3ab');}
 function travelPanel(c,st){const name=st.scene?.panel?.scene||st.action;panelBase(c);
-  if(name==='station'){rect(c,0,0,768,104,'#acb7ad');for(const x of[82,349,618])rect(c,x,0,12,299,'#9b9d87');rect(c,263,128,247,17,'#8c9d91');rect(c,287,151,12,148,'#8b9b8e');rect(c,472,151,12,148,'#8b9b8e');drawChapterFigure(c,{x:379,floorY:402,height:211,backpack:true,time:st.time});drawChapterFigure(c,{x:559,floorY:392,height:214,older:true,shirt:'#b8bba2',time:st.time});suitcase(c,185,358,false);}
-  else if(name==='train'){rect(c,0,0,768,432,'#84928a');for(const x of[52,329,608]){box(c,x,52,203,173,7,'#b0b4a0','#7c897b','#d1cbb0');rect(c,x+9,62,185,152,'#344d5c');line(c,x+10,165,x+194,165,'#667968');}rect(c,0,294,768,138,'#969782');for(const x of[49,328,607]){box(c,x,278,174,64,11,'#8c9d86','#657c6e','#b6c2a7');rect(c,x+12,341,8,68,'#6d806f');}drawChapterFigure(c,{x:410,floorY:413,height:211,pose:'sit',seatY:343,deskY:296,shirt:'#a8b59f',nearHand:{x:434,y:331},farHand:{x:402,y:329},time:st.time});folded(c,460,326,64);}
-  else if(name==='arrival'){rect(c,0,0,768,134,'#b6c6c0');poly(c,[[0,30],[768,30],[700,148],[53,148]],'#b4af98');for(const x of[55,358,708])rect(c,x,137,12,165,'#a7a58d');rect(c,600,184,116,60,'#adbca6');for(let i=0;i<5;i++)line(c,615,194+i*9,698,194+i*9,'#d2d7be');drawChapterFigure(c,{x:381,floorY:412,height:212,backpack:true,nearHand:{x:432,y:319},time:st.time});suitcase(c,465,363,false);}
-  else if(name==='bus'){rect(c,0,0,768,432,'#c3c7af');rect(c,43,47,415,184,'#a9bbb1');for(let i=0;i<7;i++){const x=48+i*61;rect(c,x,92,48,135,i%2?'#b7bd9f':'#aab59c');rect(c,x+8,107,12,17,'#dae0c9');}rect(c,496,32,13,366,'#8f9b84');line(c,498,90,715,90,'#98a28a',5);box(c,571,252,144,88,11,'#96aa8e','#718874','#bac8ab');drawChapterFigure(c,{x:446,floorY:414,height:212,backpack:true,nearHand:{x:491,y:234},time:st.time});suitcase(c,316,360,false);}
-  else if(name==='checkin'){rect(c,0,0,768,299,'#e1d8bf');rect(c,58,54,211,122,'#b8b59b');for(let i=0;i<5;i++)line(c,78,75+i*16,247,75+i*16,'#dedcc0');drawChapterFigure(c,{x:485,floorY:415,height:211,backpack:true,nearHand:{x:441,y:308},time:st.time});drawChapterFigure(c,{x:304,floorY:393,height:205,older:true,shirt:'#b9b99f',time:st.time});const d={x:196,top:313,w:263,depth:16,floor:418};deskBase(c,d);deskTop(c,d);rect(c,368,307,44,2,P.paper);keys(c,429,305);drawChapterFigure(c,{x:485,floorY:415,height:211,backpack:true,nearHand:{x:441,y:308},time:st.time},'hands');}
-  else if(name==='stairs'){rect(c,0,0,768,432,'#d9d2bb');for(let i=0;i<7;i++){const x=140+i*69,y=402-i*32;rect(c,x,y,70,432-y,'#b4a48a');line(c,x,y,x+69,y,'#e0c9a2',3);}line(c,179,279,645,65,'#8a8f79',5);for(let i=0;i<6;i++)line(c,205+i*77,268-i*35,205+i*77,355-i*35,'#9a9b83',3);drawChapterFigure(c,{x:390,floorY:306,height:211,pose:'idle',backpack:true,nearHand:{x:416,y:218},time:st.time});uprightCase(c,398,226);drawChapterFigure(c,{x:390,floorY:306,height:211,pose:'idle',backpack:true,nearHand:{x:416,y:218},time:st.time},'hands');}
+  if(name==='station'){rect(c,0,0,768,104,'#acb7ad');for(const x of[82,349,618])rect(c,x,0,12,299,'#9b9d87');rect(c,263,128,247,17,'#8c9d91');rect(c,287,151,12,148,'#8b9b8e');rect(c,472,151,12,148,'#8b9b8e');drawChapterFigure(c,{x:379,floorY:402,height:211,backpack:true,pants:'#8b9388',time:st.time});drawChapterFigure(c,{x:559,floorY:392,height:214,older:true,shirt:'#b3ab8e',pants:'#8a8371',time:st.time});suitcase(c,185,358,false);}
+  else if(name==='train'){rect(c,0,0,768,432,'#84928a');for(const x of[52,329,608]){box(c,x,52,203,173,7,'#b0b4a0','#7c897b','#d1cbb0');rect(c,x+9,62,185,152,'#344d5c');line(c,x+10,165,x+194,165,'#667968');}rect(c,0,294,768,138,'#969782');for(const x of[49,328,607]){box(c,x,278,174,64,11,'#8c9d86','#657c6e','#b6c2a7');rect(c,x+12,341,8,68,'#6d806f');}drawChapterFigure(c,{x:410,floorY:413,height:211,pose:'sit',seatY:343,deskY:296,shirt:'#a8b59f',nearHand:{x:434,y:350},farHand:{x:404,y:352},pants:'#8b9388',time:st.time});folded(c,460,326,64);}
+  else if(name==='arrival'){rect(c,0,0,768,134,'#b6c6c0');poly(c,[[0,30],[768,30],[700,148],[53,148]],'#b4af98');for(const x of[55,358,708])rect(c,x,137,12,165,'#a7a58d');rect(c,600,184,116,60,'#adbca6');for(let i=0;i<5;i++)line(c,615,194+i*9,698,194+i*9,'#d2d7be');drawChapterFigure(c,{x:381,floorY:412,height:212,backpack:true,pants:'#8b9388',time:st.time});suitcase(c,465,363,false);}
+  else if(name==='bus'){rect(c,0,0,768,432,'#c3c7af');rect(c,43,47,415,184,'#a9bbb1');for(let i=0;i<7;i++){const x=48+i*61;rect(c,x,92,48,135,i%2?'#b7bd9f':'#aab59c');rect(c,x+8,107,12,17,'#dae0c9');}rect(c,496,32,13,366,'#8f9b84');line(c,498,90,715,90,'#98a28a',5);box(c,571,252,144,88,11,'#96aa8e','#718874','#bac8ab');drawChapterFigure(c,{x:446,floorY:414,height:212,backpack:true,nearHand:{x:491,y:234},pants:'#8b9388',time:st.time});suitcase(c,316,360,false);}
+  else if(name==='checkin'){
+    rect(c,0,0,768,299,'#e1d8bf');
+    rect(c,58,54,211,122,'#b8b59b');
+    for(let i=0;i<5;i++)line(c,78,75+i*16,247,75+i*16,'#dedcc0');
+    const person={x:481,floorY:415,height:211,backpack:true,nearHand:{x:441,y:308},pants:'#8b9388',time:st.time};
+    drawChapterFigure(c,person);
+    drawChapterFigure(c,{x:304,floorY:393,height:205,older:true,shirt:'#b3ab8e',pants:'#8a8371',time:st.time});
+    const d={x:196,top:313,w:263,depth:16,floor:418};
+    deskBase(c,d);
+    deskTop(c,d);
+    rect(c,368,307,44,2,P.paper);
+    keys(c,429,305);
+    drawChapterFigure(c,person,'hands');
+  }
+  else if(name==='stairs'){rect(c,0,0,768,432,'#d9d2bb');for(let i=0;i<7;i++){const x=140+i*69,y=402-i*32;rect(c,x,y,70,432-y,'#b4a48a');line(c,x,y,x+69,y,'#e0c9a2',3);}line(c,179,279,645,65,'#8a8f79',5);for(let i=0;i<6;i++)line(c,205+i*77,268-i*35,205+i*77,355-i*35,'#9a9b83',3);drawChapterFigure(c,{x:390,floorY:306,height:211,pose:'idle',backpack:true,nearHand:{x:416,y:218},pants:'#8b9388',time:st.time});uprightCase(c,398,226);drawChapterFigure(c,{x:390,floorY:306,height:211,pose:'idle',backpack:true,nearHand:{x:416,y:218},time:st.time},'hands');}
   else drawHome(c,st);
 }
 

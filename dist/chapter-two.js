@@ -3,7 +3,7 @@ import {drawCommonRoom,COMMON_ANCHORS} from './home-common.js?v=geometry-2';
 import {DUST_BOUNDS,surfacesFor,surfaceY,supportAt,settlePoint,resolveLanding,transferPoint} from './home-geometry.js?v=geometry-2';
 import {ACTS,ROOM_NAMES,DEFAULT_ROOM_FOCUS} from './home-story.js?v=home-1';
 import {HomeSound} from './home-sound.js?v=score-2';
-import {initMemories} from './memories.js?v=score-1';
+import {initMemories} from './memories.js?v=memories-sync-20261113';
 const $=id=>document.getElementById(id),canvas=$('home-world'),ctx=canvas.getContext('2d',{alpha:false});
 const W=768,H=432,KEY='dust.chapter.two.v1',nums=['一','二','三','四','五','六'];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};

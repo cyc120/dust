@@ -1,38 +1,136 @@
-import { ICONS, QUESTION, GROUPS } from './memories-data.js?v=memories-1';
+import { ICONS, QUESTION, GROUPS } from './memories-data.js?v=memories-44-20261113';
 
 const KEY = 'dust.memories.v1';
+const FACT_PREFIX = 'dust.memory.fact.v1.';
 const DAY = 24 * 60 * 60 * 1000;
 const SEVEN_ROOMS = ['bedroom', 'hall', 'living', 'kitchen', 'balcony', 'parents', 'bath'];
+const PROGRESS_FIELDS = ['rooms', 'roomLines', 'lines', 'words'];
 const ITEMS = GROUPS.flatMap((group, groupIndex) => group.items.map(item => ({ ...item, _group: group, _groupIndex: groupIndex })));
 const BY_ID = new Map(ITEMS.map(item => [item.id, item]));
 ITEMS.forEach((item, index) => { item._index = index + 1; });
 const TOTAL = ITEMS.length;
 
 function blank() {
-  return { v: 1, unlocked: {}, rooms: [], roomLines: [], lines: [], words: [], unread: false, lastSeen: 0 };
+  return { v: 1, unlocked: Object.create(null), read: Object.create(null), lineTimes: Object.create(null), rooms: [], roomLines: [], lines: [], words: [], unread: false, lastSeen: 0 };
+}
+
+function timestamp(value) {
+  const time = Number(value);
+  return Number.isFinite(time) && time > 0 ? time : 0;
+}
+
+function validProgress(field, value) {
+  if (typeof value !== 'string') return false;
+  if (field === 'lines') return value.length > 0;
+  if (field === 'words') return value === 'window' || value === 'alley';
+  return SEVEN_ROOMS.includes(value);
+}
+
+function merge(data, incoming) {
+  for (const [id, time] of Object.entries(incoming.unlocked)) {
+    data.unlocked[id] = data.unlocked[id] ? Math.min(data.unlocked[id], time) : time;
+  }
+  for (const [id, time] of Object.entries(incoming.read)) {
+    data.read[id] = Math.max(data.read[id] || 0, time);
+  }
+  for (const [line, time] of Object.entries(incoming.lineTimes)) {
+    data.lineTimes[line] = Math.max(data.lineTimes[line] || 0, time);
+  }
+  for (const field of PROGRESS_FIELDS) {
+    const values = [...new Set([...data[field], ...incoming[field]])];
+    if (field === 'lines') {
+      values.sort((a, b) => (data.lineTimes[a] || 0) - (data.lineTimes[b] || 0) || a.localeCompare(b));
+      data.lines = values.slice(-80);
+    } else data[field] = values.sort();
+  }
+  data.lastSeen = Math.max(data.lastSeen, incoming.lastSeen);
+  data.unread = ITEMS.some(item => data.unlocked[item.id] && !data.read[item.id]);
+  return data;
+}
+
+function normalize(value) {
+  const data = blank();
+  if (!value || value.v !== 1 || !value.unlocked || typeof value.unlocked !== 'object' || Array.isArray(value.unlocked)) return data;
+  for (const field of ['unlocked', 'read']) {
+    const entries = value[field];
+    if (!entries || typeof entries !== 'object' || Array.isArray(entries)) continue;
+    for (const [id, time] of Object.entries(entries)) {
+      const at = timestamp(time);
+      if (id && at) data[field][id] = at;
+    }
+  }
+  // An old read snapshot only acknowledges the IDs that snapshot contained.
+  if (!Object.hasOwn(value, 'read') && !value.unread) Object.assign(data.read, data.unlocked);
+  for (const field of PROGRESS_FIELDS) {
+    data[field] = Array.isArray(value[field]) ? value[field].filter(item => validProgress(field, item)) : [];
+  }
+  for (const [index, line] of data.lines.entries()) {
+    data.lineTimes[line] = timestamp(value.lineTimes?.[line]) || index + 1;
+  }
+  data.lastSeen = timestamp(value.lastSeen);
+  return merge(blank(), data);
+}
+
+function parse(value) {
+  try { return normalize(JSON.parse(value)); } catch { return blank(); }
 }
 
 function read() {
+  let data = blank();
+  const facts = blank();
   try {
-    const value = JSON.parse(localStorage.getItem(KEY));
-    if (value && value.v === 1 && value.unlocked && typeof value.unlocked === 'object') {
-      return {
-        v: 1,
-        unlocked: value.unlocked,
-        rooms: Array.isArray(value.rooms) ? value.rooms.filter(room => SEVEN_ROOMS.includes(room)) : [],
-        roomLines: Array.isArray(value.roomLines) ? value.roomLines.filter(room => SEVEN_ROOMS.includes(room)) : [],
-        lines: Array.isArray(value.lines) ? value.lines.filter(line => typeof line === 'string').slice(-80) : [],
-        words: Array.isArray(value.words) ? value.words.filter(word => word === 'window' || word === 'alley') : [],
-        unread: !!value.unread,
-        lastSeen: Number(value.lastSeen) || 0,
-      };
+    data = parse(localStorage.getItem(KEY));
+    const length = localStorage.length;
+    for (let index = 0; index < length; index++) {
+      const key = localStorage.key(index);
+      if (!key?.startsWith(FACT_PREFIX)) continue;
+      try {
+        const decoded = JSON.parse(decodeURIComponent(key.slice(FACT_PREFIX.length)));
+        if (!Array.isArray(decoded) || decoded.length !== 2) continue;
+        const [field, value] = decoded;
+        const at = timestamp(localStorage.getItem(key));
+        if (!at || typeof value !== 'string' || !value) continue;
+        if (field === 'unlocked' || field === 'read') facts[field][value] = at;
+        else if (PROGRESS_FIELDS.includes(field) && validProgress(field, value)) {
+          facts[field].push(value);
+          if (field === 'lines') facts.lineTimes[value] = at;
+        }
+      } catch { /* Decode each fact independently. */ }
     }
-  } catch { /* A private or full storage still leaves the game playable. */ }
-  return blank();
+  } catch { /* Keep the current page usable when storage is unavailable. */ }
+  return merge(data, facts);
+}
+
+function writeFact(field, value, time) {
+  try {
+    const key = FACT_PREFIX + encodeURIComponent(JSON.stringify([field, value]));
+    const existing = timestamp(localStorage.getItem(key));
+    let at = existing || time;
+    if (field === 'unlocked' && existing) at = Math.min(existing, time);
+    if (field === 'read' || field === 'lines') at = Math.max(existing, time);
+    if (at !== existing) localStorage.setItem(key, String(at));
+  } catch { /* The shared index remains a second persistence path. */ }
 }
 
 function persist(data) {
-  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* ignore */ }
+  merge(data, read());
+  for (const field of ['unlocked', 'read']) {
+    for (const [id, at] of Object.entries(data[field])) writeFact(field, id, at);
+  }
+  const now = Date.now();
+  for (const field of PROGRESS_FIELDS) {
+    for (const value of data[field]) writeFact(field, value, field === 'lines' ? data.lineTimes[value] : now);
+  }
+  const record = {
+    ...data,
+    unlocked: Object.fromEntries(Object.entries(data.unlocked).sort(([a], [b]) => a.localeCompare(b))),
+    read: Object.fromEntries(Object.entries(data.read).sort(([a], [b]) => a.localeCompare(b))),
+    lineTimes: Object.fromEntries(data.lines.map(line => [line, data.lineTimes[line]])),
+  };
+  try {
+    const json = JSON.stringify(record);
+    if (localStorage.getItem(KEY) !== json) localStorage.setItem(KEY, json);
+  } catch { /* Durable facts can rebuild an unavailable or damaged index. */ }
 }
 
 function escapeHTML(value) {
@@ -74,6 +172,8 @@ export function initMemories(options = {}) {
   let toastTimer = null;
   let toastCooling = false;
   let chimeContext = null;
+  let renderedUnlocks = '';
+  let renderedDetailUnlocked = null;
   const toastQueue = [];
 
   function chime() {
@@ -124,7 +224,7 @@ export function initMemories(options = {}) {
       </header>
       <div class="dm-list-view">
         <div class="dm-groups"></div>
-        <p class="dm-foot">二十七道痕迹，都是走过的地方。<i></i>风会记得你停下来的地方。</p>
+        <p class="dm-foot">四十四道痕迹，都是走过的地方。<i></i>风会记得你停下来的地方。</p>
       </div>
       <div class="dm-detail-view" hidden>
         <button class="dm-back" type="button">← 回到全部痕迹</button>
@@ -152,6 +252,7 @@ export function initMemories(options = {}) {
   const isUnlocked = id => !!data.unlocked[id];
   const isMasked = item => item.hidden && !isUnlocked(item.id);
   const unlockedCount = () => ITEMS.filter(item => isUnlocked(item.id)).length;
+  const unlockSignature = () => ITEMS.filter(item => isUnlocked(item.id)).map(item => item.id).join('|');
 
   function status(item) {
     if (isMasked(item)) return '风还没有说';
@@ -209,12 +310,15 @@ export function initMemories(options = {}) {
 
   function unlock(id, { silent = false } = {}) {
     const item = BY_ID.get(id);
-    if (!item || data.unlocked[id]) return false;
+    if (!item) return false;
+    merge(data, read());
+    if (data.unlocked[id]) { refreshBook(); return false; }
     data.unlocked[id] = Date.now();
-    data.unread = !open;
+    if (open && !document.hidden) data.read[id] = data.unlocked[id];
+    data.unread = ITEMS.some(entry => data.unlocked[entry.id] && !data.read[entry.id]);
     persistState();
     if (!silent && !open) toastName(item.name);
-    if (open) renderList();
+    refreshBook();
     return true;
   }
 
@@ -233,6 +337,7 @@ export function initMemories(options = {}) {
     }
     if (text && !data.lines.includes(text)) {
       data.lines.push(text);
+      data.lineTimes[text] = Math.max(Date.now(), ...data.lines.map(line => data.lineTimes[line] || 0)) + 0.001;
       changed = true;
     }
     if (!changed) return;
@@ -267,6 +372,7 @@ export function initMemories(options = {}) {
   }
 
   function renderList() {
+    renderedUnlocks = unlockSignature();
     const count = unlockedCount();
     countEl.innerHTML = `<b>${count}</b> 道痕迹已留下<i></i><span>${TOTAL - count}</span> 道还在风里`;
     progressEl.innerHTML = ITEMS.map(item => `<i class="${isUnlocked(item.id) ? 'is-lit' : ''}"></i>`).join('');
@@ -292,6 +398,7 @@ export function initMemories(options = {}) {
     if (!item) return;
     const masked = isMasked(item);
     const lit = isUnlocked(item.id);
+    renderedDetailUnlocked = lit;
     let line = `“${item.line}”`;
     let how = item.how;
     if (masked) {
@@ -334,6 +441,31 @@ export function initMemories(options = {}) {
     backBtn.focus({ preventScroll: true });
   }
 
+  function refreshBook() {
+    updateCounters();
+    updateBadge();
+    if (!open) return;
+    const listChanged = renderedUnlocks !== unlockSignature();
+    const detailChanged = detailId && renderedDetailUnlocked !== isUnlocked(detailId);
+    if (!listChanged && !detailChanged) return;
+    const scroll = shell.scrollTop;
+    const focusedCard = document.activeElement?.closest?.('.dm-card')?.dataset.id;
+    if (listChanged) renderList();
+    if (detailChanged) {
+      const toggle = detailBody.querySelector('.dm-grid-toggle input');
+      const grid = toggle?.checked ?? true;
+      const focusedToggle = document.activeElement === toggle;
+      renderDetail(detailId);
+      const nextToggle = detailBody.querySelector('.dm-grid-toggle input');
+      nextToggle.checked = grid;
+      detailBody.querySelector('.dm-preview').classList.toggle('no-grid', !grid);
+      if (focusedToggle) nextToggle.focus({ preventScroll: true });
+    } else if (!detailId && focusedCard) {
+      groupsEl.querySelector(`[data-id="${focusedCard}"]`)?.focus({ preventScroll: true });
+    }
+    shell.scrollTop = scroll;
+  }
+
   function backToList() {
     const id = detailId;
     detailId = null;
@@ -347,6 +479,7 @@ export function initMemories(options = {}) {
 
   function openBook() {
     if (open) return;
+    merge(data, read());
     open = true;
     lastFocus = document.activeElement;
     detailId = null;
@@ -354,7 +487,7 @@ export function initMemories(options = {}) {
     detailView.hidden = true;
     overlay.hidden = false;
     document.body.classList.add('dm-open');
-    data.unread = false;
+    markRead();
     persistState();
     renderList();
     shell.scrollTop = 0;
@@ -405,23 +538,59 @@ export function initMemories(options = {}) {
     button.addEventListener('click', openBook);
   });
 
-  const clock = setInterval(() => {
-    data.lastSeen = Date.now();
+  function markRead() {
+    for (const item of ITEMS) {
+      if (data.unlocked[item.id] && !data.read[item.id]) data.read[item.id] = Date.now();
+    }
+    data.unread = false;
+  }
+
+  function syncShared(incoming = null) {
+    merge(data, read());
+    if (incoming) merge(data, incoming);
+    if (open && !document.hidden) markRead();
     persist(data);
-  }, 60000);
+    if (SEVEN_ROOMS.every(room => data.rooms.includes(room))) unlock('seven', { silent: true });
+    if (SEVEN_ROOMS.every(room => data.roomLines.includes(room))) unlock('rooms', { silent: true });
+    if (data.lines.length >= 20) unlock('listen', { silent: true });
+    if (data.words.includes('window') && data.words.includes('alley')) unlock('words', { silent: true });
+    if (chapterDone(1) && chapterDone(2)) unlock('twoHomes', { silent: true });
+    refreshBook();
+  }
+
+  window.addEventListener('storage', event => {
+    if (event.storageArea && event.storageArea !== localStorage) return;
+    if (event.key === KEY) syncShared(parse(event.newValue));
+    else if (event.key === null || event.key?.startsWith(FACT_PREFIX)) syncShared();
+  });
+
+  let clock = null;
+  function startClock() {
+    if (clock !== null) return;
+    clock = setInterval(() => {
+      data.lastSeen = Date.now();
+      syncShared();
+    }, 60000);
+  }
   window.addEventListener('pagehide', () => {
     data.lastSeen = Date.now();
     persist(data);
     clearInterval(clock);
+    clock = null;
+  });
+  window.addEventListener('pageshow', () => {
+    syncShared();
+    startClock();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncShared();
   });
 
   const now = Date.now();
   if (data.lastSeen && now - data.lastSeen > DAY) unlock('remembered', { silent: true });
   data.lastSeen = now;
-  persist(data);
-  if (chapterDone(1) && chapterDone(2)) unlock('twoHomes', { silent: true });
-  updateCounters();
-  updateBadge();
+  syncShared();
+  startClock();
 
   const api = {
     unlock,

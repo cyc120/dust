@@ -1,6 +1,4 @@
 .ch3-stage{background:#171612;overflow:clip}
-.memories-dot{width:4px;height:4px;border-radius:50%;background:#8c816e;display:inline-block;flex-shrink:0}
-.memories-dot.on{background:#dfc78f;box-shadow:0 0 6px #dfc78f33}
 .ch3-stage canvas{cursor:crosshair}
 .ch3-stage .home-vignette{opacity:.5;box-shadow:inset 0 0 130px #15110d66,inset 0 0 24px #15110d33}
 .ch3-stage[data-act="1"] .home-vignette{opacity:.28;box-shadow:inset 0 0 100px #4b3e2650}
@@ -69,19 +67,6 @@
 .ch3-stage .home-ending h2{font-size:clamp(23px,3.2vw,40px);letter-spacing:.14em}
 .ch3-stage .home-ending p{color:#d8c5a5;opacity:.78}
 
-.ch3-memories{justify-content:flex-start!important;overflow-y:auto;padding:5% 9% 6%!important;scrollbar-width:thin}
-.ch3-memories-note{margin:-8px 0 24px;font-size:11px;letter-spacing:1.5px;line-height:1.8;color:#bba98a;opacity:.8}
-.ch3-memory-list{display:flex;flex-direction:column;gap:22px;padding-bottom:16px}
-.ch3-memory-act h3{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:2px;color:#e6d3b0;margin:0 0 10px}
-.ch3-memory-act h3:after{content:"";flex:1;height:1px;background:#8d785c38}
-.ch3-memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
-.ch3-memory{padding:10px 13px;border-left:1px solid #c9ad7b55;background:linear-gradient(90deg,#b89d7012,transparent)}
-.ch3-memory h4{font-family:var(--serif);font-weight:400;font-size:14px;letter-spacing:1px;color:#f1dfbf;margin:0 0 4px}
-.ch3-memory p{font-size:11px;line-height:1.7;letter-spacing:.5px;color:#b9a688;margin:0}
-.ch3-memory.missing{border-left-color:#8d785c2b;opacity:.42}
-.ch3-memory.missing h4{color:#b2a187}
-.ch3-memory.missing p{letter-spacing:3px}
-
 .ch3-stage[data-act="4"] .home-location{color:#d9e4e3;text-shadow:0 1px 8px #111a1d}
 .ch3-stage[data-act="4"] .home-hotspot>span{border-color:#d6e2e029;background:#192223b3}
 .ch3-stage[data-act="4"] .home-room-toast{background:#192223b8;color:#dde8e6}
@@ -90,11 +75,6 @@
   .ch3-stage .home-hotspot>span{font-size:9px;letter-spacing:.8px;padding:2px 8px 3px;top:32px}
   .ch3-stage .home-act-card{top:20%}
   .ch3-stage .home-poem{font-size:clamp(17px,4.6vw,24px);letter-spacing:.12em}
-  .ch3-memories{padding:4% 8% 5%!important}
-  .ch3-memory-grid{grid-template-columns:1fr 1fr;gap:6px 14px}
-  .ch3-memory{padding:8px 10px}
-  .ch3-memory h4{font-size:12px}
-  .ch3-memory p{font-size:10px}
 }
 @media(max-width:520px) and (orientation:portrait){
   .ch3-stage .home-hotspot{padding:0}
@@ -106,14 +86,6 @@
   .ch3-stage .home-room-toast{top:12%;font-size:12px}
   .ch3-stage .home-poem{inset:23% 9% auto;line-height:1.9}
   .ch3-gaze-end{right:10px;bottom:10px;font-size:11px;padding:8px 12px}
-  .ch3-memories{padding:4% 6%!important}
-  .ch3-memories-note{font-size:9px;margin-bottom:12px}
-  .ch3-memory-list{gap:12px}
-  .ch3-memory-act h3{font-size:12px;margin-bottom:6px}
-  .ch3-memory-grid{grid-template-columns:1fr;gap:4px}
-  .ch3-memory{padding:6px 8px}
-  .ch3-memory h4{font-size:11px}
-  .ch3-memory p{font-size:9px;line-height:1.5}
 }
 @media(orientation:landscape) and (max-height:560px){
   .ch3-stage .home-hotspot>span{font-size:9px;top:30px;padding:2px 7px}
@@ -121,11 +93,6 @@
   .ch3-stage .home-caption p{font-size:15px;line-height:1.5}
   .ch3-stage .home-poem{font-size:19px}
   .ch3-stage .home-location{font-size:9px}
-  .ch3-memories{padding:3% 7%!important}
-  .ch3-memory-list{gap:10px}
-  .ch3-memory-act h3{font-size:12px;margin-bottom:5px}
-  .ch3-memory h4{font-size:11px}
-  .ch3-memory p{font-size:9px;line-height:1.5}
 }
 @media(prefers-reduced-motion:reduce){
   .ch3-stage .home-hotspot.heart:before{animation:none}

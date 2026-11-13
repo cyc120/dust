@@ -7,7 +7,7 @@
   <meta name="description" content="箱子合上了，路比想象中远。成为一粒尘埃，从离家前夕走到陌生城市的第一个秋天。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23211e19'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23e8cda0'/%3E%3C/svg%3E">
   <link rel="preload" href="./fonts/wenkai.woff2?v=ink-brush" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=full-audit-20261112"><link rel="stylesheet" href="./chapter-two.css?v=full-audit-20261112"><link rel="stylesheet" href="./chapter-three.css?v=chapter-three-continuity-20261112">
+  <link rel="stylesheet" href="./style.css?v=full-audit-20261112"><link rel="stylesheet" href="./chapter-two.css?v=full-audit-20261112"><link rel="stylesheet" href="./chapter-three.css?v=memories-3"><link rel="stylesheet" href="./memories.css?v=memories-3">
 </head>
 <body class="home-body">
   <main class="experience home-experience">
@@ -15,7 +15,7 @@
       <div class="identity"><a class="home-wordmark" href="./index.html" aria-label="尘埃，返回第一章">尘埃</a><span class="identity-rule"></span><div class="chapter-label"><span>第三章</span><p>远方</p></div></div>
       <nav class="actions" aria-label="游戏设置">
         <button class="icon-button" id="home-chapters" aria-label="目录，选择章节" aria-expanded="false" title="目录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg><span>目录</span></button>
-        <button class="icon-button" id="home-memories" aria-label="尘走过，查看风记住的片刻" title="尘走过"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.4-5-2-8-2v15c3 0 6 .6 8 2 2-1.4 5-2 8-2V4c-3 0-6 .6-8 2Zm0 0v15"/></svg><span>尘走过</span><span class="memories-dot"></span></button>
+        <button class="icon-button" id="home-memories" data-memories-open aria-label="尘走过，查看风记住的片刻" aria-expanded="false" title="尘走过"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.4-5-2-8-2v15c3 0 6 .6 8 2 2-1.4 5-2 8-2V4c-3 0-6 .6-8 2Zm0 0v15"/></svg><span>尘走过</span><span class="memories-dot"></span></button>
         <button class="icon-button" id="home-sound" aria-pressed="true" aria-label="关闭音乐与环境声" title="音乐与环境声（M）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg><span>声音</span><span class="home-sound-dot"></span></button>
         <button class="icon-button" id="home-pause" aria-pressed="false" aria-label="暂停" title="暂停（Esc）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>暂停</span></button>
         <button class="icon-button compact" id="home-fullscreen" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
@@ -39,12 +39,7 @@
       <div class="home-overlay" id="home-pause-screen" hidden>
         <div class="home-overlay-head"><span>路还长。要歇一会儿吗？</span><button id="home-resume">继续往前 →</button></div>
         <div id="home-act-list" class="home-act-list" aria-label="重访已经经历的片段"></div>
-        <div class="home-pause-bottom"><button id="home-pause-memories">尘走过 <b id="home-pause-count">0</b></button><button id="home-restart">重新走过第三章</button><a href="./chapter-two.html">回到第二章</a></div>
-      </div>
-      <div class="home-overlay ch3-memories" id="home-memories-overlay" hidden>
-        <div class="home-overlay-head"><span>尘走过</span><button id="home-memories-close" aria-label="收起尘走过">收起 ×</button></div>
-        <p class="ch3-memories-note">风记得这些片刻。没有看见的，也留在原处。</p>
-        <div class="ch3-memory-list" id="home-memory-list"></div>
+        <div class="home-pause-bottom"><button id="home-pause-memories" data-memories-open>尘走过 <b data-memory-count>0</b> / <b data-memory-total>44</b></button><button id="home-restart">重新走过第三章</button><a href="./chapter-two.html">回到第二章</a></div>
       </div>
       <div class="home-overlay home-ending" id="home-ending" hidden>
         <span class="home-ending-kicker">第 三 章 · 完</span><h2>明天，还从这里出门。</h2><p>原来，远方也有这样的早晨。</p>
@@ -70,7 +65,7 @@
       <p class="chapter-menu-foot">风从一处，吹到另一处。</p>
     </div>
   </div>
-  <script type="module" src="./chapter-three.js?v=full-audit-20261112"></script>
+  <script type="module" src="./chapter-three.js?v=memories-sync-20261113"></script>
 <script data-qoder-watermark="v1" data-url="https://qoder.cn">(() => {
   const source = document.currentScript;
   const url = source.getAttribute('data-url');

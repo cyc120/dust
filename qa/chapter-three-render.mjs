@@ -64,7 +64,18 @@ try{
     return count;
   }
   const skin=[PEOPLE.skin,PEOPLE.skinLight,PEOPLE.skinShade];
-  const hair=[PEOPLE.hair,PEOPLE.hairLight,PEOPLE.hairShade];
+  function visibleFigurePixels(ctx,reference,region,palette){
+    const rgb=palette.map(color=>[1,3,5].map(index=>parseInt(color.slice(index,index+2),16)));
+    const expected=reference.getImageData(region.x,region.y,region.width,region.height).data;
+    const actual=ctx.getImageData(region.x,region.y,region.width,region.height).data;
+    let total=0,visible=0;
+    for(let index=0;index<expected.length;index+=4){
+      if(expected[index+3]<230||!rgb.some(color=>color.every((channel,offset)=>Math.abs(expected[index+offset]-channel)<=5)))continue;
+      total++;
+      if([0,1,2].every(offset=>Math.abs(actual[index+offset]-expected[index+offset])<=18))visible++;
+    }
+    return{total,visible};
+  }
   const images=[];
   for(const item of cases){
     const c=document.createElement('canvas');c.width=768;c.height=432;const ctx=c.getContext('2d');
@@ -73,14 +84,14 @@ try{
     for(let i=0;i<pixels.length;i+=196)colors.add(pixels[i]+','+pixels[i+1]+','+pixels[i+2]);
     verify('实际绘图：'+item.name,colors.size>15,{colors:colors.size});
     if(item.name==='dorm-cup-help'){
-      for(const person of [{x:516,floorY:418,height:207,nearHand:CONTACTS.cupHand},{x:590,floorY:418,height:207,pose:'walk',facing:1,time:7}]){
+      for(const person of [{x:516,floorY:418,height:207,style:'roomie',nearHand:CONTACTS.cupHand,time:7},{x:590,floorY:418,height:207,pose:'walk',facing:1,time:7}]){
         const pose=characterPose(person);
         const region={x:Math.round(pose.shoulderX)-19,y:Math.round(pose.neckY-14.5*pose.s)-19,width:38,height:38};
         const reference=document.createElement('canvas');reference.width=768;reference.height=432;
         const referenceContext=reference.getContext('2d');drawChapterFigure(referenceContext,person);
-        for(const [part,palette]of [['面部',skin],['发顶',hair]]){
-          const expected=paintedPixels(referenceContext,region,palette),actual=paintedPixels(ctx,region,palette);
-          verify('床帘位于前景人物'+person.x+part+'之后',expected>20&&actual>=expected*.95,{actual,expected});
+        for(const [part,palette]of [['面部',skin],['发顶',[pose.def.hair,PEOPLE.hairLight]]]){
+          const pixels=visibleFigurePixels(ctx,referenceContext,region,palette);
+          verify('床帘位于前景人物'+person.x+part+'之后',pixels.total>20&&pixels.visible>=pixels.total*.95,pixels);
         }
       }
       const sleeperFace=paintedPixels(ctx,{x:554,y:178,width:32,height:28},skin);

@@ -3,7 +3,7 @@ import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=boarding-
 import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=gentle-baby';
 import { Soundscape } from './sound.js?v=score-2';
 import { drawMeteorArrival, METEOR_ARRIVAL_DURATION } from './meteor-arrival.js?v=wide-sky';
-import { initMemories } from './memories.js?v=score-1';
+import { initMemories } from './memories.js?v=memories-sync-20261113';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world');

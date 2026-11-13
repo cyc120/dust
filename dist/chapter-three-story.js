@@ -26,7 +26,7 @@ const panel = (id, title, scene, lines) => ({ id, title, scene, lines });
 export const ACTS = [
   {
     id: 'act1', kicker: '离家前夕', title: '箱子总差一点', place: '原来的家',
-    time: '初秋 · 前夜至清晨', phase: 'night', dark: true, advanceAt: 150,
+    time: '初秋 · 前夜至清晨', phase: 'night', dark: true, advanceAt: 138,
     initialEffects: { packed: false, morning: false, breakfastReady: false, homeKeyTaken: false, cuffReady: false, attached: false, leaving: false, callActive: false },
     start: ANCHORS[0].start,
     opening: [n('几个月前摊在饭桌上的学校资料收进了书架，报到通知压在手机下面。'), n('离家前一晚，行李箱摊开了。明早要坐的车次，已经看过好几遍。')],
@@ -153,7 +153,7 @@ export const ACTS = [
   },
   {
     id: 'act3', kicker: '报到日', title: '先把床铺好', place: '四人宿舍 · 三楼',
-    time: '上午至中午', phase: 'day', dark: false, advanceAt: 112,
+    time: '上午至中午', phase: 'day', dark: false, advanceAt: 100,
     initialEffects: { attached: false, sheetPlaced: false, bedMade: false, firstMeal: false, chargerPlugged: false, firstCallDone: false, doorOpened: true, leaving: false, leavingForMeal: false, roommateAway: false, callActive: false, mealCollected: false },
     start: ANCHORS[2].start,
     opening: [n('门向里打开。四组上床下桌，地上有拆开的纸箱，椅背搭着床垫包装。'), n('外套放上椅背，袖口翻在外面。窗缝送来一阵风，尘埃离开了衣料。')],
@@ -186,7 +186,7 @@ export const ACTS = [
   },
   {
     id: 'act4', kicker: '入学两三周', title: '灯往里转一点', place: '同一间宿舍',
-    time: '夜里、次晨与周末', phase: 'night', dark: true, advanceAt: 112,
+    time: '夜里、次晨与周末', phase: 'night', dark: true, advanceAt: 98,
     initialEffects: { doorOpened: false, lampAdjusted: false, firstMeal: false, callActive: false, leaving: false, leavingForMeal: false, cupSteady: false, rackMoved: false, alarmOnPillow: false, roommateAway: false },
     start: ANCHORS[3].start,
     opening: [n('课表贴上桌边，床帘合了一半。有人先睡，有人还在灯下写东西。')],
@@ -222,7 +222,7 @@ export const ACTS = [
   },
   {
     id: 'act5', kicker: '秋意渐深的一场雨', title: '今天不太顺', place: '宿舍',
-    time: '晚间 · 19:40', phase: 'evening', dark: true, advanceAt: 150,
+    time: '晚间 · 19:40', phase: 'evening', dark: true, advanceAt: 146,
     // The inward lamp survives this time jump; doors, calls and meals do not.
     initialEffects: { doorOpened: false, leaving: false, leavingForMeal: false, mealCollected: false, takeoutOrdered: false, callActive: false, laptopOpen: false, assignmentSent: false, assignmentLate: false, coatWet: true, roommateAway: false, homeCallDone: false },
     start: ANCHORS[4].start,
@@ -272,7 +272,7 @@ export const ACTS = [
   },
   {
     id: 'act6', kicker: '又过了一段时间', title: '明天从这里出门', place: '熟悉的宿舍',
-    time: '清晨 · 07:40', phase: 'morning', dark: false, advanceAt: 108,
+    time: '清晨 · 07:40', phase: 'morning', dark: false, advanceAt: 98,
     initialEffects: { doorOpened: true, leavingForMeal: false, leaving: false, mealCollected: false, takeoutOrdered: false, callActive: false, umbrellaTaken: false, keysTogether: false, coatWet: false, roommateAway: false, homeCallDone: false },
     start: ANCHORS[5].start,
     opening: [n('窗缝小了一点。厚外套挂在门边，台灯底下垫着一本旧书。')],

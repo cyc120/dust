@@ -1,8 +1,9 @@
-import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=full-audit-20261112';
+import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=pacing-20261113';
 import { ChapterThreeSound } from './chapter-three-sound.js?v=full-audit-20261112';
-import { drawThreeScene } from './chapter-three-scenes.js?v=full-audit-20261112';
+import { drawThreeScene } from './chapter-three-scenes.js?v=contact-20261113';
 import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
 import { COLLIDERS } from './chapter-three-geometry.js?v=full-audit-20261112';
+import { initMemories } from './memories.js?v=memories-sync-20261113';
 
 const $ = id => document.getElementById(id);
 const canvas = $('home-world');
@@ -16,8 +17,20 @@ const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const momentKey = (a, m) => `${a.id}:${m.id}`;
 const MOMENT_KEYS = new Set(ACTS.flatMap(a => a.moments.map(m => momentKey(a, m))));
+const MOMENT_BY_KEY = new Map(ACTS.flatMap(a => a.moments.map(m => [momentKey(a, m), { act: a, moment: m }])));
 const ALL_KEYS = new Set([...MOMENT_KEYS, ...Object.keys(EXTRA_MEMORIES)]);
-const TOTAL_MEMORIES = ALL_KEYS.size;
+const WAIT_RATE = 5;
+const MOMENT_MEMORIES = {
+  'act1:pack': 'suitcase',
+  'act1:marks': 'lastMark',
+  'act3:outlet': 'firstKey',
+  'act3:bunk': 'bunkBar',
+  'act4:lamp': 'lampIn',
+  'act4:alarm': 'alarmThree',
+  'act5:coat': 'wetCoat',
+};
+const PANEL_MEMORIES = { 'home-station': 'platform', 'hard-seat-night': 'sealedWindow', 'city-bus': 'rightStop' };
+const CALL_MOMENTS = ['act5:phone', 'act5:confide', 'act5:meal'];
 const WIND = [[3, 1.4], [13, -1.2], [2.6, 1.5], [1, -1], [-2, 1.6], [5, -1.2]];
 const GUST = [[34, -7], [50, -4], [30, -8], [24, -6], [28, -3], [38, -8]];
 const TRANSITION_TIME = [3.6, 2.8, 3, 3, 3.2, 3.6];
@@ -169,9 +182,9 @@ let audio = null;
 let last = performance.now();
 let saveClock = 0;
 let hotspotSignature = '';
-let memoriesFromPause = false;
+let memories = null;
+let memoryWasPlaying = false;
 const hotNodes = new Map();
-const memoryDot = document.querySelector('.memories-dot');
 const gazeEnd = document.createElement('button');
 gazeEnd.id = 'home-gaze-end';
 gazeEnd.className = 'ch3-gaze-end';
@@ -252,7 +265,7 @@ function restoreProgress(record) {
   s.phase = record.phase || initialPhase(s.act);
   s.gazeTime = Number(record.gazeTime) || 0;
   s.gazeComplete = !!record.gazeComplete;
-  s.gaze = record.gazeActive ? { elapsed: s.gazeTime } : null;
+  s.gaze = record.gazeActive ? { elapsed: s.gazeTime, hold: 0 } : null;
   const position = record.dust || currentAct().start;
   Object.assign(dust, {
     x: clamp(Number.isFinite(position.x) ? position.x : currentAct().start.x, BOUNDS.left, BOUNDS.right),
@@ -326,8 +339,10 @@ function currentTargets() {
     });
   }
   if (s.act === 1) {
-    if (!s.gazeComplete) out.push({ kind: 'heart', id: 'heart', ...a.heart });
-    else out.push({ kind: 'leave', id: 'act2:leave', ...a.leave });
+    // The sunrise is the act's one deliberate look: offer it only after the
+    // four ordinary scenes have come past, never as a shortcut to skip them.
+    if (s.sceneFlags.dawnSeen && !s.gazeComplete) out.push({ kind: 'heart', id: 'heart', ...a.heart });
+    else if (s.gazeComplete) out.push({ kind: 'leave', id: 'act2:leave', ...a.leave });
   } else if (s.act === ACTS.length - 1 && readyToAdvance() && !s.completed) {
     out.push({ kind: 'leave', id: 'act6:leave', ...a.leave });
   } else if (readyToAdvance() && a.leave) {
@@ -335,14 +350,20 @@ function currentTargets() {
   } else if (readyToAdvance() && a.rest) {
     out.push({ kind: 'rest', id: `${a.id}:rest`, ...a.rest });
   }
+  // Keep exactly one not-yet-happened anchor on screen: the next beat. The
+  // player can settle there and let the room's time run at a waiting pace.
+  let nextShown = false;
   for (const [index, moment] of a.moments.entries()) {
     const id = momentKey(a, moment);
     if (s.heard.has(id) || s.acknowledged.has(id)) continue;
     const occurred = s.occurred.has(id);
     if (s.act === 1 && s.gazeComplete && !occurred) continue;
     if (!occurred && s.phaseRestPending) continue;
-    // Future anchors let the player approach without starting somebody's actions early.
-    if (!occurred && eventAt(moment, index) > s.actTime + 22) continue;
+    if (!occurred) {
+      const ready = (moment.requires || []).every(req => s.occurred.has(qualified(a, req)));
+      if (!ready || nextShown) continue;
+      nextShown = true;
+    }
     out.push({
       kind: !occurred ? 'upcoming' : s.missed.has(id) ? 'aftermath' : 'story',
       id, x: moment.x, y: moment.y, label: moment.label,
@@ -350,6 +371,14 @@ function currentTargets() {
     });
   }
   return out;
+}
+
+function waitKey() {
+  if (!s.attention || s.dialogue || s.phaseRestPending) return null;
+  const entry = MOMENT_BY_KEY.get(s.attention);
+  if (!entry || entry.act !== currentAct() || s.occurred.has(s.attention)) return null;
+  if ((entry.moment.requires || []).some(id => !s.occurred.has(qualified(entry.act, id)))) return null;
+  return s.attention;
 }
 
 function applyMoment(moment, key) {
@@ -374,7 +403,8 @@ function updateTimeline() {
     }
     applyMoment(moment, key);
     const range = Number(moment.hearRadius) || (s.act === 1 ? 165 : 132);
-    const listening = s.act === 1 ? !s.gaze && s.attention === key
+    const listening = s.act === 1
+      ? !s.gaze && (s.attention === key || Math.hypot(dust.x - moment.x, dust.y - moment.y) <= range)
       : Math.hypot(dust.x - moment.x, dust.y - moment.y) <= range;
     if (!s.dialogue && listening) {
       beginMoment({ ...moment, kind: 'story', id: key, moment });
@@ -436,8 +466,8 @@ function refresh() {
     : !readyToAdvance() ? a.objective : (s.act === 1 && !s.gazeComplete ? '再看一会儿这片草原。' : a.doneObjective || a.objective);
   if (s.replaying) $('home-objective').textContent = `重访 · ${$('home-objective').textContent}`;
   returnMain.hidden = !s.replaying;
-  gazeEnd.hidden = s.act !== 1 || s.gazeComplete || !!s.dialogue || !!s.panel || !playing();
-  gazeEnd.disabled = s.gazeTime < 8;
+  gazeEnd.hidden = s.act !== 1 || s.gazeComplete || !s.gaze || !!s.dialogue || !!s.panel || !playing();
+  gazeEnd.disabled = !s.gaze || s.gaze.hold < 8;
   $('home-wind').textContent = s.panel ? '袖口 · 随行'
     : s.act === 3 && s.phase !== 'night' ? '窗缝 · 有风' : WIND_LABEL[s.act];
   [...$('home-progress').children].forEach((el, i) => {
@@ -448,9 +478,6 @@ function refresh() {
   $('home-sound').setAttribute('aria-label', s.muted ? '打开音乐与环境声' : '关闭音乐与环境声');
   document.querySelector('.home-sound-dot').classList.toggle('on', !s.muted);
   $('home-touch').classList.toggle('suspended', !s.started || s.paused || s.menu || s.memoriesOpen || endingOpen());
-  $('home-pause-count').textContent = `${s.witnessed.size} / ${TOTAL_MEMORIES}`;
-  memoryDot?.classList.toggle('on', s.witnessed.size > 0);
-  $('home-memories').setAttribute('aria-expanded', String(s.memoriesOpen));
   if (s.paused) {
     [...$('home-act-list').children].forEach((button, i) => button.classList.toggle('current', i === s.act));
   }
@@ -490,86 +517,11 @@ function setChapterMenu(value) {
   s.menu = value;
   clearInput();
   if (value && s.paused) setPause(false);
-  if (value && s.memoriesOpen) closeMemories();
+  if (value && s.memoriesOpen) memories?.close();
   $('home-chapter-menu').hidden = !value;
   $('home-chapters').setAttribute('aria-expanded', String(value));
   if (value) $('home-chapter-close').focus({ preventScroll: true });
   else if (s.started) { sound(); focus(); }
-  syncAudio();
-  refresh();
-}
-
-function buildMemories() {
-  const list = $('home-memory-list');
-  list.replaceChildren();
-  let seen = 0, total = 0;
-  const card = (found, memory, missingQuote) => {
-    const article = document.createElement('article');
-    article.className = `ch3-memory${found ? '' : ' missing'}`;
-    const title = document.createElement('h4');
-    title.textContent = found ? memory.title : '还没有看见';
-    const quote = document.createElement('p');
-    quote.textContent = found ? memory.quote : missingQuote;
-    article.append(title, quote);
-    return article;
-  };
-  ACTS.forEach((a, i) => {
-    const section = document.createElement('section');
-    section.className = 'ch3-memory-act';
-    const heading = document.createElement('h3');
-    heading.textContent = `${nums[i]} · ${a.title}`;
-    const grid = document.createElement('div');
-    grid.className = 'ch3-memory-grid';
-    for (const moment of a.moments) {
-      const found = s.witnessed.has(momentKey(a, moment));
-      total++;
-      if (found) seen++;
-      grid.append(card(found, moment.memory, '再回去看看。'));
-    }
-    if (a.id === 'act2') {
-      const found = s.witnessed.has('heart');
-      total++;
-      if (found) seen++;
-      grid.append(card(found, EXTRA_MEMORIES.heart, '再在草原上停一会儿。'));
-    }
-    if (a.id === 'act6') {
-      const found = s.witnessed.has('ending');
-      total++;
-      if (found) seen++;
-      grid.append(card(found, EXTRA_MEMORIES.ending, '走到门口，再出门。'));
-    }
-    section.append(heading, grid);
-    list.append(section);
-  });
-  $('home-pause-count').textContent = `${seen} / ${total}`;
-  $('home-memories').setAttribute('aria-label', `尘走过，已经看见 ${seen} 个片刻`);
-  return seen;
-}
-
-function openMemories(fromPause = false) {
-  if (!s.started || endingOpen()) return;
-  memoriesFromPause = fromPause || s.paused;
-  if (s.paused) setPause(false);
-  if (s.menu) setChapterMenu(false);
-  s.memoriesOpen = true;
-  clearInput();
-  buildMemories();
-  $('home-memories-overlay').hidden = false;
-  $('home-memories').setAttribute('aria-expanded', 'true');
-  $('home-memories-close').focus({ preventScroll: true });
-  syncAudio();
-  refresh();
-}
-
-function closeMemories() {
-  if (!s.memoriesOpen) return;
-  s.memoriesOpen = false;
-  $('home-memories-overlay').hidden = true;
-  $('home-memories').setAttribute('aria-expanded', 'false');
-  if (memoriesFromPause) {
-    memoriesFromPause = false;
-    setPause(true);
-  } else focus();
   syncAudio();
   refresh();
 }
@@ -661,6 +613,29 @@ function changeAct(index, { resume = false, showOpening = false, preview = false
   syncAudio();
 }
 
+function syncMemories() {
+  if (!memories) return;
+  for (const [key, id] of Object.entries(MOMENT_MEMORIES)) if (s.witnessed.has(key)) memories.unlock(id, { silent: true });
+  if (s.gazeComplete || s.heartSeen) {
+    memories.unlock('grassLow', { silent: true });
+    memories.unlock('farMorning', { silent: true });
+  }
+  if (s.act >= 1) {
+    memories.unlock('cuff', { silent: true });
+    memories.unlock('platform', { silent: true });
+  }
+  if (s.act >= 2) {
+    memories.unlock('sealedWindow', { silent: true });
+    memories.unlock('rightStop', { silent: true });
+  }
+  if (s.act >= 3) memories.unlock('doorTop', { silent: true });
+  if (CALL_MOMENTS.every(key => s.witnessed.has(key))) memories.unlock('thisEnd', { silent: true });
+  if (s.completed) {
+    memories.unlock('corridorSill', { silent: true });
+    memories.unlock('tomorrow', { silent: true });
+  }
+}
+
 function start(resume = false) {
   if (s.started) return;
   s.started = true;
@@ -679,6 +654,7 @@ function start(resume = false) {
     changeAct(0, { showOpening: true });
     flushOpening();
   }
+  syncMemories();
   syncAudio();
   refresh();
   focus();
@@ -726,6 +702,9 @@ function beginMoment(target) {
 function afterMoment(moment, key) {
   s.heard.add(key);
   if (!s.witnessed.has(key)) s.witnessed.add(key);
+  const memory = MOMENT_MEMORIES[key];
+  if (memory) memories?.unlock(memory);
+  if (CALL_MOMENTS.includes(key) && CALL_MOMENTS.every(item => s.witnessed.has(item))) memories?.unlock('thisEnd');
   save();
   const left = remaining();
   if (left === 0 && readyToAdvance()) {
@@ -738,6 +717,7 @@ function afterMoment(moment, key) {
 function beginHeart() {
   const heart = ACTS[1].heart;
   s.auto = null;
+  s.gaze = null;
   s.dialogue = {
     kind: 'heart', lines: heart.lines, index: 0, elapsed: 0, x: heart.x, y: heart.y,
     onDone: () => {
@@ -745,6 +725,8 @@ function beginHeart() {
       s.heartSeen = true;
       s.gazeComplete = true;
       s.gaze = null;
+      memories?.unlock('grassLow');
+      memories?.unlock('farMorning');
       s.poemText = HEART_LINE;
       s.poemTime = 8;
       cue('chime');
@@ -760,7 +742,7 @@ function beginGaze() {
   if (s.act !== 1 || s.gaze || s.dialogue) return;
   s.auto = null;
   clearInput();
-  s.gaze = { elapsed: s.gazeTime };
+  s.gaze = { elapsed: s.gazeTime, hold: 0 };
   s.attention = null;
   const anchor = currentAct().heart;
   Object.assign(dust, { x: anchor.x, y: anchor.y, vx: 0, vy: 0 });
@@ -768,17 +750,15 @@ function beginGaze() {
 }
 
 function endGaze() {
-  if (s.act !== 1 || s.gazeComplete || s.gazeTime < 8) return;
-  s.gaze = null;
-  s.gazeComplete = true;
-  // Leave a quiet beat before the road is offered again.
-  s.poemText = '';
-  s.poemTime = 3;
-  clearInput(); save(); refresh(); focus();
+  if (s.act !== 1 || s.gazeComplete || !s.gaze || s.gaze.hold < 8) return;
+  // Stopping early ends the view, not the thought: the closing line still lands.
+  beginHeart();
 }
 
 function beginLeave() {
   const leave = currentAct().leave;
+  if (s.act === 0) memories?.unlock('cuff');
+  if (s.act === ACTS.length - 1) memories?.unlock('corridorSill');
   Object.assign(s.sceneFlags, leave.effects || {});
   s.auto = null;
   s.dialogue = {
@@ -857,10 +837,12 @@ function useTarget(target) {
     return;
   }
   if (target.kind === 'upcoming') {
+    // Choosing the next beat counts as going to listen, even from across
+    // the room; the clock holds while the walk covers the distance.
+    s.attention = target.id;
+    showToast(s.act === 1 ? '在这里看一会儿。晨光还在慢慢过来。' : '在这里停一会儿。屋里的事还在继续。', 3);
     if (distance > 24) { s.auto = { ...target }; return; }
     s.auto = null;
-    s.attention = target.id;
-    showToast('在这里停一会儿。屋里的人还在忙。', 3);
     return;
   }
   if (target.kind === 'aftermath') {
@@ -898,6 +880,7 @@ function interact() {
 
 function restNow() {
   if (!readyToAdvance() || s.dialogue || s.gaze) return;
+  if (s.act === 2) memories?.unlock('doorTop');
   transitionTo(s.act + 1);
 }
 
@@ -919,7 +902,12 @@ function playPanels(panels, onDone, continuation = null) {
   let index = continuation ? panels.findIndex(panel => panel.id === continuation.panelId) : 0;
   if (index < 0) return;
   let restoring = continuation;
+  let resuming = !!continuation;
   const next = () => {
+    const finished = !resuming && index > 0 ? panels[index - 1] : null;
+    resuming = false;
+    const memory = finished && PANEL_MEMORIES[finished.id];
+    if (memory) memories?.unlock(memory);
     const panel = panels[index++];
     if (!panel) { s.panel = null; onDone(); return; }
     s.panel = { id: panel.id, title: panel.title, scene: panel.scene };
@@ -940,6 +928,7 @@ function playPanels(panels, onDone, continuation = null) {
 
 function finishJourney() {
   s.unlocked = ACTS.length - 1;
+  memories?.unlock('tomorrow');
   transition(() => {
     s.completed = true;
     s.witnessed.add('ending');
@@ -990,7 +979,7 @@ function move(dt) {
   const ay = (keys.has('ArrowDown') || keys.has('s') ? 1 : 0) - (keys.has('ArrowUp') || keys.has('w') ? 1 : 0);
   const gusting = keys.has(' ');
   s.gust = lerp(s.gust, gusting ? 1 : 0, 1 - Math.exp(-dt * 4));
-  if (ax || ay || gusting || pointer.active || stick.active) s.auto = null;
+  if (ax || ay || gusting || pointer.active || stick.active) { s.auto = null; s.attention = null; }
 
   let vx = WIND[s.act][0], vy = WIND[s.act][1];
   if (s.auto && !s.dialogue) {
@@ -1065,16 +1054,23 @@ function update(dt) {
     }
     return;
   }
-  if (s.act === 1 && !s.panel) {
-    s.gazeTime = Math.min(gazeDuration(), s.gazeTime + dt);
-    if (s.gaze) s.gaze.elapsed = s.gazeTime;
-    if (s.gazeTime >= gazeDuration() && !s.gazeComplete && !s.dialogue) {
-      s.gaze = null;
-      s.gazeComplete = true;
-      beginHeart();
+  // Dawn and story time are the same clock. Settling beside the next anchor
+  // lets the wait run faster instead of asking the player to idle for 20s.
+  // Crossing the room toward a beat is not waiting, so the clock holds until
+  // the walk arrives — otherwise a clicked beat could pass on the way.
+  if (!s.dialogue && !s.phaseRestPending && !s.auto) {
+    const rate = waitKey() ? WAIT_RATE : 1;
+    s.actTime += dt * rate;
+    if (s.act === 1 && !s.panel) {
+      s.gazeTime = Math.min(gazeDuration(), s.gazeTime + dt * rate);
+      if (s.gaze) {
+        s.gaze.hold += dt;
+        s.gaze.elapsed = s.gazeTime;
+      }
     }
   }
-  if (!s.dialogue && !s.phaseRestPending) s.actTime += dt;
+  if (s.attention && s.occurred.has(s.attention)) s.attention = null;
+  if (s.act === 1 && !s.panel && s.gaze && !s.gazeComplete && !s.dialogue && s.gazeTime >= gazeDuration()) beginHeart();
   move(dt);
   if (s.dialogue?.kind === 'story' && s.act !== 1) {
     const distance = Math.hypot(dust.x - s.dialogue.x, dust.y - s.dialogue.y);
@@ -1170,8 +1166,8 @@ function draw() {
   $('home-room-toast').classList.toggle('visible', s.toastTime > 0 && !dialogue && !s.transition && !s.menu && !s.paused && !s.memoriesOpen && !endingOpen());
   $('home-poem').classList.toggle('visible', s.poemTime > 0 && !dialogue && !s.transition && !s.menu && !s.paused && !s.memoriesOpen && !endingOpen());
   $('home-poem').textContent = s.poemText;
-  gazeEnd.hidden = s.act !== 1 || s.gazeComplete || !!s.dialogue || !!s.panel || !playing();
-  gazeEnd.disabled = s.gazeTime < 8;
+  gazeEnd.hidden = s.act !== 1 || s.gazeComplete || !s.gaze || !!s.dialogue || !!s.panel || !playing();
+  gazeEnd.disabled = !s.gaze || s.gaze.hold < 8;
   refreshHotspots();
 }
 
@@ -1207,10 +1203,6 @@ $('home-chapters').addEventListener('click', () => setChapterMenu(true));
 $('home-chapter-close').addEventListener('click', () => setChapterMenu(false));
 $('home-chapter-stay').addEventListener('click', () => setChapterMenu(false));
 $('home-chapter-menu').addEventListener('click', e => { if (e.target === $('home-chapter-menu')) setChapterMenu(false); });
-$('home-memories').addEventListener('click', () => openMemories(false));
-$('home-memories-close').addEventListener('click', () => closeMemories());
-$('home-memories-overlay').addEventListener('click', e => { if (e.target === $('home-memories-overlay')) closeMemories(); });
-$('home-pause-memories').addEventListener('click', () => openMemories(true));
 $('home-restart').addEventListener('click', () => {
   setPause(false);
   transition(() => {
@@ -1252,7 +1244,7 @@ window.addEventListener('keydown', e => {
     return;
   }
   if (s.memoriesOpen) {
-    if (key === 'Escape') { e.preventDefault(); if (!e.repeat) closeMemories(); }
+    if (key === 'Escape') { e.preventDefault(); if (!e.repeat) memories?.close(); }
     return;
   }
   if (!s.started) {
@@ -1438,6 +1430,7 @@ window.__dustThree = {
     ending: endingOpen(),
     sceneReady: true,
     audio: audio?.snapshot?.() ?? null,
+    memories: memories?.snapshot?.() ?? null,
   }),
   go: (number, options = {}) => previewAct(number, options),
   warp: (x, y) => {
@@ -1460,6 +1453,29 @@ if (PREVIEW || q.has('qa')) {
     return window.__dustThree.snapshot();
   };
 }
+
+memories = PREVIEW ? null : initMemories({
+  isMuted: () => s.muted,
+  playChime: () => cue('chime'),
+  onOpen() {
+    $('home-memories').setAttribute('aria-expanded', 'true');
+    memoryWasPlaying = s.started && !s.paused && !s.menu && !s.transition && !endingOpen();
+    if (memoryWasPlaying) setPause(true);
+    s.memoriesOpen = true;
+    if (!memoryWasPlaying) { clearInput(); syncAudio(); refresh(); }
+  },
+  onClose() {
+    s.memoriesOpen = false;
+    $('home-memories').setAttribute('aria-expanded', 'false');
+    if (memoryWasPlaying) {
+      memoryWasPlaying = false;
+      setPause(false);
+      return false;
+    }
+    syncAudio();
+    refresh();
+  },
+});
 
 if (q.has('ending')) {
   s.started = true;

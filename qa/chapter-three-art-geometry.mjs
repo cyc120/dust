@@ -20,7 +20,7 @@ const poses={
   cup:{x:516,floorY:418,height:207,nearHand:CONTACTS.cupHand},
   bus:{x:446,floorY:414,height:212,nearHand:{x:491,y:234}},
   stairs:{x:390,floorY:306,height:211,nearHand:{x:416,y:218}},
-  checkin:{x:485,floorY:415,height:211,nearHand:{x:441,y:308}},
+  checkin:{x:481,floorY:415,height:211,nearHand:{x:441,y:308}},
   video:{x:168,floorY:277,height:212,pose:'call',seatY:209,deskY:207,nearHand:{x:200,y:125},farHand:{x:181,y:189}},
 };
 for(const[name,options]of Object.entries(poses))check(`${name}: two fixed bone lengths and reachable prop`,()=>{
