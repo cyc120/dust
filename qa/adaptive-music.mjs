@@ -293,7 +293,7 @@ try {
   const secondWind=await evaluate('window.__dustHome.snapshot().audio.score');
   await gust(false);
   check('Second chapter wind control reaches the arrangement', secondWind.cue==='river'&&
-    secondWind.wind>secondCalm.wind+.15&&secondWind.arrangement.motion>secondCalm.arrangement.motion,
+    secondWind.wind>secondCalm.wind+.03&&secondWind.arrangement.motion>secondCalm.arrangement.motion,
     {calm:secondCalm,wind:secondWind});
   await checkNativeBackground('Second chapter', 'window.__dustHome.snapshot().audio', 'home-resume');
   await click('home-pause');await wait(180);
@@ -312,7 +312,7 @@ try {
   const thirdCalm=await evaluate('window.__dustThree.snapshot().audio');
   await gust(true);await wait(900);
   const thirdWind=await evaluate('window.__dustThree.snapshot().audio');await gust(false);
-  check('Third chapter wind control drives ambience and music together', thirdWind.mix.wind>thirdCalm.mix.wind+.15&&
+  check('Third chapter wind control drives ambience and music together', thirdWind.mix.wind>thirdCalm.mix.wind+.03&&
     thirdWind.score.arrangement.air>thirdCalm.score.arrangement.air&&thirdWind.mix.air>thirdCalm.mix.air,
     {calm:thirdCalm,wind:thirdWind});
   await checkNativeBackground('Third chapter', 'window.__dustThree.snapshot().audio', 'home-resume');
@@ -408,7 +408,7 @@ try {
     const configurations=[
       {key:'desert',Sound:Soundscape,update:(sound,stage)=>sound.update(0,stage*16,stage===1?1:.05,false,false,
         {progress:[.15,.65,.9][stage],dialogue:stage===2})},
-      {key:'home',Sound:HomeSound,update:(sound,stage)=>sound.update('living',stage*16,
+      {key:'home',Sound:HomeSound,update:(sound,stage)=>sound.update('balcony',stage*16,
         {act:5,gust:stage===1?1:.05,progress:[.15,.65,.9][stage],dialogue:stage===2})},
       {key:'sunrise',Sound:ChapterThreeSound,update:(sound,stage)=>sound.update(1,stage*16,
         {gaze:[.08,.52,1][stage],gust:stage===1?1:.08,phase:stage===2?'morning':'dawn'})},

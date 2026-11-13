@@ -1,5 +1,5 @@
-import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=pacing-20261113';
-import { ChapterThreeSound } from './chapter-three-sound.js?v=full-audit-20261112';
+import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=instant-20261113';
+import { ChapterThreeSound } from './chapter-three-sound.js?v=indoor-air-1';
 import { drawThreeScene } from './chapter-three-scenes.js?v=contact-20261113';
 import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
 import { COLLIDERS } from './chapter-three-geometry.js?v=full-audit-20261112';
@@ -17,9 +17,7 @@ const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const momentKey = (a, m) => `${a.id}:${m.id}`;
 const MOMENT_KEYS = new Set(ACTS.flatMap(a => a.moments.map(m => momentKey(a, m))));
-const MOMENT_BY_KEY = new Map(ACTS.flatMap(a => a.moments.map(m => [momentKey(a, m), { act: a, moment: m }])));
 const ALL_KEYS = new Set([...MOMENT_KEYS, ...Object.keys(EXTRA_MEMORIES)]);
-const WAIT_RATE = 5;
 const MOMENT_MEMORIES = {
   'act1:pack': 'suitcase',
   'act1:marks': 'lastMark',
@@ -152,7 +150,6 @@ const s = {
   acknowledged: new Set(),
   heard: new Set(),
   restedPhases: new Set(),
-  phaseRestPending: null,
   sceneFlags: {},
   phase: initialPhase(0),
   replaying: false,
@@ -161,7 +158,6 @@ const s = {
   gaze: null,
   gazeTime: 0,
   gazeComplete: false,
-  attention: null,
   panel: null,
   transition: null,
   dialogue: null,
@@ -206,7 +202,7 @@ const endingOpen = () => !$('home-ending').hidden;
 const playing = () => s.started && !s.paused && !s.menu && !s.memoriesOpen && !s.transition && !endingOpen();
 const currentAct = () => ACTS[s.act];
 const remaining = (index = s.act) => ACTS[index].moments.filter(m => !s.occurred.has(momentKey(ACTS[index], m))).length;
-const readyToAdvance = () => s.act === 1 ? s.gazeComplete : s.actTime >= advanceAt(currentAct()) && remaining() === 0;
+const readyToAdvance = () => s.act === 1 ? s.gazeComplete : remaining() === 0;
 const lineTime = line => Math.max(2.8, 1.2 + (line.text?.length || 0) * 0.16);
 
 function focus() { canvas.focus({ preventScroll: true }); }
@@ -260,7 +256,6 @@ function restoreProgress(record) {
   s.acknowledged = new Set(record.acknowledged || []);
   s.heard = new Set(record.heard || []);
   s.restedPhases = new Set(record.restedPhases || []);
-  s.phaseRestPending = null;
   s.sceneFlags = { ...record.sceneFlags };
   s.phase = record.phase || initialPhase(s.act);
   s.gazeTime = Number(record.gazeTime) || 0;
@@ -331,13 +326,6 @@ function currentTargets() {
   if (!s.started || s.gaze || s.panel) return [];
   const a = currentAct();
   const out = [];
-  if (s.phaseRestPending) {
-    out.push({ kind: 'phaseRest', id: `${s.phaseRestPending.key}:rest`,
-      ...(s.phaseRestPending.moment.rest || a.phaseRest || a.rest),
-      label: s.phaseRestPending.moment.rest?.label || a.phaseRest?.label || '歇到天亮',
-      action: s.phaseRestPending.moment.rest?.action || a.phaseRest?.action || '在这里落定，等天亮',
-    });
-  }
   if (s.act === 1) {
     // The sunrise is the act's one deliberate look: offer it only after the
     // four ordinary scenes have come past, never as a shortcut to skip them.
@@ -350,69 +338,45 @@ function currentTargets() {
   } else if (readyToAdvance() && a.rest) {
     out.push({ kind: 'rest', id: `${a.id}:rest`, ...a.rest });
   }
-  // Keep exactly one not-yet-happened anchor on screen: the next beat. The
-  // player can settle there and let the room's time run at a waiting pace.
+  // Only the next pending beat is offered, and choosing it plays the beat on
+  // arrival. The room's clock never has to be waited out.
   let nextShown = false;
   for (const [index, moment] of a.moments.entries()) {
     const id = momentKey(a, moment);
     if (s.heard.has(id) || s.acknowledged.has(id)) continue;
     const occurred = s.occurred.has(id);
     if (s.act === 1 && s.gazeComplete && !occurred) continue;
-    if (!occurred && s.phaseRestPending) continue;
     if (!occurred) {
       const ready = (moment.requires || []).every(req => s.occurred.has(qualified(a, req)));
       if (!ready || nextShown) continue;
       nextShown = true;
+      if (moment.restRequired && !s.restedPhases.has(id)) {
+        out.push({
+          kind: 'phaseRest', id, index, x: moment.x, y: moment.y, moment,
+          label: moment.rest?.label || a.phaseRest?.label || '歇一会儿',
+          action: moment.rest?.action || a.phaseRest?.action || '在原处歇一会儿。',
+        });
+        continue;
+      }
     }
     out.push({
-      kind: !occurred ? 'upcoming' : s.missed.has(id) ? 'aftermath' : 'story',
+      kind: !occurred ? 'next' : s.missed.has(id) ? 'aftermath' : 'story',
       id, x: moment.x, y: moment.y, label: moment.label,
-      action: occurred && s.missed.has(id) ? '看看留下的变化' : moment.action, moment,
+      action: occurred && s.missed.has(id) ? '看看留下的变化' : moment.action, moment, index,
     });
   }
   return out;
 }
 
-function waitKey() {
-  if (!s.attention || s.dialogue || s.phaseRestPending) return null;
-  const entry = MOMENT_BY_KEY.get(s.attention);
-  if (!entry || entry.act !== currentAct() || s.occurred.has(s.attention)) return null;
-  if ((entry.moment.requires || []).some(id => !s.occurred.has(qualified(entry.act, id)))) return null;
-  return s.attention;
-}
-
-function applyMoment(moment, key) {
+function applyMoment(moment, key, index = 0) {
   s.occurred.add(key);
   Object.assign(s.sceneFlags, moment.effects || {});
   if (moment.phase) s.phase = moment.phase;
+  s.actTime = Math.max(s.actTime, eventAt(moment, index));
+  // The meadow's light follows its scenes; playing one immediately should not
+  // leave the sunrise text standing over a pre-dawn sky.
+  if (s.act === 1) s.gazeTime = Math.max(s.gazeTime, s.actTime);
   Object.assign(dust, safePosition(dust.x, dust.y));
-}
-
-function updateTimeline() {
-  if (s.act === 1 && s.gazeComplete) return;
-  const a = currentAct();
-  for (const [index, moment] of a.moments.entries()) {
-    const key = momentKey(a, moment);
-    if (s.occurred.has(key) || s.actTime < eventAt(moment, index)) continue;
-    if ((moment.requires || []).some(id => !s.occurred.has(qualified(a, id)))) continue;
-    if (moment.restRequired && !s.restedPhases.has(key)) {
-      s.actTime = eventAt(moment, index);
-      s.phaseRestPending = { moment, key };
-      refresh();
-      break;
-    }
-    applyMoment(moment, key);
-    const range = Number(moment.hearRadius) || (s.act === 1 ? 165 : 132);
-    const listening = s.act === 1
-      ? !s.gaze && (s.attention === key || Math.hypot(dust.x - moment.x, dust.y - moment.y) <= range)
-      : Math.hypot(dust.x - moment.x, dust.y - moment.y) <= range;
-    if (!s.dialogue && listening) {
-      beginMoment({ ...moment, kind: 'story', id: key, moment });
-    } else s.missed.add(key);
-    refresh();
-    save();
-    if (s.dialogue) break;
-  }
 }
 
 function nearest() {
@@ -532,9 +496,9 @@ function resetProgress() {
   s.completed = false;
   s.unlocked = 0;
   s.ambientIndex = 0;
-  s.occurred.clear(); s.missed.clear(); s.acknowledged.clear(); s.heard.clear(); s.restedPhases.clear(); s.phaseRestPending = null;
+  s.occurred.clear(); s.missed.clear(); s.acknowledged.clear(); s.heard.clear(); s.restedPhases.clear();
   s.sceneFlags = {}; s.replaying = false; s.replayMain = null; s.previewing = PREVIEW;
-  s.gaze = null; s.gazeTime = 0; s.gazeComplete = false; s.attention = null; s.panel = null;
+  s.gaze = null; s.gazeTime = 0; s.gazeComplete = false; s.panel = null;
   saved = null;
 }
 
@@ -596,9 +560,8 @@ function changeAct(index, { resume = false, showOpening = false, preview = false
   s.poemText = '';
   s.ambientIndex = 0;
   s.phase = initialPhase(s.act);
-  s.phaseRestPending = null;
   Object.assign(s.sceneFlags, currentAct().initialEffects || currentAct().initialFlags || {});
-  s.gaze = null; s.gazeTime = 0; s.gazeComplete = false; s.attention = null; s.panel = null;
+  s.gaze = null; s.gazeTime = 0; s.gazeComplete = false; s.panel = null;
   s.pendingOpening = showOpening ? currentAct().opening : null;
   $('home-poem').textContent = '';
   $('home-ending').hidden = true;
@@ -743,7 +706,6 @@ function beginGaze() {
   s.auto = null;
   clearInput();
   s.gaze = { elapsed: s.gazeTime, hold: 0 };
-  s.attention = null;
   const anchor = currentAct().heart;
   Object.assign(dust, { x: anchor.x, y: anchor.y, vx: 0, vy: 0 });
   save(); refresh();
@@ -806,17 +768,14 @@ function useTarget(target) {
   const distance = s.act === 1 ? 0 : Math.hypot(dust.x - target.x, dust.y - target.y);
   if (target.kind === 'phaseRest') {
     if (distance > 12) { s.auto = { ...target }; return; }
-    const pending = s.phaseRestPending;
-    if (!pending) return;
     Object.assign(dust, { x: target.x, y: target.y, vx: 0, vy: 0 });
     transition(() => {
-      s.restedPhases.add(pending.key);
-      applyMoment(pending.moment, pending.key);
-      s.phaseRestPending = null;
+      s.restedPhases.add(target.id);
+      applyMoment(target.moment, target.id, target.index);
       save(); refresh();
-    }, pending.moment.rest?.action || '在原处歇一会儿。等窗边亮起来。', reduced ? 1.8 : 3.2, () => {
-      beginMoment({ ...pending.moment, id: pending.key,
-        x: dust.x, y: dust.y, moment: pending.moment });
+    }, target.action || '在原处歇一会儿。', reduced ? 1.8 : 3.2, () => {
+      beginMoment({ ...target.moment, id: target.id,
+        x: dust.x, y: dust.y, moment: target.moment });
     });
     return;
   }
@@ -836,13 +795,12 @@ function useTarget(target) {
     beginGaze();
     return;
   }
-  if (target.kind === 'upcoming') {
-    // Choosing the next beat counts as going to listen, even from across
-    // the room; the clock holds while the walk covers the distance.
-    s.attention = target.id;
-    showToast(s.act === 1 ? '在这里看一会儿。晨光还在慢慢过来。' : '在这里停一会儿。屋里的事还在继续。', 3);
+  if (target.kind === 'next') {
     if (distance > 24) { s.auto = { ...target }; return; }
     s.auto = null;
+    applyMoment(target.moment, target.id, target.index);
+    beginMoment({ ...target.moment, id: target.id, moment: target.moment });
+    save();
     return;
   }
   if (target.kind === 'aftermath') {
@@ -979,7 +937,7 @@ function move(dt) {
   const ay = (keys.has('ArrowDown') || keys.has('s') ? 1 : 0) - (keys.has('ArrowUp') || keys.has('w') ? 1 : 0);
   const gusting = keys.has(' ');
   s.gust = lerp(s.gust, gusting ? 1 : 0, 1 - Math.exp(-dt * 4));
-  if (ax || ay || gusting || pointer.active || stick.active) { s.auto = null; s.attention = null; }
+  if (ax || ay || gusting || pointer.active || stick.active) s.auto = null;
 
   let vx = WIND[s.act][0], vy = WIND[s.act][1];
   if (s.auto && !s.dialogue) {
@@ -1054,40 +1012,26 @@ function update(dt) {
     }
     return;
   }
-  // Dawn and story time are the same clock. Settling beside the next anchor
-  // lets the wait run faster instead of asking the player to idle for 20s.
-  // Crossing the room toward a beat is not waiting, so the clock holds until
-  // the walk arrives — otherwise a clicked beat could pass on the way.
-  if (!s.dialogue && !s.phaseRestPending && !s.auto) {
-    const rate = waitKey() ? WAIT_RATE : 1;
-    s.actTime += dt * rate;
+  // Beats play on arrival, so the clock no longer gates events; it still
+  // drives the room's ambience and the sunrise.
+  if (!s.dialogue) {
+    s.actTime += dt;
     if (s.act === 1 && !s.panel) {
-      s.gazeTime = Math.min(gazeDuration(), s.gazeTime + dt * rate);
+      s.gazeTime = Math.min(gazeDuration(), s.gazeTime + dt);
       if (s.gaze) {
         s.gaze.hold += dt;
         s.gaze.elapsed = s.gazeTime;
       }
     }
   }
-  if (s.attention && s.occurred.has(s.attention)) s.attention = null;
   if (s.act === 1 && !s.panel && s.gaze && !s.gazeComplete && !s.dialogue && s.gazeTime >= gazeDuration()) beginHeart();
   move(dt);
-  if (s.dialogue?.kind === 'story' && s.act !== 1) {
-    const distance = Math.hypot(dust.x - s.dialogue.x, dust.y - s.dialogue.y);
-    if (distance > s.dialogue.hearRadius + 28) {
-      s.missed.add(s.dialogue.key);
-      s.dialogue = null;
-      showToast('声音远下去了。这里的生活还在继续。', 3);
-      save(); refresh();
-    }
-  }
   if (s.dialogue) s.dialogue.elapsed += dt;
   if (s.dialogue?.kind === 'ambient') {
     const dialogue = s.dialogue;
     const line = dialogue.lines[dialogue.index];
     if (dialogue.elapsed > lineTime(line)) advanceDialogue();
   }
-  if (!s.dialogue && !s.panel) updateTimeline();
   if (s.toastTime > 0) s.toastTime -= dt;
   if (s.poemTime > 0) {
     s.poemTime -= dt;
@@ -1413,7 +1357,6 @@ window.__dustThree = {
     position: { x: +dust.x.toFixed(1), y: +dust.y.toFixed(1) },
     remaining: remaining(),
     readyToAdvance: readyToAdvance(),
-    phaseRestPending: s.phaseRestPending?.key || null,
     targets: currentTargets().map(t => ({ kind: t.kind, id: t.id, label: t.label, x: t.x, y: t.y })),
     dialogue: s.dialogue ? {
       kind: s.dialogue.kind,

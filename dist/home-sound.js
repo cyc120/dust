@@ -1,4 +1,5 @@
-import { AdaptiveScore } from './music.js?v=score-2';
+import { AdaptiveScore, fade } from './music.js?v=score-2';
+import { homeWindowOpening, resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
 
 const ACT_CUES = ['river', 'questions', 'adolescence', 'threshold', 'distance', 'homecoming'];
 const ROOM_LEVELS = { bedroom: 1, hall: .68, living: .88, kitchen: .72, balcony: .8, parents: .4, bath: .32 };
@@ -51,9 +52,19 @@ export class HomeSound {
     this.source.start();
   }
 
-  target(param, value, seconds = .5) {
+  target(param, value, seconds = .5, threshold = .002) {
     if (!this.c || this.disposed || !Number.isFinite(value)) return;
-    if (Math.abs((this.targets.get(param) ?? Infinity) - value) < .002) return;
+    if (param === this.air.gain && value === 0) {
+      if (this.targets.get(param) === 0) return;
+      const now = this.c.currentTime;
+      if (param.value === 0) {
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(0, now);
+      } else fade(param, 0, now, .15);
+      this.targets.set(param, 0);
+      return;
+    }
+    if (Math.abs((this.targets.get(param) ?? Infinity) - value) < threshold) return;
     this.targets.set(param, value);
     const now = this.c.currentTime;
     if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
@@ -86,19 +97,22 @@ export class HomeSound {
   update(room, time, {
     muted = false, quiet = false, night = false, gust = 0, act = 0,
     dialogue = false, doorOpen = true, completed = false, transition = false, progress = 0,
+    windowOpen, flags = {},
   } = {}) {
     if (!this.c || this.disposed) return;
     this.setMuted(muted);
     this.setPaused(quiet || document.hidden);
     const closed = room === 'bedroom' && !doorOpen;
+    const opening = resolveWindowOpening(windowOpen ?? flags.windowOpen, homeWindowOpening(room, act));
     const breeze = .76 + Math.sin(time * .21) * .16 + Math.sin(time * .071) * .08;
     const exposure = room === 'balcony' ? .62 : room === 'hall' ? .2 : .28;
-    const wind = Math.min(1, (exposure * breeze + Math.max(0, gust) * .65 + (act === 5 ? .12 : 0)) *
+    const wind = opening * Math.min(1, (exposure * breeze + Math.max(0, gust) * .65 + (act === 5 ? .12 : 0)) *
       (closed ? .28 : 1) * (night ? .6 : 1));
     const tension = !night && (act === 4 ? .62 : act === 3 && !doorOpen ? .42 : act === 2 ? .18 : 0);
-    this.mix = { wind, progress, tension, night, closed };
-    const air = (AIR_LEVELS[room] ?? .019) * (night ? .58 : 1) * (closed ? .62 : 1);
-    this.target(this.air.gain, air * (.8 + wind * .65), .65);
+    const air = opening * (AIR_LEVELS[room] ?? .019) * (night ? .58 : 1)
+      * (closed ? .62 : 1) * (.8 + wind * .65);
+    this.mix = { wind, air, windowOpen: opening > 0, opening, progress, tension, night, closed };
+    this.target(this.air.gain, air, .65, .0001);
     this.target(this.filter.frequency,
       (room === 'balcony' ? 760 : room === 'kitchen' ? 490 : closed ? 250 : 360) + wind * 170, .65);
     this.music.update(completed ? 'afterglow' : night ? 'night' : ACT_CUES[act] ?? 'river', {
@@ -137,7 +151,7 @@ export class HomeSound {
 
   snapshot() {
     return { muted: this.muted, paused: this.paused, state: this.c?.state ?? 'unavailable', mix: this.mix,
-      score: this.music?.snapshot() ?? null };
+      airGain: this.air?.gain.value ?? 0, score: this.music?.snapshot() ?? null };
   }
 
   releaseCues() {

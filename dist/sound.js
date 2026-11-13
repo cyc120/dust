@@ -1,4 +1,5 @@
 import { AdaptiveScore, fade } from './music.js?v=score-2';
+import { resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
 
 // Wind, cloth and the original score share one output and one user gesture.
 export class Soundscape {
@@ -57,6 +58,16 @@ export class Soundscape {
   }
 
   target(param, value, seconds = .6, threshold = .0005) {
+    if (param === this.wind.gain && value === 0) {
+      if (this.targets.get(param) === 0) return;
+      const now = this.context.currentTime;
+      if (param.value === 0) {
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(0, now);
+      } else fade(param, 0, now, .15);
+      this.targets.set(param, 0);
+      return;
+    }
     if (Math.abs((this.targets.get(param) ?? Infinity) - value) < threshold) return;
     this.targets.set(param, value);
     fade(param, value, this.context.currentTime, seconds);
@@ -64,15 +75,20 @@ export class Soundscape {
 
   update(scene, time, gust, quiet, muted, {
     origin = false, dialogue = false, completed = false, transition = false, progress = 0,
+    windowOpen, flags = {},
   } = {}) {
     if (!this.context || this.disposed) return;
     this.setMuted(muted); this.setPaused(quiet || document.hidden);
     const levels = [.085, .066, .035, .038, .012];
     const filters = [680, 610, 230, 490, 300];
     const movement = 1 + Math.sin(time * .27) * .14;
-    const wind = Math.min(1, ([.48, .34, .07, .27, .035][scene] * movement + gust * .6) * (origin ? .24 : 1));
-    this.mix = { wind, progress, origin, completed };
-    this.target(this.wind.gain, levels[scene] * movement + gust * (scene === 4 ? .008 : .035));
+    const indoors = scene === 2 || scene === 4;
+    const opening = indoors ? resolveWindowOpening(windowOpen ?? flags.windowOpen, 0) : 1;
+    const wind = opening * Math.min(1,
+      ([.48, .34, .07, .27, .035][scene] * movement + gust * .6) * (origin ? .24 : 1));
+    const air = opening * (levels[scene] * movement + gust * (scene === 4 ? .008 : .035));
+    this.mix = { wind, air, windowOpen: opening > 0, opening, progress, origin, completed };
+    this.target(this.wind.gain, air, .6, .0001);
     this.target(this.filter.frequency, filters[scene] + Math.sin(time * .18) * 45 + gust * 240, .6, 3);
     this.target(this.source.playbackRate, scene === 2 ? .72 : 1, 1);
     const key = origin ? 'cosmos' : completed ? 'afterglow' : ['horizon', 'roadside', 'pocket', 'town', 'shelter'][scene];
@@ -86,7 +102,8 @@ export class Soundscape {
 
   resume() { if (!this.disposed) this.context?.resume().catch(() => {}); }
 
-  snapshot() { return { ...this.music?.snapshot(), mix: this.mix, output: this.master?.gain.value ?? 0 }; }
+  snapshot() { return { ...this.music?.snapshot(), mix: this.mix,
+    windGain: this.wind?.gain.value ?? 0, output: this.master?.gain.value ?? 0 }; }
 
   dispose() {
     if (this.disposed) return;

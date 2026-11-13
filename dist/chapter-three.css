@@ -97,3 +97,27 @@
 @media(prefers-reduced-motion:reduce){
   .ch3-stage .home-hotspot.heart:before{animation:none}
 }
+
+/* The goal line sits at the optical centre instead of being pushed by the side labels. */
+@media(min-width:521px){
+  .ch3-experience .home-footline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+  .ch3-experience .home-footline .act-status{justify-self:start;min-width:0}
+  .ch3-experience .home-footline .footer-mark{justify-self:end}
+}
+
+/* Show only the hint that matches the input the player actually has. */
+.ch3-experience .home-intro-controls .intro-keys{display:block}
+.ch3-experience .home-intro-controls .intro-touch{display:none}
+
+@media(hover:none) and (pointer:coarse){
+  .ch3-experience .home-intro-controls .intro-keys{display:none}
+  .ch3-experience .home-intro-controls .intro-touch{display:block}
+  /* Keep the pad's slot so starting, pausing and the ending no longer shift the stage. */
+  .ch3-experience .home-touch.suspended{display:flex;visibility:hidden;pointer-events:none}
+  .ch3-experience .home-caption button{min-height:40px;padding:7px 14px}
+  .ch3-experience .home-intro-actions button{min-height:44px;padding:11px 8px}
+  .ch3-experience .home-ending>div button{min-height:44px;padding:9px 6px}
+  .ch3-experience .home-pause-bottom button,.ch3-experience .home-pause-bottom a{min-height:36px;display:inline-flex;align-items:center}
+  .ch3-experience .home-act-list button{min-height:36px}
+  .ch3-experience .home-overlay-head button{min-height:36px}
+}

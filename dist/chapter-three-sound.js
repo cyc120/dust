@@ -1,4 +1,5 @@
-import { AdaptiveScore } from './music.js?v=score-2';
+import { AdaptiveScore, fade } from './music.js?v=score-2';
+import { chapterThreeWindowOpening, resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
 
 const ACT_CUES = ['departure', 'sunrise', 'dormitory', 'lamplight', 'rainletter', 'onward'];
 const ACT_LEVELS = [.78, .9, .76, .58, .64, .86];
@@ -93,6 +94,16 @@ export class ChapterThreeSound {
 
   target(param, value, seconds = .5, threshold = .002) {
     if (!this.c || this.disposed || !Number.isFinite(value)) return;
+    if (param === this.air.gain && value === 0) {
+      if (this.targets.get(param) === 0) return;
+      const now = this.c.currentTime;
+      if (param.value === 0) {
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(0, now);
+      } else fade(param, 0, now, .15);
+      this.targets.set(param, 0);
+      return;
+    }
     if (Math.abs((this.targets.get(param) ?? Infinity) - value) < threshold) return;
     this.targets.set(param, value);
     const now = this.c.currentTime;
@@ -126,16 +137,20 @@ export class ChapterThreeSound {
   update(act, time, {
     muted = false, quiet = false, dialogue = false, transition = false, completed = false,
     gust = 0, progress = 0, phase = '', gaze = 0, panel = '', flags = {},
+    windowOpen,
   } = {}) {
     if (!this.c || this.disposed) return;
     this.setMuted(muted);
     this.setPaused(quiet || document.hidden);
     const index = Math.max(0, Math.min(5, act));
     const travel = TRAVEL_MIX[panel];
+    const outdoors = panel === 'arrival' || (index === 1 && !travel);
+    const defaultOpening = travel ? 0 : chapterThreeWindowOpening(index);
+    const opening = outdoors ? 1 : resolveWindowOpening(windowOpen ?? flags.windowOpen, defaultOpening);
     const morning = phase === 'morning' || phase === 'day' || phase === 'weekend';
     const naturalWind = WIND_STRENGTH[index] + Math.sin(time * .18) * .055
       + Math.sin(time * .47 + index) * .025;
-    const wind = clamp((travel?.wind ?? naturalWind) + clamp(gust) * .48);
+    const wind = opening * clamp((travel?.wind ?? naturalWind) + clamp(gust) * .48);
     const development = clamp(travel?.progress ?? (index === 1 ? gaze : progress));
     // The unfinished assignment tightens the harmony. The ongoing home call
     // brings the foreground inward while the rain remains outside the window.
@@ -152,17 +167,20 @@ export class ChapterThreeSound {
     const openMorning = !travel && morning && (index === 0 || index === 3);
     const level = ACT_LEVELS[index] * (openMorning ? 1.12 : 1)
       * (index === 5 && flags.homeCallDone ? 1.06 : 1) * (transition ? .7 : 1);
-    const air = AIR_LEVELS[index] * (.78 + wind * .62) * (travel?.intimacy > .6 ? .72 : 1)
+    const air = opening * AIR_LEVELS[index] * (.78 + wind * .62) * (travel?.intimacy > .6 ? .72 : 1)
       * (flags.callActive ? .65 : 1);
-    const rain = RAIN_LEVELS[index] * (.82 + wind * .32) * (flags.callActive ? .65 : 1);
+    const rain = RAIN_LEVELS[index] * (.82 + wind * .32) * (flags.callActive ? .65 : 1)
+      * (opening > 0 ? .65 + opening * .35 : .55);
+    const rainTone = opening > 0 ? 2400 + opening * 2800 : 1800;
     const tone = (travel?.tone ?? TONES[index]) + (openMorning ? 650 : 0) + wind * 260;
     const space = travel?.space ?? SPACES[index];
-    this.mix = { phase, panel, wind, progress: development, tension, intimacy,
+    this.mix = { phase, panel, wind, windowOpen: opening > 0, opening,
+      progress: development, tension, intimacy,
       air, rain, level, tone, space, dialogue: !!dialogue, ending: !!completed };
-    this.target(this.air.gain, air, .8);
+    this.target(this.air.gain, air, .8, .0001);
     this.target(this.filter.frequency, 280 + wind * 360, .8);
     this.target(this.rain.gain, rain, index === 4 ? .9 : 1.6, .0001);
-    this.target(this.rainLow.frequency, flags.callActive ? 3700 : 5200, 1.1);
+    this.target(this.rainLow.frequency, flags.callActive ? Math.min(3700, rainTone) : rainTone, 1.1);
     this.music.update(completed ? 'afterglow' : ACT_CUES[index], {
       muted: this.muted,
       paused: this.paused,
@@ -198,7 +216,8 @@ export class ChapterThreeSound {
 
   snapshot() {
     return { muted: this.muted, paused: this.paused, state: this.c?.state ?? 'unavailable',
-      mix: this.mix ? { ...this.mix } : null, score: this.music?.snapshot() ?? null };
+      mix: this.mix ? { ...this.mix } : null, airGain: this.air?.gain.value ?? 0,
+      score: this.music?.snapshot() ?? null };
   }
 
   releaseCues() {
