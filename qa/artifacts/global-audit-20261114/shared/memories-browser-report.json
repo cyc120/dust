@@ -1,0 +1,391 @@
+{
+  "method": "Actual chapter pages in a dedicated Chrome browser context, sharing origin storage across tabs.",
+  "checks": [
+    {
+      "name": "两个章节页先初始化，共用60项正式记忆",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "新隔离上下文初始记忆为空",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "两页交错解锁保留两项",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "正常入口提交独立事实",
+      "passed": true,
+      "details": 2
+    },
+    {
+      "name": "旧索引快照写回后解锁可以恢复",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "旧已读快照保留新项未读状态",
+      "passed": true,
+      "details": {
+        "unlocked": [
+          "suitcase",
+          "origin"
+        ],
+        "count": 2,
+        "total": 60,
+        "rooms": [],
+        "roomLines": [],
+        "lines": 0,
+        "words": [],
+        "unread": true
+      }
+    },
+    {
+      "name": "一页阅读后，两页已读状态一致",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "已打开的记忆页静默同步新增计数",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "实际覆盖层保留60张卡片",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "详情可关闭网格并滚动",
+      "passed": true,
+      "details": {
+        "checked": false,
+        "scroll": 119,
+        "maxScroll": 119,
+        "focused": true,
+        "title": "从星辰来",
+        "badge": "已记得",
+        "gridNodeRetained": true
+      }
+    },
+    {
+      "name": "无变化恢复同步保留网格、滚动与焦点",
+      "passed": true,
+      "details": {
+        "checked": false,
+        "scroll": 119,
+        "maxScroll": 119,
+        "focused": true,
+        "title": "从星辰来",
+        "badge": "已记得",
+        "gridNodeRetained": true
+      }
+    },
+    {
+      "name": "无关新解锁保留当前详情控件和滚动",
+      "passed": true,
+      "details": {
+        "checked": false,
+        "scroll": 119,
+        "maxScroll": 119,
+        "focused": true,
+        "title": "从星辰来",
+        "badge": "已记得",
+        "gridNodeRetained": true
+      }
+    },
+    {
+      "name": "当前详情解锁后显示正式文案并保留网格选择",
+      "passed": true,
+      "details": {
+        "checked": false,
+        "scroll": 100,
+        "maxScroll": 119,
+        "focused": true,
+        "title": "窗没有开",
+        "badge": "风的私语 · 已记得",
+        "gridNodeRetained": false
+      }
+    },
+    {
+      "name": "当前详情解锁后保留滚动和控件焦点",
+      "passed": true,
+      "details": {
+        "before": {
+          "checked": false,
+          "scroll": 100,
+          "maxScroll": 119,
+          "focused": true,
+          "title": "风还没有把这件事说出来",
+          "badge": "风还没有说",
+          "gridNodeRetained": false
+        },
+        "after": {
+          "checked": false,
+          "scroll": 100,
+          "maxScroll": 119,
+          "focused": true,
+          "title": "窗没有开",
+          "badge": "风的私语 · 已记得",
+          "gridNodeRetained": false
+        }
+      }
+    },
+    {
+      "name": "跨页房间进度并集达到七间房",
+      "passed": true,
+      "details": {
+        "unlocked": [
+          "origin",
+          "suitcase",
+          "lastMark",
+          "cuff",
+          "sealedWindow",
+          "seven",
+          "words",
+          "listen"
+        ],
+        "count": 8,
+        "total": 60,
+        "rooms": [
+          "balcony",
+          "bath",
+          "bedroom",
+          "hall",
+          "kitchen",
+          "living",
+          "parents"
+        ],
+        "roomLines": [
+          "bedroom",
+          "kitchen"
+        ],
+        "lines": 20,
+        "words": [
+          "alley",
+          "window"
+        ],
+        "unread": true
+      }
+    },
+    {
+      "name": "跨页词语进度合并解锁两句话",
+      "passed": true,
+      "details": {
+        "unlocked": [
+          "origin",
+          "suitcase",
+          "lastMark",
+          "cuff",
+          "sealedWindow",
+          "seven",
+          "words",
+          "listen"
+        ],
+        "count": 8,
+        "total": 60,
+        "rooms": [
+          "balcony",
+          "bath",
+          "bedroom",
+          "hall",
+          "kitchen",
+          "living",
+          "parents"
+        ],
+        "roomLines": [
+          "bedroom",
+          "kitchen"
+        ],
+        "lines": 20,
+        "words": [
+          "alley",
+          "window"
+        ],
+        "unread": true
+      }
+    },
+    {
+      "name": "跨页20句日常累计解锁静下来听",
+      "passed": true,
+      "details": {
+        "unlocked": [
+          "origin",
+          "suitcase",
+          "lastMark",
+          "cuff",
+          "sealedWindow",
+          "seven",
+          "words",
+          "listen"
+        ],
+        "count": 8,
+        "total": 60,
+        "rooms": [
+          "balcony",
+          "bath",
+          "bedroom",
+          "hall",
+          "kitchen",
+          "living",
+          "parents"
+        ],
+        "roomLines": [
+          "bedroom",
+          "kitchen"
+        ],
+        "lines": 20,
+        "words": [
+          "alley",
+          "window"
+        ],
+        "unread": true
+      }
+    },
+    {
+      "name": "历史返回后同步离开期间的新事实",
+      "passed": true,
+      "details": {
+        "pageshowPersisted": [
+          false,
+          true,
+          true
+        ],
+        "backForwardCacheNotUsed": []
+      }
+    },
+    {
+      "name": "真实离页最后写回了旧索引快照",
+      "passed": true,
+      "details": {
+        "v": 1,
+        "unlocked": {
+          "origin": 1794659452109
+        },
+        "rooms": [],
+        "roomLines": [],
+        "lines": [],
+        "words": [],
+        "unread": false,
+        "lastSeen": 1794659452109
+      }
+    },
+    {
+      "name": "关闭两个页面后，重新打开从事实重建全部解锁",
+      "passed": true,
+      "details": {
+        "expected": [
+          "alarmThree",
+          "cuff",
+          "lastMark",
+          "listen",
+          "origin",
+          "sealedWindow",
+          "seven",
+          "suitcase",
+          "words"
+        ],
+        "actual": {
+          "unlocked": [
+            "origin",
+            "suitcase",
+            "seven",
+            "words",
+            "alarmThree",
+            "cuff",
+            "listen",
+            "lastMark",
+            "sealedWindow"
+          ],
+          "count": 9,
+          "total": 60,
+          "rooms": [
+            "balcony",
+            "bath",
+            "bedroom",
+            "hall",
+            "kitchen",
+            "living",
+            "parents"
+          ],
+          "roomLines": [
+            "bedroom",
+            "kitchen"
+          ],
+          "lines": 20,
+          "words": [
+            "alley",
+            "window"
+          ],
+          "unread": true
+        }
+      }
+    },
+    {
+      "name": "重新打开仍保留跨页累计进度",
+      "passed": true,
+      "details": {
+        "unlocked": [
+          "origin",
+          "suitcase",
+          "seven",
+          "words",
+          "alarmThree",
+          "cuff",
+          "listen",
+          "lastMark",
+          "sealedWindow"
+        ],
+        "count": 9,
+        "total": 60,
+        "rooms": [
+          "balcony",
+          "bath",
+          "bedroom",
+          "hall",
+          "kitchen",
+          "living",
+          "parents"
+        ],
+        "roomLines": [
+          "bedroom",
+          "kitchen"
+        ],
+        "lines": 20,
+        "words": [
+          "alley",
+          "window"
+        ],
+        "unread": true
+      }
+    },
+    {
+      "name": "恢复后的记忆页在390px竖屏无横向溢出",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "真实页面无未捕获脚本异常",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "two-pages-shared-memory.png",
+    "detail-grid-preserved.png",
+    "restored-memory-after-legacy-pagehide.png",
+    "portrait-restored-memory.png"
+  ],
+  "historyRestore": {
+    "pageshowPersisted": [
+      false,
+      true,
+      true
+    ],
+    "backForwardCacheNotUsed": []
+  }
+}

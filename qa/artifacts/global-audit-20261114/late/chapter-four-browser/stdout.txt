@@ -1,0 +1,7 @@
+{
+  "passed": 62,
+  "failed": 0,
+  "errors": 0,
+  "failure": null,
+  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/global-audit-20261114/late/chapter-four-browser/browser-report.json"
+}

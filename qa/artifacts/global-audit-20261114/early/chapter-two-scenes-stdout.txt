@@ -1,0 +1,7 @@
+{
+  "passed": 84,
+  "failed": 0,
+  "errors": [],
+  "report": "qa/artifacts/scenes.json",
+  "image": "qa/artifacts/scenes-surfaces.png"
+}

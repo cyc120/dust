@@ -1,0 +1,7 @@
+{
+  "passed": 77,
+  "total": 77,
+  "errors": [],
+  "failure": null,
+  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/recorded-music-report.json"
+}

@@ -686,7 +686,7 @@ $('fullscreen').addEventListener('click', async () => {
   const experience = $('experience');
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else if (experience.requestFullscreen) await experience.requestFullscreen();
+    else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
     else experience.classList.toggle('c4-expanded');
   } catch { experience.classList.toggle('c4-expanded'); }
 });
@@ -768,6 +768,7 @@ canvas.addEventListener('pointercancel', () => { drag = null; });
 if (!preview) {
   memories = initMemories({
     isMuted: () => s.muted,
+    playChime: () => sound.cue('chime'),
     detailFor: id => chapterMemories?.detail(id),
     onOpen() { memoriesOpen = true; clearInput(); syncSound(); save(); },
     onClose() { memoriesOpen = false; syncSound(); canvas.focus({ preventScroll: true }); return false; },

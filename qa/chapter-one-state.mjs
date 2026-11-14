@@ -22,7 +22,7 @@ function fixture(record = null) {
   const storage = new Map(record ? [[key, JSON.stringify(record)]] : []);
   const context = vm.createContext({
     console, Math, Number, Date, JSON, Set, Map, URLSearchParams,
-    document: { getElementById: element, querySelectorAll: () => [], createElement: () => new Element(), addEventListener() {}, hidden: false },
+    document: { getElementById: element, querySelector: element, querySelectorAll: () => [], createElement: () => new Element(), addEventListener() {}, hidden: false },
     window: { matchMedia: () => ({ matches: false }), addEventListener() {} },
     matchMedia: () => ({ matches: false }), location: { search: '' },
     localStorage: { getItem: name => storage.get(name) ?? null, setItem: (name, value) => storage.set(name, value) },
@@ -31,6 +31,7 @@ function fixture(record = null) {
     METEOR_ARRIVAL_DURATION: 12, dustBirthPoint: () => ({ x: 302, y: 278 }),
     Soundscape: class { resume() {} setPaused() {} setMuted() {} },
     initMemories: () => ({ unlock() {}, noteRevisit() {}, noteChapterComplete() {} }),
+    initFloatingStick: () => ({ reset() {} }),
   });
   vm.runInContext(source, context);
   const run = code => vm.runInContext(code, context);

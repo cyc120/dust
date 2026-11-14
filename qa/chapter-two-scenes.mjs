@@ -8,7 +8,7 @@ import { join } from 'node:path';
 
 const BASE_URL = (process.env.BASE_URL || 'http://127.0.0.1:4182').replace(/\/$/, '');
 const CDP_URL = (process.env.CDP_URL || 'http://127.0.0.1:9245').replace(/\/$/, '');
-const artifacts = fileURLToPath(new URL('./artifacts/', import.meta.url));
+const artifacts = process.env.ARTIFACT_DIR || fileURLToPath(new URL('./artifacts/', import.meta.url));
 await fs.mkdir(artifacts, { recursive: true });
 const report = {
   mode: 'render-only',

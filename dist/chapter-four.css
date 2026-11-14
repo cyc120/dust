@@ -130,12 +130,18 @@
   .c4-wordmark { font-size:22px; }
   .c4-experience .identity-rule { display:none; }
   .c4-experience .actions { flex-direction:row; gap:12px; }
-  .c4-stage { max-height:calc(100svh - 138px); width:auto; min-height:170px; }
-  .c4-reading { min-height:80px; padding:6px 10px; }
-  .c4-caption p { font-size:15px; margin:2px 0; }
+  .c4-stage { max-height:calc(100svh - 206px); width:auto; min-height:140px; }
+  .c4-reading { width:calc(100% - 180px); align-self:flex-start; min-height:90px; padding:6px 10px; }
+  .c4-caption { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+  .c4-caption>span { grid-column:1; }
+  .c4-caption p { grid-column:1; font-size:15px; line-height:1.5; margin:2px 0; }
+  .c4-caption button { grid-column:2; grid-row:1/3; }
   .c4-caption>span { font-size:9px; min-height:10px; }
   .c4-caption button { min-height:32px; padding:3px 14px; }
-  .c4-footline { min-height:44px; }
+  .c4-footline { width:calc(100% - 180px); min-height:32px; gap:10px; }
+  .c4-footline>p { display:none; }
+  .c4-footline>button { min-height:32px; }
+  .c4-touch-guide { display:none; }
   .c4-overlay { padding:13px 8%; }
   .c4-overlay-head { font-size:18px; }
   .c4-pause-section>p { margin:8px 0; }
@@ -146,8 +152,21 @@
   .c4-intro small { display:none; }
 }
 @media(hover:none) and (pointer:coarse) {
-  .c4-touch { display:flex; }
+  .c4-touch {
+    display:flex;
+    position:fixed;
+    left:12px;
+    right:12px;
+    bottom:max(12px,env(safe-area-inset-bottom));
+    width:auto;
+    min-height:0;
+    margin:0;
+    padding:0;
+    pointer-events:none;
+  }
+  .c4-touch .pad-actions { pointer-events:auto; }
   .c4-body .stick-deck { display:block; }
+  .c4-reading,.c4-footline { touch-action:none; }
   .c4-intro small { font-size:0; }
   .c4-intro small::after { content:'拖动画面，或在下方按住移动'; font-size:10px; }
 }

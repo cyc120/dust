@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const base = (process.env.BASE_URL || 'http://127.0.0.1:4186').replace(/\/$/, '');
 const cdp = (process.env.CDP_URL || 'http://127.0.0.1:9256').replace(/\/$/, '');
-const output = fileURLToPath(new URL('./artifacts/full-audit-20261112/', import.meta.url));
+const output = (process.env.ARTIFACT_DIR || fileURLToPath(new URL('./artifacts/full-audit-20261112/', import.meta.url))).replace(/\/?$/, '/');
 await fs.mkdir(output, { recursive: true });
 const browser = await (await fetch(cdp + '/json/version')).json();
 const socket = new WebSocket(browser.webSocketDebuggerUrl);
@@ -59,6 +59,7 @@ async function screenshot(name) {
 }
 try {
   await command('Page.enable'); await command('Runtime.enable');
+  await command('Emulation.setFocusEmulationEnabled', { enabled: true });
   await command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await navigate(); await click('start');
   for (let guard = 0; (await snapshot()).phase === 'intro' && guard < 15; guard++) await tick(5);

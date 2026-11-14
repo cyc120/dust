@@ -1,0 +1,3276 @@
+{
+  "checks": [
+    {
+      "name": "第四幕从门框上沿启程",
+      "passed": true,
+      "details": {
+        "x": 737.5,
+        "y": 91.5
+      }
+    },
+    {
+      "name": "第四幕出现台灯热点",
+      "passed": true,
+      "details": [
+        {
+          "kind": "next",
+          "id": "act4:lamp",
+          "label": "台灯",
+          "x": 74,
+          "y": 283
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：台灯",
+      "passed": true,
+      "details": {
+        "x": 171.84375,
+        "y": 636.046875,
+        "hit": "台灯"
+      }
+    },
+    {
+      "name": "真实移动可到达台灯",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 732.9,
+          "y": 93
+        },
+        {
+          "t": 1,
+          "x": 668.2,
+          "y": 116.8
+        },
+        {
+          "t": 1.5,
+          "x": 591.9,
+          "y": 179.8
+        },
+        {
+          "t": 2,
+          "x": 514.4,
+          "y": 243.6
+        },
+        {
+          "t": 2.5,
+          "x": 437,
+          "y": 276.1
+        },
+        {
+          "t": 3,
+          "x": 356.9,
+          "y": 283.6
+        },
+        {
+          "t": 3.5,
+          "x": 279.4,
+          "y": 283.8
+        },
+        {
+          "t": 4,
+          "x": 201.9,
+          "y": 283.2
+        },
+        {
+          "t": 4.5,
+          "x": 124.3,
+          "y": 283
+        }
+      ]
+    },
+    {
+      "name": "台灯对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "灯能往里转一点吗？",
+        "key": "act4:lamp",
+        "x": 74,
+        "y": 283,
+        "audible": true
+      }
+    },
+    {
+      "name": "第四幕出现水杯热点",
+      "passed": true,
+      "details": [
+        {
+          "kind": "next",
+          "id": "act4:cup",
+          "label": "邻桌的水杯",
+          "x": 542,
+          "y": 307
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：邻桌的水杯",
+      "passed": true,
+      "details": {
+        "x": 999.375,
+        "y": 678.484375,
+        "hit": "邻桌的水杯"
+      }
+    },
+    {
+      "name": "真实移动可到达水杯",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 82.8,
+          "y": 284.2
+        },
+        {
+          "t": 1,
+          "x": 147.7,
+          "y": 298.3
+        },
+        {
+          "t": 1.5,
+          "x": 224,
+          "y": 305.5
+        },
+        {
+          "t": 2,
+          "x": 301.4,
+          "y": 307.1
+        },
+        {
+          "t": 2.5,
+          "x": 378.9,
+          "y": 307.2
+        },
+        {
+          "t": 3,
+          "x": 459,
+          "y": 307.1
+        },
+        {
+          "t": 3.5,
+          "x": 519.3,
+          "y": 307
+        }
+      ]
+    },
+    {
+      "name": "水杯对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "青年起身去接水，衣角挂住邻桌的杯柄。另一张桌前的室友伸手扶住杯子。",
+        "key": "act4:cup",
+        "x": 542,
+        "y": 307,
+        "audible": true
+      }
+    },
+    {
+      "name": "第四幕出现衣架热点",
+      "passed": true,
+      "details": [
+        {
+          "kind": "next",
+          "id": "act4:rack",
+          "label": "窗前的小衣架",
+          "x": 400,
+          "y": 199
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：窗前的小衣架",
+      "passed": true,
+      "details": {
+        "x": 748.28125,
+        "y": 487.484375,
+        "hit": "窗前的小衣架"
+      }
+    },
+    {
+      "name": "真实移动可到达衣架",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 532.5,
+          "y": 302.8
+        },
+        {
+          "t": 1,
+          "x": 470.5,
+          "y": 249.6
+        },
+        {
+          "t": 1.5,
+          "x": 417.9,
+          "y": 210.5
+        }
+      ]
+    },
+    {
+      "name": "衣架对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "窗前只挂着一两件临时未干的衣服。青年经过时避开垂下的衣袖。",
+        "key": "act4:rack",
+        "x": 400,
+        "y": 199,
+        "audible": true
+      }
+    },
+    {
+      "name": "第四幕首个歇脚点落在书架顶端",
+      "passed": true,
+      "details": [
+        {
+          "kind": "phaseRest",
+          "id": "act4:alarm",
+          "label": "书架顶端",
+          "x": 237,
+          "y": 231
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：书架顶端",
+      "passed": true,
+      "details": {
+        "x": 460.0625,
+        "y": 544.078125,
+        "hit": "书架顶端"
+      }
+    },
+    {
+      "name": "真实移动可到达第一次歇脚点",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 398.7,
+          "y": 201.7
+        },
+        {
+          "t": 1,
+          "x": 334,
+          "y": 219.7
+        },
+        {
+          "t": 1.5,
+          "x": 268.1,
+          "y": 229
+        }
+      ]
+    },
+    {
+      "name": "第一次歇脚播放闹钟",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "再醒来，窗边已经泛白。闹钟响了三遍，一只手才终于摸到手机。",
+        "key": "act4:alarm",
+        "x": 237,
+        "y": 231,
+        "audible": true
+      }
+    },
+    {
+      "name": "闹钟对话发生在书架顶端",
+      "passed": true,
+      "details": {
+        "x": 237,
+        "y": 231
+      }
+    },
+    {
+      "name": "第二次歇脚点仍是书架顶端",
+      "passed": true,
+      "details": [
+        {
+          "kind": "phaseRest",
+          "id": "act4:door",
+          "label": "书架顶端",
+          "x": 237,
+          "y": 231
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：书架顶端",
+      "passed": true,
+      "details": {
+        "x": 460.0625,
+        "y": 544.078125,
+        "hit": "书架顶端"
+      }
+    },
+    {
+      "name": "真实移动可到达第二次歇脚点",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "第二次歇脚播放门边照应",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "往后的几次苏醒，闹钟仍有忘记关的时候。灯也偶尔转回原来的方向，有人提醒，隔一会儿才又低下去。",
+        "key": "act4:door",
+        "x": 237,
+        "y": 231,
+        "audible": true
+      }
+    },
+    {
+      "name": "门边对话从书架顶端听见",
+      "passed": true,
+      "details": {
+        "x": 237,
+        "y": 231
+      }
+    },
+    {
+      "name": "门口之后门已打开",
+      "passed": true,
+      "details": {
+        "packed": true,
+        "morning": true,
+        "breakfastReady": true,
+        "homeKeyTaken": true,
+        "cuffReady": true,
+        "attached": false,
+        "leaving": false,
+        "callActive": false,
+        "dawnSeen": true,
+        "sheetPlaced": true,
+        "bedMade": true,
+        "firstMeal": false,
+        "chargerPlugged": true,
+        "firstCallDone": true,
+        "doorOpened": true,
+        "leavingForMeal": false,
+        "roommateAway": false,
+        "mealCollected": false,
+        "lampAdjusted": true,
+        "cupSteady": true,
+        "rackMoved": true,
+        "alarmOnPillow": true,
+        "flags": {
+          "packed": true,
+          "morning": true,
+          "breakfastReady": true,
+          "homeKeyTaken": true,
+          "cuffReady": true,
+          "attached": false,
+          "leaving": false,
+          "callActive": false,
+          "dawnSeen": true,
+          "sheetPlaced": true,
+          "bedMade": true,
+          "firstMeal": false,
+          "chargerPlugged": true,
+          "firstCallDone": true,
+          "doorOpened": true,
+          "leavingForMeal": false,
+          "roommateAway": false,
+          "mealCollected": false,
+          "lampAdjusted": true,
+          "cupSteady": true,
+          "rackMoved": true,
+          "alarmOnPillow": true
+        },
+        "panel": null
+      }
+    },
+    {
+      "name": "第四幕收束点落在窗台内侧",
+      "passed": true,
+      "details": [
+        {
+          "kind": "rest",
+          "id": "act4:rest",
+          "label": "窗台内侧",
+          "x": 340,
+          "y": 153
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：窗台内侧",
+      "passed": true,
+      "details": {
+        "x": 642.1875,
+        "y": 406.140625,
+        "hit": "窗台内侧"
+      }
+    },
+    {
+      "name": "窗台歇息后自然进入第五幕",
+      "passed": true,
+      "details": {
+        "act": 4,
+        "actId": "act5",
+        "started": true,
+        "actTime": 0,
+        "phase": "evening",
+        "scene": {
+          "packed": true,
+          "morning": true,
+          "breakfastReady": true,
+          "homeKeyTaken": true,
+          "cuffReady": true,
+          "attached": false,
+          "leaving": false,
+          "callActive": false,
+          "dawnSeen": true,
+          "sheetPlaced": true,
+          "bedMade": true,
+          "firstMeal": false,
+          "chargerPlugged": true,
+          "firstCallDone": true,
+          "doorOpened": false,
+          "leavingForMeal": false,
+          "roommateAway": false,
+          "mealCollected": false,
+          "lampAdjusted": true,
+          "cupSteady": true,
+          "rackMoved": true,
+          "alarmOnPillow": true,
+          "takeoutOrdered": false,
+          "laptopOpen": false,
+          "assignmentSent": false,
+          "assignmentLate": false,
+          "coatWet": true,
+          "homeCallDone": false,
+          "flags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": false,
+            "leaving": false,
+            "callActive": false,
+            "dawnSeen": true,
+            "sheetPlaced": true,
+            "bedMade": true,
+            "firstMeal": false,
+            "chargerPlugged": true,
+            "firstCallDone": true,
+            "doorOpened": false,
+            "leavingForMeal": false,
+            "roommateAway": false,
+            "mealCollected": false,
+            "lampAdjusted": true,
+            "cupSteady": true,
+            "rackMoved": true,
+            "alarmOnPillow": true,
+            "takeoutOrdered": false,
+            "laptopOpen": false,
+            "assignmentSent": false,
+            "assignmentLate": false,
+            "coatWet": true,
+            "homeCallDone": false
+          },
+          "panel": null
+        },
+        "occurred": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door"
+        ],
+        "replaying": false,
+        "mainAct": 4,
+        "gazeTime": 0,
+        "position": {
+          "x": 340,
+          "y": 153
+        },
+        "remaining": 7,
+        "readyToAdvance": false,
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act5:coat",
+            "label": "未干的外套",
+            "x": 386,
+            "y": 200
+          }
+        ],
+        "dialogue": null,
+        "witnessed": [
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door"
+        ],
+        "heartSeen": false,
+        "completed": false,
+        "paused": false,
+        "transition": true,
+        "ending": false,
+        "sceneReady": true,
+        "audio": null,
+        "memories": null
+      }
+    },
+    {
+      "name": "第五幕从窗台内侧开始",
+      "passed": true,
+      "details": {
+        "x": 340,
+        "y": 153
+      }
+    },
+    {
+      "name": "第一幕出现箱子热点",
+      "passed": true,
+      "details": [
+        {
+          "kind": "next",
+          "id": "act1:suitcase",
+          "label": "箱子拐角",
+          "x": 350,
+          "y": 388
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：箱子拐角",
+      "passed": true,
+      "details": {
+        "x": 659.875,
+        "y": 821.734375,
+        "hit": "箱子拐角"
+      }
+    },
+    {
+      "name": "第一幕真实移动可到达箱子",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 91.4,
+          "y": 207.3
+        },
+        {
+          "t": 1,
+          "x": 154,
+          "y": 261.7
+        },
+        {
+          "t": 1.5,
+          "x": 230.3,
+          "y": 327.9
+        },
+        {
+          "t": 2,
+          "x": 308,
+          "y": 375.3
+        }
+      ]
+    },
+    {
+      "name": "箱子对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "有人抱着一条厚毯子进来。",
+        "key": "act1:suitcase",
+        "x": 350,
+        "y": 388,
+        "audible": true
+      }
+    },
+    {
+      "name": "第一幕出现厚衣热点",
+      "passed": true,
+      "details": [
+        {
+          "kind": "next",
+          "id": "act1:blanket",
+          "label": "床边的厚衣",
+          "x": 580,
+          "y": 315
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：床边的厚衣",
+      "passed": true,
+      "details": {
+        "x": 1066.5625,
+        "y": 692.640625,
+        "hit": "床边的厚衣"
+      }
+    },
+    {
+      "name": "第一幕真实移动可到达厚衣",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 351.5,
+          "y": 385
+        },
+        {
+          "t": 1,
+          "x": 416.4,
+          "y": 341.9
+        },
+        {
+          "t": 1.5,
+          "x": 492.8,
+          "y": 319.7
+        },
+        {
+          "t": 2,
+          "x": 555.1,
+          "y": 314.6
+        }
+      ]
+    },
+    {
+      "name": "厚衣对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "这几件先拿出来吧。天冷了再寄。",
+        "key": "act1:blanket",
+        "x": 580,
+        "y": 315,
+        "audible": true
+      }
+    },
+    {
+      "name": "第一幕出现合箱热点",
+      "passed": true,
+      "details": [
+        {
+          "kind": "next",
+          "id": "act1:pack",
+          "label": "合上的箱子",
+          "x": 350,
+          "y": 388
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：合上的箱子",
+      "passed": true,
+      "details": {
+        "x": 659.875,
+        "y": 821.734375,
+        "hit": "合上的箱子"
+      }
+    },
+    {
+      "name": "第一幕真实移动可到达合箱",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 570.2,
+          "y": 319.3
+        },
+        {
+          "t": 1,
+          "x": 506.8,
+          "y": 361.3
+        },
+        {
+          "t": 1.5,
+          "x": 430.4,
+          "y": 383.3
+        },
+        {
+          "t": 2,
+          "x": 370.3,
+          "y": 388.4
+        }
+      ]
+    },
+    {
+      "name": "合箱对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "压着箱盖的手伸向拉链。",
+        "key": "act1:pack",
+        "x": 350,
+        "y": 388,
+        "audible": true
+      }
+    },
+    {
+      "name": "清晨歇脚点落在衣柜顶",
+      "passed": true,
+      "details": [
+        {
+          "kind": "phaseRest",
+          "id": "act1:morning",
+          "label": "衣柜顶",
+          "x": 35,
+          "y": 94
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：衣柜顶",
+      "passed": true,
+      "details": {
+        "x": 102.875,
+        "y": 301.796875,
+        "hit": "衣柜顶"
+      }
+    },
+    {
+      "name": "第一幕真实移动可到达衣柜顶",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 349.3,
+          "y": 384.8
+        },
+        {
+          "t": 1,
+          "x": 284.7,
+          "y": 328.4
+        },
+        {
+          "t": 1.5,
+          "x": 208.4,
+          "y": 261.9
+        },
+        {
+          "t": 2,
+          "x": 131,
+          "y": 194.5
+        },
+        {
+          "t": 2.5,
+          "x": 63.1,
+          "y": 129.4
+        },
+        {
+          "t": 3,
+          "x": 57.8,
+          "y": 99.7
+        },
+        {
+          "t": 3.5,
+          "x": 42.8,
+          "y": 93.3
+        }
+      ]
+    },
+    {
+      "name": "衣柜顶歇息播放清晨的灯",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "再醒来，尘埃仍在昨夜落定的地方。窗外还没亮透。",
+        "key": "act1:morning",
+        "x": 35,
+        "y": 94,
+        "audible": true
+      }
+    },
+    {
+      "name": "清晨对话发生在衣柜顶",
+      "passed": true,
+      "details": {
+        "x": 35,
+        "y": 94
+      }
+    },
+    {
+      "name": "羊群热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act2:sheep",
+            "label": "草浪里的羊",
+            "x": 335,
+            "y": 280
+          }
+        ],
+        "act": "act2"
+      }
+    },
+    {
+      "name": "热点可点击：草浪里的羊",
+      "passed": true,
+      "details": {
+        "x": 633.34375,
+        "y": 630.734375,
+        "hit": "草浪里的羊"
+      }
+    },
+    {
+      "name": "羊群真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "羊群对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "风从草原深处过来，一道草浪慢慢展开。",
+        "key": "act2:sheep",
+        "x": 335,
+        "y": 280,
+        "audible": true
+      }
+    },
+    {
+      "name": "牛群热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act2:cows",
+            "label": "缓坡上的牛",
+            "x": 524,
+            "y": 250
+          }
+        ],
+        "act": "act2"
+      }
+    },
+    {
+      "name": "热点可点击：缓坡上的牛",
+      "passed": true,
+      "details": {
+        "x": 967.546875,
+        "y": 577.6875,
+        "hit": "缓坡上的牛"
+      }
+    },
+    {
+      "name": "牛群真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "牛群对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "更远处，几头深褐色的牛散在缓坡上。",
+        "key": "act2:cows",
+        "x": 524,
+        "y": 250,
+        "audible": true
+      }
+    },
+    {
+      "name": "看羊人热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act2:herder",
+            "label": "远处看羊的人",
+            "x": 614,
+            "y": 252
+          }
+        ],
+        "act": "act2"
+      }
+    },
+    {
+      "name": "热点可点击：远处看羊的人",
+      "passed": true,
+      "details": {
+        "x": 1126.6875,
+        "y": 581.21875,
+        "hit": "远处看羊的人"
+      }
+    },
+    {
+      "name": "看羊人真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "看羊人对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "远处的圈栏旁，一个看护羊群的人慢慢走着。",
+        "key": "act2:herder",
+        "x": 614,
+        "y": 252,
+        "audible": true
+      }
+    },
+    {
+      "name": "日出热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act2:sun",
+            "label": "东方天际",
+            "x": 432,
+            "y": 204
+          }
+        ],
+        "act": "act2"
+      }
+    },
+    {
+      "name": "热点可点击：东方天际",
+      "passed": true,
+      "details": {
+        "x": 804.875,
+        "y": 496.328125,
+        "hit": "东方天际"
+      }
+    },
+    {
+      "name": "日出真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "日出对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "东方的天际亮了一线。",
+        "key": "act2:sun",
+        "x": 432,
+        "y": 204,
+        "audible": true
+      }
+    },
+    {
+      "name": "日出后出现停留目标",
+      "passed": true,
+      "details": [
+        {
+          "kind": "heart",
+          "id": "heart",
+          "label": "再停留一会儿",
+          "x": 432,
+          "y": 204
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：再停留一会儿",
+      "passed": true,
+      "details": {
+        "x": 804.875,
+        "y": 496.328125,
+        "hit": "再停留一会儿"
+      }
+    },
+    {
+      "name": "日出停留已记下",
+      "passed": true,
+      "details": {
+        "act": 1,
+        "actId": "act2",
+        "started": true,
+        "actTime": 57.3,
+        "phase": "dawn",
+        "scene": {
+          "packed": true,
+          "morning": true,
+          "breakfastReady": true,
+          "homeKeyTaken": true,
+          "cuffReady": true,
+          "attached": true,
+          "leaving": false,
+          "callActive": false,
+          "dawnSeen": true,
+          "flags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": true,
+            "leaving": false,
+            "callActive": false,
+            "dawnSeen": true
+          },
+          "panel": null
+        },
+        "occurred": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun"
+        ],
+        "replaying": false,
+        "mainAct": 1,
+        "gazeTime": 57.3,
+        "position": {
+          "x": 432,
+          "y": 204
+        },
+        "remaining": 0,
+        "readyToAdvance": true,
+        "targets": [
+          {
+            "kind": "leave",
+            "id": "act2:leave",
+            "label": "继续去大学",
+            "x": 103,
+            "y": 389
+          }
+        ],
+        "dialogue": null,
+        "witnessed": [
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "heart"
+        ],
+        "heartSeen": true,
+        "completed": false,
+        "paused": false,
+        "transition": false,
+        "ending": false,
+        "sceneReady": true,
+        "audio": null,
+        "memories": null
+      }
+    },
+    {
+      "name": "继续去大学热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "leave",
+            "id": "act2:leave",
+            "label": "继续去大学",
+            "x": 103,
+            "y": 389
+          }
+        ],
+        "act": "act2"
+      }
+    },
+    {
+      "name": "热点可点击：继续去大学",
+      "passed": true,
+      "details": {
+        "x": 223.125,
+        "y": 823.515625,
+        "hit": "继续去大学"
+      }
+    },
+    {
+      "name": "继续去大学真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "继续去大学对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "leave",
+        "index": 0,
+        "text": "公交车从远处缓缓驶向候车区。",
+        "key": "",
+        "x": 103,
+        "y": 389,
+        "audible": true
+      }
+    },
+    {
+      "name": "草原结束自然进入报到日",
+      "passed": true,
+      "details": {
+        "act": 2,
+        "actId": "act3",
+        "started": true,
+        "actTime": 1.3,
+        "phase": "day",
+        "scene": {
+          "packed": true,
+          "morning": true,
+          "breakfastReady": true,
+          "homeKeyTaken": true,
+          "cuffReady": true,
+          "attached": false,
+          "leaving": false,
+          "callActive": false,
+          "dawnSeen": true,
+          "sheetPlaced": false,
+          "bedMade": false,
+          "firstMeal": false,
+          "chargerPlugged": false,
+          "firstCallDone": false,
+          "doorOpened": true,
+          "leavingForMeal": false,
+          "roommateAway": false,
+          "mealCollected": false,
+          "flags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": false,
+            "leaving": false,
+            "callActive": false,
+            "dawnSeen": true,
+            "sheetPlaced": false,
+            "bedMade": false,
+            "firstMeal": false,
+            "chargerPlugged": false,
+            "firstCallDone": false,
+            "doorOpened": true,
+            "leavingForMeal": false,
+            "roommateAway": false,
+            "mealCollected": false
+          },
+          "panel": null
+        },
+        "occurred": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun"
+        ],
+        "replaying": false,
+        "mainAct": 2,
+        "gazeTime": 0,
+        "position": {
+          "x": 721,
+          "y": 223.7
+        },
+        "remaining": 5,
+        "readyToAdvance": false,
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act3:roommate",
+            "label": "门口的室友",
+            "x": 700,
+            "y": 286
+          }
+        ],
+        "dialogue": null,
+        "witnessed": [
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "heart"
+        ],
+        "heartSeen": true,
+        "completed": false,
+        "paused": false,
+        "transition": false,
+        "ending": false,
+        "sceneReady": true,
+        "audio": null,
+        "memories": null
+      }
+    },
+    {
+      "name": "门口室友热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act3:roommate",
+            "label": "门口的室友",
+            "x": 700,
+            "y": 286
+          }
+        ],
+        "act": "act3"
+      }
+    },
+    {
+      "name": "热点可点击：门口的室友",
+      "passed": true,
+      "details": {
+        "x": 1278.75,
+        "y": 641.34375,
+        "hit": "门口的室友"
+      }
+    },
+    {
+      "name": "门口室友真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 720,
+          "y": 227.3
+        },
+        {
+          "t": 1,
+          "x": 708.2,
+          "y": 262.6
+        }
+      ]
+    },
+    {
+      "name": "门口室友对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "这边没人，床上也空着。",
+        "key": "act3:roommate",
+        "x": 700,
+        "y": 286,
+        "audible": true
+      }
+    },
+    {
+      "name": "桌侧插座热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act3:outlet",
+            "label": "桌侧的插座",
+            "x": 207,
+            "y": 289
+          }
+        ],
+        "act": "act3"
+      }
+    },
+    {
+      "name": "热点可点击：桌侧的插座",
+      "passed": true,
+      "details": {
+        "x": 407.015625,
+        "y": 646.65625,
+        "hit": "桌侧的插座"
+      }
+    },
+    {
+      "name": "桌侧插座真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 697.4,
+          "y": 281.2
+        },
+        {
+          "t": 1,
+          "x": 635.2,
+          "y": 285.9
+        },
+        {
+          "t": 1.5,
+          "x": 558.9,
+          "y": 288.5
+        },
+        {
+          "t": 2,
+          "x": 479,
+          "y": 289
+        },
+        {
+          "t": 2.5,
+          "x": 401.5,
+          "y": 289.1
+        },
+        {
+          "t": 3,
+          "x": 324,
+          "y": 289
+        },
+        {
+          "t": 3.5,
+          "x": 250.7,
+          "y": 289
+        }
+      ]
+    },
+    {
+      "name": "桌侧插座对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "家里的钥匙被取出来，和刚领到的房门钥匙并排放下。",
+        "key": "act3:outlet",
+        "x": 207,
+        "y": 289,
+        "audible": true
+      }
+    },
+    {
+      "name": "床架热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act3:bunk",
+            "label": "床架横杆",
+            "x": 170,
+            "y": 205
+          }
+        ],
+        "act": "act3"
+      }
+    },
+    {
+      "name": "热点可点击：床架横杆",
+      "passed": true,
+      "details": {
+        "x": 341.59375,
+        "y": 498.09375,
+        "hit": "床架横杆"
+      }
+    },
+    {
+      "name": "床架真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 208.7,
+          "y": 285
+        },
+        {
+          "t": 1,
+          "x": 185.6,
+          "y": 238.1
+        }
+      ]
+    },
+    {
+      "name": "床架对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "床单在上方抖开，一角落到梯子外面，下面的人抬手托住。",
+        "key": "act3:bunk",
+        "x": 170,
+        "y": 205,
+        "audible": true
+      }
+    },
+    {
+      "name": "床边视频热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act3:call",
+            "label": "床边的视频",
+            "x": 200,
+            "y": 125
+          }
+        ],
+        "act": "act3"
+      }
+    },
+    {
+      "name": "热点可点击：床边的视频",
+      "passed": true,
+      "details": {
+        "x": 394.640625,
+        "y": 356.625,
+        "hit": "床边的视频"
+      }
+    },
+    {
+      "name": "床边视频真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 173.7,
+          "y": 205.3
+        },
+        {
+          "t": 1,
+          "x": 190,
+          "y": 156.9
+        }
+      ]
+    },
+    {
+      "name": "床边视频对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "青年在床沿接通视频，把手机举起来。",
+        "key": "act3:call",
+        "x": 200,
+        "y": 125,
+        "audible": true
+      }
+    },
+    {
+      "name": "第一顿饭热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act3:meal",
+            "label": "有人等的门口",
+            "x": 738,
+            "y": 250
+          }
+        ],
+        "act": "act3"
+      }
+    },
+    {
+      "name": "热点可点击：有人等的门口",
+      "passed": true,
+      "details": {
+        "x": 1345.953125,
+        "y": 577.6875,
+        "hit": "有人等的门口"
+      }
+    },
+    {
+      "name": "第一顿饭真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 203.7,
+          "y": 133.7
+        },
+        {
+          "t": 1,
+          "x": 268.5,
+          "y": 189.9
+        },
+        {
+          "t": 1.5,
+          "x": 344.9,
+          "y": 235
+        },
+        {
+          "t": 2,
+          "x": 422.3,
+          "y": 249.1
+        },
+        {
+          "t": 2.5,
+          "x": 502.4,
+          "y": 250.9
+        },
+        {
+          "t": 3,
+          "x": 579.9,
+          "y": 250.4
+        },
+        {
+          "t": 3.5,
+          "x": 657.4,
+          "y": 250.1
+        },
+        {
+          "t": 4,
+          "x": 716.4,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "name": "第一顿饭对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "吃饭了没有？",
+        "key": "act3:meal",
+        "x": 738,
+        "y": 250,
+        "audible": true
+      }
+    },
+    {
+      "name": "报到日收束在门框上沿",
+      "passed": true,
+      "details": [
+        {
+          "kind": "rest",
+          "id": "act3:rest",
+          "label": "门框上沿",
+          "x": 736,
+          "y": 93
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：门框上沿",
+      "passed": true,
+      "details": {
+        "x": 1342.40625,
+        "y": 300.03125,
+        "hit": "门框上沿"
+      }
+    },
+    {
+      "name": "门框上沿自然进入第四幕",
+      "passed": true,
+      "details": {
+        "act": 3,
+        "actId": "act4",
+        "started": true,
+        "actTime": 1.3,
+        "phase": "night",
+        "scene": {
+          "packed": true,
+          "morning": true,
+          "breakfastReady": true,
+          "homeKeyTaken": true,
+          "cuffReady": true,
+          "attached": false,
+          "leaving": false,
+          "callActive": false,
+          "dawnSeen": true,
+          "sheetPlaced": true,
+          "bedMade": true,
+          "firstMeal": false,
+          "chargerPlugged": true,
+          "firstCallDone": true,
+          "doorOpened": false,
+          "leavingForMeal": false,
+          "roommateAway": false,
+          "mealCollected": false,
+          "lampAdjusted": false,
+          "cupSteady": false,
+          "rackMoved": false,
+          "alarmOnPillow": false,
+          "flags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": false,
+            "leaving": false,
+            "callActive": false,
+            "dawnSeen": true,
+            "sheetPlaced": true,
+            "bedMade": true,
+            "firstMeal": false,
+            "chargerPlugged": true,
+            "firstCallDone": true,
+            "doorOpened": false,
+            "leavingForMeal": false,
+            "roommateAway": false,
+            "mealCollected": false,
+            "lampAdjusted": false,
+            "cupSteady": false,
+            "rackMoved": false,
+            "alarmOnPillow": false
+          },
+          "panel": null
+        },
+        "occurred": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal"
+        ],
+        "replaying": false,
+        "mainAct": 3,
+        "gazeTime": 0,
+        "position": {
+          "x": 737.1,
+          "y": 91.9
+        },
+        "remaining": 5,
+        "readyToAdvance": false,
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act4:lamp",
+            "label": "台灯",
+            "x": 74,
+            "y": 283
+          }
+        ],
+        "dialogue": null,
+        "witnessed": [
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "heart",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal"
+        ],
+        "heartSeen": true,
+        "completed": false,
+        "paused": false,
+        "transition": false,
+        "ending": false,
+        "sceneReady": true,
+        "audio": null,
+        "memories": null
+      }
+    },
+    {
+      "name": "第四幕承接门框上沿的落点",
+      "passed": true,
+      "details": {
+        "x": 737.1,
+        "y": 91.9
+      }
+    },
+    {
+      "name": "台灯热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act4:lamp",
+            "label": "台灯",
+            "x": 74,
+            "y": 283
+          }
+        ],
+        "act": "act4"
+      }
+    },
+    {
+      "name": "热点可点击：台灯",
+      "passed": true,
+      "details": {
+        "x": 171.84375,
+        "y": 636.046875,
+        "hit": "台灯"
+      }
+    },
+    {
+      "name": "台灯真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 732.5,
+          "y": 93
+        },
+        {
+          "t": 1,
+          "x": 668,
+          "y": 115
+        },
+        {
+          "t": 1.5,
+          "x": 591.6,
+          "y": 177.7
+        },
+        {
+          "t": 2,
+          "x": 514.2,
+          "y": 241.9
+        },
+        {
+          "t": 2.5,
+          "x": 436.7,
+          "y": 275.5
+        },
+        {
+          "t": 3,
+          "x": 356.6,
+          "y": 283.6
+        },
+        {
+          "t": 3.5,
+          "x": 279.1,
+          "y": 283.8
+        },
+        {
+          "t": 4,
+          "x": 201.6,
+          "y": 283.3
+        },
+        {
+          "t": 4.5,
+          "x": 126.3,
+          "y": 283
+        }
+      ]
+    },
+    {
+      "name": "台灯对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "灯能往里转一点吗？",
+        "key": "act4:lamp",
+        "x": 74,
+        "y": 283,
+        "audible": true
+      }
+    },
+    {
+      "name": "水杯热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act4:cup",
+            "label": "邻桌的水杯",
+            "x": 542,
+            "y": 307
+          }
+        ],
+        "act": "act4"
+      }
+    },
+    {
+      "name": "热点可点击：邻桌的水杯",
+      "passed": true,
+      "details": {
+        "x": 999.375,
+        "y": 678.484375,
+        "hit": "邻桌的水杯"
+      }
+    },
+    {
+      "name": "水杯真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 84.3,
+          "y": 284.5
+        },
+        {
+          "t": 1,
+          "x": 147.9,
+          "y": 298.2
+        },
+        {
+          "t": 1.5,
+          "x": 224.3,
+          "y": 305.5
+        },
+        {
+          "t": 2,
+          "x": 301.7,
+          "y": 307.1
+        },
+        {
+          "t": 2.5,
+          "x": 381.7,
+          "y": 307.2
+        },
+        {
+          "t": 3,
+          "x": 459.2,
+          "y": 307.1
+        },
+        {
+          "t": 3.5,
+          "x": 519.4,
+          "y": 307
+        }
+      ]
+    },
+    {
+      "name": "水杯对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "青年起身去接水，衣角挂住邻桌的杯柄。另一张桌前的室友伸手扶住杯子。",
+        "key": "act4:cup",
+        "x": 542,
+        "y": 307,
+        "audible": true
+      }
+    },
+    {
+      "name": "衣架热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act4:rack",
+            "label": "窗前的小衣架",
+            "x": 400,
+            "y": 199
+          }
+        ],
+        "act": "act4"
+      }
+    },
+    {
+      "name": "热点可点击：窗前的小衣架",
+      "passed": true,
+      "details": {
+        "x": 748.28125,
+        "y": 487.484375,
+        "hit": "窗前的小衣架"
+      }
+    },
+    {
+      "name": "衣架真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 532.6,
+          "y": 302.8
+        },
+        {
+          "t": 1,
+          "x": 470.5,
+          "y": 249.6
+        },
+        {
+          "t": 1.5,
+          "x": 418,
+          "y": 210.5
+        }
+      ]
+    },
+    {
+      "name": "衣架对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "窗前只挂着一两件临时未干的衣服。青年经过时避开垂下的衣袖。",
+        "key": "act4:rack",
+        "x": 400,
+        "y": 199,
+        "audible": true
+      }
+    },
+    {
+      "name": "书架闹钟热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "phaseRest",
+            "id": "act4:alarm",
+            "label": "书架顶端",
+            "x": 237,
+            "y": 231
+          }
+        ],
+        "act": "act4"
+      }
+    },
+    {
+      "name": "热点可点击：书架顶端",
+      "passed": true,
+      "details": {
+        "x": 460.0625,
+        "y": 544.078125,
+        "hit": "书架顶端"
+      }
+    },
+    {
+      "name": "书架闹钟真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 398.5,
+          "y": 202
+        },
+        {
+          "t": 1,
+          "x": 336.2,
+          "y": 219.3
+        },
+        {
+          "t": 1.5,
+          "x": 269.5,
+          "y": 228.9
+        }
+      ]
+    },
+    {
+      "name": "书架闹钟对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "再醒来，窗边已经泛白。闹钟响了三遍，一只手才终于摸到手机。",
+        "key": "act4:alarm",
+        "x": 237,
+        "y": 231,
+        "audible": true
+      }
+    },
+    {
+      "name": "书架门边热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "phaseRest",
+            "id": "act4:door",
+            "label": "书架顶端",
+            "x": 237,
+            "y": 231
+          }
+        ],
+        "act": "act4"
+      }
+    },
+    {
+      "name": "热点可点击：书架顶端",
+      "passed": true,
+      "details": {
+        "x": 460.0625,
+        "y": 544.078125,
+        "hit": "书架顶端"
+      }
+    },
+    {
+      "name": "书架门边真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "书架门边对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "往后的几次苏醒，闹钟仍有忘记关的时候。灯也偶尔转回原来的方向，有人提醒，隔一会儿才又低下去。",
+        "key": "act4:door",
+        "x": 237,
+        "y": 231,
+        "audible": true
+      }
+    },
+    {
+      "name": "第四幕收束点仍在窗台内侧",
+      "passed": true,
+      "details": [
+        {
+          "kind": "rest",
+          "id": "act4:rest",
+          "label": "窗台内侧",
+          "x": 340,
+          "y": 153
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：窗台内侧",
+      "passed": true,
+      "details": {
+        "x": 642.1875,
+        "y": 406.140625,
+        "hit": "窗台内侧"
+      }
+    },
+    {
+      "name": "窗台歇息自然进入雨夜",
+      "passed": true,
+      "details": {
+        "act": 4,
+        "actId": "act5",
+        "started": true,
+        "actTime": 1.3,
+        "phase": "evening",
+        "scene": {
+          "packed": true,
+          "morning": true,
+          "breakfastReady": true,
+          "homeKeyTaken": true,
+          "cuffReady": true,
+          "attached": false,
+          "leaving": false,
+          "callActive": false,
+          "dawnSeen": true,
+          "sheetPlaced": true,
+          "bedMade": true,
+          "firstMeal": false,
+          "chargerPlugged": true,
+          "firstCallDone": true,
+          "doorOpened": false,
+          "leavingForMeal": false,
+          "roommateAway": false,
+          "mealCollected": false,
+          "lampAdjusted": true,
+          "cupSteady": true,
+          "rackMoved": true,
+          "alarmOnPillow": true,
+          "takeoutOrdered": false,
+          "laptopOpen": false,
+          "assignmentSent": false,
+          "assignmentLate": false,
+          "coatWet": true,
+          "homeCallDone": false,
+          "flags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": false,
+            "leaving": false,
+            "callActive": false,
+            "dawnSeen": true,
+            "sheetPlaced": true,
+            "bedMade": true,
+            "firstMeal": false,
+            "chargerPlugged": true,
+            "firstCallDone": true,
+            "doorOpened": false,
+            "leavingForMeal": false,
+            "roommateAway": false,
+            "mealCollected": false,
+            "lampAdjusted": true,
+            "cupSteady": true,
+            "rackMoved": true,
+            "alarmOnPillow": true,
+            "takeoutOrdered": false,
+            "laptopOpen": false,
+            "assignmentSent": false,
+            "assignmentLate": false,
+            "coatWet": true,
+            "homeCallDone": false
+          },
+          "panel": null
+        },
+        "occurred": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door"
+        ],
+        "replaying": false,
+        "mainAct": 4,
+        "gazeTime": 0,
+        "position": {
+          "x": 337.7,
+          "y": 154.8
+        },
+        "remaining": 7,
+        "readyToAdvance": false,
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act5:coat",
+            "label": "未干的外套",
+            "x": 386,
+            "y": 200
+          }
+        ],
+        "dialogue": null,
+        "witnessed": [
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "heart",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door"
+        ],
+        "heartSeen": true,
+        "completed": false,
+        "paused": false,
+        "transition": false,
+        "ending": false,
+        "sceneReady": true,
+        "audio": null,
+        "memories": null
+      }
+    },
+    {
+      "name": "雨夜承接窗台的落点",
+      "passed": true,
+      "details": {
+        "x": 337.7,
+        "y": 154.8
+      }
+    },
+    {
+      "name": "湿外套热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act5:coat",
+            "label": "未干的外套",
+            "x": 386,
+            "y": 200
+          }
+        ],
+        "act": "act5"
+      }
+    },
+    {
+      "name": "热点可点击：未干的外套",
+      "passed": true,
+      "details": {
+        "x": 723.53125,
+        "y": 489.265625,
+        "hit": "未干的外套"
+      }
+    },
+    {
+      "name": "湿外套真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 340.2,
+          "y": 157.4
+        },
+        {
+          "t": 1,
+          "x": 368.3,
+          "y": 183.8
+        }
+      ]
+    },
+    {
+      "name": "湿外套对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "室友临出门看见青年捏了捏袖口，又把外套挂回去。",
+        "key": "act5:coat",
+        "x": 386,
+        "y": 200,
+        "audible": true
+      }
+    },
+    {
+      "name": "电脑热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act5:laptop",
+            "label": "桌上的电脑",
+            "x": 176,
+            "y": 302
+          }
+        ],
+        "act": "act5"
+      }
+    },
+    {
+      "name": "热点可点击：桌上的电脑",
+      "passed": true,
+      "details": {
+        "x": 352.203125,
+        "y": 669.640625,
+        "hit": "桌上的电脑"
+      }
+    },
+    {
+      "name": "电脑真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 376.1,
+          "y": 199.7
+        },
+        {
+          "t": 1,
+          "x": 311.2,
+          "y": 254.5
+        },
+        {
+          "t": 1.5,
+          "x": 235.9,
+          "y": 291.6
+        }
+      ]
+    },
+    {
+      "name": "电脑对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "电脑打开。青年看了一会儿屏幕，把手机贴到耳边。",
+        "key": "act5:laptop",
+        "x": 176,
+        "y": 302,
+        "audible": true
+      }
+    },
+    {
+      "name": "家里来电热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act5:phone",
+            "label": "家里来电",
+            "x": 111,
+            "y": 305
+          }
+        ],
+        "act": "act5"
+      }
+    },
+    {
+      "name": "热点可点击：家里来电",
+      "passed": true,
+      "details": {
+        "x": 237.265625,
+        "y": 674.953125,
+        "hit": "家里来电"
+      }
+    },
+    {
+      "name": "家里来电真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 176.7,
+          "y": 303.4
+        },
+        {
+          "t": 1,
+          "x": 137.2,
+          "y": 304.4
+        }
+      ]
+    },
+    {
+      "name": "家里来电对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "文件补发出去。电脑合上，其他人还没有回来。青年拿起饭卡，看了一眼时间，又放回去。",
+        "key": "act5:phone",
+        "x": 111,
+        "y": 305,
+        "audible": true
+      }
+    },
+    {
+      "name": "说出烦心事热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act5:confide",
+            "label": "没有马上结束的通话",
+            "x": 111,
+            "y": 305
+          }
+        ],
+        "act": "act5"
+      }
+    },
+    {
+      "name": "热点可点击：没有马上结束的通话",
+      "passed": true,
+      "details": {
+        "x": 237.265625,
+        "y": 674.953125,
+        "hit": "没有马上结束的通话"
+      }
+    },
+    {
+      "name": "说出烦心事真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "说出烦心事对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "人慢慢坐正，手指沿着手机壳边缘蹭了一圈。",
+        "key": "act5:confide",
+        "x": 111,
+        "y": 305,
+        "audible": true
+      }
+    },
+    {
+      "name": "点餐热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act5:meal",
+            "label": "点餐的手机",
+            "x": 176,
+            "y": 306
+          }
+        ],
+        "act": "act5"
+      }
+    },
+    {
+      "name": "热点可点击：点餐的手机",
+      "passed": true,
+      "details": {
+        "x": 352.203125,
+        "y": 676.71875,
+        "hit": "点餐的手机"
+      }
+    },
+    {
+      "name": "点餐真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 119.9,
+          "y": 305.2
+        },
+        {
+          "t": 1,
+          "x": 153.5,
+          "y": 305.8
+        }
+      ]
+    },
+    {
+      "name": "点餐对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "饭点好没有？",
+        "key": "act5:meal",
+        "x": 176,
+        "y": 306,
+        "audible": true
+      }
+    },
+    {
+      "name": "取餐热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act5:takeout",
+            "label": "取餐提醒",
+            "x": 176,
+            "y": 306
+          }
+        ],
+        "act": "act5"
+      }
+    },
+    {
+      "name": "热点可点击：取餐提醒",
+      "passed": true,
+      "details": {
+        "x": 352.203125,
+        "y": 676.71875,
+        "hit": "取餐提醒"
+      }
+    },
+    {
+      "name": "取餐真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "取餐对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "电话说完后，手机亮起取餐通知。青年拿上手机和伞，下楼去宿舍区入口取饭。",
+        "key": "act5:takeout",
+        "x": 176,
+        "y": 306,
+        "audible": true
+      }
+    },
+    {
+      "name": "取饭回来热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act5:mealArrived",
+            "label": "取回来的饭",
+            "x": 176,
+            "y": 306
+          }
+        ],
+        "act": "act5"
+      }
+    },
+    {
+      "name": "热点可点击：取回来的饭",
+      "passed": true,
+      "details": {
+        "x": 352.203125,
+        "y": 676.71875,
+        "hit": "取回来的饭"
+      }
+    },
+    {
+      "name": "取饭回来真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "取饭回来对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "过了一会儿，脚步回到门口。外卖袋放到桌边，伞收在入口旁。",
+        "key": "act5:mealArrived",
+        "x": 176,
+        "y": 306,
+        "audible": true
+      }
+    },
+    {
+      "name": "雨夜收束在书架顶端",
+      "passed": true,
+      "details": [
+        {
+          "kind": "rest",
+          "id": "act5:rest",
+          "label": "书架顶端",
+          "x": 235,
+          "y": 231
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：书架顶端",
+      "passed": true,
+      "details": {
+        "x": 456.53125,
+        "y": 544.078125,
+        "hit": "书架顶端"
+      }
+    },
+    {
+      "name": "书架顶端自然进入最后一幕",
+      "passed": true,
+      "details": {
+        "act": 5,
+        "actId": "act6",
+        "started": true,
+        "actTime": 1.3,
+        "phase": "morning",
+        "scene": {
+          "packed": true,
+          "morning": true,
+          "breakfastReady": true,
+          "homeKeyTaken": true,
+          "cuffReady": true,
+          "attached": false,
+          "leaving": false,
+          "callActive": false,
+          "dawnSeen": true,
+          "sheetPlaced": true,
+          "bedMade": true,
+          "firstMeal": false,
+          "chargerPlugged": true,
+          "firstCallDone": true,
+          "doorOpened": true,
+          "leavingForMeal": false,
+          "roommateAway": false,
+          "mealCollected": false,
+          "lampAdjusted": true,
+          "cupSteady": true,
+          "rackMoved": true,
+          "alarmOnPillow": true,
+          "takeoutOrdered": false,
+          "laptopOpen": false,
+          "assignmentSent": true,
+          "assignmentLate": true,
+          "coatWet": false,
+          "homeCallDone": false,
+          "umbrellaTaken": false,
+          "keysTogether": false,
+          "flags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": false,
+            "leaving": false,
+            "callActive": false,
+            "dawnSeen": true,
+            "sheetPlaced": true,
+            "bedMade": true,
+            "firstMeal": false,
+            "chargerPlugged": true,
+            "firstCallDone": true,
+            "doorOpened": true,
+            "leavingForMeal": false,
+            "roommateAway": false,
+            "mealCollected": false,
+            "lampAdjusted": true,
+            "cupSteady": true,
+            "rackMoved": true,
+            "alarmOnPillow": true,
+            "takeoutOrdered": false,
+            "laptopOpen": false,
+            "assignmentSent": true,
+            "assignmentLate": true,
+            "coatWet": false,
+            "homeCallDone": false,
+            "umbrellaTaken": false,
+            "keysTogether": false
+          },
+          "panel": null
+        },
+        "occurred": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door",
+          "act5:coat",
+          "act5:laptop",
+          "act5:phone",
+          "act5:confide",
+          "act5:meal",
+          "act5:takeout",
+          "act5:mealArrived"
+        ],
+        "replaying": false,
+        "mainAct": 5,
+        "gazeTime": 0,
+        "position": {
+          "x": 240.8,
+          "y": 229.6
+        },
+        "remaining": 5,
+        "readyToAdvance": false,
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act6:call",
+            "label": "桌上的电话",
+            "x": 111,
+            "y": 305
+          }
+        ],
+        "dialogue": null,
+        "witnessed": [
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "heart",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door",
+          "act5:coat",
+          "act5:laptop",
+          "act5:phone",
+          "act5:confide",
+          "act5:meal",
+          "act5:takeout",
+          "act5:mealArrived"
+        ],
+        "heartSeen": true,
+        "completed": false,
+        "paused": false,
+        "transition": false,
+        "ending": false,
+        "sceneReady": true,
+        "audio": null,
+        "memories": null
+      }
+    },
+    {
+      "name": "最后一幕承接书架的落点",
+      "passed": true,
+      "details": {
+        "x": 240.8,
+        "y": 229.6
+      }
+    },
+    {
+      "name": "清晨电话热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act6:call",
+            "label": "桌上的电话",
+            "x": 111,
+            "y": 305
+          }
+        ],
+        "act": "act6"
+      }
+    },
+    {
+      "name": "热点可点击：桌上的电话",
+      "passed": true,
+      "details": {
+        "x": 237.265625,
+        "y": 674.953125,
+        "hit": "桌上的电话"
+      }
+    },
+    {
+      "name": "清晨电话真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 236.8,
+          "y": 233.6
+        },
+        {
+          "t": 1,
+          "x": 173.4,
+          "y": 277.5
+        },
+        {
+          "t": 1.5,
+          "x": 125.7,
+          "y": 300.2
+        }
+      ]
+    },
+    {
+      "name": "清晨电话对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "青年收拾背包，把手机立在书桌上，声音放得很低。",
+        "key": "act6:call",
+        "x": 111,
+        "y": 305,
+        "audible": true
+      }
+    },
+    {
+      "name": "说完的事热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act6:result",
+            "label": "说完的那件事",
+            "x": 111,
+            "y": 305
+          }
+        ],
+        "act": "act6"
+      }
+    },
+    {
+      "name": "热点可点击：说完的那件事",
+      "passed": true,
+      "details": {
+        "x": 237.265625,
+        "y": 674.953125,
+        "hit": "说完的那件事"
+      }
+    },
+    {
+      "name": "说完的事真实移动可达",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "说完的事对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "我上回说的那个，后来收了。",
+        "key": "act6:result",
+        "x": 111,
+        "y": 305,
+        "audible": true
+      }
+    },
+    {
+      "name": "两把钥匙热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act6:keys",
+            "label": "同一个圈上的钥匙",
+            "x": 204,
+            "y": 305
+          }
+        ],
+        "act": "act6"
+      }
+    },
+    {
+      "name": "热点可点击：同一个圈上的钥匙",
+      "passed": true,
+      "details": {
+        "x": 401.71875,
+        "y": 674.953125,
+        "hit": "同一个圈上的钥匙"
+      }
+    },
+    {
+      "name": "两把钥匙真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 122.3,
+          "y": 304.2
+        },
+        {
+          "t": 1,
+          "x": 172.3,
+          "y": 304.7
+        }
+      ]
+    },
+    {
+      "name": "两把钥匙对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "门外响起两下轻敲。",
+        "key": "act6:keys",
+        "x": 204,
+        "y": 305,
+        "audible": true
+      }
+    },
+    {
+      "name": "外套与伞热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act6:coat",
+            "label": "门边的外套和伞",
+            "x": 676,
+            "y": 258
+          }
+        ],
+        "act": "act6"
+      }
+    },
+    {
+      "name": "热点可点击：门边的外套和伞",
+      "passed": true,
+      "details": {
+        "x": 1236.3125,
+        "y": 591.828125,
+        "hit": "门边的外套和伞"
+      }
+    },
+    {
+      "name": "外套与伞真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 203.7,
+          "y": 302.3
+        },
+        {
+          "t": 1,
+          "x": 266.3,
+          "y": 275.7
+        },
+        {
+          "t": 1.5,
+          "x": 345.1,
+          "y": 260.9
+        },
+        {
+          "t": 2,
+          "x": 422.5,
+          "y": 257.7
+        },
+        {
+          "t": 2.5,
+          "x": 500,
+          "y": 257.7
+        },
+        {
+          "t": 3,
+          "x": 580.1,
+          "y": 257.9
+        },
+        {
+          "t": 3.5,
+          "x": 646.4,
+          "y": 258
+        }
+      ]
+    },
+    {
+      "name": "外套与伞对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "这路你走过吗？",
+        "key": "act6:coat",
+        "x": 676,
+        "y": 258,
+        "audible": true
+      }
+    },
+    {
+      "name": "开着的房门热点落在门口",
+      "passed": true,
+      "details": [
+        {
+          "kind": "next",
+          "id": "act6:window",
+          "label": "开着的房门",
+          "x": 700,
+          "y": 258
+        }
+      ]
+    },
+    {
+      "name": "开着的房门热点出现",
+      "passed": true,
+      "details": {
+        "targets": [
+          {
+            "kind": "next",
+            "id": "act6:window",
+            "label": "开着的房门",
+            "x": 700,
+            "y": 258
+          }
+        ],
+        "act": "act6"
+      }
+    },
+    {
+      "name": "热点可点击：开着的房门",
+      "passed": true,
+      "details": {
+        "x": 1278.75,
+        "y": 591.828125,
+        "hit": "开着的房门"
+      }
+    },
+    {
+      "name": "开着的房门真实移动可达",
+      "passed": true,
+      "details": [
+        {
+          "t": 0.5,
+          "x": 674.7,
+          "y": 257.7
+        }
+      ]
+    },
+    {
+      "name": "开着的房门对话正确开始",
+      "passed": true,
+      "details": {
+        "kind": "story",
+        "index": 0,
+        "text": "里面的床帘动了一下，传来一声问话。",
+        "key": "act6:window",
+        "x": 700,
+        "y": 258,
+        "audible": true
+      }
+    },
+    {
+      "name": "最后一幕收束在门口",
+      "passed": true,
+      "details": [
+        {
+          "kind": "leave",
+          "id": "act6:leave",
+          "label": "门口",
+          "x": 736,
+          "y": 271
+        }
+      ]
+    },
+    {
+      "name": "热点可点击：门口",
+      "passed": true,
+      "details": {
+        "x": 1342.40625,
+        "y": 614.828125,
+        "hit": "门口"
+      }
+    },
+    {
+      "name": "门口离开对话开始",
+      "passed": true,
+      "details": {
+        "kind": "leave",
+        "index": 0,
+        "text": "门被拉开，走廊的气流掠过书架。",
+        "key": "",
+        "x": 736,
+        "y": 271,
+        "audible": true
+      }
+    },
+    {
+      "name": "真实步行可以走到第三章结尾",
+      "passed": true,
+      "details": {
+        "act": 5,
+        "actId": "act6",
+        "started": true,
+        "actTime": 93.1,
+        "phase": "morning",
+        "scene": {
+          "packed": true,
+          "morning": true,
+          "breakfastReady": true,
+          "homeKeyTaken": true,
+          "cuffReady": true,
+          "attached": false,
+          "leaving": true,
+          "callActive": false,
+          "dawnSeen": true,
+          "sheetPlaced": true,
+          "bedMade": true,
+          "firstMeal": false,
+          "chargerPlugged": true,
+          "firstCallDone": true,
+          "doorOpened": true,
+          "leavingForMeal": false,
+          "roommateAway": false,
+          "mealCollected": false,
+          "lampAdjusted": true,
+          "cupSteady": true,
+          "rackMoved": true,
+          "alarmOnPillow": true,
+          "takeoutOrdered": false,
+          "laptopOpen": false,
+          "assignmentSent": true,
+          "assignmentLate": true,
+          "coatWet": false,
+          "homeCallDone": true,
+          "umbrellaTaken": true,
+          "keysTogether": true,
+          "flags": {
+            "packed": true,
+            "morning": true,
+            "breakfastReady": true,
+            "homeKeyTaken": true,
+            "cuffReady": true,
+            "attached": false,
+            "leaving": true,
+            "callActive": false,
+            "dawnSeen": true,
+            "sheetPlaced": true,
+            "bedMade": true,
+            "firstMeal": false,
+            "chargerPlugged": true,
+            "firstCallDone": true,
+            "doorOpened": true,
+            "leavingForMeal": false,
+            "roommateAway": false,
+            "mealCollected": false,
+            "lampAdjusted": true,
+            "cupSteady": true,
+            "rackMoved": true,
+            "alarmOnPillow": true,
+            "takeoutOrdered": false,
+            "laptopOpen": false,
+            "assignmentSent": true,
+            "assignmentLate": true,
+            "coatWet": false,
+            "homeCallDone": true,
+            "umbrellaTaken": true,
+            "keysTogether": true
+          },
+          "panel": null
+        },
+        "occurred": [
+          "act1:suitcase",
+          "act1:blanket",
+          "act1:pack",
+          "act1:morning",
+          "act1:marks",
+          "act1:breakfast",
+          "act1:homeKey",
+          "act1:cuff",
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door",
+          "act5:coat",
+          "act5:laptop",
+          "act5:phone",
+          "act5:confide",
+          "act5:meal",
+          "act5:takeout",
+          "act5:mealArrived",
+          "act6:call",
+          "act6:result",
+          "act6:keys",
+          "act6:coat",
+          "act6:window"
+        ],
+        "replaying": false,
+        "mainAct": 5,
+        "gazeTime": 0,
+        "position": {
+          "x": 740.5,
+          "y": 272.4
+        },
+        "remaining": 0,
+        "readyToAdvance": true,
+        "targets": [
+          {
+            "kind": "leave",
+            "id": "act6:leave",
+            "label": "门口",
+            "x": 736,
+            "y": 271
+          }
+        ],
+        "dialogue": null,
+        "witnessed": [
+          "act2:sheep",
+          "act2:cows",
+          "act2:herder",
+          "act2:sun",
+          "heart",
+          "act3:roommate",
+          "act3:outlet",
+          "act3:bunk",
+          "act3:call",
+          "act3:meal",
+          "act4:lamp",
+          "act4:cup",
+          "act4:rack",
+          "act4:alarm",
+          "act4:door",
+          "act5:coat",
+          "act5:laptop",
+          "act5:phone",
+          "act5:confide",
+          "act5:meal",
+          "act5:takeout",
+          "act5:mealArrived",
+          "act6:call",
+          "act6:result",
+          "act6:keys",
+          "act6:coat",
+          "act6:window",
+          "ending"
+        ],
+        "heartSeen": true,
+        "completed": true,
+        "paused": false,
+        "transition": false,
+        "ending": true,
+        "sceneReady": true,
+        "audio": null,
+        "memories": null
+      }
+    },
+    {
+      "name": "结尾画面完整",
+      "passed": true,
+      "details": "第 三 章 · 完\n明天，还从这里出门。\n\n原来，远方也有这样的早晨。\n\n让风继续 · 第四章 →\n再待一会儿\n重访这一段路 →"
+    },
+    {
+      "name": "无浏览器脚本异常",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "act4-start.png",
+    "act4-shelf-hotspot.png",
+    "act4-alarm-rest.png",
+    "act4-door-rest.png",
+    "act5-start.png",
+    "act1-wardrobe-rest.png",
+    "act3-rest-to-act4.png",
+    "act5-rest-to-act6.png",
+    "act6-door-hotspot.png",
+    "ch3-real-walk-ending.png"
+  ],
+  "method": "Isolated Chrome profile; hotspots clicked on screen; dust moves without warp()."
+}

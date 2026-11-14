@@ -3,7 +3,9 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const BASE=(process.env.BASE_URL||'http://127.0.0.1:4186').replace(/\/$/,'');
 const CDP=(process.env.CDP_URL||'http://127.0.0.1:9256').replace(/\/$/,'');
-const dir=fileURLToPath(new URL('./artifacts/ch3-continuity-20261112/',import.meta.url));
+const dir = process.env.QA_OUTPUT_DIR
+  ? process.env.QA_OUTPUT_DIR.replace(/\/$/, '') + '/'
+  : fileURLToPath(new URL('./artifacts/ch3-continuity-20261112/',import.meta.url));
 await fs.mkdir(dir,{recursive:true});
 const browserInfo=await(await fetch(`${CDP}/json/version`)).json();
 const browserSocket=new WebSocket(browserInfo.webSocketDebuggerUrl);

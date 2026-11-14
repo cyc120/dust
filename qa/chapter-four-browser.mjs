@@ -8,7 +8,9 @@ const BASE = (process.env.BASE_URL || 'http://127.0.0.1:4192').replace(/\/$/, ''
 const CDP = (process.env.CDP_URL || 'http://127.0.0.1:9362').replace(/\/$/, '');
 const KEY = 'dust.memories.v1';
 const FACT_PREFIX = 'dust.memory.fact.v1.';
-const output = fileURLToPath(new URL('./artifacts/ch4-gameplay-20261114/', import.meta.url));
+const output = process.env.QA_OUTPUT_DIR
+  ? process.env.QA_OUTPUT_DIR.replace(/\/$/, '') + '/'
+  : fileURLToPath(new URL('./artifacts/ch4-gameplay-20261114/', import.meta.url));
 await fs.mkdir(output, { recursive: true });
 
 const report = {

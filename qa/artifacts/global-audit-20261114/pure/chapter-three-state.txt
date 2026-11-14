@@ -1,0 +1,30 @@
+{
+  "passed": 23,
+  "failed": 0,
+  "checks": [
+    "legacy progress migrates without restoring an early chapter as completed",
+    "missed events leave persistent results and permit progression without all memories",
+    "crossing the night boundary requires a rest and preserves the actual supporting point",
+    "completed lamp changes survive dialogue completion, save, and restore",
+    "walking away ends audible dialogue without collecting unseen lines",
+    "the meadow can be observed from its fixed first-person viewpoint",
+    "replay can supplement memories while leaving main position, flags, time, and completion intact",
+    "explicit saves throughout replay return keep the main position and unfinished dialogue",
+    "pagehide before and after the return midpoint preserves a completed main ending",
+    "a minute of uninterrupted gaze produces one inner moment; pause freezes it",
+    "early gaze exit keeps the quiet minimum and reads the closing heart exactly once",
+    "closed door blocks free movement and its open state permits passage",
+    "travel panels cannot be skipped in one burst and retain their ordered scenes",
+    "scene reconstruction resets temporary flags at each chapter, preserves lasting changes, and excludes future defaults",
+    "a saved travel panel restores its legal id, current sentence, reading time, and remaining route",
+    "an unfinished heart resumes its current sentence once and a completed heart stays completed on reload",
+    "ordinary story dialogue resumes the saved sentence without replaying the event",
+    "rest dialogue resumes at the supporting point where the listener woke",
+    "a newly closed door projects grains to the interior and survives reload",
+    "old v2 saves recover unread full-sunrise heart lines without inventing an early-exit heart",
+    "location and wind labels follow morning, weekend, and travel panels",
+    "weekend rest retains its action and chapter completion uses the current objective",
+    "resting until the weekend updates the scene and migrates earlier morning labels"
+  ],
+  "failures": []
+}

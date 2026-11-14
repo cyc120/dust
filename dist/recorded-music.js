@@ -18,13 +18,26 @@ export const MUSIC_TRACKS = {
     title: 'Cylinder Five', artist: 'Chris Zabriskie', file: './audio/music/cylinder-five.mp3', gain: .099,
     source: 'https://chriszabriskie.com/cylinders/',
   },
+  inThisMoment: {
+    title: 'In This Moment', artist: 'Scott Buckley', file: './audio/music/in-this-moment.mp3', gain: .11,
+    source: 'https://www.scottbuckley.com.au/library/in-this-moment/',
+  },
+  solace: {
+    title: 'Solace', artist: 'Scott Buckley', file: './audio/music/solace.mp3', gain: .11,
+    source: 'https://www.scottbuckley.com.au/library/solace/',
+  },
+  hymnToTheDawn: {
+    title: 'Hymn to the Dawn', artist: 'Scott Buckley', file: './audio/music/hymn-to-the-dawn.mp3', gain: .11,
+    source: 'https://www.scottbuckley.com.au/library/hymn-to-the-dawn/',
+  },
 };
 
 export const CUE_TRACKS = {
   town: 'clearAir', river: 'clearAir', homecoming: 'clearAir', dormitory: 'clearAir',
-  shelter: 'reverie', questions: 'reverie', adolescence: 'reverie', onward: 'reverie',
+  shelter: 'solace', questions: 'reverie', adolescence: 'inThisMoment', onward: 'reverie',
   departure: 'hiraeth', distance: 'hiraeth', rainletter: 'hiraeth',
   threshold: 'cylinderFive', night: 'cylinderFive', lamplight: 'cylinderFive', afterglow: 'cylinderFive',
+  sunrise: 'hymnToTheDawn',
 };
 
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -220,7 +233,9 @@ export class SceneMusic extends AdaptiveScore {
     // old paused source could briefly restart during a simultaneous cue change.
     this.updatingSelection = true;
     super.update(key, options);
-    const trackId = CUE_TRACKS[key] || null;
+    let trackId = CUE_TRACKS[key] || null;
+    if (options.trackId === null) trackId = null;
+    else if (typeof options.trackId === 'string' && Object.hasOwn(MUSIC_TRACKS, options.trackId)) trackId = options.trackId;
     if (trackId !== this.desiredTrackId) this.selectRecording(trackId);
     const now = this.context.currentTime;
     if (trackId && this.status === 'fallback' && now >= this.retryAt && !this.muted && !this.paused) {

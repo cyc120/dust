@@ -48,7 +48,7 @@ function fixture(rawSave = null, search = '?qa=1') {
       },
       open() { options.onOpen?.(); },
       close() { options.onClose?.(); },
-      snapshot: () => ({ unlocked: [...unlocked], count: unlocked.size, total: 44 }),
+      snapshot: () => ({ unlocked: [...unlocked], count: unlocked.size, total: 60 }),
     };
   };
   const context = vm.createContext({
@@ -58,6 +58,7 @@ function fixture(rawSave = null, search = '?qa=1') {
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     document: { hidden: false, getElementById: element, querySelector: element, createElement: () => new Element(), addEventListener() {} },
     window: { addEventListener(type, listener) { const listeners=windowListeners.get(type)||[];listeners.push(listener);windowListeners.set(type,listeners); } }, positionHotspots() {}, drawThreeScene() {}, initMemories,
+    initFloatingStick: () => ({ reset() {} }),
     ChapterThreeSound: class {
       setMuted() {} setPaused() {} resume() {} cue() {} dispose() {} update() {} snapshot() { return {}; }
     },
@@ -80,11 +81,32 @@ function fixture(rawSave = null, search = '?qa=1') {
     assert.equal(run('!!s.dialogue'), false, 'dialogue eventually finishes');
   };
   const dispatchWindow = (type,event={}) => { for(const listener of windowListeners.get(type)||[])listener(event); };
-  return { run, tick, snapshot, saved, drain, element, dispatchWindow };
+  const choose = id => run(`(() => {
+    const target = test.currentTargets().find(item => item.id === ${JSON.stringify(id)});
+    if (!target) throw Error('Target unavailable: ' + ${JSON.stringify(id)});
+    window.__dustThree.warp(target.x, target.y);
+    test.useTarget(target);
+  })()`);
+  const playPending = ({ until = null, miss = false } = {}) => {
+    for (let guard = 0; guard < 30; guard++) {
+      const target = snapshot().targets.find(item => ['next', 'phaseRest'].includes(item.kind));
+      if (!target || target.id === until) return;
+      choose(target.id);
+      if (snapshot().transition) tick(3.2);
+      if (miss) { run('window.__dustThree.warp(744,24)'); tick(.1); }
+      else drain();
+    }
+    throw Error('Pending events did not finish');
+  };
+  return { run, tick, snapshot, saved, drain, element, dispatchWindow, choose, playPending };
 }
 
 const checks = [];
-function check(name, fn) { fn(); checks.push(name); }
+const failures = [];
+function check(name, fn) {
+  try { fn(); checks.push(name); }
+  catch (error) { failures.push({ name, error: error.stack }); }
+}
 
 check('legacy progress migrates without restoring an early chapter as completed', () => {
   const f = fixture({ version: 1, act: 0, unlocked: 5, completed: true, actTime: 4,
@@ -102,7 +124,7 @@ check('legacy progress migrates without restoring an early chapter as completed'
 check('missed events leave persistent results and permit progression without all memories', () => {
   const f = fixture();
   f.run('test.start(); test.changeAct(4); window.__dustThree.warp(744,24)');
-  f.tick(180);
+  f.playPending({ miss: true });
   const state = f.snapshot();
   assert.equal(state.remaining, 0);
   assert.equal(state.readyToAdvance, true);
@@ -117,13 +139,13 @@ check('missed events leave persistent results and permit progression without all
 check('crossing the night boundary requires a rest and preserves the actual supporting point', () => {
   const f = fixture();
   f.run('test.start(); test.changeAct(0); window.__dustThree.warp(744,24)');
-  f.tick(100);
+  f.playPending({ until: 'act1:morning' });
   let state = f.snapshot();
   assert.equal(state.phase, 'night');
-  assert.equal(state.phaseRestPending, 'act1:morning');
-  const time = state.actTime;
+  assert.ok(state.targets.some(target => target.kind === 'phaseRest' && target.id === 'act1:morning'));
   f.tick(30);
-  assert.equal(f.snapshot().actTime, time, 'clock waits at the cross-night boundary');
+  assert.equal(f.snapshot().phase, 'night', 'waiting alone does not cross the night boundary');
+  assert.ok(!f.snapshot().occurred.includes('act1:morning'));
   f.run('const restTarget = test.currentTargets().find(t => t.kind === "phaseRest"); window.__dustThree.warp(restTarget.x,restTarget.y); test.useTarget(restTarget)');
   const restingPoint = f.snapshot().position;
   f.tick(3.3);
@@ -136,7 +158,7 @@ check('crossing the night boundary requires a rest and preserves the actual supp
 check('completed lamp changes survive dialogue completion, save, and restore', () => {
   const f = fixture();
   f.run('test.start(); test.changeAct(3); window.__dustThree.warp(ACTS[3].moments[0].x,ACTS[3].moments[0].y)');
-  f.tick(5.1);
+  f.choose('act4:lamp');
   assert.equal(f.snapshot().dialogue.key, 'act4:lamp');
   f.drain();
   assert.equal(f.snapshot().scene.lampAdjusted, true);
@@ -150,7 +172,7 @@ check('completed lamp changes survive dialogue completion, save, and restore', (
 check('walking away ends audible dialogue without collecting unseen lines', () => {
   const f = fixture();
   f.run('test.start(); test.changeAct(3); window.__dustThree.warp(ACTS[3].moments[0].x,ACTS[3].moments[0].y)');
-  f.tick(5.1);
+  f.choose('act4:lamp');
   assert.equal(f.snapshot().dialogue.key, 'act4:lamp');
   f.run('window.__dustThree.warp(650,50)');
   f.tick(.1);
@@ -159,6 +181,18 @@ check('walking away ends audible dialogue without collecting unseen lines', () =
   assert.ok(!state.witnessed.includes('act4:lamp'));
   assert.equal(state.scene.lampAdjusted, true);
   assert.ok(state.targets.some(target => target.id === 'act4:lamp' && target.kind === 'aftermath'));
+});
+
+check('the meadow can be observed from its fixed first-person viewpoint', () => {
+  const f = fixture();
+  f.run('test.start(); test.changeAct(1)');
+  const point = f.snapshot().position;
+  f.run('test.useTarget(test.currentTargets().find(target => target.id === "act2:sheep"))');
+  f.tick(.2);
+  assert.equal(f.snapshot().dialogue.key, 'act2:sheep');
+  assert.deepEqual(f.snapshot().position, point);
+  f.drain();
+  assert.ok(f.snapshot().witnessed.includes('act2:sheep'));
 });
 
 check('replay can supplement memories while leaving main position, flags, time, and completion intact', () => {
@@ -170,7 +204,7 @@ check('replay can supplement memories while leaving main position, flags, time, 
   f.run('test.setPause(true); test.beginReplay(0)');
   f.tick(1.8); f.drain();
   f.run('window.__dustThree.warp(ACTS[0].moments[0].x,ACTS[0].moments[0].y)');
-  f.tick(4.1); f.drain();
+  f.choose('act1:suitcase'); f.drain();
   let state = f.snapshot();
   assert.equal(state.replaying, true);
   assert.equal(state.mainAct, 4);
@@ -196,7 +230,7 @@ check('replay can supplement memories while leaving main position, flags, time, 
 check('explicit saves throughout replay return keep the main position and unfinished dialogue', () => {
   const f = fixture();
   f.run('test.start(); test.changeAct(3); window.__dustThree.warp(ACTS[3].moments[0].x,ACTS[3].moments[0].y)');
-  f.tick(5.1);f.run('test.advanceDialogue()');f.tick(.8);f.run('test.save()');
+  f.choose('act4:lamp');f.run('test.advanceDialogue()');f.tick(.8);f.run('test.save()');
   const main = f.saved();
   assert.equal(main.continuation.kind, 'story');
   f.run('test.setPause(true); test.beginReplay(0)');f.tick(1.8);f.drain();
@@ -305,7 +339,7 @@ check('scene reconstruction resets temporary flags at each chapter, preserves la
   f.run('test.changeAct(4)');
   assert.equal(f.snapshot().scene.doorOpened, false, 'chapter five closes the door opened in chapter four');
   assert.equal(f.snapshot().scene.lampAdjusted, true, 'the lamp stays adjusted across chapters');
-  f.run('window.__dustThree.warp(744,24)'); f.tick(180);
+  f.playPending({ miss: true });
   assert.equal(f.snapshot().scene.mealCollected, true);
   f.run('test.changeAct(5)');
   assert.equal(f.snapshot().scene.mealCollected, false, 'chapter six does not keep yesterday\'s meal bag');
@@ -379,7 +413,7 @@ check('an unfinished heart resumes its current sentence once and a completed hea
 check('ordinary story dialogue resumes the saved sentence without replaying the event', () => {
   const f = fixture();
   f.run('test.start(); test.changeAct(3); window.__dustThree.warp(ACTS[3].moments[0].x,ACTS[3].moments[0].y)');
-  f.tick(5.1);
+  f.choose('act4:lamp');
   f.run('test.advanceDialogue()');
   f.tick(1.2);
   f.run('test.save()');
@@ -401,7 +435,7 @@ check('ordinary story dialogue resumes the saved sentence without replaying the 
 check('rest dialogue resumes at the supporting point where the listener woke', () => {
   const f = fixture();
   f.run('test.start(); test.changeAct(0); window.__dustThree.warp(744,24)');
-  f.tick(100);
+  f.playPending({ until: 'act1:morning' });
   f.run('const rest=test.currentTargets().find(t=>t.kind==="phaseRest"); window.__dustThree.warp(rest.x,rest.y); test.useTarget(rest)');
   f.tick(3.3);
   f.run('test.advanceDialogue(); test.save()');
@@ -454,7 +488,8 @@ check('location and wind labels follow morning, weekend, and travel panels', () 
 
 check('weekend rest retains its action and chapter completion uses the current objective', () => {
   const f = fixture();
-  f.run('test.start(); test.changeAct(3); s.phaseRestPending={key:"act4:door",moment:ACTS[3].moments.find(m=>m.id==="door")}');
+  f.run('test.start(); test.changeAct(3)');
+  f.playPending({ until: 'act4:door' });
   assert.equal(f.run('test.currentTargets().find(t=>t.kind==="phaseRest").action'), '落定，歇到周末');
   f.run('s.phaseRestPending=null; s.actTime=200; for(const m of ACTS[3].moments)s.occurred.add(momentKey(ACTS[3],m)); afterMoment(ACTS[3].moments.at(-1),"act4:door")');
   assert.equal(f.element('home-room-toast').textContent, f.run('ACTS[3].doneObjective'));
@@ -475,4 +510,5 @@ check('resting until the weekend updates the scene and migrates earlier morning 
   assert.equal(g.snapshot().phase, 'weekend');
 });
 
-console.log(JSON.stringify({ passed: checks.length, checks }, null, 2));
+console.log(JSON.stringify({ passed: checks.length, failed: failures.length, checks, failures }, null, 2));
+if (failures.length) process.exitCode = 1;

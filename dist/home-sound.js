@@ -117,7 +117,8 @@ export class HomeSound {
     const tension = !night && (act === 4 ? .62 : act === 3 && !doorOpen ? .42 : act === 2 ? .18 : 0);
     const air = opening * (AIR_LEVELS[room] ?? .019) * (night ? .58 : 1)
       * (closed ? .62 : 1) * (.8 + wind * .65);
-    this.mix = { wind, air, windowOpen: opening > 0, opening, progress, tension, night, closed };
+    const trackId = completed ? 'cylinderFive' : night ? (act === 1 ? 'solace' : 'cylinderFive') : undefined;
+    this.mix = { wind, air, windowOpen: opening > 0, opening, progress, tension, night, closed, trackId };
     this.target(this.air.gain, air, .65, .0001);
     this.target(this.filter.frequency,
       (room === 'balcony' ? 760 : room === 'kitchen' ? 490 : closed ? 250 : 360) + wind * 170, .65);
@@ -127,7 +128,7 @@ export class HomeSound {
       tone: (closed ? 800 : room === 'parents' || room === 'bath' ? 1500 : night ? 2000 : 2600) * (1 - settle * .14),
       space: room === 'balcony' ? .32 : room === 'bath' ? .17 : .24,
       wind, progress, tension, intimacy: night ? .9 : closed ? .75 : room === 'parents' ? .6 : .15,
-      ending: completed,
+      ending: completed, trackId,
     });
   }
 

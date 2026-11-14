@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 
 const BASE = (process.env.BASE_URL || 'http://127.0.0.1:4192').replace(/\/$/, '');
 const CDP = (process.env.CDP_URL || 'http://127.0.0.1:9362').replace(/\/$/, '');
-const directory = fileURLToPath(new URL('./artifacts/ch4-audio-20261114/', import.meta.url));
+const directory = process.env.QA_OUTPUT_DIR
+  ? process.env.QA_OUTPUT_DIR.replace(/\/$/, '') + '/'
+  : fileURLToPath(new URL('./artifacts/ch4-audio-20261114/', import.meta.url));
 await fs.mkdir(directory, { recursive: true });
 const report = { method: 'Chrome isolated browser context, actual UI clicks and an analyser on the final Web Audio output.', checks: [], errors: [], samples: [] };
 const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
@@ -183,6 +185,22 @@ try {
   result = await sample(game, 'foreground');
   check('回到标签恢复单一音频上下文', !result.snapshot.paused && result.contexts === 1, result);
 
+  await game.evaluate(`
+    window.__dustFour.advance(100);
+    window.__dustFour.rest();
+    window.__dustFour.advance(40);
+    window.__dustFour.target('schoolhall', 'window');
+    window.__dustFour.advance(10);
+  `);
+  result = await sample(game, 'first-observed-memory');
+  check('亲自查看窗框解锁新记忆时提示音复用同一上下文', result.contexts === 1 &&
+    await game.evaluate('window.__dustFour.snapshot().evidence["ch4.window-years"]?.includes("aftermath")'), result);
+  await click(game, '#pause');
+  result = await sample(game, 'paused-after-memory');
+  check('新记忆提示音随游戏暂停停止实际输出', silent(result) && result.contexts === 1 && result.levels.length === 1, result);
+  await click(game, '#resume');
+  const mainStage = await game.evaluate('window.__dustFour.snapshot().stageId');
+
   await navigate(game, 'chapter-four.html?stage=leak&qa=1');
   await click(game, '#start');
   result = await sample(game, 'leak-start');
@@ -193,7 +211,7 @@ try {
   await game.evaluate('window.__dustFour.advance(400)');
   result = await sample(game, 'kitchen-supply-off');
   check('关厨房供水后滴水结束且卫浴供水独立', !result.snapshot.mix.dripping && await game.evaluate('window.__dustFour.snapshot().flags.bathWater===true'), result);
-  check('制作预览没有写入第四章正式主线', await game.evaluate('JSON.parse(localStorage.getItem("dust.chapter.four.v1")).stageId') === 'window');
+  check('制作预览没有写入第四章正式主线', await game.evaluate('JSON.parse(localStorage.getItem("dust.chapter.four.v1")).stageId') === mainStage);
 
   await navigate(game, 'chapter-four.html?stage=repair&qa=1');
   await click(game, '#start');

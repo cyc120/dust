@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 const BASE_URL = (process.env.BASE_URL || 'http://127.0.0.1:4182').replace(/\/$/, '');
 const CDP_URL = (process.env.CDP_URL || 'http://127.0.0.1:9245').replace(/\/$/, '');
-const artifacts = fileURLToPath(new URL('./artifacts/', import.meta.url));
+const artifacts = process.env.ARTIFACT_DIR || fileURLToPath(new URL('./artifacts/', import.meta.url));
 await fs.mkdir(artifacts, { recursive: true });
 const artifactPath = name => join(artifacts, name);
 const browserInfo=await(await fetch(CDP_URL+'/json/version')).json();

@@ -6,7 +6,9 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const BASE=(process.env.BASE_URL||'http://127.0.0.1:4186').replace(/\/$/,'');
 const CDP=(process.env.CDP_URL||'http://127.0.0.1:9256').replace(/\/$/,'');
-const dir=fileURLToPath(new URL('./artifacts/ch3-walk-20261113/',import.meta.url));
+const dir = process.env.QA_OUTPUT_DIR
+  ? process.env.QA_OUTPUT_DIR.replace(/\/$/, '') + '/'
+  : fileURLToPath(new URL('./artifacts/ch3-walk-20261113/',import.meta.url));
 await fs.mkdir(dir,{recursive:true});
 const report={checks:[],errors:[],screenshots:[],method:'Isolated Chrome profile; hotspots clicked on screen; dust moves without warp().'};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));

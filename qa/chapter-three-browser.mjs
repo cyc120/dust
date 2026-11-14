@@ -5,7 +5,9 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const BASE=(process.env.BASE_URL||'http://127.0.0.1:4186').replace(/\/$/,'');
 const CDP=(process.env.CDP_URL||'http://127.0.0.1:9256').replace(/\/$/,'');
-const dir=fileURLToPath(new URL('./artifacts/ch3-continuity-20261112/',import.meta.url));
+const dir = process.env.QA_OUTPUT_DIR
+  ? process.env.QA_OUTPUT_DIR.replace(/\/$/, '') + '/'
+  : fileURLToPath(new URL('./artifacts/ch3-continuity-20261112/',import.meta.url));
 await fs.mkdir(dir,{recursive:true});
 const report={checks:[],errors:[],screenshots:[],method:'Isolated Chrome profile; normal DOM input with QA-only clock advancement and positioning.'};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -53,6 +55,8 @@ async function clickTarget(t){
 async function size(width,height,mobile){await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await call('Emulation.setTouchEmulationEnabled',{enabled:mobile,maxTouchPoints:1});}
 try{
   await call('Runtime.enable');await call('Page.enable');await call('Network.enable');await call('Network.setCacheDisabled',{cacheDisabled:true});
+  await call('Emulation.setFocusEmulationEnabled', { enabled: true });
+  report.method += ' CDP focus emulation keeps the gameplay suite visible after reload; actual background output is checked by the audio suite.';
   await size(1440,1000,false);
   await navigate();await evaluate('localStorage.removeItem("dust.chapter.three.v1")');await navigate();await clickId('home-start');
   await wait(120);

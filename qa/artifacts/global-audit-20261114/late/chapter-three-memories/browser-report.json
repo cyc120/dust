@@ -1,0 +1,450 @@
+{
+  "checks": [
+    {
+      "name": "共享尘走过覆盖层已注入第三章",
+      "passed": true,
+      "details": {
+        "exists": true,
+        "hidden": false,
+        "groups": [
+          "第一章 · 路",
+          "第二章 · 六段日子",
+          "第二章 · 这个家",
+          "第三章 · 出发",
+          "第三章 · 远方",
+          "第三章 · 这间宿舍",
+          "第四章 · 灯火",
+          "风里"
+        ],
+        "cards": 60,
+        "masked": [
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口"
+        ],
+        "maskedIds": [
+          "beyond",
+          "thisSide",
+          "lastMark",
+          "sealedWindow",
+          "thisEnd",
+          "remembered",
+          "still",
+          "balcony"
+        ],
+        "count": "0 道痕迹已留下60 道还在风里",
+        "scrollWidth": 1120,
+        "clientWidth": 1120,
+        "footer": "60道痕迹，都是走过的地方。风会记得你停下来的地方。"
+      }
+    },
+    {
+      "name": "八个分组顺序正确",
+      "passed": true,
+      "details": [
+        "第一章 · 路",
+        "第二章 · 六段日子",
+        "第二章 · 这个家",
+        "第三章 · 出发",
+        "第三章 · 远方",
+        "第三章 · 这间宿舍",
+        "第四章 · 灯火",
+        "风里"
+      ]
+    },
+    {
+      "name": "总条目为60",
+      "passed": true,
+      "details": 60
+    },
+    {
+      "name": "三枚第三章隐藏条目未解锁前遮罩",
+      "passed": true,
+      "details": [
+        "beyond",
+        "thisSide",
+        "lastMark",
+        "sealedWindow",
+        "thisEnd",
+        "remembered",
+        "still",
+        "balcony"
+      ]
+    },
+    {
+      "name": "计数文案为0与60",
+      "passed": true,
+      "details": "0 道痕迹已留下60 道还在风里"
+    },
+    {
+      "name": "页脚按注册数写60道痕迹",
+      "passed": true,
+      "details": "60道痕迹，都是走过的地方。风会记得你停下来的地方。"
+    },
+    {
+      "name": "桌面无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "游戏开始前也可收起尘走过",
+      "passed": true
+    },
+    {
+      "name": "暂停入口同步60总数",
+      "passed": true
+    },
+    {
+      "name": "点击页头可打开共享尘走过",
+      "passed": true
+    },
+    {
+      "name": "打开尘走过时游戏暂停",
+      "passed": true,
+      "details": {
+        "paused": true
+      }
+    },
+    {
+      "name": "Esc 关闭尘走过并回到游戏",
+      "passed": true,
+      "details": false
+    },
+    {
+      "name": "关闭后恢复游玩",
+      "passed": true,
+      "details": {
+        "paused": false
+      }
+    },
+    {
+      "name": "暂停菜单入口可打开尘走过",
+      "passed": true,
+      "details": {
+        "exists": true,
+        "hidden": false,
+        "groups": [
+          "第一章 · 路",
+          "第二章 · 六段日子",
+          "第二章 · 这个家",
+          "第三章 · 出发",
+          "第三章 · 远方",
+          "第三章 · 这间宿舍",
+          "第四章 · 灯火",
+          "风里"
+        ],
+        "cards": 60,
+        "masked": [
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口"
+        ],
+        "maskedIds": [
+          "beyond",
+          "thisSide",
+          "lastMark",
+          "sealedWindow",
+          "thisEnd",
+          "remembered",
+          "still",
+          "balcony"
+        ],
+        "count": "0 道痕迹已留下60 道还在风里",
+        "scrollWidth": 1120,
+        "clientWidth": 1120,
+        "footer": "60道痕迹，都是走过的地方。风会记得你停下来的地方。"
+      }
+    },
+    {
+      "name": "从暂停打开后关闭仍停在暂停",
+      "passed": true
+    },
+    {
+      "name": "自动游玩可结章",
+      "passed": true,
+      "details": {
+        "ending": true,
+        "act": 5
+      }
+    },
+    {
+      "name": "六幕全部进入",
+      "passed": true,
+      "details": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "17 条第三章成就全部解锁",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "count": 17,
+        "unlocked": [
+          "suitcase",
+          "lastMark",
+          "cuff",
+          "platform",
+          "sealedWindow",
+          "grassLow",
+          "farMorning",
+          "rightStop",
+          "firstKey",
+          "bunkBar",
+          "doorTop",
+          "lampIn",
+          "alarmThree",
+          "wetCoat",
+          "thisEnd",
+          "corridorSill",
+          "tomorrow"
+        ]
+      }
+    },
+    {
+      "name": "成就提示条实际出现过",
+      "passed": true,
+      "details": 3
+    },
+    {
+      "name": "计数达到17",
+      "passed": true,
+      "details": {
+        "unlocked": [
+          "suitcase",
+          "lastMark",
+          "cuff",
+          "platform",
+          "sealedWindow",
+          "grassLow",
+          "farMorning",
+          "rightStop",
+          "firstKey",
+          "bunkBar",
+          "doorTop",
+          "lampIn",
+          "alarmThree",
+          "wetCoat",
+          "thisEnd",
+          "corridorSill",
+          "tomorrow"
+        ],
+        "count": 17,
+        "total": 60,
+        "rooms": [],
+        "roomLines": [],
+        "lines": 0,
+        "words": [],
+        "unread": true
+      }
+    },
+    {
+      "name": "完成后第三章隐藏条目已显形",
+      "passed": true,
+      "details": [
+        "beyond",
+        "thisSide",
+        "remembered",
+        "still",
+        "balcony"
+      ]
+    },
+    {
+      "name": "旧存档继续时静默补齐第三章成就",
+      "passed": true,
+      "details": {
+        "legacyMissing": [],
+        "count": 17
+      }
+    },
+    {
+      "name": "静默补齐不弹提示",
+      "passed": true
+    },
+    {
+      "name": "竖屏隐藏页头尘走过入口",
+      "passed": true
+    },
+    {
+      "name": "竖屏共享尘走过可打开",
+      "passed": true,
+      "details": {
+        "exists": true,
+        "hidden": false,
+        "groups": [
+          "第一章 · 路",
+          "第二章 · 六段日子",
+          "第二章 · 这个家",
+          "第三章 · 出发",
+          "第三章 · 远方",
+          "第三章 · 这间宿舍",
+          "第四章 · 灯火",
+          "风里"
+        ],
+        "cards": 60,
+        "masked": [
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口"
+        ],
+        "maskedIds": [
+          "beyond",
+          "thisSide",
+          "remembered",
+          "still",
+          "balcony"
+        ],
+        "count": "17 道痕迹已留下43 道还在风里",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "footer": "60道痕迹，都是走过的地方。风会记得你停下来的地方。"
+      }
+    },
+    {
+      "name": "竖屏60条完整",
+      "passed": true,
+      "details": 60
+    },
+    {
+      "name": "竖屏无横向溢出",
+      "passed": true,
+      "details": {
+        "exists": true,
+        "hidden": false,
+        "groups": [
+          "第一章 · 路",
+          "第二章 · 六段日子",
+          "第二章 · 这个家",
+          "第三章 · 出发",
+          "第三章 · 远方",
+          "第三章 · 这间宿舍",
+          "第四章 · 灯火",
+          "风里"
+        ],
+        "cards": 60,
+        "masked": [
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口"
+        ],
+        "maskedIds": [
+          "beyond",
+          "thisSide",
+          "remembered",
+          "still",
+          "balcony"
+        ],
+        "count": "17 道痕迹已留下43 道还在风里",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "footer": "60道痕迹，都是走过的地方。风会记得你停下来的地方。"
+      }
+    },
+    {
+      "name": "横屏共享尘走过可打开",
+      "passed": true,
+      "details": {
+        "exists": true,
+        "hidden": false,
+        "groups": [
+          "第一章 · 路",
+          "第二章 · 六段日子",
+          "第二章 · 这个家",
+          "第三章 · 出发",
+          "第三章 · 远方",
+          "第三章 · 这间宿舍",
+          "第四章 · 灯火",
+          "风里"
+        ],
+        "cards": 60,
+        "masked": [
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口"
+        ],
+        "maskedIds": [
+          "beyond",
+          "thisSide",
+          "remembered",
+          "still",
+          "balcony"
+        ],
+        "count": "17 道痕迹已留下43 道还在风里",
+        "scrollWidth": 844,
+        "clientWidth": 844,
+        "footer": "60道痕迹，都是走过的地方。风会记得你停下来的地方。"
+      }
+    },
+    {
+      "name": "横屏无横向溢出",
+      "passed": true,
+      "details": {
+        "exists": true,
+        "hidden": false,
+        "groups": [
+          "第一章 · 路",
+          "第二章 · 六段日子",
+          "第二章 · 这个家",
+          "第三章 · 出发",
+          "第三章 · 远方",
+          "第三章 · 这间宿舍",
+          "第四章 · 灯火",
+          "风里"
+        ],
+        "cards": 60,
+        "masked": [
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口",
+          "风还没有说出口"
+        ],
+        "maskedIds": [
+          "beyond",
+          "thisSide",
+          "remembered",
+          "still",
+          "balcony"
+        ],
+        "count": "17 道痕迹已留下43 道还在风里",
+        "scrollWidth": 844,
+        "clientWidth": 844,
+        "footer": "60道痕迹，都是走过的地方。风会记得你停下来的地方。"
+      }
+    },
+    {
+      "name": "无浏览器脚本异常",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "desktop-memories-empty.png",
+    "desktop-memories-complete.png",
+    "desktop-memories-list.png",
+    "portrait-memories.png",
+    "landscape-memories.png"
+  ],
+  "method": "Isolated Chrome profile; shared achievements exercised through the real overlay and a full playthrough."
+}

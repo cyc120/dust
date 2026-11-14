@@ -1,5 +1,5 @@
 import { fade } from './music.js?v=score-4';
-import { SceneMusic } from './recorded-music.js?v=recordings-4';
+import { SceneMusic, CUE_TRACKS } from './recorded-music.js?v=recordings-4';
 import { chapterThreeWindowOpening, resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
 
 const ACT_CUES = ['departure', 'sunrise', 'dormitory', 'lamplight', 'rainletter', 'onward'];
@@ -10,14 +10,15 @@ const TONES = [2100, 3200, 2600, 1200, 1550, 2900];
 const SPACES = [.18, .34, .23, .18, .2, .3];
 const WIND_STRENGTH = [.13, .7, .24, .09, .4, .32];
 const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, value));
-// Travel changes the orchestration within the continuing departure/sunrise cue.
+// Travel keeps a cue's fallback phrase while the post-meadow journey returns
+// to the everyday acoustic and chamber recordings.
 const TRAVEL_MIX = {
   station: { wind: .26, progress: .72, intimacy: .48, tension: .3, tone: 2200, space: .28 },
   train: { wind: .24, progress: .8, intimacy: .65, tension: .15, tone: 1500, space: .16 },
   arrival: { wind: .52, progress: .94, intimacy: .18, tension: .12, tone: 3000, space: .32 },
-  bus: { wind: .56, progress: .78, intimacy: .2, tension: .12, tone: 2800, space: .2 },
-  checkin: { wind: .28, progress: .87, intimacy: .4, tension: .08, tone: 2300, space: .18 },
-  stairs: { wind: .22, progress: .94, intimacy: .48, tension: .06, tone: 2100, space: .17 },
+  bus: { wind: .56, progress: .78, intimacy: .2, tension: .12, tone: 2800, space: .2, trackId: 'clearAir' },
+  checkin: { wind: .28, progress: .87, intimacy: .4, tension: .08, tone: 2300, space: .18, trackId: 'reverie' },
+  stairs: { wind: .22, progress: .94, intimacy: .48, tension: .06, tone: 2100, space: .17, trackId: 'reverie' },
 };
 
 // A quiet room tone, a rain layer for the autumn night, and the shared score.
@@ -150,6 +151,9 @@ export class ChapterThreeSound {
     const settle = Math.max(0, Math.min(1, stillness)) * (dialogue ? .3 : 1);
     const index = Math.max(0, Math.min(5, act));
     const travel = TRAVEL_MIX[panel];
+    const meadow = index === 1 && !travel && !completed;
+    const dawn = clamp(gaze);
+    const dawnLight = dawn * dawn * (3 - 2 * dawn);
     const outdoors = panel === 'arrival' || (index === 1 && !travel);
     const defaultOpening = travel ? 0 : chapterThreeWindowOpening(index);
     const opening = outdoors ? 1 : resolveWindowOpening(windowOpen ?? flags.windowOpen, defaultOpening);
@@ -164,7 +168,7 @@ export class ChapterThreeSound {
       index === 4 && flags.assignmentLate && !flags.assignmentSent ? .72
         : index === 0 && !morning ? .3 : .08
     );
-    const intimacy = travel?.intimacy ?? (
+    const intimacy = meadow ? .58 - dawnLight * .34 : travel?.intimacy ?? (
       flags.callActive ? .88
         : index === 4 && flags.mealCollected ? .74
           : index === 3 && !morning ? .78
@@ -172,27 +176,36 @@ export class ChapterThreeSound {
     );
     const openMorning = !travel && morning && (index === 0 || index === 3);
     const level = ACT_LEVELS[index] * (openMorning ? 1.12 : 1)
+      * (meadow ? .52 + dawnLight * .36 : 1)
       * (index === 5 && flags.homeCallDone ? 1.06 : 1) * (transition ? .7 : 1) * (1 - settle * .16);
     const air = opening * AIR_LEVELS[index] * (.78 + wind * .62) * (travel?.intimacy > .6 ? .72 : 1)
       * (flags.callActive ? .65 : 1);
     const rain = RAIN_LEVELS[index] * (.82 + wind * .32) * (flags.callActive ? .65 : 1)
       * (opening > 0 ? .65 + opening * .35 : .55);
     const rainTone = opening > 0 ? 2400 + opening * 2800 : 1800;
-    const tone = ((travel?.tone ?? TONES[index]) + (openMorning ? 650 : 0) + wind * 260) * (1 - settle * .14);
+    const sceneTone = meadow ? 1600 + dawnLight * 1800 : travel?.tone ?? TONES[index];
+    const tone = (sceneTone + (openMorning ? 650 : 0) + wind * (meadow ? 120 : 260)) * (1 - settle * .14);
     const space = travel?.space ?? SPACES[index];
+    const cue = completed ? 'afterglow' : ACT_CUES[index];
+    let trackId = travel?.trackId;
+    if (!completed && index === 3 && !travel) {
+      trackId = phase === 'weekend' ? 'clearAir' : morning ? 'reverie' : 'cylinderFive';
+    }
+    if (!completed && index === 4 && flags.mealCollected) trackId = 'solace';
+    if (completed) trackId = undefined;
     this.mix = { phase, panel, wind, windowOpen: opening > 0, opening,
-      progress: development, tension, intimacy,
+      progress: development, dawnLight, tension, intimacy, trackId: trackId ?? CUE_TRACKS[cue] ?? null,
       air, rain, level, tone, space, dialogue: !!dialogue, ending: !!completed };
     this.target(this.air.gain, air, .8, .0001);
     this.target(this.filter.frequency, 280 + wind * 360, .8);
     this.target(this.rain.gain, rain, index === 4 ? .9 : 1.6, .0001);
     this.target(this.rainLow.frequency, flags.callActive ? Math.min(3700, rainTone) : rainTone, 1.1);
-    this.music.update(completed ? 'afterglow' : ACT_CUES[index], {
+    this.music.update(cue, {
       muted: this.muted,
       paused: this.paused,
       dialogue,
       level, tone, space, wind, progress: development, tension, intimacy,
-      ending: completed,
+      ending: completed, trackId,
     });
   }
 

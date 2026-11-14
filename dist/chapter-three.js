@@ -1031,6 +1031,13 @@ function update(dt) {
   }
   if (s.act === 1 && !s.panel && s.gaze && !s.gazeComplete && !s.dialogue && s.gazeTime >= gazeDuration()) beginHeart();
   move(dt);
+  const storyDialogue = s.dialogue;
+  if (s.act !== 1 && storyDialogue?.kind === 'story' && Math.hypot(dust.x - storyDialogue.x, dust.y - storyDialogue.y) > storyDialogue.hearRadius) {
+    s.missed.add(storyDialogue.key);
+    s.dialogue = null;
+    save();
+    refresh();
+  }
   if (s.dialogue) s.dialogue.elapsed += dt;
   if (s.dialogue?.kind === 'ambient') {
     const dialogue = s.dialogue;

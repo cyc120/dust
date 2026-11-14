@@ -112,10 +112,11 @@ function makeHarness(savedState = null, search = '') {
     HTMLButtonElement: class {},
     HomeSound: class { setMuted() {} setPaused() {} resume() {} cue() {} },
     initMemories: () => {memoryCalls.push('init');return memory;},
+    initFloatingStick: () => ({ reset() {} }),
   };
   sandbox.window = sandbox;
   sandbox.addEventListener = noop;
-  vm.runInNewContext(source + '\n globalThis.__audit = {s,dust,keys,move,update,changeAct,currentTargets,useTarget,canPass,pathTo,start,save,beginReplay,leaveReplay,progressRecord,readProgress};', sandbox, { filename: controllerURL.pathname });
+  vm.runInNewContext(source + '\n globalThis.__audit = {s,dust,keys,move,update,changeAct,currentTargets,useTarget,interact,canPass,pathTo,start,save,beginReplay,leaveReplay,progressRecord,readProgress};', sandbox, { filename: controllerURL.pathname });
   const api = sandbox.__audit;
   api.saved=()=>JSON.parse(storage.get('dust.chapter.two.v1')||'null');
   api.node=node;api.memoryCalls=memoryCalls;
@@ -272,6 +273,20 @@ check('returning from a completed revisit finishes its curtain and restores the 
   a.leaveReplay();for(let i=0;i<60;i++)a.update(.04);
   assert.equal(a.s.transition,null);assert.equal(a.s.completed,true);
   assert.equal(a.node('home-ending').hidden,false);assert.equal(a.saved().completed,true);
+});
+
+check('interaction advances dialogue only while its caption is within hearing range', () => {
+  const a=makeHarness();a.changeAct(0);
+  a.s.dialogue={kind:'story',lines:[{text:'近处说的话。'},{text:'还没有说完。'}],index:0,elapsed:1,room:'bedroom',x:313,y:318};
+  Object.assign(a.dust,{x:746,y:22,support:null});
+  a.interact();
+  assert.equal(a.s.dialogue.index,0,'interaction skipped an invisible distant caption');
+  Object.assign(a.dust,{x:313,y:318});
+  a.interact();
+  assert.equal(a.s.dialogue.index,1,'nearby dialogue did not advance');
+  const dialogue=a.s.dialogue;
+  a.s.room='hall';a.interact();
+  assert.equal(dialogue.index,1,'interaction skipped dialogue from another room');
 });
 
 console.log(JSON.stringify({ passed: checks.length, failed: failures.length, failures }, null, 2));

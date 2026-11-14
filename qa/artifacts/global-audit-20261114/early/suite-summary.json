@@ -1,0 +1,17 @@
+[
+  {
+    "script": "chapter-two",
+    "exit": 0,
+    "output": "qa/artifacts/global-audit-20261114/early/chapter-two-stdout.txt"
+  },
+  {
+    "script": "chapter-two-layout",
+    "exit": 0,
+    "output": "qa/artifacts/global-audit-20261114/early/chapter-two-layout-stdout.txt"
+  },
+  {
+    "script": "chapter-two-scenes",
+    "exit": 0,
+    "output": "qa/artifacts/global-audit-20261114/early/chapter-two-scenes-stdout.txt"
+  }
+]

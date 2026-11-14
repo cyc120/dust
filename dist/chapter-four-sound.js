@@ -4,6 +4,27 @@ import { SceneMusic } from './recorded-music.js?v=recordings-4';
 const CUES = ['departure', 'homecoming', 'questions', 'lamplight', 'shelter', 'onward'];
 const LEVELS = [.62, .66, .59, .54, .5, .62];
 const TONES = [2400, 2800, 2200, 1700, 2100, 2500];
+const STAGE_MUSIC = {
+  window: { trackId: 'inThisMoment', level: .48, tone: 2100, intimacy: .62 },
+  spring: { trackId: 'inThisMoment', level: .52, tone: 2200, intimacy: .58 },
+  graduation: { trackId: 'inThisMoment', level: .56, tone: 2300, intimacy: .62 },
+  movein: { trackId: 'clearAir', level: .62, tone: 2800, intimacy: .3 },
+  'first-night': { trackId: 'solace', level: .48, tone: 1800, intimacy: .82 },
+  commute: { trackId: 'reverie', level: .55, tone: 2400, intimacy: .38 },
+  'office-morning': { trackId: 'reverie', level: .5, tone: 2100, intimacy: .55 },
+  'office-afternoon': { trackId: 'reverie', level: .54, tone: 2300, intimacy: .4 },
+  supper: { trackId: 'clearAir', level: .5, tone: 2300, intimacy: .72 },
+  'next-morning': { trackId: 'clearAir', level: .45, tone: 2200, intimacy: .62 },
+  familiar: { trackId: 'solace', level: .5, tone: 2100, intimacy: .72 },
+  leak: { trackId: null, level: .12, tone: 1200, intimacy: .98 },
+  repair: { trackId: null, level: .1, tone: 1300, intimacy: .98 },
+  invitation: { trackId: 'reverie', level: .48, tone: 2300, intimacy: .66 },
+  visit: { trackId: 'clearAir', level: .58, tone: 2600, intimacy: .4 },
+  lunch: { trackId: 'clearAir', level: .56, tone: 2500, intimacy: .5 },
+  afternoon: { trackId: 'solace', level: .48, tone: 2200, intimacy: .62 },
+  'home-night': { trackId: 'solace', level: .4, tone: 1700, intimacy: .86 },
+  'morning-after': { trackId: 'clearAir', level: .48, tone: 2400, intimacy: .58 },
+};
 const OUTSIDE = new Set(['schoolhall', 'landing', 'officehall']);
 const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, value));
 
@@ -18,6 +39,8 @@ export class ChapterFourSound {
     this.voices = new Set();
     this.targets = new Map();
     this.nextDrop = 0;
+    this.musicQuiet = false;
+    this.lastDropTriggered = false;
     this.mix = null;
   }
 
@@ -94,7 +117,7 @@ export class ChapterFourSound {
     const paused = !!value;
     if (paused && !this.paused) this.releaseCues();
     this.paused = paused;
-    this.music?.setPaused(paused);
+    this.music?.setPaused(paused || this.musicQuiet);
     this.target(this.master?.gain, this.muted || this.paused ? 0 : 1, .035);
   }
 
@@ -107,6 +130,12 @@ export class ChapterFourSound {
     if (this.mix?.stage !== stage || time < (this.lastTime ?? 0)) this.nextDrop = time;
     this.lastTime = time;
     const act = clamp(Number(state.act) || 0, 0, 5);
+    const programme = STAGE_MUSIC[stage];
+    const lastDropLine = stage === 'repair' && state.event?.id === 'test-water' && state.event.line === 2;
+    const lastDrop = lastDropLine && (Number(state.lineElapsed) || 0) < 2.5;
+    const waitingAtTable = stage === 'lunch' && state.event?.id === 'wait-for-soup'
+      && state.event.line <= 3;
+    this.musicQuiet = lastDrop;
     const travel = !!state.travel;
     const outside = OUTSIDE.has(room) || travel;
     const opening = flags.windowOpen === false ? 0 : 1;
@@ -124,16 +153,27 @@ export class ChapterFourSound {
     this.target(this.effects.gain, .8 * attenuation, .2);
     const dripping = stage === 'leak' && !flags.waterOff && !flags.waterTested;
     const waterDistance = room === 'kitchen' ? 1 : room === 'hall' ? .5 : outside && !doorOpen ? .08 : .22;
-    this.mix = { act, stage, room, wind, opening, doorOpen, travel, air, dripping, waterDistance, attenuation, dialogue };
     const completed = !!state.completed;
-    this.music.update(completed ? 'afterglow' : CUES[act], {
-      muted: this.muted, paused: this.paused, dialogue,
-      level: LEVELS[act], tone: TONES[act], space: outside ? .3 : .17,
+    const closing = completed && stage !== 'morning-after';
+    const trackId = closing ? null : programme?.trackId;
+    const level = (programme?.level ?? LEVELS[act]) * (waitingAtTable ? .42 : 1);
+    const tone = programme?.tone ?? TONES[act];
+    const intimacy = waitingAtTable ? .92 : programme?.intimacy ?? .35;
+    this.mix = { act, stage, room, wind, opening, doorOpen, travel, air, dripping,
+      waterDistance, attenuation, dialogue, trackId: trackId === undefined ? null : trackId,
+      level, tone, intimacy, musicQuiet: this.musicQuiet, waitingAtTable };
+    this.music.update(closing ? 'afterglow' : CUES[act], {
+      muted: this.muted, paused: this.paused || this.musicQuiet, dialogue,
+      level, tone, space: outside ? .3 : .17,
       wind: clamp(wind), progress: clamp(state.progress ?? act / 6),
       tension: stage === 'office-morning' && !flags.papersRedone ? .22 : 0,
-      intimacy: ['first-night', 'supper', 'home-night'].includes(stage) ? .72 : .35,
-      ending: completed,
+      intimacy, ending: closing, trackId,
     });
+    if (!lastDropLine) this.lastDropTriggered = false;
+    if (lastDropLine && !this.lastDropTriggered) {
+      this.lastDropTriggered = true;
+      if (lastDrop && !this.paused && !this.muted && this.c.state === 'running') this.cue('drip', waterDistance);
+    }
     if (!this.paused && !this.muted && dripping && time >= this.nextDrop) {
       this.nextDrop = time + 1.55;
       this.cue('drip', waterDistance);

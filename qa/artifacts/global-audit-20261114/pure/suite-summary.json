@@ -1,0 +1,14 @@
+[
+  {
+    "script": "chapter-one-state",
+    "exit": 0
+  },
+  {
+    "script": "chapter-two-geometry",
+    "exit": 0
+  },
+  {
+    "script": "chapter-three-state",
+    "exit": 0
+  }
+]
