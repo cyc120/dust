@@ -1,8 +1,8 @@
-# 尘埃 · 从荒芜沙漠走来／穿堂风／远方
+# 尘埃 · 从荒芜沙漠走来／穿堂风／远方／灯火
 
 2026-11-12 三章全量巡检见[巡检报告](qa/全量巡检-20261112.md)，包含已修问题、验证证据和与设定稿仍有差异的空间、调度与记忆方案。
 
-完整可玩的像素叙事第一章，五段旅程连续推进。所有旁白与对白均为文字，没有合成语音、录音或语音接口。二十段原创配乐、风声与生活声均由本地 Web Audio 生成，直接运行本地谱例。旋律、和声、低音、流动音型与气息五个声部随三章场景、风势和剧情进度平滑改变层次。柔软毡音、木质拨音、弓弦与柔钟保持温暖音色，床边和夜里留出长休止。每首采用四轮变奏，长时间停留也有不同的回答与留白。
+四章可玩的像素叙事游戏，从荒漠走到普通人的生活。所有旁白与对白均为文字，没有合成语音、对白录音或语音接口。当前配乐接入四首经 CC BY 4.0 授权的完整录音，与二十段原创合成 cue 共同覆盖四章。录音随场景、风势、剧情进度和对白调整音量与滤波，原创配乐保留旋律、和声、低音、流动音型与气息五声部及四轮变奏。音乐文件随站点提供，加载期间及录音不可用时由对应原创谱例接续。风声与生活声继续由本地 Web Audio 生成，室内闭窗时风声归零，柔和音乐继续。
 
 第二章《穿堂风》从第一章结尾接入，也可以在首页直接进入。六幕依次走过4岁、8岁、12—13岁、15—16岁与17—18岁的同一个家；七个房间以实际门路相连，可以自由巡视。美术继续使用逐像素绘制的木纹、棉帘、柔光与克制的生活声音。
 
@@ -21,6 +21,16 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 第二章直达 http://127.0.0.1:4173/chapter-two.html 。
 
 第三章直达 http://127.0.0.1:4173/chapter-three.html 。
+
+第四章直达 http://127.0.0.1:4173/chapter-four.html 。
+
+## 第四章 · 灯火
+
+六幕从原来的走廊窗台接起，经过毕业、搬入出租屋、第一份工作、留下明天的饭、修好漏水的龙头，直到家人来访后桌边的三只杯子。19个生活时段连接9处局部视野，人在自己的时间里做事，尘埃可以靠近观看，也可以沿开放的门路去别处巡视。远处只留下相应的声音，不显示听不清的完整对白。
+
+在真实窗台、桌沿或门框上落稳后确认跨时；三次离开前先靠近衣料，随行中可贴住、探头或退回褶里。桌子和书移动时，停留其上的尘埃跟着承托一起移动。支持逐句续读、随行途中刷新、已到幕重访和独立主线存档；结章后可以继续停留，或等次晨开门。16项第四章片刻按实际看见、听见或查看结果的证据记入公共册，总数为60项。
+
+无浏览器回归运行 `node qa/chapter-four-state.mjs`、`node qa/chapter-four-geometry.mjs`、`node qa/chapter-four-memories.mjs` 与 `node qa/memories-storage.mjs`。浏览器和音频检查运行 `qa/chapter-four-browser.mjs`、`qa/chapter-four-audio.mjs`；需先启动指向 `dist/` 的静态服务与隔离Chrome，使用 `BASE_URL` 和 `CDP_URL`，默认端口4192与9362。报告和截图写入 `qa/artifacts/ch4-gameplay-20261114/` 与 `qa/artifacts/ch4-audio-20261114/`。
 
 ## 第三章 · 远方
 
@@ -60,9 +70,11 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 - 到达新场景时自动保存本地进度；重新打开可选择「接着上次的风」。暂停页可重访已到过的片段，并用「回到原来的进度」返回主线。重访期间保留原主线存档，已完成章节刷新后仍可回到结章。
 - 结尾可以从头重走，或留在屋里继续漂浮。
 
-三章二十首曲目、五声部编排、创作取舍、资料来源与试听检查均记在音乐设计中。风起时木质流动音型与高区气息展开，情节推进逐渐加入低音与回答。对白、关门和夜里收薄前景，室内关窗时风声归零，柔和配乐继续。第三章的旅途、草原日出、通话与雨夜各有对应变化。[音乐设计](音乐设计.md)
+正式录音包括 Kevin MacLeod《Clear Air》、Scott Buckley《Reverie》《Hiraeth》与 Chris Zabriskie《Cylinder Five》，均采用 CC BY 4.0。轻吉他与软钢琴方向使用《Clear Air》作为《Tenderness》的免费授权替代。游戏章节目录中的“音乐鸣谢”可打开四首完整试听、作者来源与许可，页面位于 `dist/music-credits.html`。录音场景分配、原创 cue 与回退表、创作取舍和复查方法记在音乐设计中。[音乐鸣谢与试听](dist/music-credits.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [音乐设计](音乐设计.md)
 
-音乐复查在项目根目录运行 `BASE_URL=http://127.0.0.1:4190 CDP_PORT=9270 node qa/adaptive-music.mjs`，需先启动指向项目根目录的静态服务与独立 Chrome CDP。脚本检查三章实际声音入口、五声部动态混合与真实离线音频输出，并生成包含风声的48秒试听，报告写入 `qa/artifacts/adaptive-music-report.json`。
+同一录音在换房或相邻 cue 之间继续播放，换曲时交叠淡化，循环时末尾3.2秒折回开头。对白将录音目标音量收至48%，风势、情节进度与情绪参数平滑改变增益和低通频率；玩家连续数秒不操作时音乐还会再收一点并变暗。流星、荒漠、公路、衣袋及草原日出继续使用原创合成 cue，其余场景按曲目表播放录音，两套音源已按实测响度对齐。录音加载失败或离线且缓存不可用时，自动播放对应原创谱例。
+
+录音复查在项目根目录运行 `BASE_URL=http://127.0.0.1:4193 CDP_PORT=9273 node qa/recorded-music.mjs`，需先启动指向项目根目录的静态服务与独立 Chrome CDP。脚本检查完整音源获取与解码、三章正常入口、同曲续播、换曲、暂停、静音、延迟加载与失败回退，报告写入 `qa/artifacts/recorded-music-report.json`。原创五声部与环境声复查继续使用 `qa/adaptive-music.mjs`，其报告在 `qa/artifacts/adaptive-music-report.json`。
 
 ## 源文件
 
@@ -71,10 +83,17 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 - `dist/meteor-arrival.js`：确定性像素开场动画，包含远近星层、跟拍陨石、进入大气的弓激波与白热火尾、坠落碎屑、地面沙尘冲击环；末帧接回荒漠。
 - `dist/outside.js`：候车的人、旧巴士、黄昏小镇。
 - `dist/inside.js`：衣袋、木头小车、床边小屋、孩子的小手；`ROOM_LAYOUT` 同时提供房间绘画与交互坐标。
-- `dist/score-data.js` 保存二十段原创谱例，跨三章共用 D—A—E—F♯ 动机，五声部采用声区、间隔、留白与四轮轮换形成变奏。
+- `dist/recorded-music.js` 管理四首正式录音、cue 映射、同曲续播、接缝循环、交叠淡化、对白收声和原创谱例回退。
+- `dist/audio/music/` 保存四首完整 MP3 与 `CREDITS.md` 中的作者、原始音源、许可和转码记录。
+- `dist/music-credits.html` 提供四首完整试听与署名来源，游戏章节目录可直接打开。
+- `dist/score-data.js` 保存二十段原创 cue，覆盖直接使用合成音乐的场景及录音回退。五声部共用 D—A—E—F♯ 动机，以声区、间隔、留白与四轮轮换形成变奏。
 - `dist/music.js` 管理本地合成音色、五声部混合、音频时钟排音、混响、曲目淡化与暂停恢复。
-- `dist/sound.js` 管理第一章场景配乐、风声与行进进度的混合。
-- `dist/chapter-three-sound.js` 管理第三章六首配乐、旅途参数、日出展开与雨夜通话的声音变化。
+- `dist/sound.js` 管理第一章场景配乐、风声、行进进度与限幅混合，并响应玩家停留。
+- `dist/chapter-three-sound.js` 管理第三章六个场景 cue、旅途参数、日出展开与雨夜通话的声音变化。
+- `dist/chapter-four.html` / `chapter-four.css` / `chapter-four.js`：第四章入口、响应式界面、移动、巡视、停留、随行与重访。
+- `dist/chapter-four-story.js` / `chapter-four-state.js`：六幕19时段、动作节点、跨时、途中恢复与独立主线保存。
+- `dist/chapter-four-geometry.js` / `chapter-four-scenes.js`：九处视野的门路、承托、移动物件、像素画面及随行衣褶。
+- `dist/chapter-four-memories.js` / `chapter-four-sound.js`：16项实际见证、分支详情、录制优先配乐和有距离的生活声。
 - `dist/index.html` / `dist/style.css`：界面、文字、交互目标、暂停、结尾与响应式布局。
 - `dist/chapter-two.html` / `chapter-two.css` / `chapter-two.js`：第二章界面、六幕进程、七房间门路、风与尘埃操作、对白、昼夜与跨龄、独立存档。
 - `dist/home-bedroom.js` / `home-common.js`：同一卧室的年龄变化与其余六个房间的像素绘画、人物动作和交互锚点。

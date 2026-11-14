@@ -159,6 +159,9 @@ try {
       const sameLayer = layer === h.music.current;
       h.update('bedroom', 2, {act:2, doorOpen:false});
       const closedLevel = h.music.current.level;
+      h.update('bedroom', 2.5, {act:2, stillness:.9});
+      const settledLevel = h.music.current.level;
+      const limited = !!h.limiter;
       const cues = [];
       for (let act = 0; act < 6; act++) {
         h.update('bedroom', 3, {act}); cues.push(h.music.key);
@@ -177,7 +180,7 @@ try {
       const cueConnected = h.cues.size > voicesBefore;
       h.dispose(); h.dispose();
       await new Promise(resolve => setTimeout(resolve, 40));
-      return {sameLayer, openLevel, closedLevel, cues, night, ending, mutedCueBlocked,
+      return {sameLayer, openLevel, closedLevel, settledLevel, limited, cues, night, ending, mutedCueBlocked,
         pausedCueBlocked, cueConnected, closed:h.c.state === 'closed',
         layers:h.music.layers.size, cuesAfter:h.cues.size};
     } finally { h.dispose(); }
@@ -185,6 +188,10 @@ try {
   check('Room changes retain current music layer', direct.sameLayer, { sameLayer: direct.sameLayer });
   check('Closed bedroom is quieter', direct.closedLevel < direct.openLevel,
     { openLevel: direct.openLevel, closedLevel: direct.closedLevel });
+  check('Standing still lets the music settle without disappearing',
+    direct.settledLevel < direct.openLevel && direct.settledLevel > direct.closedLevel,
+    { settledLevel: direct.settledLevel, openLevel: direct.openLevel, closedLevel: direct.closedLevel });
+  check('The home mix passes through a limiter', direct.limited, { limited: direct.limited });
   check('Six acts, night, ending select distinct cues',
     direct.cues.join(',') === 'river,questions,adolescence,threshold,distance,homecoming' &&
     direct.night === 'night' && direct.ending === 'afterglow',

@@ -21,8 +21,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 314.5522508798714,
-          "y": 277.1553419646595
+          "x": 314.56768167410235,
+          "y": 277.2516812832629
         },
         "target": null
       }
@@ -39,8 +39,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 97.57988027634865,
-          "y": 284.30155398082894
+          "x": 97.59608807158082,
+          "y": 284.25941379363996
         },
         "target": {
           "x": 905.1468681956214,
@@ -52,8 +52,8 @@
       "name": "可点击 target",
       "passed": true,
       "detail": {
-        "x": 814.625,
-        "y": 642.4296875,
+        "x": 811.5,
+        "y": 642.34375,
         "hidden": false
       }
     },
@@ -69,8 +69,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 904.9086829596176,
-          "y": 286.87370468514376
+          "x": 904.9011679933305,
+          "y": 286.8868754659998
         },
         "target": {
           "x": 904,
@@ -90,8 +90,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 126.0344054924927,
-          "y": 176.27043229442387
+          "x": 126.03118285003283,
+          "y": 176.24357614326536
         },
         "target": {
           "x": 563,
@@ -103,7 +103,7 @@
       "name": "可点击 target",
       "passed": true,
       "detail": {
-        "x": 1036.5078125,
+        "x": 1036.5,
         "y": 683.515625,
         "hidden": false
       }
@@ -141,8 +141,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 107.25213328439426,
-          "y": 268.85145461128
+          "x": 104.91135833606613,
+          "y": 269.2057946989151
         },
         "target": {
           "x": 1640,
@@ -154,8 +154,8 @@
       "name": "可点击 target",
       "passed": true,
       "detail": {
-        "x": 1001.8515625,
-        "y": 651.7265625,
+        "x": 998.484375,
+        "y": 651.71875,
         "hidden": false
       }
     },
@@ -192,8 +192,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 192.0014717665816,
-          "y": 167.01094825415026
+          "x": 192,
+          "y": 167
         },
         "target": {
           "x": 373,
@@ -206,7 +206,7 @@
       "passed": true,
       "detail": {
         "x": 700.546875,
-        "y": 593.4453125,
+        "y": 593.4375,
         "hidden": false
       }
     },
@@ -253,7 +253,7 @@
       "name": "可点击 continue",
       "passed": true,
       "detail": {
-        "x": 719.99609375,
+        "x": 720,
         "y": 685.5,
         "hidden": false
       }
@@ -280,8 +280,8 @@
       "name": "可点击 stay",
       "passed": true,
       "detail": {
-        "x": 736.5703125,
-        "y": 786.4453125,
+        "x": 736.5625,
+        "y": 786.453125,
         "hidden": false
       }
     },
@@ -306,8 +306,8 @@
         "replaying": true,
         "transition": false,
         "position": {
-          "x": 307.8812869256577,
-          "y": 278.82103415523846
+          "x": 307.49587588677906,
+          "y": 278.7681656843524
         },
         "target": null
       }
@@ -325,8 +325,8 @@
       "name": "可点击 return-main",
       "passed": true,
       "detail": {
-        "x": 719.99609375,
-        "y": 616.5,
+        "x": 719.9921875,
+        "y": 617.5,
         "hidden": false
       }
     },
@@ -342,8 +342,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 373.0348674896607,
-          "y": 258.99076012000495
+          "x": 373.03629829000533,
+          "y": 258.9914480641221
         },
         "target": null
       }
@@ -371,7 +371,7 @@
       "passed": true,
       "detail": {
         "x": 195,
-        "y": 449.3125,
+        "y": 449.5625,
         "hidden": false
       }
     },
@@ -387,8 +387,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 373.0742834201999,
-          "y": 258.9836097886458
+          "x": 373.0691435463146,
+          "y": 258.9862763741592
         },
         "target": null
       }
@@ -416,7 +416,7 @@
       "passed": true,
       "detail": {
         "x": 195,
-        "y": 330.3125,
+        "y": 331.5625,
         "hidden": false
       }
     },
@@ -442,8 +442,8 @@
       "name": "可点击 return-main",
       "passed": true,
       "detail": {
-        "x": 421.99609375,
-        "y": 278,
+        "x": 421.9921875,
+        "y": 279,
         "hidden": false
       }
     },
@@ -459,8 +459,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 373.1981721604861,
-          "y": 258.97515612079474
+          "x": 373.1991520551212,
+          "y": 258.98045929088585
         },
         "target": null
       }
@@ -487,8 +487,8 @@
       "name": "可点击 resume",
       "passed": true,
       "detail": {
-        "x": 421.99609375,
-        "y": 131,
+        "x": 421.9921875,
+        "y": 130.5,
         "hidden": false
       }
     },
@@ -506,7 +506,7 @@
       "passed": true,
       "detail": {
         "x": 230,
-        "y": 123.25,
+        "y": 122.25,
         "hidden": false
       }
     },
@@ -515,7 +515,7 @@
       "passed": true,
       "detail": {
         "x": 160,
-        "y": 312,
+        "y": 310.25,
         "hidden": false
       }
     },
@@ -531,8 +531,8 @@
         "replaying": false,
         "transition": false,
         "position": {
-          "x": 373.35232503779963,
-          "y": 258.9869699727501
+          "x": 373.45859092444374,
+          "y": 259.01885229582064
         },
         "target": null
       }
@@ -560,7 +560,7 @@
       "passed": true,
       "detail": {
         "x": 160,
-        "y": 194.5,
+        "y": 197.25,
         "hidden": false
       }
     },

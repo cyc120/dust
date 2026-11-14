@@ -1,4 +1,5 @@
-import { AdaptiveScore, fade } from './music.js?v=score-2';
+import { fade } from './music.js?v=score-4';
+import { SceneMusic } from './recorded-music.js?v=recordings-4';
 import { homeWindowOpening, resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
 
 const ACT_CUES = ['river', 'questions', 'adolescence', 'threshold', 'distance', 'homecoming'];
@@ -18,14 +19,18 @@ export class HomeSound {
     const c = this.c = new Audio();
     this.master = c.createGain();
     this.master.gain.value = 0;
-    this.master.connect(c.destination);
+    const limiter = this.limiter = c.createDynamicsCompressor();
+    limiter.threshold.value = -12; limiter.knee.value = 12;
+    limiter.ratio.value = 4; limiter.attack.value = .006; limiter.release.value = .3;
+    this.master.connect(limiter);
+    limiter.connect(c.destination);
     this.air = c.createGain();
     this.air.gain.value = 0;
     this.air.connect(this.master);
     this.effects = c.createGain();
     this.effects.gain.value = 1;
     this.effects.connect(this.master);
-    this.music = new AdaptiveScore(c, this.master);
+    this.music = new SceneMusic(c, this.master);
 
     const b = this.buffer = c.createBuffer(1, c.sampleRate * 8, c.sampleRate);
     const d = b.getChannelData(0);
@@ -97,11 +102,12 @@ export class HomeSound {
   update(room, time, {
     muted = false, quiet = false, night = false, gust = 0, act = 0,
     dialogue = false, doorOpen = true, completed = false, transition = false, progress = 0,
-    windowOpen, flags = {},
+    windowOpen, flags = {}, stillness = 0,
   } = {}) {
     if (!this.c || this.disposed) return;
     this.setMuted(muted);
     this.setPaused(quiet || document.hidden);
+    const settle = Math.max(0, Math.min(1, stillness)) * (dialogue ? .3 : 1);
     const closed = room === 'bedroom' && !doorOpen;
     const opening = resolveWindowOpening(windowOpen ?? flags.windowOpen, homeWindowOpening(room, act));
     const breeze = .76 + Math.sin(time * .21) * .16 + Math.sin(time * .071) * .08;
@@ -117,8 +123,8 @@ export class HomeSound {
       (room === 'balcony' ? 760 : room === 'kitchen' ? 490 : closed ? 250 : 360) + wind * 170, .65);
     this.music.update(completed ? 'afterglow' : night ? 'night' : ACT_CUES[act] ?? 'river', {
       muted: this.muted, paused: this.paused, dialogue,
-      level: (ROOM_LEVELS[room] ?? .8) * (closed ? .63 : 1) * (transition ? .72 : 1),
-      tone: closed ? 800 : room === 'parents' || room === 'bath' ? 1500 : night ? 2000 : 2600,
+      level: (ROOM_LEVELS[room] ?? .8) * (closed ? .63 : 1) * (transition ? .72 : 1) * (1 - settle * .16),
+      tone: (closed ? 800 : room === 'parents' || room === 'bath' ? 1500 : night ? 2000 : 2600) * (1 - settle * .14),
       space: room === 'balcony' ? .32 : room === 'bath' ? .17 : .24,
       wind, progress, tension, intimacy: night ? .9 : closed ? .75 : room === 'parents' ? .6 : .15,
       ending: completed,
@@ -169,7 +175,7 @@ export class HomeSound {
     this.music?.dispose();
     this.releaseCues();
     try { this.source?.stop(); } catch { /* It may already have ended. */ }
-    for (const node of [this.source, this.filter, this.highpass, this.air, this.effects, this.master]) node?.disconnect();
+    for (const node of [this.source, this.filter, this.highpass, this.air, this.effects, this.master, this.limiter]) node?.disconnect();
     this.targets.clear();
     this.c?.close().catch(() => {});
   }

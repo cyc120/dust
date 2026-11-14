@@ -1,0 +1,821 @@
+import { ACTS, STAGES, MEMORY_BRANCHES, inspectObject } from './chapter-four-story.js?v=lights-20261114';
+import { ROOMS, getGeometry, findRoute, pathInside, constrainPoint } from './chapter-four-geometry.js?v=lights-20261114';
+import { drawFourScene, drawFourForeground, drawFourTravel, travelDustPosition } from './chapter-four-scenes.js?v=lights-20261114';
+import { drawThreeScene } from './chapter-three-scenes.js?v=ch3-fix2-20261113';
+import { COLLIDERS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
+import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
+import { initFloatingStick } from './floating-stick.js?v=floating-20261113';
+import { initMemories } from './memories.js?v=lights-memories-20261114';
+import { createChapterFourMemories } from './chapter-four-memories.js?v=lights-20261114';
+import { ChapterFourSound } from './chapter-four-sound.js?v=lights-20261114';
+import {
+  SAVE_KEY, createState, restoreState, serializeState, stageOf, eventOf, lineOf,
+  storyReady, lineDuration, lineMinimum, commitLine, tickStory, enterStage,
+  beginTransition, tickTransition, beginTravel, tickTravel, travelSegments,
+} from './chapter-four-state.js?v=lights-20261114';
+
+const $ = id => document.getElementById(id);
+const canvas = $('world'), ctx = canvas.getContext('2d', { alpha: false });
+const params = new URLSearchParams(location.search);
+const preview = params.has('stage') || params.has('act');
+const qa = params.get('qa') === '1';
+const initialStage = params.get('stage') || STAGES.find(stage => stage.act === Number(params.get('act')))?.id;
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const nums = ['一', '二', '三', '四', '五', '六'];
+const keys = new Set();
+const stick = { active: false, id: null, x: 0, y: 0, mag: 0 };
+const sound = new ChapterFourSound();
+let s = createState(preview ? initialStage : undefined);
+let started = false, paused = false, memoriesOpen = false, menuOpen = false, endingOpen = false;
+let replayMain = null, route = null, observation = null, cardUntil = 0, saveElapsed = 0;
+let frameTime = performance.now(), sceneTime = 0, uiSignature = '', contextSignature = '', captionSignature = '';
+let chapterMemories = null, memories = null, stickControl = null;
+const nodes = new Map();
+
+function load(key) {
+  try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
+}
+
+const savedRecord = preview ? null : load(SAVE_KEY);
+const saved = restoreState(savedRecord);
+if (saved) $('continue').hidden = false;
+
+function sceneState() {
+  const event = eventOf(s);
+  return {
+    ...s, paused: frozen(), event: event ? {
+      id: event.id, room: event.room, target: event.target,
+      line: s.lineIndex, progress: clamp(s.lineElapsed / lineDuration(lineOf(s)), 0, 1),
+    } : null,
+  };
+}
+
+function frozen() {
+  return !started || paused || memoriesOpen || menuOpen || endingOpen || document.hidden;
+}
+
+function clearInput() {
+  keys.clear();
+  stickControl?.reset();
+}
+
+function save() {
+  if (preview || !started) return;
+  const record = serializeState(replayMain || s);
+  record.muted = s.muted;
+  record.unlocked = Math.max(record.unlocked, s.unlocked);
+  record.evidence = chapterMemories?.evidence() || {};
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(record)); } catch {}
+}
+
+function syncSound() {
+  sound.setMuted(s.muted);
+  sound.setPaused(frozen());
+  $('sound').setAttribute('aria-pressed', String(!s.muted));
+  $('sound').setAttribute('aria-label', s.muted ? '打开音乐与环境声' : '关闭音乐与环境声');
+  $('experience').classList.toggle('muted', s.muted);
+  $('experience').classList.toggle('layer-open', frozen());
+}
+
+function normalizeDust() {
+  const geometry = getGeometry(s.room, s);
+  const support = geometry.surfaces.find(surface => surface.id === s.dust.support);
+  if (support) {
+    s.dust.x = support.x1 + (support.x2 - support.x1) * s.dust.offset;
+    s.dust.y = support.y - 2;
+    return;
+  }
+  const hadSupport = !!s.dust.support;
+  s.dust.support = null;
+  const safe = constrainPoint(s.room, s.dust, s.dust, s);
+  Object.assign(s.dust, safe);
+  if (hadSupport) settleNear();
+}
+
+function settleNear() {
+  const candidates = getGeometry(s.room, s).surfaces.map(surface => {
+    const x = clamp(s.dust.x, surface.x1, surface.x2);
+    return { surface, x, y: surface.y - 2, d: distance(s.dust, { x, y: surface.y - 2 }) };
+  }).sort((a, b) => a.d - b.d);
+  const candidate = candidates[0];
+  if (!candidate) return false;
+  if (candidate.d > 12) {
+    approach(s.room, { x: candidate.x, y: candidate.y, surfaceId: candidate.surface.id }, 'settle');
+    return false;
+  }
+  attach(candidate.surface, candidate.x);
+  return true;
+}
+
+function attach(surface, x) {
+  s.dust.x = clamp(x, surface.x1, surface.x2);
+  s.dust.y = surface.y - 2;
+  s.dust.support = surface.id;
+  s.dust.offset = clamp((s.dust.x - surface.x1) / (surface.x2 - surface.x1 || 1), 0, 1);
+  save();
+}
+
+function spawnAt(room, targetId) {
+  s.room = room;
+  const geometry = getGeometry(room, s);
+  const target = geometry.targets.find(item => item.id === targetId);
+  const point = target || geometry.spawn;
+  Object.assign(s.dust, { x: point.x, y: point.y, support: null, offset: 0 });
+  if (target?.surfaceId) {
+    const surface = geometry.surfaces.find(item => item.id === target.surfaceId);
+    if (surface) attach(surface, target.x);
+  }
+  normalizeDust();
+}
+
+function showCard() {
+  cardUntil = sceneTime + 3.8;
+  $('act-kicker').textContent = `第 ${nums[s.act]} 幕`;
+  $('act-title').textContent = ACTS[s.act].title;
+}
+
+function resetUI() {
+  route = null;
+  observation = null;
+  uiSignature = contextSignature = captionSignature = '';
+  clearInput();
+}
+
+function start(resume = false) {
+  if (started) return;
+  if (resume && saved) s = serializeState(saved);
+  else {
+    s = createState(preview ? initialStage : undefined);
+    const previous = load('dust.chapter.three.v1');
+    s.muted = previous?.muted === true;
+    if (!preview && params.get('from') === 'chapter-three' && previous?.act === 5 && previous.completed === true) {
+      const point = previous.dust || {};
+      s.entry = { phase: 'old-view', x: clamp(Number.isFinite(point.x) ? point.x : 235, 24, 744), y: clamp(Number.isFinite(point.y) ? point.y : 231, 24, 406) };
+      for (const box of COLLIDERS[5]) {
+        if (s.entry.x > box.x - 2 && s.entry.x < box.x + box.w + 2 && s.entry.y > box.y - 2 && s.entry.y < box.y + box.h + 2) s.entry.x = box.x + box.w + 3;
+      }
+    } else spawnAt(s.room, s.room === 'schoolhall' ? 'window' : null);
+  }
+  started = true;
+  $('intro').hidden = true;
+  sound.start();
+  normalizeDust();
+  if (s.completed) { endingOpen = true; $('ending').hidden = false; }
+  else if (!s.entry) showCard();
+  resetUI();
+  syncSound();
+  save();
+  canvas.focus({ preventScroll: true });
+  renderUI();
+}
+
+function say(text, speaker = '') {
+  observation = { text, speaker, until: sceneTime + Math.max(4, text.length * .15) };
+  captionSignature = '';
+}
+
+function inspect(target) {
+  const result = inspectObject(s.stageId, s.room, target.id, s.flags);
+  if (result) {
+    say(result.text);
+    if (result.memory) chapterMemories?.record(result.memory.id, result.memory.branch);
+  } else say(`风沿着${target.label || '这道边缘'}，轻轻走了一遍。`);
+}
+
+function approach(room, target, action = 'inspect') {
+  if (frozen() || s.travel || s.entry) return false;
+  const rooms = findRoute(s.room, room, s);
+  if (!rooms) { say('门还关着。可以在这一侧落稳，等下一次开门。'); return false; }
+  route = { room, target: { ...target }, action, rooms, points: null, destination: null };
+  s.dust.support = null;
+  observation = null;
+  return true;
+}
+
+function goToRoom(room) {
+  const geometry = getGeometry(room, s);
+  return approach(room, { ...geometry.spawn, view: true }, 'arrive');
+}
+
+function useTarget(target) {
+  if (distance(s.dust, target) > 14) return approach(s.room, target);
+  if (target.surfaceId) {
+    const surface = getGeometry(s.room, s).surfaces.find(item => item.id === target.surfaceId);
+    if (surface) attach(surface, target.x);
+  }
+  inspect(target);
+  return true;
+}
+
+function updateRoute(dt) {
+  if (!route) return;
+  const geometry = getGeometry(s.room, s);
+  const rooms = findRoute(s.room, route.room, s);
+  if (!rooms) { route = null; say('门合上了。先在这一侧歇一会儿。'); return; }
+  const opening = rooms.length ? geometry.exits.find(item => item.to === rooms[0] && item.open) : null;
+  const destination = opening || route.target;
+  if (!route.points || route.destination !== `${s.room}:${destination.x}:${destination.y}`) {
+    route.points = pathInside(s.room, s.dust, destination, s);
+    route.destination = `${s.room}:${destination.x}:${destination.y}`;
+    if (!route.points) { route = null; say('沿家具边缘绕一绕，可以找到近处的空隙。'); return; }
+  }
+  const point = route.points[0];
+  if (point) {
+    const d = distance(s.dust, point), step = Math.min(d, dt * 108);
+    if (d > .05) Object.assign(s.dust, constrainPoint(s.room, s.dust, {
+      x: s.dust.x + (point.x - s.dust.x) / d * step,
+      y: s.dust.y + (point.y - s.dust.y) / d * step,
+    }, s));
+    if (distance(s.dust, point) < 2) route.points.shift();
+    return;
+  }
+  if (opening) {
+    s.room = opening.to;
+    Object.assign(s.dust, opening.entry, { support: null });
+    route.points = null;
+    normalizeDust();
+    uiSignature = '';
+    save();
+    return;
+  }
+  const arrived = route;
+  route = null;
+  if (arrived.target.surfaceId) {
+    const surface = geometry.surfaces.find(item => item.id === arrived.target.surfaceId);
+    if (surface) attach(surface, arrived.target.x);
+  }
+  if (arrived.action === 'inspect') inspect(arrived.target);
+  else if (arrived.action === 'settle') save();
+}
+
+function processNodes(committed) {
+  for (const node of committed) {
+    const memory = node.line.memory;
+    const target = getGeometry(node.event.room, s).targets.find(item => item.id === node.event.target);
+    if (memory && target && s.room === node.event.room && distance(s.dust, target) <= (memory.mode === 'heard' ? 310 : 190)) {
+      chapterMemories?.record(memory.id, memory.branch);
+    }
+    const effects = { ...node.line.effects, ...(node.completedEvent ? node.event.effects : {}) };
+    if (effects.tableMoved === true || effects.bookMoved === true) {
+      s.motion = { id: effects.tableMoved ? 'table' : 'book', progress: 0 };
+    }
+    sound.cue(node.event.sound || (node.completedEvent ? 'cloth' : ''));
+    normalizeDust();
+    route && (route.points = null);
+    save();
+  }
+}
+
+function advanceDialogue() {
+  if (frozen()) return false;
+  if (observation) { observation = null; captionSignature = ''; return true; }
+  if (s.travel) {
+    const result = tickTravel(s, 0, true);
+    if (result) afterTravel(result);
+    return !!result;
+  }
+  const line = lineOf(s);
+  if (!line || s.lineElapsed < lineMinimum(line)) return false;
+  const node = commitLine(s);
+  if (node) processNodes([node]);
+  renderUI();
+  return true;
+}
+
+function afterTravel(result) {
+  if (result.arrived) {
+    spawnAt(stageOf(s).room, stageOf(s).room === 'office' ? 'desk' : 'coat');
+    showCard();
+    resetUI();
+  }
+  save();
+}
+
+function confirmNext() {
+  if (frozen() || !storyReady(s)) return false;
+  if (!s.dust.support) { say('先在附近的窗台、桌沿或门框上落稳。'); settleNear(); return false; }
+  const next = stageOf(s).next;
+  if (!next) return false;
+  if (next.kind === 'travel') {
+    const room = next.target?.room || stageOf(s).room;
+    const id = next.target?.id || 'coat';
+    const target = getGeometry(room, s).targets.find(item => item.id === id);
+    if (s.room !== room || s.dust.support !== target?.surfaceId || distance(s.dust, target) > 22) {
+      if (target) approach(room, target, 'settle');
+      return false;
+    }
+    beginTravel(s);
+    route = null;
+    clearInput();
+    sound.cue('cloth');
+  } else if (next.kind === 'finish') {
+    s.completed = true;
+    chapterMemories?.record('ch4.tomorrow-guests', 'closing');
+    endingOpen = true;
+    $('ending').hidden = false;
+    clearInput();
+    syncSound();
+  } else beginTransition(s, next.id);
+  save();
+  renderUI();
+  return true;
+}
+
+function setPause(value) {
+  paused = !!value;
+  clearInput();
+  $('pause-screen').hidden = !paused;
+  $('pause').setAttribute('aria-pressed', String(paused));
+  $('restart-confirm').hidden = true;
+  if (paused) renderPause();
+  syncSound();
+  save();
+  if (!paused) canvas.focus({ preventScroll: true });
+}
+
+function renderPause() {
+  $('act-list').replaceChildren();
+  for (let act = 0; act < ACTS.length; act++) {
+    const stage = STAGES.find(item => item.act === act);
+    const button = document.createElement('button');
+    button.textContent = `${nums[act]} · ${ACTS[act].title}`;
+    button.disabled = STAGES.indexOf(stage) > Math.max(s.unlocked, replayMain?.unlocked || 0);
+    button.classList.toggle('current', s.act === act);
+    button.addEventListener('click', () => beginReplay(stage.id));
+    $('act-list').append(button);
+  }
+  $('room-list').replaceChildren();
+  for (const room of Object.values(ROOMS).filter(item => item.region === stageOf(s).region)) {
+    const button = document.createElement('button');
+    button.textContent = room.name;
+    button.classList.toggle('current', s.room === room.id);
+    button.disabled = !!s.travel || !!s.entry || !findRoute(s.room, room.id, s);
+    button.addEventListener('click', () => { setPause(false); goToRoom(room.id); });
+    $('room-list').append(button);
+  }
+  $('return-main').hidden = !replayMain;
+}
+
+function beginReplay(stageId) {
+  if (!replayMain) replayMain = serializeState(s);
+  const muted = s.muted, unlocked = Math.max(s.unlocked, replayMain.unlocked);
+  s = createState(stageId);
+  s.muted = muted;
+  s.unlocked = unlocked;
+  spawnAt(s.room, null);
+  endingOpen = false;
+  $('ending').hidden = true;
+  resetUI();
+  showCard();
+  setPause(false);
+}
+
+function leaveReplay() {
+  if (!replayMain) return;
+  const muted = s.muted;
+  s = serializeState(replayMain);
+  s.muted = muted;
+  replayMain = null;
+  endingOpen = s.completed;
+  $('ending').hidden = !endingOpen;
+  cardUntil = 0;
+  resetUI();
+  normalizeDust();
+  setPause(false);
+  save();
+}
+
+function restart() {
+  const muted = s.muted;
+  replayMain = null;
+  s = createState();
+  s.muted = muted;
+  spawnAt(s.room, 'window');
+  endingOpen = false;
+  $('ending').hidden = true;
+  resetUI();
+  showCard();
+  setPause(false);
+}
+
+function setMenu(value) {
+  menuOpen = !!value;
+  $('chapter-menu').hidden = !menuOpen;
+  $('chapters').setAttribute('aria-expanded', String(menuOpen));
+  clearInput();
+  syncSound();
+  save();
+  (menuOpen ? $('chapter-close') : $('chapters')).focus({ preventScroll: true });
+}
+
+function moveManual(dt) {
+  let x = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a'));
+  let y = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w'));
+  if (stick.active) { x = stick.x; y = stick.y; }
+  if (!x && !y && !keys.has(' ')) return false;
+  route = null;
+  s.dust.support = null;
+  const magnitude = Math.max(1, Math.hypot(x, y));
+  const gust = keys.has(' ');
+  const wind = s.flags.waterTested ? -1 : 1;
+  const desired = { x: s.dust.x + (x / magnitude * 118 + (gust ? wind * 43 : 0)) * dt,
+    y: s.dust.y + (y / magnitude * 102 - (gust ? 53 : 0)) * dt };
+  Object.assign(s.dust, constrainPoint(s.room, s.dust, desired, s));
+  for (const exit of getGeometry(s.room, s).exits) {
+    if (exit.open && distance(s.dust, exit) < 17) {
+      s.room = exit.to;
+      Object.assign(s.dust, exit.entry, { support: null });
+      normalizeDust();
+      uiSignature = '';
+      save();
+      break;
+    }
+  }
+  return true;
+}
+
+function updateEntry(dt) {
+  if (!s.entry) return;
+  if (s.entry.phase === 'old-view') {
+    let x = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a'));
+    let y = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w'));
+    if (stick.active) { x = stick.x; y = stick.y; }
+    if (route?.action === 'entry') {
+      const d = distance(s.entry, { x: 736, y: 271 });
+      x = (736 - s.entry.x) / Math.max(1, d);
+      y = (271 - s.entry.y) / Math.max(1, d);
+    }
+    s.entry.x = clamp(s.entry.x + x * dt * 110, 24, 744);
+    s.entry.y = clamp(s.entry.y + y * dt * 110, 24, 406);
+    if (distance(s.entry, { x: 736, y: 271 }) < 20) {
+      s.entry.phase = 'corridor';
+      s.flags.doorOpen = true;
+      spawnAt('schoolhall', 'door');
+      Object.assign(s.dust, { x: 672, y: 290, support: null });
+      route = null;
+      save();
+    }
+  } else {
+    if (!moveManual(dt)) updateRoute(dt);
+    if (distance(s.dust, { x: 264, y: 263 }) < 15) {
+      s.entry = null;
+      s.flags.doorOpen = STAGES[0].initial.doorOpen;
+      route = null;
+      spawnAt('schoolhall', 'window');
+      showCard();
+      save();
+    }
+  }
+}
+
+function update(dt) {
+  if (frozen()) return;
+  sceneTime += dt;
+  if (observation && sceneTime >= observation.until) observation = null;
+  if (s.entry) updateEntry(dt);
+  else if (s.transition) {
+    if (tickTransition(s, dt)) {
+      normalizeDust();
+      resetUI();
+      showCard();
+      save();
+    }
+    if (!s.transition) save();
+  } else if (s.travel) {
+    const result = tickTravel(s, dt);
+    if (result) afterTravel(result);
+    const travel = s.travel;
+    if (travel) {
+      const direction = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a')) + stick.x;
+      travel.foldX = clamp(travel.foldX + direction * dt, -1, 1);
+      if (keys.has('ArrowUp') || keys.has('w')) travel.pose = 'peek';
+      if (keys.has('ArrowDown') || keys.has('s')) travel.pose = 'fold';
+    }
+  } else {
+    const before = { ...s.flags };
+    processNodes(tickStory(s, dt));
+    if (s.motion) {
+      s.motion.progress = Math.min(1, s.motion.progress + dt / 2.4);
+      if (s.motion.progress >= 1) s.motion = null;
+    }
+    normalizeDust();
+    if (before.doorOpen !== s.flags.doorOpen && s.flags.doorOpen === false) route = null;
+    if (!moveManual(dt) && !route && !s.dust.support) {
+      const desired = { x: s.dust.x + Math.sin(sceneTime * .6) * dt * 2,
+        y: s.dust.y + dt * 2.5 };
+      for (const surface of getGeometry(s.room, s).surfaces) {
+        if (s.dust.x >= surface.x1 && s.dust.x <= surface.x2 && s.dust.y + 2 <= surface.y && desired.y + 2 >= surface.y) {
+          attach(surface, s.dust.x);
+          break;
+        }
+      }
+      if (!s.dust.support) Object.assign(s.dust, constrainPoint(s.room, s.dust, desired, s));
+    }
+    updateRoute(dt);
+  }
+  saveElapsed += dt;
+  if (saveElapsed > 2) { saveElapsed = 0; save(); }
+  sound.update(sceneState());
+}
+
+function currentTargets() {
+  if (s.travel || s.entry || s.transition || !started) return [];
+  const geometry = getGeometry(s.room, s), event = eventOf(s);
+  const next = storyReady(s) ? stageOf(s).next : null;
+  const ranked = geometry.targets.map(target => ({ ...target, priority:
+    next?.kind === 'travel' && target.id === (next.target?.id || 'coat') ? -1000 :
+      event?.room === s.room && event.target === target.id ? -600 : distance(s.dust, target) }));
+  return ranked.sort((a, b) => a.priority - b.priority).slice(0, 3);
+}
+
+function nearbyLine() {
+  const event = eventOf(s);
+  if (!event || event.room !== s.room) return false;
+  const target = getGeometry(event.room, s).targets.find(item => item.id === event.target);
+  return !target || distance(s.dust, target) < 340;
+}
+
+function contextActions() {
+  if (!started || s.transition) return [];
+  if (s.entry) return [{ id: 'entry', label: s.entry.phase === 'old-view' ? '沿开着的门，去走廊' : '沿着风，去窗台', run() {
+    if (s.entry.phase === 'old-view') route = { action: 'entry' };
+    else {
+      const entry = s.entry;
+      s.entry = null;
+      approach('schoolhall', getGeometry('schoolhall', s).targets.find(target => target.id === 'window'), 'entry-window');
+      s.entry = entry;
+    }
+  } }];
+  if (s.travel) return [];
+  if (s.completed) return s.stageId === 'morning-after' ? [] : [{ id: 'morning', label: '等明早开门', run() { beginTransition(s, 'morning-after'); save(); } }];
+  if (storyReady(s)) {
+    const next = stageOf(s).next;
+    if (!next) return [];
+    if (!s.dust.support) return [{ id: 'settle', label: '在附近落稳', run: settleNear }];
+    return [{ id: 'next-stage', label: next.label, run: confirmNext }];
+  }
+  if (!s.dust.support) return [{ id: 'settle', label: '在附近落稳', run: settleNear }];
+  return [];
+}
+
+function renderUI() {
+  const stage = stageOf(s), event = eventOf(s), line = lineOf(s);
+  const geometry = getGeometry(s.room, s);
+  $('place').textContent = s.entry?.phase === 'old-view' ? '原来的宿舍' : ROOMS[s.room]?.name || '';
+  $('clock').textContent = stage.time;
+  $('status').textContent = `${nums[s.act]} · ${ACTS[s.act].title}${replayMain ? ' · 重访' : ''}`;
+  [...$('progress').children].forEach((node, index) => {
+    node.classList.toggle('active', index === s.act);
+    node.classList.toggle('done', index < s.act);
+  });
+  $('act-card').classList.toggle('visible', started && !s.entry && sceneTime < cardUntil && !s.travel);
+  $('hotspots').hidden = frozen() || !!s.travel || !!s.entry || !!s.transition;
+  const targets = currentTargets();
+  const signature = s.room + ':' + targets.map(item => `${item.id}:${item.x}:${item.y}`).join('|');
+  if (signature !== uiSignature) {
+    uiSignature = signature;
+    nodes.clear();
+    $('hotspots').replaceChildren();
+    for (const target of targets) {
+      const button = document.createElement('button');
+      button.className = 'home-hotspot';
+      button.dataset.target = target.id;
+      button.setAttribute('aria-label', `靠近并查看${target.label}`);
+      const label = document.createElement('span');
+      label.textContent = target.label;
+      button.append(label);
+      button.addEventListener('click', () => useTarget(target));
+      nodes.set(target.id, button);
+      $('hotspots').append(button);
+    }
+  }
+  for (const target of targets) nodes.get(target.id)?.classList.toggle('near', distance(s.dust, target) < 32);
+  positionHotspots($('hotspots'), canvas, targets, nodes);
+  let text = '', speaker = '', canNext = false, far = false;
+  if (observation) { text = observation.text; speaker = observation.speaker; canNext = true; }
+  else if (s.travel) {
+    const segment = travelSegments(s)[s.travel.index];
+    text = segment?.text || segment?.label || '衣料托住了你。';
+    speaker = segment?.label || '随衣角';
+    canNext = true;
+  } else if (s.entry) text = s.entry.phase === 'old-view' ? '窗外还是那片院子。开着的门，把风送向走廊。' : '还是这扇窗。邻楼的浅墙、院里的自行车，都在原来的地方。';
+  else if (line) {
+    if (nearbyLine()) { text = line.text; speaker = line.speaker || ''; canNext = true; }
+    else { text = `远处传来${event.room === 'kitchen' ? '厨房的水声和碗筷声' : event.room === 'office' ? '轻轻的翻纸声' : '脚步与低低的说话声'}。`; far = true; }
+  } else if (storyReady(s)) text = s.completed ? '灯还亮着。你可以再留一会儿。' : '这一阵声音，慢慢静了下来。';
+  const captionKey = `${text}|${speaker}|${canNext}|${far}`;
+  if (captionKey !== captionSignature) {
+    captionSignature = captionKey;
+    $('line').textContent = text;
+    $('speaker').textContent = speaker;
+    $('next').hidden = !canNext;
+    $('caption').classList.toggle('far', far);
+  }
+  const actions = contextActions();
+  const actionKey = actions.map(action => action.id + action.label).join('|');
+  if (actionKey !== contextSignature) {
+    contextSignature = actionKey;
+    $('context-actions').replaceChildren();
+    for (const action of actions) {
+      const button = document.createElement('button');
+      button.textContent = action.label;
+      button.dataset.action = action.id;
+      button.addEventListener('click', () => { action.run(); renderUI(); });
+      $('context-actions').append(button);
+    }
+  }
+  $('travel-actions').hidden = !s.travel;
+  document.querySelectorAll('[data-travel-pose]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.travelPose === s.travel?.pose)));
+  const waitingOutside = s.room === 'landing' && s.flags.doorOpen === false;
+  $('objective').textContent = route ? '沿着开口，缓缓靠近。' : waitingOutside ? '门关着。可以在外侧落稳，等下一次开门。' : s.travel ? '衣料托着你，经过门槛和街道。' : storyReady(s) ? (stage.next?.label || '窗边还有风。') : event ? `${ROOMS[event.room]?.name || ''} · ${getGeometry(event.room, s).targets.find(item => item.id === event.target)?.label || '近处的生活'}` : '沿家具的边缘，看看这里。';
+  const transition = s.transition;
+  $('curtain').style.opacity = transition ? String(transition.elapsed < .55 ? transition.elapsed / .55 : Math.max(0, (1.1 - transition.elapsed) / .55)) : '0';
+  $('transition-text').textContent = transition ? STAGES.find(item => item.id === transition.to)?.time || '' : '';
+  $('interact').disabled = frozen() || !!s.travel;
+  $('touch').classList.toggle('suspended', frozen());
+}
+
+function draw() {
+  const state = sceneState();
+  if (s.entry?.phase === 'old-view') {
+    drawThreeScene(ctx, 5, { time: sceneTime, phase: 'morning', scene: { flags: { leaving: true, exitGone: true } } });
+  } else if (s.travel) {
+    drawFourTravel(ctx, { ...s.travel, segment: travelSegments(s)[s.travel.index] }, state);
+  } else drawFourScene(ctx, s.room, state);
+  const dust = s.entry?.phase === 'old-view' ? s.entry : s.travel ? travelDustPosition(s.travel) : s.dust;
+  ctx.save();
+  ctx.globalAlpha = .22;
+  ctx.fillStyle = '#fff0b5';
+  ctx.fillRect(Math.round(dust.x) - 5, Math.round(dust.y) - 4, 10, 8);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#fff5cd';
+  ctx.fillRect(Math.round(dust.x) - 2, Math.round(dust.y) - 2, 4, 4);
+  ctx.fillStyle = '#c1a36b';
+  ctx.fillRect(Math.round(dust.x), Math.round(dust.y), 1, 1);
+  ctx.restore();
+  if (!s.travel && !s.entry) drawFourForeground(ctx, s.room, state, dust);
+}
+
+function interact() {
+  if (frozen() || s.travel || s.entry) return;
+  const targets = getGeometry(s.room, s).targets.slice().sort((a, b) => distance(s.dust, a) - distance(s.dust, b));
+  if (targets[0] && distance(s.dust, targets[0]) < 65) useTarget(targets[0]);
+  else settleNear();
+}
+
+$('start').addEventListener('click', () => start(false));
+$('continue').addEventListener('click', () => start(true));
+$('next').addEventListener('click', advanceDialogue);
+$('pause').addEventListener('click', () => { if (started && !endingOpen) setPause(!paused); });
+$('resume').addEventListener('click', () => setPause(false));
+$('routes').addEventListener('click', () => { if (started) setPause(true); });
+$('return-main').addEventListener('click', leaveReplay);
+$('restart').addEventListener('click', () => { $('restart-confirm').hidden = false; });
+$('restart-no').addEventListener('click', () => { $('restart-confirm').hidden = true; });
+$('restart-yes').addEventListener('click', restart);
+$('revisit').addEventListener('click', () => beginReplay(STAGES[0].id));
+$('stay').addEventListener('click', () => { endingOpen = false; $('ending').hidden = true; syncSound(); renderUI(); });
+$('chapters').addEventListener('click', () => setMenu(!menuOpen));
+$('ending-chapters').addEventListener('click', () => setMenu(true));
+$('chapter-close').addEventListener('click', () => setMenu(false));
+$('chapter-current').addEventListener('click', () => setMenu(false));
+$('chapter-menu').addEventListener('click', event => { if (event.target === $('chapter-menu')) setMenu(false); });
+$('sound').addEventListener('click', () => { sound.start(); s.muted = !s.muted; syncSound(); save(); });
+$('fullscreen').addEventListener('click', async () => {
+  const experience = $('experience');
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (experience.requestFullscreen) await experience.requestFullscreen();
+    else experience.classList.toggle('c4-expanded');
+  } catch { experience.classList.toggle('c4-expanded'); }
+});
+$('interact').addEventListener('click', interact);
+$('gust').addEventListener('pointerdown', event => { if (!frozen()) { keys.add(' '); event.preventDefault(); } });
+for (const name of ['pointerup', 'pointercancel', 'pointerleave']) $('gust').addEventListener(name, () => keys.delete(' '));
+document.querySelectorAll('[data-travel-pose]').forEach(button => button.addEventListener('click', () => {
+  if (s.travel) { s.travel.pose = button.dataset.travelPose; sound.cue('cloth'); save(); renderUI(); }
+}));
+
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    if (menuOpen) setMenu(false);
+    else if (memoriesOpen) memories?.close();
+    else if (started && !endingOpen) setPause(!paused);
+    return;
+  }
+  if (event.target instanceof HTMLElement) {
+    if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+    if (event.target.closest('button,a') && ['Enter', ' '].includes(event.key)) return;
+  }
+  if (event.key.toLowerCase() === 'm') { $('sound').click(); return; }
+  if (frozen()) return;
+  if (event.key === 'Enter' || event.key.toLowerCase() === 'e') {
+    event.preventDefault();
+    if (event.repeat) return;
+    if (s.entry) contextActions()[0]?.run();
+    else if ((lineOf(s) && nearbyLine()) || s.travel || observation) advanceDialogue();
+    else interact();
+    return;
+  }
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'w', 'a', 's', 'd'].includes(event.key)) {
+    event.preventDefault();
+    keys.add(event.key);
+  }
+});
+window.addEventListener('keyup', event => keys.delete(event.key));
+window.addEventListener('blur', () => { clearInput(); save(); sound.setPaused(true); });
+window.addEventListener('focus', syncSound);
+document.addEventListener('visibilitychange', () => { clearInput(); save(); syncSound(); });
+window.addEventListener('pagehide', () => { save(); sound.setPaused(true); });
+window.addEventListener('pageshow', () => { frameTime = performance.now(); chapterMemories?.sync(); syncSound(); });
+
+let drag = null;
+canvas.addEventListener('pointerdown', event => {
+  if (frozen() || s.travel) return;
+  drag = { x: event.clientX, y: event.clientY, moved: false, id: event.pointerId };
+  canvas.setPointerCapture(event.pointerId);
+  event.preventDefault();
+});
+canvas.addEventListener('pointermove', event => {
+  if (!drag || drag.id !== event.pointerId || frozen() || s.entry) return;
+  const rect = canvas.getBoundingClientRect();
+  const dx = (event.clientX - drag.x) / rect.width * 768;
+  const dy = (event.clientY - drag.y) / rect.height * 432;
+  if (Math.abs(dx) + Math.abs(dy) > 1) drag.moved = true;
+  route = null;
+  s.dust.support = null;
+  Object.assign(s.dust, constrainPoint(s.room, s.dust, { x: s.dust.x + dx, y: s.dust.y + dy }, s));
+  drag.x = event.clientX; drag.y = event.clientY;
+});
+canvas.addEventListener('pointerup', event => {
+  if (!drag || event.pointerId !== drag.id) return;
+  const tap = !drag.moved;
+  drag = null;
+  if (tap && !s.entry) {
+    const rect = canvas.getBoundingClientRect();
+    const point = { x: (event.clientX - rect.x) / rect.width * 768, y: (event.clientY - rect.y) / rect.height * 432 };
+    const geometry = getGeometry(s.room, s);
+    const opening = geometry.exits.find(item => distance(item, point) < 38);
+    if (opening?.open) goToRoom(opening.to);
+    else approach(s.room, point, 'arrive');
+  }
+  save();
+});
+canvas.addEventListener('pointercancel', () => { drag = null; });
+
+if (!preview) {
+  memories = initMemories({
+    isMuted: () => s.muted,
+    detailFor: id => chapterMemories?.detail(id),
+    onOpen() { memoriesOpen = true; clearInput(); syncSound(); save(); },
+    onClose() { memoriesOpen = false; syncSound(); canvas.focus({ preventScroll: true }); return false; },
+  });
+  chapterMemories = createChapterFourMemories({ api: memories, branches: MEMORY_BRANCHES });
+  chapterMemories.sync(saved ? savedRecord.evidence : null);
+} else document.querySelectorAll('[data-memories-open]').forEach(button => { button.disabled = true; });
+
+stickControl = initFloatingStick({
+  pad: $('touch'), joystick: $('joystick'), knob: $('joystick-knob'), stage: $('stage'), stick,
+  playable: () => !frozen() && !s.travel,
+});
+
+function snapshot() {
+  return {
+    ...serializeState(s), started, paused, frozen: frozen(), replay: !!replayMain,
+    ready: storyReady(s), currentEvent: eventOf(s)?.id || null,
+    currentLine: lineOf(s)?.text || null,
+    route: route ? { room: route.room, action: route.action, target: route.target } : null,
+    evidence: chapterMemories?.evidence() || {}, audio: sound.snapshot(),
+  };
+}
+window.__dustFour = { snapshot };
+if (qa) Object.assign(window.__dustFour, {
+  advance(seconds) {
+    let remaining = Math.max(0, Math.min(7200, Number(seconds) || 0));
+    while (remaining > .00001) { const dt = Math.min(.05, remaining); update(dt); remaining -= dt; }
+    renderUI(); draw(); return snapshot();
+  },
+  next: advanceDialogue,
+  rest: confirmNext,
+  target(room, id) {
+    const target = getGeometry(room, s).targets.find(item => item.id === id);
+    return target ? approach(room, target) : false;
+  },
+  go: goToRoom, save, pause: setPause,
+});
+window.__dustAudio = { snapshot: () => sound.snapshot() };
+
+function frame(now) {
+  const dt = Math.min(.05, Math.max(0, (now - frameTime) / 1000));
+  frameTime = now;
+  update(dt);
+  renderUI();
+  draw();
+  requestAnimationFrame(frame);
+}
+syncSound();
+renderUI();
+draw();
+requestAnimationFrame(frame);

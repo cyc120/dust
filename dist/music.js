@@ -1,4 +1,4 @@
-import { SCORES } from './score-data.js?v=score-2';
+import { SCORES } from './score-data.js?v=score-3';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const frequency = midi => 440 * 2 ** ((midi - 69) / 12);
@@ -12,6 +12,14 @@ export function fade(param, value, at, seconds = .12) {
     param.setValueAtTime(held, at);
   }
   param.linearRampToValueAtTime(value, at + seconds);
+}
+
+// Frame-rate tracking must not re-anchor or cancel automation every tick:
+// under load Chrome can then jump the parameter to a stale value, and a filter
+// kick rings through the bus at full scale. setTargetAtTime alone re-targets
+// smoothly from the current value without any cancellation.
+export function glide(param, value, at, seconds = .3) {
+  param.setTargetAtTime(value, at, Math.max(seconds / 3, .008));
 }
 
 // Original chamber miniatures. No downloads, microphone, speech, or audio files.
@@ -243,17 +251,20 @@ export class AdaptiveScore {
     };
     for (const [name, value] of Object.entries(arrangement)) {
       if (Math.abs((layer.arrangement[name] ?? -1) - value) > .018) {
-        fade(layer.stems[name].gain, value, now, dialogue ? .35 : name === 'air' ? 2.4 : 1.25);
+        glide(layer.stems[name].gain, value, now,
+          dialogue ? .35 : name === 'air' ? 2.4 : 1.25);
         layer.arrangement[name] = value;
       }
     }
-    const target = .24 * layer.profile.gain * clamp(level, 0, 1.4) * (dialogue ? .78 : 1);
+    // The synthesized cues sit at the same measured level as the licensed
+    // recordings (within 1 dB), so a cue change never jumps in loudness.
+    const target = .8 * layer.profile.gain * clamp(level, 0, 1.4) * (dialogue ? .78 : 1);
     if (Math.abs(layer.level - target) > .001) {
-      fade(layer.gate.gain, target, now, dialogue ? .4 : 1.8); layer.level = target;
+      glide(layer.gate.gain, target, now, dialogue ? .4 : 1.8); layer.level = target;
     }
     const cutoff = clamp(tone, 600, 6000), roomSend = clamp(space, 0, .5);
     if (layer.tone === undefined || Math.abs(layer.tone - cutoff) > 8) {
-      fade(layer.filter.frequency, cutoff, now, .8); layer.tone = cutoff;
+      glide(layer.filter.frequency, cutoff, now, .8); layer.tone = cutoff;
     }
     if (layer.space !== roomSend) {
       layer.wet.gain.setTargetAtTime(roomSend, now, .6); layer.space = roomSend;

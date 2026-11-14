@@ -12,13 +12,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 326.58313102774076,
-        "y": 328.0986091294378
+        "x": 321.26025627256854,
+        "y": 324.1955837322971
       },
       "support": null,
       "velocity": {
-        "x": 5.9906723376082525,
-        "y": 3.194609451108643
+        "x": 4.974372860660818,
+        "y": 2.7422093594152446
       },
       "targets": [
         {
@@ -48,18 +48,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.20851714519605669,
+          "wind": 0.08058563593322697,
+          "air": 0.005625712378153543,
+          "windowOpen": true,
+          "opening": 0.3,
           "progress": 0.3333333333333333,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "river",
           "title": "薄毯成河",
           "muted": false,
           "paused": false,
-          "wind": 0.20851714519605669,
+          "wind": 0.08058563593322697,
           "progress": 0.3333333333333333,
           "tension": 0,
           "intimacy": 0.15,
@@ -69,13 +73,25 @@
             "melody": 0.84,
             "harmony": 0.7233333333333334,
             "bass": 0.3822666666666666,
-            "motion": 0.30199944837478476,
-            "air": 0.25997849154901165
+            "motion": 0.23254594565134853,
+            "air": 0.16035647026027938
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.11282627039253236,
+          "recordingTone": 4849.4488449213295,
+          "loadError": null
         }
       }
     },
@@ -91,8 +107,8 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 259.1588537133843,
-        "y": 382.24892027885556
+        "x": 258.93444205350715,
+        "y": 382.27628755445033
       },
       "support": "river-blanket-3",
       "velocity": {
@@ -120,18 +136,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.19042558499625387,
+          "wind": 0.0771315265985398,
+          "air": 0.005610894249107735,
+          "windowOpen": true,
+          "opening": 0.3,
           "progress": 0.6666666666666666,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "river",
           "title": "薄毯成河",
           "muted": false,
           "paused": false,
-          "wind": 0.19042558499625387,
+          "wind": 0.0771315265985398,
           "progress": 0.6666666666666666,
           "tension": 0,
           "intimacy": 0.15,
@@ -141,13 +161,25 @@
             "melody": 0.9199999999999999,
             "harmony": 0.7966666666666666,
             "bass": 0.5389333333333333,
-            "motion": 0.40727487382564553,
-            "air": 0.29816470329377415
+            "motion": 0.34701347487960116,
+            "air": 0.21172755997795026
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.11950109348204979,
+          "recordingTone": 5153.818722117868,
+          "loadError": null
         }
       }
     },
@@ -163,13 +195,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 529.9741064601103,
-        "y": 277.5841796765435
+        "x": 526.1757172231128,
+        "y": 278.45194054989514
       },
       "support": null,
       "velocity": {
-        "x": 5.854099435875076,
-        "y": 2.080519025188064
+        "x": 4.585829354220893,
+        "y": 4.554734554211868
       },
       "targets": [
         {
@@ -217,18 +249,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.2627264344196408,
+          "wind": 0,
+          "air": 0,
+          "windowOpen": false,
+          "opening": 0,
           "progress": 1,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "river",
           "title": "薄毯成河",
           "muted": false,
           "paused": false,
-          "wind": 0.2627264344196408,
+          "wind": 0,
           "progress": 1,
           "tension": 0,
           "intimacy": 0.15,
@@ -238,13 +274,25 @@
             "melody": 1,
             "harmony": 0.87,
             "bass": 0.6956,
-            "motion": 0.5609270540647041,
-            "air": 0.4057410812131705
+            "motion": 0.42205000000000004,
+            "air": 0.20654
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.1105433472,
+          "recordingTone": 5412.784,
+          "loadError": null
         }
       }
     },
@@ -276,13 +324,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 372.65192845130775,
-        "y": 395.1358993241385
+        "x": 363.4331673050532,
+        "y": 387.5865968594627
       },
       "support": null,
       "velocity": {
-        "x": 5.998859925751532,
-        "y": 5.958612934693758
+        "x": 5.585044948321032,
+        "y": 4.0565065636718955
       },
       "targets": [
         {
@@ -305,18 +353,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.23752564358908557,
+          "wind": 0.07075118169863463,
+          "air": 0.00744469675931619,
+          "windowOpen": true,
+          "opening": 0.4,
           "progress": 0.3333333333333333,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "questions",
           "title": "灯下问星",
           "muted": false,
           "paused": false,
-          "wind": 0.23752564358908557,
+          "wind": 0.07075118169863463,
           "progress": 0.3333333333333333,
           "tension": 0,
           "intimacy": 0.15,
@@ -326,13 +378,25 @@
             "melody": 0.84,
             "harmony": 0.7233333333333334,
             "bass": 0.3822666666666666,
-            "motion": 0.3140662807464066,
-            "air": 0.2772867939999352
+            "motion": 0.22748077460446836,
+            "air": 0.15309114082293343
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 220.47291666666666,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.075663296519682,
+          "recordingTone": 4843.6163263982535,
+          "loadError": null
         }
       }
     },
@@ -348,13 +412,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 395.31977089068147,
-        "y": 247.55779162819348
+        "x": 399.57345189500273,
+        "y": 241.86403264137286
       },
       "support": null,
       "velocity": {
-        "x": -5.056002049476399,
-        "y": 5.002181065410016
+        "x": -6.626282259030549,
+        "y": 3.3140128013446417
       },
       "targets": [
         {
@@ -377,18 +441,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.42978261481384517,
+          "wind": 0.5680216077291218,
+          "air": 0.050276203936028954,
+          "windowOpen": true,
+          "opening": 1,
           "progress": 0.6666666666666666,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "questions",
           "title": "灯下问星",
           "muted": false,
           "paused": false,
-          "wind": 0.42978261481384517,
+          "wind": 0.5680216077291218,
           "progress": 0.6666666666666666,
           "tension": 0,
           "intimacy": 0.15,
@@ -398,13 +466,25 @@
             "melody": 0.9199999999999999,
             "harmony": 0.7966666666666666,
             "bass": 0.5389333333333333,
-            "motion": 0.5360151405247083,
-            "air": 0.4828258807275704
+            "motion": 0.6069263126990191,
+            "air": 0.5845387393588798
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 220.47291666666666,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.06612865560205962,
+          "recordingTone": 5453.107023921737,
+          "loadError": null
         }
       }
     },
@@ -420,13 +500,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 531.5402567447087,
-        "y": 287.3766558294928
+        "x": 523.9116231918999,
+        "y": 281.05282609848683
       },
       "support": null,
       "velocity": {
-        "x": 6.001959952648202,
-        "y": 4.086860090536025
+        "x": 6.302753915017731,
+        "y": 5.379530324220101
       },
       "targets": [
         {
@@ -474,18 +554,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.16006162585528674,
+          "wind": 0,
+          "air": 0,
+          "windowOpen": false,
+          "opening": 0,
           "progress": 1,
           "tension": false,
           "night": true,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "night",
           "title": "留下的饭",
           "muted": false,
           "paused": false,
-          "wind": 0.16006162585528674,
+          "wind": 0,
           "progress": 1,
           "tension": 0,
           "intimacy": 0.9,
@@ -495,13 +579,25 @@
             "melody": 1,
             "harmony": 0.87,
             "bass": 0.4735999999999999,
-            "motion": 0.27914472773857707,
-            "air": 0.1419862997889475
+            "motion": 0.23229999999999995,
+            "air": 0.08923999999999997
           },
           "layers": 2,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "cylinderFive",
+          "trackTitle": "Cylinder Five",
+          "trackArtist": "Chris Zabriskie",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 170.33333333333334,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.038855520000000004,
+          "recordingTone": 3782.08,
+          "loadError": null
         }
       }
     },
@@ -517,13 +613,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 250.8537614267866,
-        "y": 282.75328588339295
+        "x": 240.46155250238536,
+        "y": 280.250603905035
       },
       "support": null,
       "velocity": {
-        "x": 5.9997287094905145,
-        "y": 3.4920406247882907
+        "x": 5.798088680365043,
+        "y": 3.042419639041619
       },
       "targets": [
         {
@@ -546,18 +642,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.20744512976664006,
+          "wind": 0.03693506997369847,
+          "air": 0.002719225725093583,
+          "windowOpen": true,
+          "opening": 0.15,
           "progress": 0.3333333333333333,
           "tension": 0.18,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "adolescence",
           "title": "留在半句话里",
           "muted": false,
           "paused": false,
-          "wind": 0.20744512976664006,
+          "wind": 0.03693506997369847,
           "progress": 0.3333333333333333,
           "tension": 0.18,
           "intimacy": 0.15,
@@ -567,13 +667,25 @@
             "melody": 0.7644,
             "harmony": 0.7377333333333334,
             "bass": 0.37194546666666656,
-            "motion": 0.2607893050559179,
-            "air": 0.25479537283670395
+            "motion": 0.18298189800620845,
+            "air": 0.12710130978424222
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 220.47291666666666,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.0631742049244506,
+          "recordingTone": 4666.494839705077,
+          "loadError": null
         }
       }
     },
@@ -589,13 +701,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 284.56703195940327,
-        "y": 235.49316978992996
+        "x": 279.65300017362233,
+        "y": 233.55374898340017
       },
       "support": null,
       "velocity": {
-        "x": 6.140483298782577,
-        "y": 4.265907638762928
+        "x": 8.567189048618824,
+        "y": -0.23060322824720803
       },
       "targets": [
         {
@@ -647,18 +759,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.1625053543033297,
+          "wind": 0,
+          "air": 0,
+          "windowOpen": false,
+          "opening": 0,
           "progress": 0.6666666666666666,
           "tension": 0.18,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "adolescence",
           "title": "留在半句话里",
           "muted": false,
           "paused": false,
-          "wind": 0.1625053543033297,
+          "wind": 0,
           "progress": 0.6666666666666666,
           "tension": 0.18,
           "intimacy": 0.15,
@@ -668,13 +784,25 @@
             "melody": 0.8371999999999999,
             "harmony": 0.8110666666666666,
             "bass": 0.5243821333333333,
-            "motion": 0.343462679255148,
-            "air": 0.2776575440548502
+            "motion": 0.2672983333333333,
+            "air": 0.15266
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 220.47291666666666,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.04540997980105387,
+          "recordingTone": 4940.95264,
+          "loadError": null
         }
       }
     },
@@ -690,13 +818,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 541.7817035873278,
-        "y": 292.58208705188997
+        "x": 530.3374033574719,
+        "y": 278.94079759472055
       },
       "support": null,
       "velocity": {
-        "x": 5.999947216140442,
-        "y": 4.96102710248783
+        "x": 5.919151722719518,
+        "y": 2.2279354675034497
       },
       "targets": [
         {
@@ -744,18 +872,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.16676570514966754,
+          "wind": 0,
+          "air": 0,
+          "windowOpen": false,
+          "opening": 0,
           "progress": 1,
           "tension": 0.18,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "adolescence",
           "title": "留在半句话里",
           "muted": false,
           "paused": false,
-          "wind": 0.16676570514966754,
+          "wind": 0,
           "progress": 1,
           "tension": 0.18,
           "intimacy": 0.15,
@@ -765,13 +897,25 @@
             "melody": 0.91,
             "harmony": 0.8844,
             "bass": 0.6768187999999999,
-            "motion": 0.4473083810464333,
-            "air": 0.3352667996062399
+            "motion": 0.3688717,
+            "air": 0.20654
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 220.47291666666666,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.06207660867584001,
+          "recordingTone": 5237.4097984,
+          "loadError": null
         }
       }
     },
@@ -787,13 +931,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 248.42401231961563,
-        "y": 281.46321381970694
+        "x": 239.43013133892697,
+        "y": 278.03958345576814
       },
       "support": null,
       "velocity": {
-        "x": 5.998629144553539,
-        "y": 2.605730964688032
+        "x": 5.585186679337013,
+        "y": 2.4225650166396417
       },
       "targets": [
         {
@@ -816,18 +960,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.2406487391547286,
+          "wind": 0.04267763871375748,
+          "air": 0.004552572558401683,
+          "windowOpen": true,
+          "opening": 0.25,
           "progress": 0.3333333333333333,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "threshold",
           "title": "门的两侧",
           "muted": false,
           "paused": false,
-          "wind": 0.2406487391547286,
+          "wind": 0.04267763871375748,
           "progress": 0.3333333333333333,
           "tension": 0,
           "intimacy": 0.15,
@@ -837,13 +985,25 @@
             "melody": 0.84,
             "harmony": 0.7233333333333334,
             "bass": 0.3822666666666666,
-            "motion": 0.319123502230237,
-            "air": 0.2845407208224621
+            "motion": 0.21243661859299295,
+            "air": 0.13151225463753616
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "cylinderFive",
+          "trackTitle": "Cylinder Five",
+          "trackArtist": "Chris Zabriskie",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 170.33333333333334,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.04877500173113249,
+          "recordingTone": 4826.293057788201,
+          "loadError": null
         }
       }
     },
@@ -863,13 +1023,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 279.65876218935756,
-        "y": 301.2567053661613
+        "x": 278.8904474589752,
+        "y": 300.8672448455993
       },
       "support": null,
       "velocity": {
-        "x": 7.132629190806414,
-        "y": 2.041327447386305
+        "x": 8.264855149348783,
+        "y": 2.4930157633628633
       },
       "targets": [
         {
@@ -921,18 +1081,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.1133325587179922,
+          "wind": 0,
+          "air": 0,
+          "windowOpen": false,
+          "opening": 0,
           "progress": 0.6666666666666666,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "threshold",
           "title": "门的两侧",
           "muted": false,
           "paused": false,
-          "wind": 0.1133325587179922,
+          "wind": 0,
           "progress": 0.6666666666666666,
           "tension": 0,
           "intimacy": 0.15,
@@ -942,13 +1106,25 @@
             "melody": 0.9199999999999999,
             "harmony": 0.7966666666666666,
             "bass": 0.5389333333333333,
-            "motion": 0.3655244105885399,
-            "air": 0.23827909098731412
+            "motion": 0.3058333333333333,
+            "air": 0.15266
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "cylinderFive",
+          "trackTitle": "Cylinder Five",
+          "trackArtist": "Chris Zabriskie",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 170.33333333333334,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.035046181632000004,
+          "recordingTone": 5106.4,
+          "loadError": null
         }
       }
     },
@@ -964,13 +1140,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 525.5701591003509,
-        "y": 267.0898608644436
+        "x": 520.8179541317194,
+        "y": 263.0433248470159
       },
       "support": null,
       "velocity": {
-        "x": 6.102934740231623,
-        "y": 5.459247599403308
+        "x": 7.407549107225095,
+        "y": 5.2561980992458075
       },
       "targets": [
         {
@@ -993,18 +1169,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.23444829200087386,
+          "wind": 0.039219795259220605,
+          "air": 0.00309559825094435,
+          "windowOpen": true,
+          "opening": 0.15,
           "progress": 1,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "threshold",
           "title": "门的两侧",
           "muted": false,
           "paused": false,
-          "wind": 0.23444829200087386,
+          "wind": 0.039219795259220605,
           "progress": 1,
           "tension": 0,
           "intimacy": 0.15,
@@ -1014,13 +1194,25 @@
             "melody": 1,
             "harmony": 0.87,
             "bass": 0.6956,
-            "motion": 0.5463031931089888,
-            "air": 0.3847650536504579
+            "motion": 0.44295941300899755,
+            "air": 0.23653183491453134
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "cylinderFive",
+          "trackTitle": "Cylinder Five",
+          "trackArtist": "Chris Zabriskie",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 170.33333333333334,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.039290709144914185,
+          "recordingTone": 5436.861082008264,
+          "loadError": null
         }
       }
     },
@@ -1036,13 +1228,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 536.1306829874748,
-        "y": 291.8442217905404
+        "x": 525.8511089192456,
+        "y": 279.1175498711512
       },
       "support": null,
       "velocity": {
-        "x": 6.000091897662414,
-        "y": 4.226922382016421
+        "x": 6.085877367033349,
+        "y": 3.5921812057716
       },
       "targets": [
         {
@@ -1090,18 +1282,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.25132190460996895,
+          "wind": 0,
+          "air": 0,
+          "windowOpen": false,
+          "opening": 0,
           "progress": 0.3333333333333333,
           "tension": 0.62,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "distance",
           "title": "一张纸的距离",
           "muted": false,
           "paused": false,
-          "wind": 0.25132190460996895,
+          "wind": 0,
           "progress": 0.3333333333333333,
           "tension": 0.62,
           "intimacy": 0.15,
@@ -1111,13 +1307,25 @@
             "melody": 0.5795999999999999,
             "harmony": 0.7729333333333334,
             "bass": 0.3467158666666666,
-            "motion": 0.1820456155478958,
-            "air": 0.28814365880384396
+            "motion": 0.10732303333333335,
+            "air": 0.09878
           },
           "layers": 2,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "hiraeth",
+          "trackTitle": "Hiraeth",
+          "trackArtist": "Scott Buckley",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 342.99854166666665,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.0414789765046272,
+          "recordingTone": 4264.3342144,
+          "loadError": null
         }
       }
     },
@@ -1133,13 +1341,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 525.3042030167658,
-        "y": 262.8392672328857
+        "x": 520.8179541317194,
+        "y": 262.76201818309414
       },
       "support": null,
       "velocity": {
-        "x": 6.107031894376941,
-        "y": 2.030317173935583
+        "x": 7.407549107225095,
+        "y": 4.8602206787948035
       },
       "targets": [
         {
@@ -1169,18 +1377,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.11364811175977632,
+          "wind": 0.014555845366903582,
+          "air": 0.0017605783263874599,
+          "windowOpen": true,
+          "opening": 0.15,
           "progress": 0.6666666666666666,
           "tension": false,
           "night": true,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "night",
           "title": "留下的饭",
           "muted": false,
           "paused": false,
-          "wind": 0.11364811175977632,
+          "wind": 0.014555845366903582,
           "progress": 0.6666666666666666,
           "tension": 0,
           "intimacy": 0.9,
@@ -1190,13 +1402,25 @@
             "melody": 0.9199999999999999,
             "harmony": 0.7966666666666666,
             "bass": 0.3669333333333332,
-            "motion": 0.2016266919882117,
-            "air": 0.10344770803816625
+            "motion": 0.17259963995014405,
+            "air": 0.07076378259550763
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "cylinderFive",
+          "trackTitle": "Cylinder Five",
+          "trackArtist": "Chris Zabriskie",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 170.33333333333334,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.0301231498704742,
+          "recordingTone": 3574.2364692422457,
+          "loadError": null
         }
       }
     },
@@ -1212,13 +1436,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 542.8786247777308,
-        "y": 272.7289012515798
+        "x": 529.77810910353,
+        "y": 270.91850532366993
       },
       "support": null,
       "velocity": {
-        "x": 6.000000887703176,
-        "y": 5.314803142245013
+        "x": 6.004435344317158,
+        "y": 5.938306589697145
       },
       "targets": [
         {
@@ -1241,18 +1465,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.11876715038238225,
+          "wind": 0.014661841228225513,
+          "air": 0.0017607281780364038,
+          "windowOpen": true,
+          "opening": 0.15,
           "progress": 1,
           "tension": false,
           "night": true,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "night",
           "title": "留下的饭",
           "muted": false,
           "paused": false,
-          "wind": 0.11876715038238225,
+          "wind": 0.014661841228225513,
           "progress": 1,
           "tension": 0,
           "intimacy": 0.9,
@@ -1262,13 +1490,25 @@
             "melody": 1,
             "harmony": 0.87,
             "bass": 0.4735999999999999,
-            "motion": 0.2667694894193918,
-            "air": 0.12805200959547777
+            "motion": 0.23658682645319462,
+            "air": 0.09406688755296551
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "cylinderFive",
+          "trackTitle": "Cylinder Five",
+          "trackArtist": "Chris Zabriskie",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 170.33333333333334,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.03181879710181379,
+          "recordingTone": 3788.3464650536016,
+          "loadError": null
         }
       }
     },
@@ -1284,13 +1524,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 233.05799591544425,
-        "y": 278.8078608755961
+        "x": 236.08313693310274,
+        "y": 276.4571284026035
       },
       "support": null,
       "velocity": {
-        "x": -1.750399938664199,
-        "y": 3.530442200293041
+        "x": -6.396418994875642,
+        "y": 1.6757069097852901
       },
       "targets": [
         {
@@ -1313,18 +1553,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.2825246231479522,
+          "wind": 0,
+          "air": 0,
+          "windowOpen": false,
+          "opening": 0,
           "progress": 0.3333333333333333,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "homecoming",
           "title": "风又穿堂",
           "muted": false,
           "paused": false,
-          "wind": 0.2825246231479522,
+          "wind": 0,
           "progress": 0.3333333333333333,
           "tension": 0,
           "intimacy": 0.15,
@@ -1334,13 +1578,25 @@
             "melody": 0.84,
             "harmony": 0.7233333333333334,
             "bass": 0.3822666666666666,
-            "motion": 0.3388059406363143,
-            "air": 0.31277262016542723
+            "motion": 0.18961666666666666,
+            "air": 0.09878
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.0985330944,
+          "recordingTone": 4800.016,
+          "loadError": null
         }
       }
     },
@@ -1356,13 +1612,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 536.76532337233,
-        "y": 285.4329616794528
+        "x": 527.8345682287444,
+        "y": 278.0067223909983
       },
       "support": null,
       "velocity": {
-        "x": 5.998676409609828,
-        "y": 5.767465862594957
+        "x": 5.598864802166976,
+        "y": 3.641685898845367
       },
       "targets": [
         {
@@ -1403,18 +1659,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.3534524739072804,
+          "wind": 0,
+          "air": 0,
+          "windowOpen": false,
+          "opening": 0,
           "progress": 0.6666666666666666,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "homecoming",
           "title": "风又穿堂",
           "muted": false,
           "paused": false,
-          "wind": 0.3534524739072804,
+          "wind": 0,
           "progress": 0.6666666666666666,
           "tension": 0,
           "intimacy": 0.15,
@@ -1424,13 +1684,25 @@
             "melody": 0.9199999999999999,
             "harmony": 0.7966666666666666,
             "bass": 0.5389333333333333,
-            "motion": 0.494431295057282,
-            "air": 0.42317925995281425
+            "motion": 0.3058333333333333,
+            "air": 0.15266
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.09188578713599999,
+          "recordingTone": 5106.4,
+          "loadError": null
         }
       }
     },
@@ -1446,13 +1718,13 @@
       "transition": false,
       "dialogue": null,
       "position": {
-        "x": 397.43480275200477,
-        "y": 244.96708999978756
+        "x": 400.99053517425006,
+        "y": 240.64208466600846
       },
       "support": null,
       "velocity": {
-        "x": -5.284399723250262,
-        "y": 5.594982970239207
+        "x": -8.39389605661403,
+        "y": 2.0709684574949265
       },
       "targets": [
         {
@@ -1475,18 +1747,22 @@
         "paused": false,
         "state": "suspended",
         "mix": {
-          "wind": 0.4889876668555862,
+          "wind": 0.6348990623407097,
+          "air": 0.05214542879242283,
+          "windowOpen": true,
+          "opening": 1,
           "progress": 1,
           "tension": 0,
           "night": false,
           "closed": false
         },
+        "airGain": 0,
         "score": {
           "cue": "homecoming",
           "title": "风又穿堂",
           "muted": false,
           "paused": false,
-          "wind": 0.4889876668555862,
+          "wind": 0.6348990623407097,
           "progress": 1,
           "tension": 0,
           "intimacy": 0.15,
@@ -1496,13 +1772,25 @@
             "melody": 1,
             "harmony": 0.87,
             "bass": 0.6956,
-            "motion": 0.6838235616152476,
-            "air": 0.5820201457876886
+            "motion": 0.7614410669873487,
+            "air": 0.6933523676246235
           },
           "layers": 1,
           "voices": 0,
           "cachedNotes": 0,
-          "state": "suspended"
+          "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.09161516513407965,
+          "recordingTone": 5803.591075703663,
+          "loadError": null
         }
       }
     }

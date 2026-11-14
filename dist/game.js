@@ -1,9 +1,10 @@
 import { drawLandscape, groundAt, drawTumbleweed, dustBirthPoint, drawMeteoriteOrigin } from './landscape.js?v=stellar-origin';
 import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=boarding-polish';
 import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=gentle-baby';
-import { Soundscape } from './sound.js?v=indoor-air-1';
+import { Soundscape } from './sound.js?v=mix-4';
 import { drawMeteorArrival, METEOR_ARRIVAL_DURATION } from './meteor-arrival.js?v=wide-sky';
-import { initMemories } from './memories.js?v=memories-sync-20261113';
+import { initMemories } from './memories.js?v=lights-memories-20261114';
+import { initFloatingStick } from './floating-stick.js?v=float-stick-3';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world');
@@ -48,6 +49,7 @@ const dust = { ...dustBirthPoint(H), vx: 0, vy: 0, trail: [] };
 const pointer = { active: false, id: null, x: 0, y: 0 };
 const stick = { active: false, id: null, x: 0, y: 0, mag: 0 };
 const keys = new Set();
+let floatingStick = null;
 let sound = null, last = performance.now(), trailClock = 0, lastCaption = '', lastObjective = '', chapterMenuOpen = false;
 let memories = null, memoryIdle = 0;
 let replayMain = null;
@@ -63,10 +65,8 @@ function clearInput() {
   memoryIdle = 0;
 }
 function resetStick() {
+  floatingStick?.reset();
   stick.active = false; stick.id = null; stick.x = 0; stick.y = 0; stick.mag = 0;
-  $('joystick')?.classList.remove('engaged');
-  const knob = $('joystick-knob');
-  if (knob) knob.style.transform = 'translate(0px, 0px)';
 }
 function focusCanvas() { canvas.focus({ preventScroll: true }); }
 function enableSound() {
@@ -553,9 +553,10 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, .05); last = now;
   update(dt); draw();
   const quietSpace = state.scene === 0 && state.originStory && state.sceneTime < ORIGIN.spaceAt + 2;
+  const stillness = clamp((memoryIdle - 4) / 8, 0, 1);
   sound?.update(state.scene, state.worldTime, state.gust, state.paused || chapterMenuOpen || state.phase === 'waiting' || quietSpace || document.hidden, state.muted, {
     origin: meteorArriving(), dialogue: lastCaption !== ':' && lastCaption !== '',
-    completed: state.completed, transition: !!state.transition,
+    completed: state.completed, transition: !!state.transition, stillness,
     progress: state.scene === 0 && state.originStory ? clamp(state.sceneTime / (ORIGIN.desertAt + 10), 0, 1)
       : state.scene === 4 ? state.settled : clamp(dust.x / scenes[state.scene].width, 0, 1),
   });
@@ -666,32 +667,14 @@ for (const button of document.querySelectorAll('[data-direction]')) {
   });
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(name, () => keys.delete(directions[button.dataset.direction]));
 }
-const joystick = $('joystick');
-if (joystick) {
-  const track = event => {
-    const rect = joystick.getBoundingClientRect();
-    const limit = rect.width * .27;
-    let dx = event.clientX - (rect.left + rect.width / 2);
-    let dy = event.clientY - (rect.top + rect.height / 2);
-    const distance = Math.hypot(dx, dy);
-    if (distance > limit) { dx *= limit / distance; dy *= limit / distance; }
-    stick.x = dx / limit; stick.y = dy / limit;
-    stick.mag = Math.min(1, distance / limit);
-    $('joystick-knob').style.transform = `translate(${dx}px, ${dy}px)`;
-  };
-  joystick.addEventListener('pointerdown', event => {
-    event.preventDefault();
-    if (state.phase !== 'playing' || state.paused || state.transition || stick.active) return;
-    stick.active = true; stick.id = event.pointerId; state.autoApproach = false;
-    joystick.classList.add('engaged');
-    joystick.setPointerCapture(event.pointerId);
-    track(event);
-  });
-  joystick.addEventListener('pointermove', event => { if (stick.active && stick.id === event.pointerId) track(event); });
-  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) joystick.addEventListener(name, event => {
-    if (stick.id === event.pointerId) resetStick();
-  });
-}
+floatingStick = initFloatingStick({
+  pad: document.querySelector('.touch-pad'),
+  joystick: $('joystick'),
+  knob: $('joystick-knob'),
+  stage: $('stage'),
+  stick,
+  playable: () => state.phase === 'playing' && !state.paused && !state.transition,
+});
 $('stage').dataset.scene = 'desert';
 $('stage').dataset.phase = 'waiting';
 updateProgress();

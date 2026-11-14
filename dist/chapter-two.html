@@ -7,7 +7,7 @@
   <meta name="description" content="同一个家，六次风过。成为一粒尘埃，随穿堂风走过童年的天真、少年的懵懂与青春的叛逆。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23211e19'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23e8cda0'/%3E%3C/svg%3E">
   <link rel="preload" href="./fonts/wenkai.woff2?v=ink-brush" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=full-audit-20261112"><link rel="stylesheet" href="./chapter-two.css?v=full-audit-20261112"><link rel="stylesheet" href="./memories.css?v=memories-3">
+  <link rel="stylesheet" href="./style.css?v=mobile-zoom-20261113"><link rel="stylesheet" href="./chapter-two.css?v=mobile-zoom-20261113"><link rel="stylesheet" href="./memories.css?v=memories-3">
 </head>
 <body class="home-body">
   <main class="experience home-experience">
@@ -23,7 +23,7 @@
       </nav>
     </header>
     <section class="stage home-stage indoor" id="home-stage" aria-label="第二章，穿堂风">
-      <canvas id="home-world" width="768" height="432" tabindex="0" aria-label="方向键或WASD移动尘埃，空格借风，E停留或走过门洞。手机可以拖动和使用摇杆。"></canvas>
+      <canvas id="home-world" width="768" height="432" tabindex="0" aria-label="方向键或WASD移动尘埃，空格借风，E停留或走过门洞。手机可以拖动画面，或按住下方拖动，摇杆会随手指出现。"></canvas>
       <div class="vignette home-vignette" aria-hidden="true"></div>
       <div class="home-location"><span id="home-place">孩子的卧室</span><i></i><span id="home-clock">春末 · 09:10</span></div>
       <div id="home-act-card" class="home-act-card" aria-hidden="true"><span id="home-age-card">童年</span><h2 id="home-act-title">床底下有一条河</h2><i></i></div>
@@ -35,12 +35,12 @@
       <div class="home-intro" id="home-intro">
         <span class="home-intro-kicker">第 二 章</span><h1>穿堂风</h1><p>窗开着。<br>风又进来了。</p>
         <div class="home-intro-actions"><button id="home-start">随风进屋 <span>→</span></button><button id="home-continue" hidden>接着上次的风</button></div>
-        <span class="home-intro-controls">方向键 / WASD 移动　空格借风　E 停留<br><span>手机可拖动画面，或使用摇杆</span></span>
+        <span class="home-intro-controls">方向键 / WASD 移动　空格借风　E 停留<br><span>手机可拖动画面，或按住下方拖动，摇杆随手指出现</span></span>
       </div>
       <div class="home-overlay" id="home-pause-screen" hidden>
         <div class="home-overlay-head"><span>风会等你。</span><button id="home-resume">继续旅程 →</button></div>
         <div id="home-act-list" class="home-act-list" aria-label="重访已经经历的片段"></div>
-        <div class="home-pause-bottom"><button id="home-pause-memories" data-memories-open>尘走过 <b data-memory-count>0</b> / <b data-memory-total>44</b></button><button id="home-restart">重新走过第二章</button><a href="./index.html">回到第一章</a></div>
+        <div class="home-pause-bottom"><button id="home-pause-memories" data-memories-open>尘走过 <b data-memory-count>0</b> / <b data-memory-total>60</b></button><button id="home-restart">重新走过第二章</button><a href="./index.html">回到第一章</a></div>
       </div>
       <div class="home-overlay home-map" id="home-map" hidden>
         <div class="home-overlay-head"><span>这个家</span><button id="home-map-close" aria-label="收起全屋导览">收起 ×</button></div>
@@ -49,7 +49,7 @@
       </div>
       <div class="home-overlay home-ending" id="home-ending" hidden>
         <span class="home-ending-kicker">第 二 章 · 完</span><h2>风又穿过了这个家。</h2><p>屋里的人，还在说话。</p>
-        <div><button id="home-stay">在这里，再待一会儿</button><button id="home-revisit">重访这些年 →</button></div>
+        <div><a class="chapter-three-link" href="./chapter-three.html">让风继续 · 第三章 远方 <span>→</span></a><button id="home-stay">在这里，再待一会儿</button><button id="home-revisit">重访这些年 →</button></div>
       </div>
     </section>
     <footer class="footline home-footline">
@@ -58,7 +58,7 @@
       <span class="footer-mark" id="home-wind">窗边 · 微风</span>
     </footer>
     <div class="home-touch touch-pad" id="home-touch" aria-label="触屏操作">
-      <div class="joystick" id="home-stick" role="group" aria-label="移动摇杆，推得越远走得越快"><span class="joystick-knob" id="home-stick-knob"></span></div>
+      <div class="joystick" id="home-stick" role="group" aria-label="浮动移动摇杆，按住下方拖动时随手指出现，推得越远走得越快"><span class="joystick-knob" id="home-stick-knob"></span></div>
       <div class="pad-actions"><button id="home-gust" aria-label="借风">借风</button><button id="home-interact" aria-label="停留或通过门洞">停留</button></div>
     </div>
   </main>
@@ -68,10 +68,11 @@
       <a class="chapter-menu-item" href="./index.html"><span class="chapter-menu-index">第一章</span><span class="chapter-menu-name">从荒芜沙漠走来</span><span class="chapter-menu-note">回到荒漠 →</span></a>
       <button class="chapter-menu-item current" id="home-chapter-stay"><span class="chapter-menu-index">第二章</span><span class="chapter-menu-name">穿堂风</span><span class="chapter-menu-note">正在读</span></button>
       <a class="chapter-menu-item" href="./chapter-three.html"><span class="chapter-menu-index">第三章</span><span class="chapter-menu-name">远方</span><span class="chapter-menu-note">出门，去远方 →</span></a>
-      <p class="chapter-menu-foot">风从一处，吹到另一处。</p>
+      <a class="chapter-menu-item" href="./chapter-four.html"><span class="chapter-menu-index">第四章</span><span class="chapter-menu-name">灯火</span><span class="chapter-menu-note">在这座城住下 →</span></a>
+      <p class="chapter-menu-foot">风从一处，吹到另一处。 · <a href="./music-credits.html" target="_blank" rel="noopener">音乐鸣谢</a></p>
     </div>
   </div>
-  <script type="module" src="./chapter-two.js?v=indoor-air-1"></script>
+  <script type="module" src="./chapter-two.js?v=lights-memories-20261114"></script>
 <script data-qoder-watermark="v1" data-url="https://qoder.cn">(() => {
   const source = document.currentScript;
   const url = source.getAttribute('data-url');

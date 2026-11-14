@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e19">
+  <title>音乐鸣谢 · 尘埃</title>
+  <link rel="stylesheet" href="./style.css?v=recordings-1">
+  <style>
+    body { padding: 32px 22px 64px; line-height: 1.85; }
+    main { max-width: 760px; margin: auto; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; }
+    h1 { margin: 24px 0 12px; }
+    h2 { margin: 0 0 6px; font-size: 24px; }
+    section { border-top: 1px solid var(--line); padding: 24px 0; }
+    p { margin: 8px 0; }
+    a { color: #e6c996; text-underline-offset: 4px; }
+    .credit-note { color: #b8ab94; }
+    .credit-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    audio { display: block; width: min(100%, 440px); margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./index.html">返回《尘埃》</a>
+    <h1>音乐鸣谢</h1>
+    <p>游戏中的四首录音由以下音乐人创作，均采用 Creative Commons Attribution 4.0 International 许可。</p>
+    <p class="credit-note">完整曲目转为双声道 MP3。播放时按场景调整音量与滤波，进行对白收声、淡入淡出和循环。其他原创合成配乐由《尘埃》项目编写。</p>
+
+    <section>
+      <h2>Clear Air</h2>
+      <p>“Clear Air” Kevin MacLeod (incompetech.com)<br>Licensed under Creative Commons By Attribution 4.0 License.</p>
+      <p class="credit-note">用于黄昏小镇、童年游戏、次晨穿堂风与报到日宿舍。</p>
+      <div class="credit-links"><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100626">作者与原作</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 许可</a></div>
+      <audio controls preload="none" src="./audio/music/clear-air.mp3" aria-label="试听 Clear Air"></audio>
+    </section>
+    <section>
+      <h2>Reverie</h2>
+      <p>'Reverie' by Scott Buckley — released under CC-BY 4.0. www.scottbuckley.com.au</p>
+      <p class="credit-note">用于床边小屋、灯下问星、少年日常与清晨出门。</p>
+      <div class="credit-links"><a href="https://www.scottbuckley.com.au/library/reverie/">作者、原作与授权</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 许可</a></div>
+      <audio controls preload="none" src="./audio/music/reverie.mp3" aria-label="试听 Reverie"></audio>
+    </section>
+    <section>
+      <h2>Hiraeth</h2>
+      <p>'Hiraeth' by Scott Buckley — released under CC-BY 4.0. www.scottbuckley.com.au</p>
+      <p class="credit-note">用于晚饭分歧、离家前夜与雨夜通话。</p>
+      <div class="credit-links"><a href="https://www.scottbuckley.com.au/library/hiraeth/">作者、原作与授权</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 许可</a></div>
+      <audio controls preload="none" src="./audio/music/hiraeth.mp3" aria-label="试听 Hiraeth"></audio>
+    </section>
+    <section>
+      <h2>Cylinder Five</h2>
+      <p>“Cylinder Five” by Chris Zabriskie, from the album <em>Cylinders</em>. Licensed under Creative Commons Attribution 4.0. chriszabriskie.com</p>
+      <p class="credit-note">用于先敲门、夜里留下的饭、熄灯后的宿舍与结章停留。</p>
+      <div class="credit-links"><a href="https://chriszabriskie.com/cylinders/">作者与原作</a><a href="https://chriszabriskie.com/use/">作者授权说明</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 许可</a></div>
+      <audio controls preload="none" src="./audio/music/cylinder-five.mp3" aria-label="试听 Cylinder Five"></audio>
+    </section>
+  </main>
+  <script>
+    // Keep the credit-page players from sounding over one another.
+    document.addEventListener('play', event => {
+      for (const player of document.querySelectorAll('audio')) {
+        if (player !== event.target) player.pause();
+      }
+    }, true);
+  </script>
+</body>
+</html>

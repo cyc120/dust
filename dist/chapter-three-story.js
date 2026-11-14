@@ -1,5 +1,5 @@
 // 第三章 · 远方。锚点与画面共享，事件按时间发生，观察不等于替人物行动。
-import { ANCHORS } from './chapter-three-geometry.js?v=full-audit-20261112';
+import { ANCHORS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
 
 export const HEART_LINE = '原来，远方也有这样的早晨。';
 export const ENDING_LINE = '明天，还从这里出门。';
@@ -211,13 +211,13 @@ export const ACTS = [
         n('再醒来，窗边已经泛白。闹钟响了三遍，一只手才终于摸到手机。'),
         r('你几点的课？'), y('八点。'), r('我十点。你明天能不能放枕头边，响了就关？'),
         y('……行。我今天没听见。'), n('鞋带系到一半，青年又爬上去，把手机重新放好。'),
-      ], { quote: '我十点。你明天能不能放枕头边，响了就关？', title: '闹钟响了三遍', requires: ['rack'], restRequired: true, rest: { ...ANCHORS[3].start, label: '书架顶端', action: '落定，等天亮' }, effects: { alarmOnPillow: true }, afterText: '手机已经挪到枕头旁，闹钟停了。窗外的天亮起来。' }),
+      ], { quote: '我十点。你明天能不能放枕头边，响了就关？', title: '闹钟响了三遍', requires: ['rack'], restRequired: true, rest: { ...ANCHORS[3].shelf, label: '书架顶端', action: '落定，等天亮' }, effects: { alarmOnPillow: true }, afterText: '手机已经挪到枕头旁，闹钟停了。窗外的天亮起来。' }),
       moment(3, 'door', 92, 'weekend', '门外的轻敲', '听门边的动静', [
         n('往后的几次苏醒，闹钟仍有忘记关的时候。灯也偶尔转回原来的方向，有人提醒，隔一会儿才又低下去。'),
         n('又一次落定后醒来，是个不用赶早课的周末。门外响起两下轻敲。'),
         r('帮我开一下，钥匙压在最底下了。'), n('一只手提着洗后脱水的衣服，另一只手拿着面包。'),
         y('面包别挨着衣服，还潮着。'), r('那你先帮我拿着。'), n('面包袋递过来，袋口露出一个咬过的缺角。'),
-      ], { quote: '那你先帮我拿着。', title: '门边的一点照应', requires: ['alarm'], restRequired: true, rest: { ...ANCHORS[3].start, label: '书架顶端', action: '落定，歇到周末' }, effects: { doorOpened: true }, afterText: '衣服袋已经放下。面包袋折好留在桌边，门还留着一条通路。' }),
+      ], { quote: '那你先帮我拿着。', title: '门边的一点照应', requires: ['alarm'], restRequired: true, rest: { ...ANCHORS[3].shelf, label: '书架顶端', action: '落定，歇到周末' }, effects: { doorOpened: true }, afterText: '衣服袋已经放下。面包袋折好留在桌边，门还留着一条通路。' }),
     ],
   },
   {
@@ -300,7 +300,7 @@ export const ACTS = [
       moment(5, 'window', 92, 'morning', '开着的房门', '听门口的回应', [
         n('里面的床帘动了一下，传来一声问话。'), r('回来帮我带个饭？'), y('想吃什么，等会儿发我。'),
         n('背包拉链合上。走廊窗边的衬衫轻轻动着，袖口还带着水。'),
-      ], { quote: '想吃什么，等会儿发我。', title: '从这里出门', requires: ['coat'], afterText: '墙钩空了一处，背包的拉链已经合上。' }),
+      ], { quote: '想吃什么，等会儿发我。', title: '从这里出门', anchor: 'door', requires: ['coat'], afterText: '墙钩空了一处，背包的拉链已经合上。' }),
     ],
     leave: {
       ...ANCHORS[5].leave, label: '门口', action: '在门口停留，或留在屋里收束',

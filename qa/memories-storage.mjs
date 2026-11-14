@@ -173,6 +173,7 @@ function fixture(bus, name = 'page', initialTime = NOW) {
   }
   const context = vm.createContext({
     console,
+    readChapterFourDetail: () => null,
     Date: PageDate,
     document,
     window,
@@ -214,9 +215,9 @@ async function check(name, fn) {
   }
 }
 
-await check('normal initMemories entry retains the 44 registered achievements', () => {
+await check('normal initMemories entry retains the 60 registered achievements', () => {
   const page = fixture(storageBus());
-  assert.equal(page.snapshot().total, 44);
+  assert.equal(page.snapshot().total, 60);
   assert.equal(page.snapshot().count, 0);
   assert.equal(page.run('initMemories() === api'), true);
 });
@@ -279,7 +280,7 @@ await check('cross-page storage events update the open overlay and public counte
   assert.equal(first.snapshot().count, 1);
   assert.match(first.element('.dm-count').innerHTML, /<b>1<\/b>/);
   assert.equal(first.element('[data-memory-count]').textContent, '1');
-  assert.equal(first.element('[data-memory-total]').textContent, '44');
+  assert.equal(first.element('[data-memory-total]').textContent, '60');
 });
 
 await check('room, room-line, line and word progress merge across pages', async () => {
@@ -542,7 +543,7 @@ await check('malformed fact records do not inflate registered achievement counts
   ]);
   const state = fixture(bus).snapshot();
   assert.equal(state.count, 1);
-  assert.equal(state.total, 44);
+  assert.equal(state.total, 60);
   assert.ok(state.unlocked.includes('origin'));
   assert.ok(state.unlocked.includes('future-achievement'));
   assert.deepEqual(state.rooms, []);
@@ -557,7 +558,7 @@ await check('malformed old progress is filtered while valid registered data stay
   })]]);
   const state = fixture(bus).snapshot();
   assert.equal(state.count, 1);
-  assert.equal(state.total, 44);
+  assert.equal(state.total, 60);
   assert.deepEqual(state.rooms, ['bedroom']);
   assert.deepEqual(state.roomLines, ['kitchen']);
   assert.deepEqual(state.words, ['window']);

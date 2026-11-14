@@ -2,7 +2,7 @@
 // joint-anchored figures, and a continuous first-person grassland sunrise.
 import { rect, line, poly, disc, PEOPLE } from './home-pixels.js?v=doors-1';
 import { drawBedroom } from './home-bedroom.js?v=doors-1';
-import { HOME, DORM, ANCHORS, CONTACTS } from './chapter-three-geometry.js?v=full-audit-20261112';
+import { HOME, DORM, ANCHORS, CONTACTS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
 import { drawChapterFigure } from './chapter-three-figures.js?v=proportions2-20261113';
 
 const P={wall:'#e8ddc9',wallShade:'#d9cfb8',floor:'#bd9f79',floorLine:'#a88d6b',wood:'#b38c61',woodL:'#d7b98b',woodD:'#896d4e',paper:'#f0e6cf',sage:'#a9b69f',sageD:'#81917b',ink:'#625b53',night:'#75817c'};

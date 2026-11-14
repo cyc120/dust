@@ -1,9 +1,10 @@
-import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=instant-20261113';
-import { ChapterThreeSound } from './chapter-three-sound.js?v=indoor-air-1';
-import { drawThreeScene } from './chapter-three-scenes.js?v=contact-20261113';
+import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=ch3-fix2-20261113';
+import { ChapterThreeSound } from './chapter-three-sound.js?v=mix-4';
+import { drawThreeScene } from './chapter-three-scenes.js?v=ch3-fix2-20261113';
 import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
-import { COLLIDERS } from './chapter-three-geometry.js?v=full-audit-20261112';
-import { initMemories } from './memories.js?v=memories-sync-20261113';
+import { COLLIDERS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
+import { initMemories } from './memories.js?v=lights-memories-20261114';
+import { initFloatingStick } from './floating-stick.js?v=float-stick-3';
 
 const $ = id => document.getElementById(id);
 const canvas = $('home-world');
@@ -173,9 +174,11 @@ const dust = { x: ACTS[0].start.x, y: ACTS[0].start.y, vx: 0, vy: 0 };
 const keys = new Set();
 const pointer = { active: false, id: null, x: 0, y: 0 };
 const stick = { active: false, id: null, x: 0, y: 0, mag: 0 };
+let floatingStick = null;
 
 let audio = null;
 let last = performance.now();
+let stillnessTime = 0;
 let saveClock = 0;
 let hotspotSignature = '';
 let memories = null;
@@ -210,8 +213,7 @@ function focus() { canvas.focus({ preventScroll: true }); }
 function clearInput() {
   keys.clear();
   pointer.active = false; pointer.id = null;
-  stick.active = false; stick.id = null; stick.x = stick.y = stick.mag = 0;
-  $('home-stick-knob').style.transform = '';
+  floatingStick?.reset();
   s.auto = null;
   s.gust = 0;
 }
@@ -351,10 +353,13 @@ function currentTargets() {
       if (!ready || nextShown) continue;
       nextShown = true;
       if (moment.restRequired && !s.restedPhases.has(id)) {
+        // The beat is heard after settling on its rest surface, so the target
+        // must sit at that surface rather than at the distant story event.
+        const rest = moment.rest || a.phaseRest || {};
         out.push({
-          kind: 'phaseRest', id, index, x: moment.x, y: moment.y, moment,
-          label: moment.rest?.label || a.phaseRest?.label || '歇一会儿',
-          action: moment.rest?.action || a.phaseRest?.action || '在原处歇一会儿。',
+          kind: 'phaseRest', id, index, x: rest.x ?? moment.x, y: rest.y ?? moment.y, moment,
+          label: rest.label || moment.label || '歇一会儿',
+          action: rest.action || '在原处歇一会儿。',
         });
         continue;
       }
@@ -1120,6 +1125,9 @@ function frame(now) {
   last = now;
   update(dt);
   draw();
+  const resting = s.started && !pointer.active && !stick.active && !keys.size;
+  stillnessTime = resting ? stillnessTime + dt : 0;
+  const stillness = Math.max(0, Math.min(1, (stillnessTime - 4) / 8));
   audio?.update(s.act, s.world, {
     muted: s.muted,
     quiet: !s.started || s.paused || s.menu || s.memoriesOpen || endingOpen(),
@@ -1132,6 +1140,7 @@ function frame(now) {
     gaze: clamp(s.gazeTime / gazeDuration(), 0, 1),
     panel: s.panel?.scene || '',
     flags: s.sceneFlags,
+    stillness,
   });
   requestAnimationFrame(frame);
 }
@@ -1264,41 +1273,14 @@ for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   });
 }
 
-const stickNode = $('home-stick');
-function trackStick(event) {
-  const rect = stickNode.getBoundingClientRect(), limit = rect.width * .27;
-  let x = event.clientX - rect.left - rect.width / 2;
-  let y = event.clientY - rect.top - rect.height / 2;
-  const distance = Math.hypot(x, y);
-  if (distance > limit) { x *= limit / distance; y *= limit / distance; }
-  stick.x = x / limit;
-  stick.y = y / limit;
-  stick.mag = Math.min(1, distance / limit);
-  $('home-stick-knob').style.transform = `translate(${x}px,${y}px)`;
-}
-stickNode.addEventListener('pointerdown', event => {
-  if (!playing() || stick.active) return;
-  event.preventDefault();
-  stick.active = true;
-  stick.id = event.pointerId;
-  stickNode.classList.add('engaged');
-  stickNode.setPointerCapture(event.pointerId);
-  trackStick(event);
+floatingStick = initFloatingStick({
+  pad: $('home-touch'),
+  joystick: $('home-stick'),
+  knob: $('home-stick-knob'),
+  stage: $('home-stage'),
+  stick,
+  playable: playing,
 });
-stickNode.addEventListener('pointermove', event => {
-  if (stick.active && stick.id === event.pointerId) trackStick(event);
-});
-for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-  stickNode.addEventListener(event, e => {
-    if (stick.id === e.pointerId) {
-      stick.active = false;
-      stick.id = null;
-      stick.x = stick.y = stick.mag = 0;
-      stickNode.classList.remove('engaged');
-      $('home-stick-knob').style.transform = '';
-    }
-  });
-}
 $('home-gust').addEventListener('pointerdown', event => {
   if (!playing()) return;
   event.preventDefault();

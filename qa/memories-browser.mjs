@@ -168,8 +168,8 @@ async function detailState(page) {
 try {
   const first = await createPage('index.html?qa=1', 'first-chapter');
   const second = await createPage('chapter-two.html?qa=1', 'second-chapter');
-  check('两个章节页先初始化，共用44项正式记忆',
-    (await first.snapshot()).total === 44 && (await second.snapshot()).total === 44);
+  check('两个章节页先初始化，共用60项正式记忆',
+    (await first.snapshot()).total === 60 && (await second.snapshot()).total === 60);
   check('新隔离上下文初始记忆为空',
     (await first.snapshot()).count === 0 && (await second.snapshot()).count === 0);
 
@@ -202,7 +202,7 @@ try {
   await eventually(first, 'document.querySelector("#dust-memories .dm-count b").textContent === "3"', 'Open overlay count did not update');
   check('已打开的记忆页静默同步新增计数',
     await first.evaluate('!document.getElementById("dust-memory-toast").classList.contains("is-visible")'));
-  check('实际覆盖层保留44张卡片', await first.evaluate('document.querySelectorAll("#dust-memories .dm-card").length') === 44);
+  check('实际覆盖层保留60张卡片', await first.evaluate('document.querySelectorAll("#dust-memories .dm-card").length') === 60);
   await screenshot(first, 'two-pages-shared-memory');
 
   await click(first, '.dm-card[data-id="origin"]');

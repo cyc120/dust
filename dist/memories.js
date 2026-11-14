@@ -1,4 +1,5 @@
-import { ICONS, QUESTION, GROUPS } from './memories-data.js?v=memories-44-20261113';
+import { ICONS, QUESTION, GROUPS } from './memories-data.js?v=memories-60-20261114';
+import { readChapterFourDetail } from './chapter-four-memories.js?v=chapter-four-20261114';
 
 const KEY = 'dust.memories.v1';
 const FACT_PREFIX = 'dust.memory.fact.v1.';
@@ -173,7 +174,7 @@ export function initMemories(options = {}) {
   let toastCooling = false;
   let chimeContext = null;
   let renderedUnlocks = '';
-  let renderedDetailUnlocked = null;
+  let renderedDetailSignature = '';
   const toastQueue = [];
 
   function chime() {
@@ -224,7 +225,7 @@ export function initMemories(options = {}) {
       </header>
       <div class="dm-list-view">
         <div class="dm-groups"></div>
-        <p class="dm-foot">四十四道痕迹，都是走过的地方。<i></i>风会记得你停下来的地方。</p>
+        <p class="dm-foot">${TOTAL}道痕迹，都是走过的地方。<i></i>风会记得你停下来的地方。</p>
       </div>
       <div class="dm-detail-view" hidden>
         <button class="dm-back" type="button">← 回到全部痕迹</button>
@@ -398,9 +399,10 @@ export function initMemories(options = {}) {
     if (!item) return;
     const masked = isMasked(item);
     const lit = isUnlocked(item.id);
-    renderedDetailUnlocked = lit;
-    let line = `“${item.line}”`;
-    let how = item.how;
+    const detail = memoryDetail(id);
+    renderedDetailSignature = detailSignature(id, detail);
+    let line = `“${detail?.description || item.line}”`;
+    let how = detail?.encounter || item.how;
     if (masked) {
       line = '风还没有把这件事说出来。';
       how = '风还没有把这件事说出来。';
@@ -441,12 +443,22 @@ export function initMemories(options = {}) {
     backBtn.focus({ preventScroll: true });
   }
 
+  function memoryDetail(id) {
+    let detail = null;
+    try { detail = options.detailFor?.(id); } catch { /* A chapter provider may still be initializing. */ }
+    return detail || readChapterFourDetail(id);
+  }
+
+  function detailSignature(id, detail = memoryDetail(id)) {
+    return JSON.stringify([isUnlocked(id), detail?.description, detail?.encounter, detail?.signature]);
+  }
+
   function refreshBook() {
     updateCounters();
     updateBadge();
     if (!open) return;
     const listChanged = renderedUnlocks !== unlockSignature();
-    const detailChanged = detailId && renderedDetailUnlocked !== isUnlocked(detailId);
+    const detailChanged = detailId && renderedDetailSignature !== detailSignature(detailId);
     if (!listChanged && !detailChanged) return;
     const scroll = shell.scrollTop;
     const focusedCard = document.activeElement?.closest?.('.dm-card')?.dataset.id;
@@ -562,6 +574,7 @@ export function initMemories(options = {}) {
     if (event.storageArea && event.storageArea !== localStorage) return;
     if (event.key === KEY) syncShared(parse(event.newValue));
     else if (event.key === null || event.key?.startsWith(FACT_PREFIX)) syncShared();
+    else if (event.key?.startsWith('dust.memory.evidence.v1.')) refreshBook();
   });
 
   let clock = null;
@@ -602,6 +615,7 @@ export function initMemories(options = {}) {
     noteChapterComplete,
     open: openBook,
     close: closeBook,
+    refresh: refreshBook,
     snapshot: () => ({
       unlocked: Object.keys(data.unlocked),
       count: unlockedCount(),

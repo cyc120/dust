@@ -433,12 +433,24 @@ try {
         splitter.connect(merger,0,offset);splitter.connect(merger,1,offset+1);
       };
       const master=sound.limiter||sound.master;master.disconnect(context.destination);connectPair(master,0);
-      connectPair(sound.music.bus,2);
+      const musicTap=context.createGain();
+      if(sound.music.synthesisOutput){
+        sound.music.synthesisOutput.connect(musicTap);sound.music.recordingBus.connect(musicTap);
+      }else sound.music.bus.connect(musicTap);
+      connectPair(musicTap,2);
       const ambience=context.createGain();ambience.channelCount=2;ambience.channelCountMode='explicit';
       for(const node of [sound.wind,sound.air,sound.rain])node?.connect(ambience);
       connectPair(ambience,4);merger.connect(context.destination);
       const suspensions=[context.suspend(16),context.suspend(32)];
-      config.update(sound,0);sound.music.schedule(sound.music.current,16);
+      config.update(sound,0);
+      if(sound.music.loadingPromise){
+        let timer;
+        try{await Promise.race([sound.music.loadingPromise,new Promise((_,reject)=>{
+          timer=setTimeout(()=>reject(Error('Recording load timed out for '+config.key)),15000);
+        })])}finally{clearTimeout(timer)}
+        if(sound.music.snapshot().source!=='recording')throw Error('Recording fallback during '+config.key+' render');
+      }
+      sound.music.schedule(sound.music.current,16);
       const snapshots=[sound.snapshot()];const rendering=context.startRendering();
       for(let stage=1;stage<=2;stage++){
         await suspensions[stage-1];config.update(sound,stage);sound.music.schedule(sound.music.current,stage===1?32:seconds);

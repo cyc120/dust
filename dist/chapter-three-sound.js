@@ -1,4 +1,5 @@
-import { AdaptiveScore, fade } from './music.js?v=score-2';
+import { fade } from './music.js?v=score-4';
+import { SceneMusic } from './recorded-music.js?v=recordings-4';
 import { chapterThreeWindowOpening, resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
 
 const ACT_CUES = ['departure', 'sunrise', 'dormitory', 'lamplight', 'rainletter', 'onward'];
@@ -32,7 +33,11 @@ export class ChapterThreeSound {
     const c = this.c = new Audio();
     this.master = c.createGain();
     this.master.gain.value = 0;
-    this.master.connect(c.destination);
+    const limiter = this.limiter = c.createDynamicsCompressor();
+    limiter.threshold.value = -12; limiter.knee.value = 12;
+    limiter.ratio.value = 4; limiter.attack.value = .006; limiter.release.value = .3;
+    this.master.connect(limiter);
+    limiter.connect(c.destination);
     this.air = c.createGain();
     this.air.gain.value = 0;
     this.air.connect(this.master);
@@ -42,7 +47,7 @@ export class ChapterThreeSound {
     this.effects = c.createGain();
     this.effects.gain.value = 1;
     this.effects.connect(this.master);
-    this.music = new AdaptiveScore(c, this.master);
+    this.music = new SceneMusic(c, this.master);
 
     this.burst = this.noiseBuffer(c, 8, .025, 1.03);
     this.source = c.createBufferSource();
@@ -137,11 +142,12 @@ export class ChapterThreeSound {
   update(act, time, {
     muted = false, quiet = false, dialogue = false, transition = false, completed = false,
     gust = 0, progress = 0, phase = '', gaze = 0, panel = '', flags = {},
-    windowOpen,
+    windowOpen, stillness = 0,
   } = {}) {
     if (!this.c || this.disposed) return;
     this.setMuted(muted);
     this.setPaused(quiet || document.hidden);
+    const settle = Math.max(0, Math.min(1, stillness)) * (dialogue ? .3 : 1);
     const index = Math.max(0, Math.min(5, act));
     const travel = TRAVEL_MIX[panel];
     const outdoors = panel === 'arrival' || (index === 1 && !travel);
@@ -166,13 +172,13 @@ export class ChapterThreeSound {
     );
     const openMorning = !travel && morning && (index === 0 || index === 3);
     const level = ACT_LEVELS[index] * (openMorning ? 1.12 : 1)
-      * (index === 5 && flags.homeCallDone ? 1.06 : 1) * (transition ? .7 : 1);
+      * (index === 5 && flags.homeCallDone ? 1.06 : 1) * (transition ? .7 : 1) * (1 - settle * .16);
     const air = opening * AIR_LEVELS[index] * (.78 + wind * .62) * (travel?.intimacy > .6 ? .72 : 1)
       * (flags.callActive ? .65 : 1);
     const rain = RAIN_LEVELS[index] * (.82 + wind * .32) * (flags.callActive ? .65 : 1)
       * (opening > 0 ? .65 + opening * .35 : .55);
     const rainTone = opening > 0 ? 2400 + opening * 2800 : 1800;
-    const tone = (travel?.tone ?? TONES[index]) + (openMorning ? 650 : 0) + wind * 260;
+    const tone = ((travel?.tone ?? TONES[index]) + (openMorning ? 650 : 0) + wind * 260) * (1 - settle * .14);
     const space = travel?.space ?? SPACES[index];
     this.mix = { phase, panel, wind, windowOpen: opening > 0, opening,
       progress: development, tension, intimacy,
@@ -235,7 +241,7 @@ export class ChapterThreeSound {
     this.music?.dispose();
     this.releaseCues();
     try { this.source?.stop(); this.rainSource?.stop(); } catch { /* They may already have ended. */ }
-    for (const node of [this.source, this.filter, this.highpass, this.air, this.rainSource, this.rainHigh, this.rainLow, this.rain, this.effects, this.master]) node?.disconnect();
+    for (const node of [this.source, this.filter, this.highpass, this.air, this.rainSource, this.rainHigh, this.rainLow, this.rain, this.effects, this.master, this.limiter]) node?.disconnect();
     this.targets.clear();
     this.c?.close().catch(() => {});
   }

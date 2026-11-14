@@ -35,14 +35,15 @@ export const ANCHORS = Object.freeze([
     cows: point(524, 250), sun: point(432, 204), heart: point(432, 204), leave: point(103, 389) }),
   Object.freeze({ start: point(718, 222), rest: point(736, 93), roommate: point(700, 286),
     outlet: point(207, 289), bunk: point(170, 205), call: point(200, 125), meal: point(738, 250) }),
-  Object.freeze({ start: point(237, 231), rest: point(340, 153), lamp: point(74, 283),
-    cup: point(542, 307), rack: point(400, 199), alarm: point(101, 196), door: point(736, 245) }),
-  Object.freeze({ start: point(341, 152), rest: point(235, 231), coat: point(386, 200),
+  Object.freeze({ start: point(736, 93), rest: point(340, 153), shelf: point(237, 231),
+    lamp: point(74, 283), cup: point(542, 307), rack: point(400, 199),
+    alarm: point(101, 196), door: point(700, 286) }),
+  Object.freeze({ start: point(340, 153), rest: point(235, 231), coat: point(386, 200),
     laptop: point(176, 302), phone: point(111, 305), confide: point(111, 305),
     meal: point(176, 306), takeout: point(176, 306) }),
   Object.freeze({ start: point(235, 231), call: point(111, 305), result: point(111, 305),
     keys: point(204, 305), coat: point(676, 258), window: point(340, 153),
-    umbrella: point(700, 276), leave: point(736, 271) }),
+    door: point(700, 258), umbrella: point(700, 276), leave: point(736, 271) }),
 ]);
 export const CH3_ANCHORS = ANCHORS;
 

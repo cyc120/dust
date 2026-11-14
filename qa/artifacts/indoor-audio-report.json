@@ -27,6 +27,18 @@
           "voices": 2,
           "cachedNotes": 2,
           "state": "running",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 2596.3520000000003,
+          "loadError": null,
           "mix": {
             "wind": 0,
             "air": 0,
@@ -37,7 +49,7 @@
             "completed": false
           },
           "windGain": 0,
-          "output": 0.05570761859416962
+          "output": 0.05825933441519737
         }
       }
     },
@@ -68,6 +80,18 @@
           "voices": 4,
           "cachedNotes": 3,
           "state": "running",
+          "source": "synthesis",
+          "status": "loading",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0.0358754592,
+          "recordingTone": 3160.96,
+          "loadError": null,
           "mix": {
             "wind": 0,
             "air": 0,
@@ -78,7 +102,7 @@
             "completed": false
           },
           "windGain": 0,
-          "output": 0.079595647752285
+          "output": 0.08011725544929504
         }
       }
     },
@@ -124,7 +148,19 @@
             "layers": 1,
             "voices": 3,
             "cachedNotes": 3,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.039886479360000004,
+            "recordingTone": 2449.92,
+            "loadError": null
           }
         }
       }
@@ -171,7 +207,19 @@
             "layers": 1,
             "voices": 3,
             "cachedNotes": 3,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.033765967872,
+            "recordingTone": 2592.48,
+            "loadError": null
           }
         }
       }
@@ -218,7 +266,19 @@
             "layers": 2,
             "voices": 6,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.09265052159999998,
+            "recordingTone": 4493.632,
+            "loadError": null
           }
         }
       }
@@ -265,7 +325,19 @@
             "layers": 2,
             "voices": 6,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.063002354688,
+            "recordingTone": 4493.632,
+            "loadError": null
           }
         }
       }
@@ -312,7 +384,19 @@
             "layers": 2,
             "voices": 6,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.08153245900799999,
+            "recordingTone": 4493.632,
+            "loadError": null
           }
         }
       }
@@ -365,7 +449,19 @@
             "layers": 1,
             "voices": 2,
             "cachedNotes": 2,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.043806639292416,
+            "recordingTone": 3244.674048,
+            "loadError": null
           }
         }
       }
@@ -396,7 +492,7 @@
             "dialogue": false,
             "ending": false
           },
-          "airGain": 0.0028023042250424623,
+          "airGain": 0.002585875103250146,
           "score": {
             "cue": "lamplight",
             "title": "熄灯以后还亮着",
@@ -418,7 +514,19 @@
             "layers": 3,
             "voices": 8,
             "cachedNotes": 8,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "cylinderFive",
+            "trackTitle": "Cylinder Five",
+            "trackArtist": "Chris Zabriskie",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.021544333848576,
+            "recordingTone": 1886.7506380799998,
+            "loadError": null
           }
         }
       }
@@ -471,7 +579,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.03688643004727296,
+            "recordingTone": 2611.28175616,
+            "loadError": null
           }
         }
       }
@@ -524,7 +644,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05058738914387558,
+            "recordingTone": 3960.3031592959996,
+            "loadError": null
           }
         }
       }
@@ -577,7 +709,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05158704562851841,
+            "recordingTone": 2755.9096320000003,
+            "loadError": null
           }
         }
       }
@@ -630,7 +774,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05472995544111515,
+            "recordingTone": 5456.632918016,
+            "loadError": null
           }
         }
       }
@@ -683,7 +839,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05472995544111515,
+            "recordingTone": 4474.110226432,
+            "loadError": null
           }
         }
       }
@@ -736,7 +904,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05472995544111515,
+            "recordingTone": 4107.9671066112,
+            "loadError": null
           }
         }
       }
@@ -783,7 +963,19 @@
             "layers": 2,
             "voices": 6,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.07941473279999998,
+            "recordingTone": 5106.4,
+            "loadError": null
           }
         }
       }
@@ -814,7 +1006,7 @@
             "dialogue": false,
             "ending": false
           },
-          "airGain": 0.002791320439428091,
+          "airGain": 0.0025682817213237286,
           "score": {
             "cue": "sunrise",
             "title": "晨风把远方吹亮",
@@ -836,7 +1028,19 @@
             "layers": 2,
             "voices": 5,
             "cachedNotes": 5,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "ready",
+            "trackId": null,
+            "trackTitle": "",
+            "trackArtist": "",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0,
+            "recordingTone": 6623.9258623999995,
+            "loadError": null
           }
         }
       }
@@ -867,7 +1071,7 @@
             "dialogue": false,
             "ending": false
           },
-          "airGain": 0.0028023042250424623,
+          "airGain": 0.002585875103250146,
           "score": {
             "cue": "dormitory",
             "title": "四张床的新日常",
@@ -889,7 +1093,19 @@
             "layers": 3,
             "voices": 8,
             "cachedNotes": 8,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.07314220013249322,
+            "recordingTone": 4519.696441088615,
+            "loadError": null
           }
         }
       }
@@ -942,7 +1158,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.06445500956326912,
+            "recordingTone": 4954.407917642355,
+            "loadError": null
           }
         }
       }
@@ -995,7 +1223,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05973228646207981,
+            "recordingTone": 7297.419123927041,
+            "loadError": null
           }
         }
       }
@@ -1047,7 +1287,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.037890478508797225,
+            "recordingTone": 2922.5735004741664,
+            "loadError": null
           }
         },
         "explicitClose": {
@@ -1093,7 +1345,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.03688643004727296,
+            "recordingTone": 2611.28175616,
+            "loadError": null
           }
         }
       }
@@ -1105,13 +1369,13 @@
         "start": 2,
         "end": 7,
         "mix": {
-          "peak": 0.016638170927762985,
-          "rms": 0.002630475709430473,
+          "peak": 0.055436231195926666,
+          "rms": 0.00874815376974361,
           "finite": true
         },
         "music": {
-          "peak": 0.012043723836541176,
-          "rms": 0.0019032623596490445,
+          "peak": 0.040128130465745926,
+          "rms": 0.006329947184912805,
           "finite": true
         },
         "wind": {
@@ -1133,13 +1397,13 @@
         "start": 20,
         "end": 23,
         "mix": {
-          "peak": 0.010311619378626347,
-          "rms": 0.0020814112833880023,
+          "peak": 0.03437206521630287,
+          "rms": 0.00693803747448116,
           "finite": true
         },
         "music": {
-          "peak": 0.007464179769158363,
-          "rms": 0.0015066527001061868,
+          "peak": 0.024880599230527878,
+          "rms": 0.005022175568110481,
           "finite": true
         },
         "wind": {
@@ -1162,18 +1426,18 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.02952040359377861,
-            "rms": 0.008229588594992478,
+            "peak": 0.05270455777645111,
+            "rms": 0.008505817100342745,
             "finite": true
           },
           "music": {
-            "peak": 0.008715517818927765,
-            "rms": 0.0013262687985741903,
+            "peak": 0.029051724821329117,
+            "rms": 0.004420772544116805,
             "finite": true
           },
           "wind": {
-            "peak": 0.021243326365947723,
-            "rms": 0.005815212445888479,
+            "peak": 0.016409186646342278,
+            "rms": 0.004338338578226337,
             "finite": true
           },
           "rain": {
@@ -1186,18 +1450,18 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.029471173882484436,
-            "rms": 0.007893655866324017,
+            "peak": 0.04915652796626091,
+            "rms": 0.008220874542392514,
             "finite": true
           },
           "music": {
-            "peak": 0.008805116638541222,
-            "rms": 0.0012934207010605876,
+            "peak": 0.029350388795137405,
+            "rms": 0.004311402775215641,
             "finite": true
           },
           "wind": {
-            "peak": 0.02042725309729576,
-            "rms": 0.005558266440700396,
+            "peak": 0.015461324714124203,
+            "rms": 0.004104062746982511,
             "finite": true
           },
           "rain": {
@@ -1214,7 +1478,7 @@
       "details": [
         0,
         0,
-        0.07407377660274506,
+        0.05949180945754051,
         0
       ]
     },
@@ -1223,13 +1487,13 @@
       "passed": true,
       "details": {
         "initialClosed": {
-          "peak": 0.012043723836541176,
-          "rms": 0.0019032623596490445,
+          "peak": 0.040128130465745926,
+          "rms": 0.006329947184912805,
           "finite": true
         },
         "closedAgain": {
-          "peak": 0.007464179769158363,
-          "rms": 0.0015066527001061868,
+          "peak": 0.024880599230527878,
+          "rms": 0.005022175568110481,
           "finite": true
         }
       }
@@ -1242,13 +1506,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.016638170927762985,
-            "rms": 0.002630475709430473,
+            "peak": 0.055436231195926666,
+            "rms": 0.00874815376974361,
             "finite": true
           },
           "music": {
-            "peak": 0.012043723836541176,
-            "rms": 0.0019032623596490445,
+            "peak": 0.040128130465745926,
+            "rms": 0.006329947184912805,
             "finite": true
           },
           "wind": {
@@ -1266,18 +1530,18 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.02952040359377861,
-            "rms": 0.008229588594992478,
+            "peak": 0.05270455777645111,
+            "rms": 0.008505817100342745,
             "finite": true
           },
           "music": {
-            "peak": 0.008715517818927765,
-            "rms": 0.0013262687985741903,
+            "peak": 0.029051724821329117,
+            "rms": 0.004420772544116805,
             "finite": true
           },
           "wind": {
-            "peak": 0.021243326365947723,
-            "rms": 0.005815212445888479,
+            "peak": 0.016409186646342278,
+            "rms": 0.004338338578226337,
             "finite": true
           },
           "rain": {
@@ -1290,13 +1554,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.010311619378626347,
-            "rms": 0.0020814112833880023,
+            "peak": 0.03437206521630287,
+            "rms": 0.00693803747448116,
             "finite": true
           },
           "music": {
-            "peak": 0.007464179769158363,
-            "rms": 0.0015066527001061868,
+            "peak": 0.024880599230527878,
+            "rms": 0.005022175568110481,
             "finite": true
           },
           "wind": {
@@ -1314,18 +1578,18 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.029471173882484436,
-            "rms": 0.007893655866324017,
+            "peak": 0.04915652796626091,
+            "rms": 0.008220874542392514,
             "finite": true
           },
           "music": {
-            "peak": 0.008805116638541222,
-            "rms": 0.0012934207010605876,
+            "peak": 0.029350388795137405,
+            "rms": 0.004311402775215641,
             "finite": true
           },
           "wind": {
-            "peak": 0.02042725309729576,
-            "rms": 0.005558266440700396,
+            "peak": 0.015461324714124203,
+            "rms": 0.004104062746982511,
             "finite": true
           },
           "rain": {
@@ -1343,13 +1607,13 @@
         "start": 2,
         "end": 7,
         "mix": {
-          "peak": 0.007480088155716658,
-          "rms": 0.0015092888595574431,
+          "peak": 0.03857570141553879,
+          "rms": 0.007808877537243002,
           "finite": true
         },
         "music": {
-          "peak": 0.005414544604718685,
-          "rms": 0.0010953718203129857,
+          "peak": 0.027923448011279106,
+          "rms": 0.005644481390473913,
           "finite": true
         },
         "wind": {
@@ -1371,13 +1635,13 @@
         "start": 20,
         "end": 23,
         "mix": {
-          "peak": 0.005855449475347996,
-          "rms": 0.0017409376261031215,
+          "peak": 0.0383516363799572,
+          "rms": 0.008706292043942456,
           "finite": true
         },
         "music": {
-          "peak": 0.0042385319247841835,
-          "rms": 0.0012607290771844105,
+          "peak": 0.02776125632226467,
+          "rms": 0.006300869844937866,
           "finite": true
         },
         "wind": {
@@ -1400,18 +1664,18 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.012920034117996693,
-            "rms": 0.002852995249942936,
+            "peak": 0.04562702402472496,
+            "rms": 0.00772819367630324,
             "finite": true
           },
           "music": {
-            "peak": 0.003917679190635681,
-            "rms": 0.0008147392876794133,
+            "peak": 0.02903486229479313,
+            "rms": 0.0053858629927729905,
             "finite": true
           },
           "wind": {
-            "peak": 0.007785619702190161,
-            "rms": 0.0018880358905857372,
+            "peak": 0.005236809607595205,
+            "rms": 0.0014823510127926613,
             "finite": true
           },
           "rain": {
@@ -1424,18 +1688,18 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.011408506892621517,
-            "rms": 0.0027106729638766316,
+            "peak": 0.04434695094823837,
+            "rms": 0.008542328552582383,
             "finite": true
           },
           "music": {
-            "peak": 0.004371826536953449,
-            "rms": 0.0008342953841875775,
+            "peak": 0.031143134459853172,
+            "rms": 0.006017904330875615,
             "finite": true
           },
           "wind": {
-            "peak": 0.007449917029589415,
-            "rms": 0.0017859538514495134,
+            "peak": 0.004952000919729471,
+            "rms": 0.001405898394270376,
             "finite": true
           },
           "rain": {
@@ -1452,7 +1716,7 @@
       "details": [
         0,
         0,
-        0.02139672450721264,
+        0.018163936212658882,
         0
       ]
     },
@@ -1461,13 +1725,13 @@
       "passed": true,
       "details": {
         "initialClosed": {
-          "peak": 0.005414544604718685,
-          "rms": 0.0010953718203129857,
+          "peak": 0.027923448011279106,
+          "rms": 0.005644481390473913,
           "finite": true
         },
         "closedAgain": {
-          "peak": 0.0042385319247841835,
-          "rms": 0.0012607290771844105,
+          "peak": 0.02776125632226467,
+          "rms": 0.006300869844937866,
           "finite": true
         }
       }
@@ -1480,13 +1744,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.007480088155716658,
-            "rms": 0.0015092888595574431,
+            "peak": 0.03857570141553879,
+            "rms": 0.007808877537243002,
             "finite": true
           },
           "music": {
-            "peak": 0.005414544604718685,
-            "rms": 0.0010953718203129857,
+            "peak": 0.027923448011279106,
+            "rms": 0.005644481390473913,
             "finite": true
           },
           "wind": {
@@ -1504,18 +1768,18 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.012920034117996693,
-            "rms": 0.002852995249942936,
+            "peak": 0.04562702402472496,
+            "rms": 0.00772819367630324,
             "finite": true
           },
           "music": {
-            "peak": 0.003917679190635681,
-            "rms": 0.0008147392876794133,
+            "peak": 0.02903486229479313,
+            "rms": 0.0053858629927729905,
             "finite": true
           },
           "wind": {
-            "peak": 0.007785619702190161,
-            "rms": 0.0018880358905857372,
+            "peak": 0.005236809607595205,
+            "rms": 0.0014823510127926613,
             "finite": true
           },
           "rain": {
@@ -1528,13 +1792,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.005855449475347996,
-            "rms": 0.0017409376261031215,
+            "peak": 0.0383516363799572,
+            "rms": 0.008706292043942456,
             "finite": true
           },
           "music": {
-            "peak": 0.0042385319247841835,
-            "rms": 0.0012607290771844105,
+            "peak": 0.02776125632226467,
+            "rms": 0.006300869844937866,
             "finite": true
           },
           "wind": {
@@ -1552,18 +1816,18 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.011408506892621517,
-            "rms": 0.0027106729638766316,
+            "peak": 0.04434695094823837,
+            "rms": 0.008542328552582383,
             "finite": true
           },
           "music": {
-            "peak": 0.004371826536953449,
-            "rms": 0.0008342953841875775,
+            "peak": 0.031143134459853172,
+            "rms": 0.006017904330875615,
             "finite": true
           },
           "wind": {
-            "peak": 0.007449917029589415,
-            "rms": 0.0017859538514495134,
+            "peak": 0.004952000919729471,
+            "rms": 0.001405898394270376,
             "finite": true
           },
           "rain": {
@@ -1581,13 +1845,13 @@
         "start": 2,
         "end": 7,
         "mix": {
-          "peak": 0.004297039937227964,
-          "rms": 0.0009740946023417325,
+          "peak": 0.02412531152367592,
+          "rms": 0.004888050159405468,
           "finite": true
         },
         "music": {
-          "peak": 0.004297039937227964,
-          "rms": 0.0009740946023417325,
+          "peak": 0.01746337302029133,
+          "rms": 0.0035332435988064655,
           "finite": true
         },
         "wind": {
@@ -1609,13 +1873,13 @@
         "start": 20,
         "end": 23,
         "mix": {
-          "peak": 0.0005987792974337935,
-          "rms": 0.00017303826035164677,
+          "peak": 0.02404252626001835,
+          "rms": 0.0054503312123638,
           "finite": true
         },
         "music": {
-          "peak": 0.0005987792974337935,
-          "rms": 0.00017303826035164677,
+          "peak": 0.01740344800055027,
+          "rms": 0.003944465670389694,
           "finite": true
         },
         "wind": {
@@ -1638,13 +1902,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.008700376376509666,
-            "rms": 0.0016034361874302688,
+            "peak": 0.02973598800599575,
+            "rms": 0.005136370812393501,
             "finite": true
           },
           "music": {
-            "peak": 0.0029271189123392105,
-            "rms": 0.0006054617508164975,
+            "peak": 0.018466603010892868,
+            "rms": 0.0034258518759642167,
             "finite": true
           },
           "wind": {
@@ -1662,13 +1926,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.00755765475332737,
-            "rms": 0.001601974441752011,
+            "peak": 0.0283006951212883,
+            "rms": 0.00565669950428462,
             "finite": true
           },
           "music": {
-            "peak": 0.003925414755940437,
-            "rms": 0.0006911187787689808,
+            "peak": 0.019963178783655167,
+            "rms": 0.0038210760665049926,
             "finite": true
           },
           "wind": {
@@ -1699,13 +1963,13 @@
       "passed": true,
       "details": {
         "initialClosed": {
-          "peak": 0.004297039937227964,
-          "rms": 0.0009740946023417325,
+          "peak": 0.01746337302029133,
+          "rms": 0.0035332435988064655,
           "finite": true
         },
         "closedAgain": {
-          "peak": 0.0005987792974337935,
-          "rms": 0.00017303826035164677,
+          "peak": 0.01740344800055027,
+          "rms": 0.003944465670389694,
           "finite": true
         }
       }
@@ -1718,13 +1982,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.004297039937227964,
-            "rms": 0.0009740946023417325,
+            "peak": 0.02412531152367592,
+            "rms": 0.004888050159405468,
             "finite": true
           },
           "music": {
-            "peak": 0.004297039937227964,
-            "rms": 0.0009740946023417325,
+            "peak": 0.01746337302029133,
+            "rms": 0.0035332435988064655,
             "finite": true
           },
           "wind": {
@@ -1742,13 +2006,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.008700376376509666,
-            "rms": 0.0016034361874302688,
+            "peak": 0.02973598800599575,
+            "rms": 0.005136370812393501,
             "finite": true
           },
           "music": {
-            "peak": 0.0029271189123392105,
-            "rms": 0.0006054617508164975,
+            "peak": 0.018466603010892868,
+            "rms": 0.0034258518759642167,
             "finite": true
           },
           "wind": {
@@ -1766,13 +2030,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.0005987792974337935,
-            "rms": 0.00017303826035164677,
+            "peak": 0.02404252626001835,
+            "rms": 0.0054503312123638,
             "finite": true
           },
           "music": {
-            "peak": 0.0005987792974337935,
-            "rms": 0.00017303826035164677,
+            "peak": 0.01740344800055027,
+            "rms": 0.003944465670389694,
             "finite": true
           },
           "wind": {
@@ -1790,13 +2054,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.00755765475332737,
-            "rms": 0.001601974441752011,
+            "peak": 0.0283006951212883,
+            "rms": 0.00565669950428462,
             "finite": true
           },
           "music": {
-            "peak": 0.003925414755940437,
-            "rms": 0.0006911187787689808,
+            "peak": 0.019963178783655167,
+            "rms": 0.0038210760665049926,
             "finite": true
           },
           "wind": {
@@ -1819,13 +2083,13 @@
         "start": 2,
         "end": 7,
         "mix": {
-          "peak": 0.003301165997982025,
-          "rms": 0.0007511689924523593,
+          "peak": 0.020416520535945892,
+          "rms": 0.004135361418056845,
           "finite": true
         },
         "music": {
-          "peak": 0.003301165997982025,
-          "rms": 0.0007511689924523593,
+          "peak": 0.014778723940253258,
+          "rms": 0.002989171235913166,
           "finite": true
         },
         "wind": {
@@ -1847,13 +2111,13 @@
         "start": 20,
         "end": 23,
         "mix": {
-          "peak": 0.00043030979577451944,
-          "rms": 0.00012451784622990542,
+          "peak": 0.02033664844930172,
+          "rms": 0.004610958634012439,
           "finite": true
         },
         "music": {
-          "peak": 0.00043030979577451944,
-          "rms": 0.00012451784622990542,
+          "peak": 0.014720908366143703,
+          "rms": 0.0033370058055895153,
           "finite": true
         },
         "wind": {
@@ -1876,13 +2140,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.009966352954506874,
-            "rms": 0.0019468245881939061,
+            "peak": 0.0269821397960186,
+            "rms": 0.004756817953888929,
             "finite": true
           },
           "music": {
-            "peak": 0.002194193657487631,
-            "rms": 0.00046775704438909685,
+            "peak": 0.01562771573662758,
+            "rms": 0.0028989691855238484,
             "finite": true
           },
           "wind": {
@@ -1900,13 +2164,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.008186688646674156,
-            "rms": 0.00191452568301543,
+            "peak": 0.02574951946735382,
+            "rms": 0.005151151345155263,
             "finite": true
           },
           "music": {
-            "peak": 0.002787466626614332,
-            "rms": 0.0005374918451344548,
+            "peak": 0.016847597435116768,
+            "rms": 0.003231204212453285,
             "finite": true
           },
           "wind": {
@@ -1937,13 +2201,13 @@
       "passed": true,
       "details": {
         "initialClosed": {
-          "peak": 0.003301165997982025,
-          "rms": 0.0007511689924523593,
+          "peak": 0.014778723940253258,
+          "rms": 0.002989171235913166,
           "finite": true
         },
         "closedAgain": {
-          "peak": 0.00043030979577451944,
-          "rms": 0.00012451784622990542,
+          "peak": 0.014720908366143703,
+          "rms": 0.0033370058055895153,
           "finite": true
         }
       }
@@ -1956,13 +2220,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.003301165997982025,
-            "rms": 0.0007511689924523593,
+            "peak": 0.020416520535945892,
+            "rms": 0.004135361418056845,
             "finite": true
           },
           "music": {
-            "peak": 0.003301165997982025,
-            "rms": 0.0007511689924523593,
+            "peak": 0.014778723940253258,
+            "rms": 0.002989171235913166,
             "finite": true
           },
           "wind": {
@@ -1980,13 +2244,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.009966352954506874,
-            "rms": 0.0019468245881939061,
+            "peak": 0.0269821397960186,
+            "rms": 0.004756817953888929,
             "finite": true
           },
           "music": {
-            "peak": 0.002194193657487631,
-            "rms": 0.00046775704438909685,
+            "peak": 0.01562771573662758,
+            "rms": 0.0028989691855238484,
             "finite": true
           },
           "wind": {
@@ -2004,13 +2268,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.00043030979577451944,
-            "rms": 0.00012451784622990542,
+            "peak": 0.02033664844930172,
+            "rms": 0.004610958634012439,
             "finite": true
           },
           "music": {
-            "peak": 0.00043030979577451944,
-            "rms": 0.00012451784622990542,
+            "peak": 0.014720908366143703,
+            "rms": 0.0033370058055895153,
             "finite": true
           },
           "wind": {
@@ -2028,13 +2292,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.008186688646674156,
-            "rms": 0.00191452568301543,
+            "peak": 0.02574951946735382,
+            "rms": 0.005151151345155263,
             "finite": true
           },
           "music": {
-            "peak": 0.002787466626614332,
-            "rms": 0.0005374918451344548,
+            "peak": 0.016847597435116768,
+            "rms": 0.003231204212453285,
             "finite": true
           },
           "wind": {
@@ -2057,13 +2321,13 @@
         "start": 2,
         "end": 7,
         "mix": {
-          "peak": 0.015944605693221092,
-          "rms": 0.0033143205882634062,
+          "peak": 0.11762455105781555,
+          "rms": 0.014820763950069453,
           "finite": true
         },
         "music": {
-          "peak": 0.015944605693221092,
-          "rms": 0.0033143205882634062,
+          "peak": 0.08514383435249329,
+          "rms": 0.010721785936615397,
           "finite": true
         },
         "wind": {
@@ -2085,13 +2349,13 @@
         "start": 20,
         "end": 23,
         "mix": {
-          "peak": 0.016127964481711388,
-          "rms": 0.0031391179051585365,
+          "peak": 0.11924178153276443,
+          "rms": 0.013153130861424304,
           "finite": true
         },
         "music": {
-          "peak": 0.016127964481711388,
-          "rms": 0.0031391179051585365,
+          "peak": 0.08631448447704315,
+          "rms": 0.009626372855389604,
           "finite": true
         },
         "wind": {
@@ -2114,13 +2378,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.01899915747344494,
-            "rms": 0.004299721727291505,
+            "peak": 0.09612151980400085,
+            "rms": 0.012250921913415537,
             "finite": true
           },
           "music": {
-            "peak": 0.011595922522246838,
-            "rms": 0.0029715145628285804,
+            "peak": 0.06597969681024551,
+            "rms": 0.008322633075435825,
             "finite": true
           },
           "wind": {
@@ -2138,13 +2402,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.01919921115040779,
-            "rms": 0.0035710598455342465,
+            "peak": 0.13882248103618622,
+            "rms": 0.02216711706770815,
             "finite": true
           },
           "music": {
-            "peak": 0.00929553247988224,
-            "rms": 0.0018923169048175783,
+            "peak": 0.09775213897228241,
+            "rms": 0.015718075695042542,
             "finite": true
           },
           "wind": {
@@ -2175,13 +2439,13 @@
       "passed": true,
       "details": {
         "initialClosed": {
-          "peak": 0.015944605693221092,
-          "rms": 0.0033143205882634062,
+          "peak": 0.08514383435249329,
+          "rms": 0.010721785936615397,
           "finite": true
         },
         "closedAgain": {
-          "peak": 0.016127964481711388,
-          "rms": 0.0031391179051585365,
+          "peak": 0.08631448447704315,
+          "rms": 0.009626372855389604,
           "finite": true
         }
       }
@@ -2194,13 +2458,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.015944605693221092,
-            "rms": 0.0033143205882634062,
+            "peak": 0.11762455105781555,
+            "rms": 0.014820763950069453,
             "finite": true
           },
           "music": {
-            "peak": 0.015944605693221092,
-            "rms": 0.0033143205882634062,
+            "peak": 0.08514383435249329,
+            "rms": 0.010721785936615397,
             "finite": true
           },
           "wind": {
@@ -2218,13 +2482,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.01899915747344494,
-            "rms": 0.004299721727291505,
+            "peak": 0.09612151980400085,
+            "rms": 0.012250921913415537,
             "finite": true
           },
           "music": {
-            "peak": 0.011595922522246838,
-            "rms": 0.0029715145628285804,
+            "peak": 0.06597969681024551,
+            "rms": 0.008322633075435825,
             "finite": true
           },
           "wind": {
@@ -2242,13 +2506,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.016127964481711388,
-            "rms": 0.0031391179051585365,
+            "peak": 0.11924178153276443,
+            "rms": 0.013153130861424304,
             "finite": true
           },
           "music": {
-            "peak": 0.016127964481711388,
-            "rms": 0.0031391179051585365,
+            "peak": 0.08631448447704315,
+            "rms": 0.009626372855389604,
             "finite": true
           },
           "wind": {
@@ -2266,13 +2530,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.01919921115040779,
-            "rms": 0.0035710598455342465,
+            "peak": 0.13882248103618622,
+            "rms": 0.02216711706770815,
             "finite": true
           },
           "music": {
-            "peak": 0.00929553247988224,
-            "rms": 0.0018923169048175783,
+            "peak": 0.09775213897228241,
+            "rms": 0.015718075695042542,
             "finite": true
           },
           "wind": {
@@ -2295,13 +2559,13 @@
         "start": 2,
         "end": 7,
         "mix": {
-          "peak": 0.003863748861476779,
-          "rms": 0.0008126052930031673,
+          "peak": 0.016962025314569473,
+          "rms": 0.003725283739062704,
           "finite": true
         },
         "music": {
-          "peak": 0.003863748861476779,
-          "rms": 0.0008126052930031673,
+          "peak": 0.012278149835765362,
+          "rms": 0.002700735399527109,
           "finite": true
         },
         "wind": {
@@ -2323,13 +2587,13 @@
         "start": 20,
         "end": 23,
         "mix": {
-          "peak": 0.000007544089839939261,
-          "rms": 0.0000010639328818554284,
+          "peak": 0.02625126764178276,
+          "rms": 0.006262744503483736,
           "finite": true
         },
         "music": {
-          "peak": 0.000007544089839939261,
-          "rms": 0.0000010639328818554284,
+          "peak": 0.019002269953489304,
+          "rms": 0.004540177628618085,
           "finite": true
         },
         "wind": {
@@ -2352,13 +2616,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.005323484074324369,
-            "rms": 0.0013059893000089333,
+            "peak": 0.026476899161934853,
+            "rms": 0.0052672725797569,
             "finite": true
           },
           "music": {
-            "peak": 0.002740958472713828,
-            "rms": 0.00038392774256480034,
+            "peak": 0.01803646609187126,
+            "rms": 0.003607177593738497,
             "finite": true
           },
           "wind": {
@@ -2376,13 +2640,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.005060412921011448,
-            "rms": 0.001241243613442763,
+            "peak": 0.028553379699587822,
+            "rms": 0.006439972778875516,
             "finite": true
           },
           "music": {
-            "peak": 0.0010253487853333354,
-            "rms": 0.00033500811034289663,
+            "peak": 0.01945575512945652,
+            "rms": 0.004506671123371326,
             "finite": true
           },
           "wind": {
@@ -2413,13 +2677,13 @@
       "passed": true,
       "details": {
         "initialClosed": {
-          "peak": 0.003863748861476779,
-          "rms": 0.0008126052930031673,
+          "peak": 0.012278149835765362,
+          "rms": 0.002700735399527109,
           "finite": true
         },
         "closedAgain": {
-          "peak": 0.000007544089839939261,
-          "rms": 0.0000010639328818554284,
+          "peak": 0.019002269953489304,
+          "rms": 0.004540177628618085,
           "finite": true
         }
       }
@@ -2432,13 +2696,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.003863748861476779,
-            "rms": 0.0008126052930031673,
+            "peak": 0.016962025314569473,
+            "rms": 0.003725283739062704,
             "finite": true
           },
           "music": {
-            "peak": 0.003863748861476779,
-            "rms": 0.0008126052930031673,
+            "peak": 0.012278149835765362,
+            "rms": 0.002700735399527109,
             "finite": true
           },
           "wind": {
@@ -2456,13 +2720,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.005323484074324369,
-            "rms": 0.0013059893000089333,
+            "peak": 0.026476899161934853,
+            "rms": 0.0052672725797569,
             "finite": true
           },
           "music": {
-            "peak": 0.002740958472713828,
-            "rms": 0.00038392774256480034,
+            "peak": 0.01803646609187126,
+            "rms": 0.003607177593738497,
             "finite": true
           },
           "wind": {
@@ -2480,13 +2744,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.000007544089839939261,
-            "rms": 0.0000010639328818554284,
+            "peak": 0.02625126764178276,
+            "rms": 0.006262744503483736,
             "finite": true
           },
           "music": {
-            "peak": 0.000007544089839939261,
-            "rms": 0.0000010639328818554284,
+            "peak": 0.019002269953489304,
+            "rms": 0.004540177628618085,
             "finite": true
           },
           "wind": {
@@ -2504,13 +2768,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.005060412921011448,
-            "rms": 0.001241243613442763,
+            "peak": 0.028553379699587822,
+            "rms": 0.006439972778875516,
             "finite": true
           },
           "music": {
-            "peak": 0.0010253487853333354,
-            "rms": 0.00033500811034289663,
+            "peak": 0.01945575512945652,
+            "rms": 0.004506671123371326,
             "finite": true
           },
           "wind": {
@@ -2533,13 +2797,13 @@
         "start": 2,
         "end": 7,
         "mix": {
-          "peak": 0.009669924154877663,
-          "rms": 0.0019451831509257826,
+          "peak": 0.02040838822722435,
+          "rms": 0.00482660208211957,
           "finite": true
         },
         "music": {
-          "peak": 0.008550546132028103,
-          "rms": 0.0018332608166999513,
+          "peak": 0.014852420426905155,
+          "rms": 0.0034342345183532358,
           "finite": true
         },
         "wind": {
@@ -2561,13 +2825,13 @@
         "start": 20,
         "end": 23,
         "mix": {
-          "peak": 0.00528064975515008,
-          "rms": 0.0012148528537592324,
+          "peak": 0.025234533473849297,
+          "rms": 0.006816370744827348,
           "finite": true
         },
         "music": {
-          "peak": 0.004109333734959364,
-          "rms": 0.0010266535367224132,
+          "peak": 0.017918750643730164,
+          "rms": 0.004896944622131199,
           "finite": true
         },
         "wind": {
@@ -2590,13 +2854,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.01795678399503231,
-            "rms": 0.0039053319885633073,
+            "peak": 0.044141415506601334,
+            "rms": 0.00946136911890973,
             "finite": true
           },
           "music": {
-            "peak": 0.005509603768587112,
-            "rms": 0.0009807392981881719,
+            "peak": 0.026304643601179123,
+            "rms": 0.005767165611028443,
             "finite": true
           },
           "wind": {
@@ -2614,13 +2878,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.014980290085077286,
-            "rms": 0.0036696168443825085,
+            "peak": 0.048673368990421295,
+            "rms": 0.008923051070891242,
             "finite": true
           },
           "music": {
-            "peak": 0.0025088083930313587,
-            "rms": 0.0003955266664861183,
+            "peak": 0.02982359193265438,
+            "rms": 0.005275815096226211,
             "finite": true
           },
           "wind": {
@@ -2651,13 +2915,13 @@
       "passed": true,
       "details": {
         "initialClosed": {
-          "peak": 0.008550546132028103,
-          "rms": 0.0018332608166999513,
+          "peak": 0.014852420426905155,
+          "rms": 0.0034342345183532358,
           "finite": true
         },
         "closedAgain": {
-          "peak": 0.004109333734959364,
-          "rms": 0.0010266535367224132,
+          "peak": 0.017918750643730164,
+          "rms": 0.004896944622131199,
           "finite": true
         }
       }
@@ -2670,13 +2934,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.009669924154877663,
-            "rms": 0.0019451831509257826,
+            "peak": 0.02040838822722435,
+            "rms": 0.00482660208211957,
             "finite": true
           },
           "music": {
-            "peak": 0.008550546132028103,
-            "rms": 0.0018332608166999513,
+            "peak": 0.014852420426905155,
+            "rms": 0.0034342345183532358,
             "finite": true
           },
           "wind": {
@@ -2694,13 +2958,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.01795678399503231,
-            "rms": 0.0039053319885633073,
+            "peak": 0.044141415506601334,
+            "rms": 0.00946136911890973,
             "finite": true
           },
           "music": {
-            "peak": 0.005509603768587112,
-            "rms": 0.0009807392981881719,
+            "peak": 0.026304643601179123,
+            "rms": 0.005767165611028443,
             "finite": true
           },
           "wind": {
@@ -2718,13 +2982,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.00528064975515008,
-            "rms": 0.0012148528537592324,
+            "peak": 0.025234533473849297,
+            "rms": 0.006816370744827348,
             "finite": true
           },
           "music": {
-            "peak": 0.004109333734959364,
-            "rms": 0.0010266535367224132,
+            "peak": 0.017918750643730164,
+            "rms": 0.004896944622131199,
             "finite": true
           },
           "wind": {
@@ -2742,13 +3006,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.014980290085077286,
-            "rms": 0.0036696168443825085,
+            "peak": 0.048673368990421295,
+            "rms": 0.008923051070891242,
             "finite": true
           },
           "music": {
-            "peak": 0.0025088083930313587,
-            "rms": 0.0003955266664861183,
+            "peak": 0.02982359193265438,
+            "rms": 0.005275815096226211,
             "finite": true
           },
           "wind": {
@@ -2787,13 +3051,13 @@
         "start": 2,
         "end": 7,
         "mix": {
-          "peak": 0.01126865390688181,
-          "rms": 0.0024270546240012037,
+          "peak": 0.02578454092144966,
+          "rms": 0.0059572195224539045,
           "finite": true
         },
         "music": {
-          "peak": 0.01126865390688181,
-          "rms": 0.0024270546240012037,
+          "peak": 0.018664425238966942,
+          "rms": 0.004312911533858335,
           "finite": true
         },
         "wind": {
@@ -2815,13 +3079,13 @@
         "start": 20,
         "end": 23,
         "mix": {
-          "peak": 0.002960819751024246,
-          "rms": 0.0008332513268641563,
+          "peak": 0.031087959185242653,
+          "rms": 0.00848380632306932,
           "finite": true
         },
         "music": {
-          "peak": 0.002960819751024246,
-          "rms": 0.0008332513268641563,
+          "peak": 0.022503362968564034,
+          "rms": 0.006148732869491068,
           "finite": true
         },
         "wind": {
@@ -2844,13 +3108,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.006652055773884058,
-            "rms": 0.0015772499769794296,
+            "peak": 0.043932393193244934,
+            "rms": 0.010036180976518004,
             "finite": true
           },
           "music": {
-            "peak": 0.0025184499099850655,
-            "rms": 0.000411577739143043,
+            "peak": 0.03250512480735779,
+            "rms": 0.007128885637936208,
             "finite": true
           },
           "wind": {
@@ -2868,13 +3132,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.007224109023809433,
-            "rms": 0.001573955774331872,
+            "peak": 0.052166033536195755,
+            "rms": 0.009363655125250689,
             "finite": true
           },
           "music": {
-            "peak": 0.002488093450665474,
-            "rms": 0.00034071584113784076,
+            "peak": 0.03715164214372635,
+            "rms": 0.006569927402535558,
             "finite": true
           },
           "wind": {
@@ -2905,13 +3169,13 @@
       "passed": true,
       "details": {
         "initialClosed": {
-          "peak": 0.01126865390688181,
-          "rms": 0.0024270546240012037,
+          "peak": 0.018664425238966942,
+          "rms": 0.004312911533858335,
           "finite": true
         },
         "closedAgain": {
-          "peak": 0.002960819751024246,
-          "rms": 0.0008332513268641563,
+          "peak": 0.022503362968564034,
+          "rms": 0.006148732869491068,
           "finite": true
         }
       }
@@ -2924,13 +3188,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.01126865390688181,
-            "rms": 0.0024270546240012037,
+            "peak": 0.02578454092144966,
+            "rms": 0.0059572195224539045,
             "finite": true
           },
           "music": {
-            "peak": 0.01126865390688181,
-            "rms": 0.0024270546240012037,
+            "peak": 0.018664425238966942,
+            "rms": 0.004312911533858335,
             "finite": true
           },
           "wind": {
@@ -2948,13 +3212,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.006652055773884058,
-            "rms": 0.0015772499769794296,
+            "peak": 0.043932393193244934,
+            "rms": 0.010036180976518004,
             "finite": true
           },
           "music": {
-            "peak": 0.0025184499099850655,
-            "rms": 0.000411577739143043,
+            "peak": 0.03250512480735779,
+            "rms": 0.007128885637936208,
             "finite": true
           },
           "wind": {
@@ -2972,13 +3236,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.002960819751024246,
-            "rms": 0.0008332513268641563,
+            "peak": 0.031087959185242653,
+            "rms": 0.00848380632306932,
             "finite": true
           },
           "music": {
-            "peak": 0.002960819751024246,
-            "rms": 0.0008332513268641563,
+            "peak": 0.022503362968564034,
+            "rms": 0.006148732869491068,
             "finite": true
           },
           "wind": {
@@ -2996,13 +3260,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.007224109023809433,
-            "rms": 0.001573955774331872,
+            "peak": 0.052166033536195755,
+            "rms": 0.009363655125250689,
             "finite": true
           },
           "music": {
-            "peak": 0.002488093450665474,
-            "rms": 0.00034071584113784076,
+            "peak": 0.03715164214372635,
+            "rms": 0.006569927402535558,
             "finite": true
           },
           "wind": {
@@ -3027,7 +3291,7 @@
         "muted": false,
         "paused": false,
         "wind": 0,
-        "progress": 0.171321820891381,
+        "progress": 0.17132153675856332,
         "tension": 0,
         "intimacy": 0.65,
         "dialogue": true,
@@ -3043,12 +3307,24 @@
         "voices": 3,
         "cachedNotes": 3,
         "state": "running",
+        "source": "synthesis",
+        "status": "ready",
+        "trackId": null,
+        "trackTitle": "",
+        "trackArtist": "",
+        "position": 0,
+        "recordingVoices": 0,
+        "loopLength": 0,
+        "recordingBuffers": 0,
+        "recordingLevel": 0,
+        "recordingTone": 2683.4819499775176,
+        "loadError": null,
         "mix": {
           "wind": 0,
           "air": 0,
           "windowOpen": false,
           "opening": 0,
-          "progress": 0.171321820891381,
+          "progress": 0.17132153675856332,
           "origin": false,
           "completed": false
         },
@@ -3078,9 +3354,21 @@
           "air": 0.010127999999999998
         },
         "layers": 1,
-        "voices": 4,
+        "voices": 5,
         "cachedNotes": 4,
         "state": "running",
+        "source": "recording",
+        "status": "ready",
+        "trackId": "reverie",
+        "trackTitle": "Reverie",
+        "trackArtist": "Scott Buckley",
+        "position": 0.5746666666666667,
+        "recordingVoices": 1,
+        "loopLength": 220.47291666666666,
+        "recordingBuffers": 1,
+        "recordingLevel": 0.017220220416,
+        "recordingTone": 3160.96,
+        "loadError": null,
         "mix": {
           "wind": 0,
           "air": 0,
@@ -3108,13 +3396,13 @@
         "transition": false,
         "dialogue": null,
         "position": {
-          "x": 409.1565119759098,
-          "y": 278.11862750853896
+          "x": 409.1547872649497,
+          "y": 278.1197898595029
         },
         "support": null,
         "velocity": {
-          "x": 22.614378035417218,
-          "y": -9.179894433662401
+          "x": 22.61230033028118,
+          "y": -9.178507953172936
         },
         "targets": [
           {
@@ -3166,9 +3454,21 @@
               "air": 0.0296
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6493333333333333,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.039886479360000004,
+            "recordingTone": 2449.92,
+            "loadError": null
           }
         }
       }
@@ -3210,9 +3510,21 @@
             "air": 0.0296
           },
           "layers": 1,
-          "voices": 4,
+          "voices": 5,
           "cachedNotes": 4,
-          "state": "running"
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0.6493333333333333,
+          "recordingVoices": 1,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.039886479360000004,
+          "recordingTone": 2449.92,
+          "loadError": null
         }
       }
     },
@@ -3230,13 +3542,13 @@
         "transition": false,
         "dialogue": null,
         "position": {
-          "x": 409.1498904539181,
-          "y": 278.11634371049445
+          "x": 409.1617904856668,
+          "y": 278.1205111819328
         },
         "support": null,
         "velocity": {
-          "x": 22.613702195597337,
-          "y": -9.179927177900003
+          "x": 22.614377709570306,
+          "y": -9.179938832119737
         },
         "targets": [
           {
@@ -3289,8 +3601,20 @@
             },
             "layers": 1,
             "voices": 5,
-            "cachedNotes": 5,
-            "state": "running"
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6546666666666667,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.033765967872,
+            "recordingTone": 2592.48,
+            "loadError": null
           }
         }
       }
@@ -3333,8 +3657,20 @@
           },
           "layers": 1,
           "voices": 5,
-          "cachedNotes": 5,
-          "state": "running"
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0.6546666666666667,
+          "recordingVoices": 1,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.033765967872,
+          "recordingTone": 2592.48,
+          "loadError": null
         }
       }
     },
@@ -3352,13 +3688,13 @@
         "transition": false,
         "dialogue": null,
         "position": {
-          "x": 405.3285260333048,
-          "y": 280.6904941705699
+          "x": 405.33027097496324,
+          "y": 280.68932626684676
         },
         "support": null,
         "velocity": {
-          "x": 17.430030002184807,
-          "y": -5.412222706637559
+          "x": 17.432109884689332,
+          "y": -5.4136089097464914
         },
         "targets": [
           {
@@ -3417,9 +3753,21 @@
               "air": 0.0449
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6386666666666667,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.09265052159999998,
+            "recordingTone": 4493.632,
+            "loadError": null
           }
         }
       }
@@ -3461,9 +3809,21 @@
             "air": 0.0449
           },
           "layers": 1,
-          "voices": 4,
+          "voices": 5,
           "cachedNotes": 4,
-          "state": "running"
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0.6386666666666667,
+          "recordingVoices": 1,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.09265052159999998,
+          "recordingTone": 4493.632,
+          "loadError": null
         }
       }
     },
@@ -3481,13 +3841,13 @@
         "transition": false,
         "dialogue": null,
         "position": {
-          "x": 401.66061180014873,
-          "y": 278.1290059798464
+          "x": 401.6588313516378,
+          "y": 278.13018640569754
         },
         "support": null,
         "velocity": {
-          "x": 11.895630543008664,
-          "y": -9.168434937796988
+          "x": 11.893551859940766,
+          "y": -9.167046367536708
         },
         "targets": [
           {
@@ -3519,7 +3879,7 @@
             "night": false,
             "closed": false
           },
-          "airGain": 0.04394116625189781,
+          "airGain": 0.04440613090991974,
           "score": {
             "cue": "homecoming",
             "title": "风又穿堂",
@@ -3535,13 +3895,25 @@
               "melody": 0.76,
               "harmony": 0.65,
               "bass": 0.22559999999999997,
-              "motion": 0.6050339285379638,
-              "air": 0.7937617772151189
+              "motion": 0.6050352169844371,
+              "air": 0.7935931069075759
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6386666666666667,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.07898736651886722,
+            "recordingTone": 5094.673763046694,
+            "loadError": null
           }
         }
       }
@@ -3563,7 +3935,7 @@
           "night": false,
           "closed": false
         },
-        "airGain": 0.04394116625189781,
+        "airGain": 0.04440613090991974,
         "score": {
           "cue": "homecoming",
           "title": "风又穿堂",
@@ -3579,13 +3951,25 @@
             "melody": 0.76,
             "harmony": 0.65,
             "bass": 0.22559999999999997,
-            "motion": 0.6050339285379638,
-            "air": 0.7937617772151189
+            "motion": 0.6050352169844371,
+            "air": 0.7935931069075759
           },
           "layers": 1,
-          "voices": 4,
+          "voices": 5,
           "cachedNotes": 4,
-          "state": "running"
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0.6386666666666667,
+          "recordingVoices": 1,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.07898736651886722,
+          "recordingTone": 5094.673763046694,
+          "loadError": null
         }
       }
     },
@@ -3684,7 +4068,7 @@
             "wind": 0,
             "windowOpen": false,
             "opening": 0,
-            "progress": 0.0093530612244898,
+            "progress": 0.009352040816326533,
             "tension": 0.08,
             "intimacy": 0.78,
             "air": 0,
@@ -3702,7 +4086,7 @@
             "muted": false,
             "paused": false,
             "wind": 0,
-            "progress": 0.0093530612244898,
+            "progress": 0.009352040816326533,
             "tension": 0.08,
             "intimacy": 0.78,
             "dialogue": false,
@@ -3715,9 +4099,21 @@
               "air": 0.023494404261224486
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "cylinderFive",
+            "trackTitle": "Cylinder Five",
+            "trackArtist": "Chris Zabriskie",
+            "position": 0.6546666666666666,
+            "recordingVoices": 1,
+            "loopLength": 170.33333333333334,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.02154503314959693,
+            "recordingTone": 1886.8164030662947,
+            "loadError": null
           }
         },
         "memories": {
@@ -3757,7 +4153,7 @@
           "wind": 0,
           "windowOpen": false,
           "opening": 0,
-          "progress": 0.0093530612244898,
+          "progress": 0.009352040816326533,
           "tension": 0.08,
           "intimacy": 0.78,
           "air": 0,
@@ -3775,7 +4171,7 @@
           "muted": false,
           "paused": false,
           "wind": 0,
-          "progress": 0.0093530612244898,
+          "progress": 0.009352040816326533,
           "tension": 0.08,
           "intimacy": 0.78,
           "dialogue": false,
@@ -3788,9 +4184,21 @@
             "air": 0.023494404261224486
           },
           "layers": 1,
-          "voices": 4,
+          "voices": 5,
           "cachedNotes": 4,
-          "state": "running"
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "cylinderFive",
+          "trackTitle": "Cylinder Five",
+          "trackArtist": "Chris Zabriskie",
+          "position": 0.6546666666666666,
+          "recordingVoices": 1,
+          "loopLength": 170.33333333333334,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.02154503314959693,
+          "recordingTone": 1886.8164030662947,
+          "loadError": null
         }
       }
     },
@@ -3869,7 +4277,7 @@
         "mainAct": 4,
         "gazeTime": 0,
         "position": {
-          "x": 405.1,
+          "x": 405.2,
           "y": 280.5
         },
         "remaining": 7,
@@ -3901,7 +4309,7 @@
             "wind": 0,
             "windowOpen": false,
             "opening": 0,
-            "progress": 0.006278082191780825,
+            "progress": 0.006278767123287674,
             "tension": 0.08,
             "intimacy": 0.24,
             "air": 0,
@@ -3919,7 +4327,7 @@
             "muted": false,
             "paused": false,
             "wind": 0,
-            "progress": 0.006278082191780825,
+            "progress": 0.006278767123287674,
             "tension": 0.08,
             "intimacy": 0.24,
             "dialogue": false,
@@ -3932,9 +4340,21 @@
               "air": 0.041857228909589046
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0.452,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.03688723370465299,
+            "recordingTone": 2611.3428513729436,
+            "loadError": null
           }
         },
         "memories": {
@@ -3974,7 +4394,7 @@
           "wind": 0,
           "windowOpen": false,
           "opening": 0,
-          "progress": 0.006278082191780825,
+          "progress": 0.006278767123287674,
           "tension": 0.08,
           "intimacy": 0.24,
           "air": 0,
@@ -3992,7 +4412,7 @@
           "muted": false,
           "paused": false,
           "wind": 0,
-          "progress": 0.006278082191780825,
+          "progress": 0.006278767123287674,
           "tension": 0.08,
           "intimacy": 0.24,
           "dialogue": false,
@@ -4005,9 +4425,21 @@
             "air": 0.041857228909589046
           },
           "layers": 1,
-          "voices": 4,
+          "voices": 5,
           "cachedNotes": 4,
-          "state": "running"
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "hiraeth",
+          "trackTitle": "Hiraeth",
+          "trackArtist": "Scott Buckley",
+          "position": 0.452,
+          "recordingVoices": 1,
+          "loopLength": 342.99854166666665,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.03688723370465299,
+          "recordingTone": 2611.3428513729436,
+          "loadError": null
         }
       }
     },
@@ -4113,9 +4545,21 @@
               "air": 0.051960959999999994
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0.42,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.024761781901688835,
+            "recordingTone": 2755.9096320000003,
+            "loadError": null
           }
         },
         "memories": {
@@ -4186,9 +4630,21 @@
             "air": 0.051960959999999994
           },
           "layers": 1,
-          "voices": 4,
+          "voices": 5,
           "cachedNotes": 4,
-          "state": "running"
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "hiraeth",
+          "trackTitle": "Hiraeth",
+          "trackArtist": "Scott Buckley",
+          "position": 0.42,
+          "recordingVoices": 1,
+          "loopLength": 342.99854166666665,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.024761781901688835,
+          "recordingTone": 2755.9096320000003,
+          "loadError": null
         }
       }
     },
@@ -4276,27 +4732,27 @@
           "mix": {
             "phase": "day",
             "panel": "",
-            "wind": 0.1263270490630084,
+            "wind": 0.12632391447750163,
             "windowOpen": true,
             "opening": 0.18,
             "progress": 0.009167000000000003,
             "tension": 0.08,
             "intimacy": 0.24,
-            "air": 0.0032444600721840667,
+            "air": 0.003244452725969473,
             "rain": 0,
             "level": 0.76,
-            "tone": 2632.8450327563824,
+            "tone": 2632.8442177641505,
             "space": 0.23,
             "dialogue": false,
             "ending": false
           },
-          "airGain": 0.0020500016398727894,
+          "airGain": 0.002118095988407731,
           "score": {
             "cue": "dormitory",
             "title": "四张床的新日常",
             "muted": false,
             "paused": false,
-            "wind": 0.1263270490630084,
+            "wind": 0.12632391447750163,
             "progress": 0.009167000000000003,
             "tension": 0.08,
             "intimacy": 0.24,
@@ -4306,13 +4762,25 @@
               "melody": 0.7296384767999999,
               "harmony": 0.65643674,
               "bass": 0.21443105819199998,
-              "motion": 0.12489614494610293,
-              "air": 0.13016966113014253
+              "motion": 0.12489342944338876,
+              "air": 0.130166335005566
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6599999999999999,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.0732029253431571,
+            "recordingTone": 4517.134101975734,
+            "loadError": null
           }
         },
         "memories": {
@@ -4349,27 +4817,27 @@
         "mix": {
           "phase": "day",
           "panel": "",
-          "wind": 0.1263270490630084,
+          "wind": 0.12632391447750163,
           "windowOpen": true,
           "opening": 0.18,
           "progress": 0.009167000000000003,
           "tension": 0.08,
           "intimacy": 0.24,
-          "air": 0.0032444600721840667,
+          "air": 0.003244452725969473,
           "rain": 0,
           "level": 0.76,
-          "tone": 2632.8450327563824,
+          "tone": 2632.8442177641505,
           "space": 0.23,
           "dialogue": false,
           "ending": false
         },
-        "airGain": 0.0020500016398727894,
+        "airGain": 0.002118095988407731,
         "score": {
           "cue": "dormitory",
           "title": "四张床的新日常",
           "muted": false,
           "paused": false,
-          "wind": 0.1263270490630084,
+          "wind": 0.12632391447750163,
           "progress": 0.009167000000000003,
           "tension": 0.08,
           "intimacy": 0.24,
@@ -4379,13 +4847,25 @@
             "melody": 0.7296384767999999,
             "harmony": 0.65643674,
             "bass": 0.21443105819199998,
-            "motion": 0.12489614494610293,
-            "air": 0.13016966113014253
+            "motion": 0.12489342944338876,
+            "air": 0.130166335005566
           },
           "layers": 1,
-          "voices": 4,
+          "voices": 5,
           "cachedNotes": 4,
-          "state": "running"
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "clearAir",
+          "trackTitle": "Clear Air",
+          "trackArtist": "Kevin MacLeod",
+          "position": 0.6599999999999999,
+          "recordingVoices": 1,
+          "loopLength": 180.59754166666667,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.0732029253431571,
+          "recordingTone": 4517.134101975734,
+          "loadError": null
         }
       }
     },
@@ -4421,6 +4901,18 @@
           "voices": 6,
           "cachedNotes": 5,
           "state": "suspended",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 2914.9952,
+          "loadError": null,
           "mix": {
             "wind": 0,
             "air": 0,
@@ -4455,9 +4947,21 @@
           "voices": 3,
           "cachedNotes": 5,
           "state": "suspended",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 3155.0919865849137,
+          "loadError": null,
           "mix": {
             "wind": 0.6781475579156311,
-            "air": 0.07407377895781556,
+            "air": 0.05949181053527047,
             "windowOpen": true,
             "opening": 1,
             "progress": 0.6,
@@ -4489,6 +4993,18 @@
           "voices": 1,
           "cachedNotes": 6,
           "state": "suspended",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 2914.9952,
+          "loadError": null,
           "mix": {
             "wind": 0,
             "air": 0,
@@ -4498,7 +5014,7 @@
             "origin": false,
             "completed": false
           },
-          "windGain": 0.07407377660274506,
+          "windGain": 0.05949180945754051,
           "output": 1
         },
         {
@@ -4523,9 +5039,21 @@
           "voices": 0,
           "cachedNotes": 7,
           "state": "suspended",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 3152.8858419552676,
+          "loadError": null,
           "mix": {
             "wind": 0.6719163558479853,
-            "air": 0.07095817792399267,
+            "air": 0.05682129536342228,
             "windowOpen": true,
             "opening": 1,
             "progress": 0.6,
@@ -4539,7 +5067,7 @@
       "gainAtUpdate": [
         0,
         0,
-        0.07407377660274506,
+        0.05949180945754051,
         0
       ],
       "stages": [
@@ -4547,13 +5075,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.016638170927762985,
-            "rms": 0.002630475709430473,
+            "peak": 0.055436231195926666,
+            "rms": 0.00874815376974361,
             "finite": true
           },
           "music": {
-            "peak": 0.012043723836541176,
-            "rms": 0.0019032623596490445,
+            "peak": 0.040128130465745926,
+            "rms": 0.006329947184912805,
             "finite": true
           },
           "wind": {
@@ -4571,18 +5099,18 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.02952040359377861,
-            "rms": 0.008229588594992478,
+            "peak": 0.05270455777645111,
+            "rms": 0.008505817100342745,
             "finite": true
           },
           "music": {
-            "peak": 0.008715517818927765,
-            "rms": 0.0013262687985741903,
+            "peak": 0.029051724821329117,
+            "rms": 0.004420772544116805,
             "finite": true
           },
           "wind": {
-            "peak": 0.021243326365947723,
-            "rms": 0.005815212445888479,
+            "peak": 0.016409186646342278,
+            "rms": 0.004338338578226337,
             "finite": true
           },
           "rain": {
@@ -4595,13 +5123,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.010311619378626347,
-            "rms": 0.0020814112833880023,
+            "peak": 0.03437206521630287,
+            "rms": 0.00693803747448116,
             "finite": true
           },
           "music": {
-            "peak": 0.007464179769158363,
-            "rms": 0.0015066527001061868,
+            "peak": 0.024880599230527878,
+            "rms": 0.005022175568110481,
             "finite": true
           },
           "wind": {
@@ -4619,18 +5147,18 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.029471173882484436,
-            "rms": 0.007893655866324017,
+            "peak": 0.04915652796626091,
+            "rms": 0.008220874542392514,
             "finite": true
           },
           "music": {
-            "peak": 0.008805116638541222,
-            "rms": 0.0012934207010605876,
+            "peak": 0.029350388795137405,
+            "rms": 0.004311402775215641,
             "finite": true
           },
           "wind": {
-            "peak": 0.02042725309729576,
-            "rms": 0.005558266440700396,
+            "peak": 0.015461324714124203,
+            "rms": 0.004104062746982511,
             "finite": true
           },
           "rain": {
@@ -4663,9 +5191,21 @@
             "air": 0.06667599999999999
           },
           "layers": 1,
-          "voices": 5,
-          "cachedNotes": 5,
+          "voices": 1,
+          "cachedNotes": 0,
           "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 0,
+          "recordingVoices": 1,
+          "loopLength": 220.47291666666666,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.03997551168,
+          "recordingTone": 3548.896,
+          "loadError": null,
           "mix": {
             "wind": 0,
             "air": 0,
@@ -4697,12 +5237,24 @@
             "air": 0.2959117645121684
           },
           "layers": 1,
-          "voices": 5,
-          "cachedNotes": 5,
+          "voices": 1,
+          "cachedNotes": 0,
           "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 7.988,
+          "recordingVoices": 1,
+          "loopLength": 220.47291666666666,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.041613159200199354,
+          "recordingTone": 3824.3623616819773,
+          "loadError": null,
           "mix": {
             "wind": 0.6390737789578156,
-            "air": 0.02139672421410819,
+            "air": 0.018163936845090156,
             "windowOpen": true,
             "opening": 1,
             "progress": 0.6,
@@ -4732,8 +5284,20 @@
           },
           "layers": 1,
           "voices": 1,
-          "cachedNotes": 6,
+          "cachedNotes": 0,
           "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 15.988,
+          "recordingVoices": 1,
+          "loopLength": 220.47291666666666,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.03997551168,
+          "recordingTone": 3548.896,
+          "loadError": null,
           "mix": {
             "wind": 0,
             "air": 0,
@@ -4743,7 +5307,7 @@
             "origin": false,
             "completed": false
           },
-          "windGain": 0.02139672450721264,
+          "windGain": 0.018163936212658882,
           "output": 1
         },
         {
@@ -4766,11 +5330,23 @@
           },
           "layers": 1,
           "voices": 1,
-          "cachedNotes": 7,
+          "cachedNotes": 0,
           "state": "suspended",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 23.988,
+          "recordingVoices": 1,
+          "loopLength": 220.47291666666666,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.04160517537035846,
+          "recordingTone": 3823.019413012358,
+          "loadError": null,
           "mix": {
             "wind": 0.6359581779239927,
-            "air": 0.020328518145368915,
+            "air": 0.01727376512114076,
             "windowOpen": true,
             "opening": 1,
             "progress": 0.6,
@@ -4784,7 +5360,7 @@
       "gainAtUpdate": [
         0,
         0,
-        0.02139672450721264,
+        0.018163936212658882,
         0
       ],
       "stages": [
@@ -4792,13 +5368,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.007480088155716658,
-            "rms": 0.0015092888595574431,
+            "peak": 0.03857570141553879,
+            "rms": 0.007808877537243002,
             "finite": true
           },
           "music": {
-            "peak": 0.005414544604718685,
-            "rms": 0.0010953718203129857,
+            "peak": 0.027923448011279106,
+            "rms": 0.005644481390473913,
             "finite": true
           },
           "wind": {
@@ -4816,18 +5392,18 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.012920034117996693,
-            "rms": 0.002852995249942936,
+            "peak": 0.04562702402472496,
+            "rms": 0.00772819367630324,
             "finite": true
           },
           "music": {
-            "peak": 0.003917679190635681,
-            "rms": 0.0008147392876794133,
+            "peak": 0.02903486229479313,
+            "rms": 0.0053858629927729905,
             "finite": true
           },
           "wind": {
-            "peak": 0.007785619702190161,
-            "rms": 0.0018880358905857372,
+            "peak": 0.005236809607595205,
+            "rms": 0.0014823510127926613,
             "finite": true
           },
           "rain": {
@@ -4840,13 +5416,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.005855449475347996,
-            "rms": 0.0017409376261031215,
+            "peak": 0.0383516363799572,
+            "rms": 0.008706292043942456,
             "finite": true
           },
           "music": {
-            "peak": 0.0042385319247841835,
-            "rms": 0.0012607290771844105,
+            "peak": 0.02776125632226467,
+            "rms": 0.006300869844937866,
             "finite": true
           },
           "wind": {
@@ -4864,18 +5440,18 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.011408506892621517,
-            "rms": 0.0027106729638766316,
+            "peak": 0.04434695094823837,
+            "rms": 0.008542328552582383,
             "finite": true
           },
           "music": {
-            "peak": 0.004371826536953449,
-            "rms": 0.0008342953841875775,
+            "peak": 0.031143134459853172,
+            "rms": 0.006017904330875615,
             "finite": true
           },
           "wind": {
-            "peak": 0.007449917029589415,
-            "rms": 0.0017859538514495134,
+            "peak": 0.004952000919729471,
+            "rms": 0.001405898394270376,
             "finite": true
           },
           "rain": {
@@ -4923,9 +5499,21 @@
               "air": 0.093536
             },
             "layers": 1,
-            "voices": 6,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 1,
+            "loopLength": 220.47291666666666,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.0249584516333568,
+            "recordingTone": 2661.4728192000002,
+            "loadError": null
           }
         },
         {
@@ -4962,9 +5550,21 @@
               "air": 0.5561696021045477
             },
             "layers": 1,
-            "voices": 6,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 7.988,
+            "recordingVoices": 1,
+            "loopLength": 220.47291666666666,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.02642937342390906,
+            "recordingTone": 2958.668762873005,
+            "loadError": null
           }
         },
         {
@@ -5001,9 +5601,21 @@
               "air": 0.093536
             },
             "layers": 1,
-            "voices": 0,
-            "cachedNotes": 7,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 15.988,
+            "recordingVoices": 1,
+            "loopLength": 220.47291666666666,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.0249584516333568,
+            "recordingTone": 2661.4728192000002,
+            "loadError": null
           }
         },
         {
@@ -5040,9 +5652,21 @@
               "air": 0.5175244260326828
             },
             "layers": 1,
-            "voices": 0,
-            "cachedNotes": 8,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 23.988,
+            "recordingVoices": 1,
+            "loopLength": 220.47291666666666,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.026306502903209204,
+            "recordingTone": 2933.843091934187,
+            "loadError": null
           }
         }
       ],
@@ -5057,13 +5681,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.004297039937227964,
-            "rms": 0.0009740946023417325,
+            "peak": 0.02412531152367592,
+            "rms": 0.004888050159405468,
             "finite": true
           },
           "music": {
-            "peak": 0.004297039937227964,
-            "rms": 0.0009740946023417325,
+            "peak": 0.01746337302029133,
+            "rms": 0.0035332435988064655,
             "finite": true
           },
           "wind": {
@@ -5081,13 +5705,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.008700376376509666,
-            "rms": 0.0016034361874302688,
+            "peak": 0.02973598800599575,
+            "rms": 0.005136370812393501,
             "finite": true
           },
           "music": {
-            "peak": 0.0029271189123392105,
-            "rms": 0.0006054617508164975,
+            "peak": 0.018466603010892868,
+            "rms": 0.0034258518759642167,
             "finite": true
           },
           "wind": {
@@ -5105,13 +5729,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.0005987792974337935,
-            "rms": 0.00017303826035164677,
+            "peak": 0.02404252626001835,
+            "rms": 0.0054503312123638,
             "finite": true
           },
           "music": {
-            "peak": 0.0005987792974337935,
-            "rms": 0.00017303826035164677,
+            "peak": 0.01740344800055027,
+            "rms": 0.003944465670389694,
             "finite": true
           },
           "wind": {
@@ -5129,13 +5753,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.00755765475332737,
-            "rms": 0.001601974441752011,
+            "peak": 0.0283006951212883,
+            "rms": 0.00565669950428462,
             "finite": true
           },
           "music": {
-            "peak": 0.003925414755940437,
-            "rms": 0.0006911187787689808,
+            "peak": 0.019963178783655167,
+            "rms": 0.0038210760665049926,
             "finite": true
           },
           "wind": {
@@ -5188,9 +5812,21 @@
               "air": 0.141884
             },
             "layers": 1,
-            "voices": 6,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 1,
+            "loopLength": 220.47291666666666,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.02112862026203136,
+            "recordingTone": 2816.3430048,
+            "loadError": null
           }
         },
         {
@@ -5227,9 +5863,21 @@
               "air": 0.8436491599491281
             },
             "layers": 1,
-            "voices": 6,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 7.988,
+            "recordingVoices": 1,
+            "loopLength": 220.47291666666666,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.02237383163989543,
+            "recordingTone": 3130.832677953977,
+            "loadError": null
           }
         },
         {
@@ -5266,9 +5914,21 @@
               "air": 0.141884
             },
             "layers": 1,
-            "voices": 0,
-            "cachedNotes": 7,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 15.988,
+            "recordingVoices": 1,
+            "loopLength": 220.47291666666666,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.02112862026203136,
+            "recordingTone": 2816.3430048,
+            "loadError": null
           }
         },
         {
@@ -5305,9 +5965,21 @@
               "air": 0.7850286057049817
             },
             "layers": 1,
-            "voices": 0,
-            "cachedNotes": 8,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 23.988,
+            "recordingVoices": 1,
+            "loopLength": 220.47291666666666,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.02226981538875124,
+            "recordingTone": 3104.562409783806,
+            "loadError": null
           }
         }
       ],
@@ -5322,13 +5994,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.003301165997982025,
-            "rms": 0.0007511689924523593,
+            "peak": 0.020416520535945892,
+            "rms": 0.004135361418056845,
             "finite": true
           },
           "music": {
-            "peak": 0.003301165997982025,
-            "rms": 0.0007511689924523593,
+            "peak": 0.014778723940253258,
+            "rms": 0.002989171235913166,
             "finite": true
           },
           "wind": {
@@ -5346,13 +6018,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.009966352954506874,
-            "rms": 0.0019468245881939061,
+            "peak": 0.0269821397960186,
+            "rms": 0.004756817953888929,
             "finite": true
           },
           "music": {
-            "peak": 0.002194193657487631,
-            "rms": 0.00046775704438909685,
+            "peak": 0.01562771573662758,
+            "rms": 0.0028989691855238484,
             "finite": true
           },
           "wind": {
@@ -5370,13 +6042,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.00043030979577451944,
-            "rms": 0.00012451784622990542,
+            "peak": 0.02033664844930172,
+            "rms": 0.004610958634012439,
             "finite": true
           },
           "music": {
-            "peak": 0.00043030979577451944,
-            "rms": 0.00012451784622990542,
+            "peak": 0.014720908366143703,
+            "rms": 0.0033370058055895153,
             "finite": true
           },
           "wind": {
@@ -5394,13 +6066,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.008186688646674156,
-            "rms": 0.00191452568301543,
+            "peak": 0.02574951946735382,
+            "rms": 0.005151151345155263,
             "finite": true
           },
           "music": {
-            "peak": 0.002787466626614332,
-            "rms": 0.0005374918451344548,
+            "peak": 0.016847597435116768,
+            "rms": 0.003231204212453285,
             "finite": true
           },
           "wind": {
@@ -5453,9 +6125,21 @@
               "air": 0.141884
             },
             "layers": 1,
-            "voices": 7,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.10323915263999998,
+            "recordingTone": 5045.1232,
+            "loadError": null
           }
         },
         {
@@ -5492,9 +6176,21 @@
               "air": 0.905184
             },
             "layers": 1,
-            "voices": 5,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 7.988,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.10985704703999999,
+            "recordingTone": 5657.8912,
+            "loadError": null
           }
         },
         {
@@ -5531,9 +6227,21 @@
               "air": 0.141884
             },
             "layers": 1,
-            "voices": 2,
-            "cachedNotes": 9,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 15.988,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.10323915263999998,
+            "recordingTone": 5045.1232,
+            "loadError": null
           }
         },
         {
@@ -5570,9 +6278,21 @@
               "air": 0.8766246057049817
             },
             "layers": 1,
-            "voices": 6,
-            "cachedNotes": 15,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 23.988,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.10960943397099383,
+            "recordingTone": 5634.964063980912,
+            "loadError": null
           }
         }
       ],
@@ -5587,13 +6307,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.015944605693221092,
-            "rms": 0.0033143205882634062,
+            "peak": 0.11762455105781555,
+            "rms": 0.014820763950069453,
             "finite": true
           },
           "music": {
-            "peak": 0.015944605693221092,
-            "rms": 0.0033143205882634062,
+            "peak": 0.08514383435249329,
+            "rms": 0.010721785936615397,
             "finite": true
           },
           "wind": {
@@ -5611,13 +6331,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.01899915747344494,
-            "rms": 0.004299721727291505,
+            "peak": 0.09612151980400085,
+            "rms": 0.012250921913415537,
             "finite": true
           },
           "music": {
-            "peak": 0.011595922522246838,
-            "rms": 0.0029715145628285804,
+            "peak": 0.06597969681024551,
+            "rms": 0.008322633075435825,
             "finite": true
           },
           "wind": {
@@ -5635,13 +6355,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.016127964481711388,
-            "rms": 0.0031391179051585365,
+            "peak": 0.11924178153276443,
+            "rms": 0.013153130861424304,
             "finite": true
           },
           "music": {
-            "peak": 0.016127964481711388,
-            "rms": 0.0031391179051585365,
+            "peak": 0.08631448447704315,
+            "rms": 0.009626372855389604,
             "finite": true
           },
           "wind": {
@@ -5659,13 +6379,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.01919921115040779,
-            "rms": 0.0035710598455342465,
+            "peak": 0.13882248103618622,
+            "rms": 0.02216711706770815,
             "finite": true
           },
           "music": {
-            "peak": 0.00929553247988224,
-            "rms": 0.0018923169048175783,
+            "peak": 0.09775213897228241,
+            "rms": 0.015718075695042542,
             "finite": true
           },
           "wind": {
@@ -5725,9 +6445,21 @@
               "air": 0.07419679999999998
             },
             "layers": 1,
-            "voices": 5,
-            "cachedNotes": 5,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "cylinderFive",
+            "trackTitle": "Cylinder Five",
+            "trackArtist": "Chris Zabriskie",
+            "position": 0,
+            "recordingVoices": 1,
+            "loopLength": 170.33333333333334,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.024006543431270396,
+            "recordingTone": 2118.3063982080002,
+            "loadError": null
           }
         },
         {
@@ -5771,9 +6503,21 @@
               "air": 0.32806415516709353
             },
             "layers": 1,
-            "voices": 5,
-            "cachedNotes": 5,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "cylinderFive",
+            "trackTitle": "Cylinder Five",
+            "trackArtist": "Chris Zabriskie",
+            "position": 7.988,
+            "recordingVoices": 1,
+            "loopLength": 170.33333333333334,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.024985277890236884,
+            "recordingTone": 2596.3934939470328,
+            "loadError": null
           }
         },
         {
@@ -5818,8 +6562,20 @@
             },
             "layers": 1,
             "voices": 1,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "cylinderFive",
+            "trackTitle": "Cylinder Five",
+            "trackArtist": "Chris Zabriskie",
+            "position": 15.988,
+            "recordingVoices": 1,
+            "loopLength": 170.33333333333334,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.024006543431270396,
+            "recordingTone": 2118.3063982080002,
+            "loadError": null
           }
         },
         {
@@ -5863,9 +6619,21 @@
               "air": 0.2913101099629718
             },
             "layers": 1,
-            "voices": 0,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "cylinderFive",
+            "trackTitle": "Cylinder Five",
+            "trackArtist": "Chris Zabriskie",
+            "position": 23.988,
+            "recordingVoices": 1,
+            "loopLength": 170.33333333333334,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.024843580071216363,
+            "recordingTone": 2524.385764954879,
+            "loadError": null
           }
         }
       ],
@@ -5880,13 +6648,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.003863748861476779,
-            "rms": 0.0008126052930031673,
+            "peak": 0.016962025314569473,
+            "rms": 0.003725283739062704,
             "finite": true
           },
           "music": {
-            "peak": 0.003863748861476779,
-            "rms": 0.0008126052930031673,
+            "peak": 0.012278149835765362,
+            "rms": 0.002700735399527109,
             "finite": true
           },
           "wind": {
@@ -5904,13 +6672,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.005323484074324369,
-            "rms": 0.0013059893000089333,
+            "peak": 0.026476899161934853,
+            "rms": 0.0052672725797569,
             "finite": true
           },
           "music": {
-            "peak": 0.002740958472713828,
-            "rms": 0.00038392774256480034,
+            "peak": 0.01803646609187126,
+            "rms": 0.003607177593738497,
             "finite": true
           },
           "wind": {
@@ -5928,13 +6696,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.000007544089839939261,
-            "rms": 0.0000010639328818554284,
+            "peak": 0.02625126764178276,
+            "rms": 0.006262744503483736,
             "finite": true
           },
           "music": {
-            "peak": 0.000007544089839939261,
-            "rms": 0.0000010639328818554284,
+            "peak": 0.019002269953489304,
+            "rms": 0.004540177628618085,
             "finite": true
           },
           "wind": {
@@ -5952,13 +6720,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.005060412921011448,
-            "rms": 0.001241243613442763,
+            "peak": 0.028553379699587822,
+            "rms": 0.006439972778875516,
             "finite": true
           },
           "music": {
-            "peak": 0.0010253487853333354,
-            "rms": 0.00033500811034289663,
+            "peak": 0.01945575512945652,
+            "rms": 0.004506671123371326,
             "finite": true
           },
           "wind": {
@@ -6018,9 +6786,21 @@
               "air": 0.1322144
             },
             "layers": 1,
-            "voices": 7,
-            "cachedNotes": 7,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.04110202205267559,
+            "recordingTone": 2931.757244416,
+            "loadError": null
           }
         },
         {
@@ -6064,9 +6844,21 @@
               "air": 0.814630574769338
             },
             "layers": 1,
-            "voices": 6,
-            "cachedNotes": 7,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 7.988,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.04362984879699135,
+            "recordingTone": 3800.194237556164,
+            "loadError": null
           }
         },
         {
@@ -6111,8 +6903,20 @@
             },
             "layers": 1,
             "voices": 1,
-            "cachedNotes": 9,
-            "state": "suspended"
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 15.988,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.04110202205267559,
+            "recordingTone": 2931.757244416,
+            "loadError": null
           }
         },
         {
@@ -6156,9 +6960,21 @@
               "air": 0.7293734835214063
             },
             "layers": 1,
-            "voices": 5,
-            "cachedNotes": 15,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 23.988,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.04331403688724003,
+            "recordingTone": 3685.685977309236,
+            "loadError": null
           }
         }
       ],
@@ -6173,13 +6989,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.009669924154877663,
-            "rms": 0.0019451831509257826,
+            "peak": 0.02040838822722435,
+            "rms": 0.00482660208211957,
             "finite": true
           },
           "music": {
-            "peak": 0.008550546132028103,
-            "rms": 0.0018332608166999513,
+            "peak": 0.014852420426905155,
+            "rms": 0.0034342345183532358,
             "finite": true
           },
           "wind": {
@@ -6197,13 +7013,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.01795678399503231,
-            "rms": 0.0039053319885633073,
+            "peak": 0.044141415506601334,
+            "rms": 0.00946136911890973,
             "finite": true
           },
           "music": {
-            "peak": 0.005509603768587112,
-            "rms": 0.0009807392981881719,
+            "peak": 0.026304643601179123,
+            "rms": 0.005767165611028443,
             "finite": true
           },
           "wind": {
@@ -6221,13 +7037,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.00528064975515008,
-            "rms": 0.0012148528537592324,
+            "peak": 0.025234533473849297,
+            "rms": 0.006816370744827348,
             "finite": true
           },
           "music": {
-            "peak": 0.004109333734959364,
-            "rms": 0.0010266535367224132,
+            "peak": 0.017918750643730164,
+            "rms": 0.004896944622131199,
             "finite": true
           },
           "wind": {
@@ -6245,13 +7061,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.014980290085077286,
-            "rms": 0.0036696168443825085,
+            "peak": 0.048673368990421295,
+            "rms": 0.008923051070891242,
             "finite": true
           },
           "music": {
-            "peak": 0.0025088083930313587,
-            "rms": 0.0003955266664861183,
+            "peak": 0.02982359193265438,
+            "rms": 0.005275815096226211,
             "finite": true
           },
           "wind": {
@@ -6311,9 +7127,21 @@
               "air": 0.10825199999999999
             },
             "layers": 1,
-            "voices": 6,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.05158704562851841,
+            "recordingTone": 2755.9096320000003,
+            "loadError": null
           }
         },
         {
@@ -6357,9 +7185,21 @@
               "air": 0.449748
             },
             "layers": 1,
-            "voices": 4,
-            "cachedNotes": 6,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 7.988,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.05388927741689856,
+            "recordingTone": 3361.3967576985606,
+            "loadError": null
           }
         },
         {
@@ -6404,8 +7244,20 @@
             },
             "layers": 1,
             "voices": 1,
-            "cachedNotes": 9,
-            "state": "suspended"
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 15.988,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.05158704562851841,
+            "recordingTone": 2755.9096320000003,
+            "loadError": null
           }
         },
         {
@@ -6449,9 +7301,21 @@
               "air": 0.449748
             },
             "layers": 1,
-            "voices": 4,
-            "cachedNotes": 13,
-            "state": "suspended"
+            "voices": 1,
+            "cachedNotes": 0,
+            "state": "suspended",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 23.988,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.05388927741689856,
+            "recordingTone": 3361.3967576985606,
+            "loadError": null
           }
         }
       ],
@@ -6466,13 +7330,13 @@
           "start": 2,
           "end": 7,
           "mix": {
-            "peak": 0.01126865390688181,
-            "rms": 0.0024270546240012037,
+            "peak": 0.02578454092144966,
+            "rms": 0.0059572195224539045,
             "finite": true
           },
           "music": {
-            "peak": 0.01126865390688181,
-            "rms": 0.0024270546240012037,
+            "peak": 0.018664425238966942,
+            "rms": 0.004312911533858335,
             "finite": true
           },
           "wind": {
@@ -6490,13 +7354,13 @@
           "start": 10,
           "end": 15,
           "mix": {
-            "peak": 0.006652055773884058,
-            "rms": 0.0015772499769794296,
+            "peak": 0.043932393193244934,
+            "rms": 0.010036180976518004,
             "finite": true
           },
           "music": {
-            "peak": 0.0025184499099850655,
-            "rms": 0.000411577739143043,
+            "peak": 0.03250512480735779,
+            "rms": 0.007128885637936208,
             "finite": true
           },
           "wind": {
@@ -6514,13 +7378,13 @@
           "start": 20,
           "end": 23,
           "mix": {
-            "peak": 0.002960819751024246,
-            "rms": 0.0008332513268641563,
+            "peak": 0.031087959185242653,
+            "rms": 0.00848380632306932,
             "finite": true
           },
           "music": {
-            "peak": 0.002960819751024246,
-            "rms": 0.0008332513268641563,
+            "peak": 0.022503362968564034,
+            "rms": 0.006148732869491068,
             "finite": true
           },
           "wind": {
@@ -6538,13 +7402,13 @@
           "start": 28,
           "end": 35,
           "mix": {
-            "peak": 0.007224109023809433,
-            "rms": 0.001573955774331872,
+            "peak": 0.052166033536195755,
+            "rms": 0.009363655125250689,
             "finite": true
           },
           "music": {
-            "peak": 0.002488093450665474,
-            "rms": 0.00034071584113784076,
+            "peak": 0.03715164214372635,
+            "rms": 0.006569927402535558,
             "finite": true
           },
           "wind": {
@@ -6571,7 +7435,7 @@
         "muted": false,
         "paused": false,
         "wind": 0,
-        "progress": 0.171321820891381,
+        "progress": 0.17132153675856332,
         "tension": 0,
         "intimacy": 0.65,
         "dialogue": true,
@@ -6587,12 +7451,24 @@
         "voices": 3,
         "cachedNotes": 3,
         "state": "running",
+        "source": "synthesis",
+        "status": "ready",
+        "trackId": null,
+        "trackTitle": "",
+        "trackArtist": "",
+        "position": 0,
+        "recordingVoices": 0,
+        "loopLength": 0,
+        "recordingBuffers": 0,
+        "recordingLevel": 0,
+        "recordingTone": 2683.4819499775176,
+        "loadError": null,
         "mix": {
           "wind": 0,
           "air": 0,
           "windowOpen": false,
           "opening": 0,
-          "progress": 0.171321820891381,
+          "progress": 0.17132153675856332,
           "origin": false,
           "completed": false
         },
@@ -6622,9 +7498,21 @@
           "air": 0.010127999999999998
         },
         "layers": 1,
-        "voices": 4,
+        "voices": 5,
         "cachedNotes": 4,
         "state": "running",
+        "source": "recording",
+        "status": "ready",
+        "trackId": "reverie",
+        "trackTitle": "Reverie",
+        "trackArtist": "Scott Buckley",
+        "position": 0.5746666666666667,
+        "recordingVoices": 1,
+        "loopLength": 220.47291666666666,
+        "recordingBuffers": 1,
+        "recordingLevel": 0.017220220416,
+        "recordingTone": 3160.96,
+        "loadError": null,
         "mix": {
           "wind": 0,
           "air": 0,
@@ -6653,13 +7541,13 @@
         "transition": false,
         "dialogue": null,
         "position": {
-          "x": 409.1565119759098,
-          "y": 278.11862750853896
+          "x": 409.1547872649497,
+          "y": 278.1197898595029
         },
         "support": null,
         "velocity": {
-          "x": 22.614378035417218,
-          "y": -9.179894433662401
+          "x": 22.61230033028118,
+          "y": -9.178507953172936
         },
         "targets": [
           {
@@ -6711,9 +7599,21 @@
               "air": 0.0296
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6493333333333333,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.039886479360000004,
+            "recordingTone": 2449.92,
+            "loadError": null
           }
         }
       }
@@ -6733,13 +7633,13 @@
         "transition": false,
         "dialogue": null,
         "position": {
-          "x": 409.1498904539181,
-          "y": 278.11634371049445
+          "x": 409.1617904856668,
+          "y": 278.1205111819328
         },
         "support": null,
         "velocity": {
-          "x": 22.613702195597337,
-          "y": -9.179927177900003
+          "x": 22.614377709570306,
+          "y": -9.179938832119737
         },
         "targets": [
           {
@@ -6792,8 +7692,20 @@
             },
             "layers": 1,
             "voices": 5,
-            "cachedNotes": 5,
-            "state": "running"
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6546666666666667,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.033765967872,
+            "recordingTone": 2592.48,
+            "loadError": null
           }
         }
       }
@@ -6813,13 +7725,13 @@
         "transition": false,
         "dialogue": null,
         "position": {
-          "x": 405.3285260333048,
-          "y": 280.6904941705699
+          "x": 405.33027097496324,
+          "y": 280.68932626684676
         },
         "support": null,
         "velocity": {
-          "x": 17.430030002184807,
-          "y": -5.412222706637559
+          "x": 17.432109884689332,
+          "y": -5.4136089097464914
         },
         "targets": [
           {
@@ -6878,9 +7790,21 @@
               "air": 0.0449
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6386666666666667,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.09265052159999998,
+            "recordingTone": 4493.632,
+            "loadError": null
           }
         }
       }
@@ -6900,13 +7824,13 @@
         "transition": false,
         "dialogue": null,
         "position": {
-          "x": 401.66061180014873,
-          "y": 278.1290059798464
+          "x": 401.6588313516378,
+          "y": 278.13018640569754
         },
         "support": null,
         "velocity": {
-          "x": 11.895630543008664,
-          "y": -9.168434937796988
+          "x": 11.893551859940766,
+          "y": -9.167046367536708
         },
         "targets": [
           {
@@ -6938,7 +7862,7 @@
             "night": false,
             "closed": false
           },
-          "airGain": 0.04394116625189781,
+          "airGain": 0.04440613090991974,
           "score": {
             "cue": "homecoming",
             "title": "风又穿堂",
@@ -6954,13 +7878,25 @@
               "melody": 0.76,
               "harmony": 0.65,
               "bass": 0.22559999999999997,
-              "motion": 0.6050339285379638,
-              "air": 0.7937617772151189
+              "motion": 0.6050352169844371,
+              "air": 0.7935931069075759
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6386666666666667,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.07898736651886722,
+            "recordingTone": 5094.673763046694,
+            "loadError": null
           }
         }
       }
@@ -7060,7 +7996,7 @@
             "wind": 0,
             "windowOpen": false,
             "opening": 0,
-            "progress": 0.0093530612244898,
+            "progress": 0.009352040816326533,
             "tension": 0.08,
             "intimacy": 0.78,
             "air": 0,
@@ -7078,7 +8014,7 @@
             "muted": false,
             "paused": false,
             "wind": 0,
-            "progress": 0.0093530612244898,
+            "progress": 0.009352040816326533,
             "tension": 0.08,
             "intimacy": 0.78,
             "dialogue": false,
@@ -7091,9 +8027,21 @@
               "air": 0.023494404261224486
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "cylinderFive",
+            "trackTitle": "Cylinder Five",
+            "trackArtist": "Chris Zabriskie",
+            "position": 0.6546666666666666,
+            "recordingVoices": 1,
+            "loopLength": 170.33333333333334,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.02154503314959693,
+            "recordingTone": 1886.8164030662947,
+            "loadError": null
           }
         },
         "memories": {
@@ -7195,7 +8143,7 @@
         "mainAct": 4,
         "gazeTime": 0,
         "position": {
-          "x": 405.1,
+          "x": 405.2,
           "y": 280.5
         },
         "remaining": 7,
@@ -7227,7 +8175,7 @@
             "wind": 0,
             "windowOpen": false,
             "opening": 0,
-            "progress": 0.006278082191780825,
+            "progress": 0.006278767123287674,
             "tension": 0.08,
             "intimacy": 0.24,
             "air": 0,
@@ -7245,7 +8193,7 @@
             "muted": false,
             "paused": false,
             "wind": 0,
-            "progress": 0.006278082191780825,
+            "progress": 0.006278767123287674,
             "tension": 0.08,
             "intimacy": 0.24,
             "dialogue": false,
@@ -7258,9 +8206,21 @@
               "air": 0.041857228909589046
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0.452,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.03688723370465299,
+            "recordingTone": 2611.3428513729436,
+            "loadError": null
           }
         },
         "memories": {
@@ -7389,9 +8349,21 @@
               "air": 0.051960959999999994
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0.42,
+            "recordingVoices": 1,
+            "loopLength": 342.99854166666665,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.024761781901688835,
+            "recordingTone": 2755.9096320000003,
+            "loadError": null
           }
         },
         "memories": {
@@ -7502,27 +8474,27 @@
           "mix": {
             "phase": "day",
             "panel": "",
-            "wind": 0.1263270490630084,
+            "wind": 0.12632391447750163,
             "windowOpen": true,
             "opening": 0.18,
             "progress": 0.009167000000000003,
             "tension": 0.08,
             "intimacy": 0.24,
-            "air": 0.0032444600721840667,
+            "air": 0.003244452725969473,
             "rain": 0,
             "level": 0.76,
-            "tone": 2632.8450327563824,
+            "tone": 2632.8442177641505,
             "space": 0.23,
             "dialogue": false,
             "ending": false
           },
-          "airGain": 0.0020500016398727894,
+          "airGain": 0.002118095988407731,
           "score": {
             "cue": "dormitory",
             "title": "四张床的新日常",
             "muted": false,
             "paused": false,
-            "wind": 0.1263270490630084,
+            "wind": 0.12632391447750163,
             "progress": 0.009167000000000003,
             "tension": 0.08,
             "intimacy": 0.24,
@@ -7532,13 +8504,25 @@
               "melody": 0.7296384767999999,
               "harmony": 0.65643674,
               "bass": 0.21443105819199998,
-              "motion": 0.12489614494610293,
-              "air": 0.13016966113014253
+              "motion": 0.12489342944338876,
+              "air": 0.130166335005566
             },
             "layers": 1,
-            "voices": 4,
+            "voices": 5,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0.6599999999999999,
+            "recordingVoices": 1,
+            "loopLength": 180.59754166666667,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.0732029253431571,
+            "recordingTone": 4517.134101975734,
+            "loadError": null
           }
         },
         "memories": {
@@ -7593,6 +8577,18 @@
           "voices": 2,
           "cachedNotes": 2,
           "state": "running",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 2596.3520000000003,
+          "loadError": null,
           "mix": {
             "wind": 0,
             "air": 0,
@@ -7603,7 +8599,7 @@
             "completed": false
           },
           "windGain": 0,
-          "output": 0.05570761859416962
+          "output": 0.05825933441519737
         }
       },
       {
@@ -7630,6 +8626,18 @@
           "voices": 4,
           "cachedNotes": 3,
           "state": "running",
+          "source": "synthesis",
+          "status": "loading",
+          "trackId": "reverie",
+          "trackTitle": "Reverie",
+          "trackArtist": "Scott Buckley",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0.0358754592,
+          "recordingTone": 3160.96,
+          "loadError": null,
           "mix": {
             "wind": 0,
             "air": 0,
@@ -7640,7 +8648,7 @@
             "completed": false
           },
           "windGain": 0,
-          "output": 0.079595647752285
+          "output": 0.08011725544929504
         }
       }
     ],
@@ -7684,7 +8692,19 @@
             "layers": 1,
             "voices": 3,
             "cachedNotes": 3,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.039886479360000004,
+            "recordingTone": 2449.92,
+            "loadError": null
           }
         }
       },
@@ -7727,7 +8747,19 @@
             "layers": 1,
             "voices": 3,
             "cachedNotes": 3,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.033765967872,
+            "recordingTone": 2592.48,
+            "loadError": null
           }
         }
       },
@@ -7770,7 +8802,19 @@
             "layers": 2,
             "voices": 6,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.09265052159999998,
+            "recordingTone": 4493.632,
+            "loadError": null
           }
         }
       },
@@ -7813,7 +8857,19 @@
             "layers": 2,
             "voices": 6,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.063002354688,
+            "recordingTone": 4493.632,
+            "loadError": null
           }
         }
       },
@@ -7856,7 +8912,19 @@
             "layers": 2,
             "voices": 6,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.08153245900799999,
+            "recordingTone": 4493.632,
+            "loadError": null
           }
         }
       },
@@ -7899,7 +8967,19 @@
             "layers": 2,
             "voices": 6,
             "cachedNotes": 4,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.07941473279999998,
+            "recordingTone": 5106.4,
+            "loadError": null
           }
         }
       }
@@ -7950,7 +9030,19 @@
             "layers": 1,
             "voices": 2,
             "cachedNotes": 2,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.043806639292416,
+            "recordingTone": 3244.674048,
+            "loadError": null
           }
         }
       },
@@ -7977,7 +9069,7 @@
             "dialogue": false,
             "ending": false
           },
-          "airGain": 0.002791320439428091,
+          "airGain": 0.0025682817213237286,
           "score": {
             "cue": "sunrise",
             "title": "晨风把远方吹亮",
@@ -7999,7 +9091,19 @@
             "layers": 2,
             "voices": 5,
             "cachedNotes": 5,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "ready",
+            "trackId": null,
+            "trackTitle": "",
+            "trackArtist": "",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0,
+            "recordingTone": 6623.9258623999995,
+            "loadError": null
           }
         }
       },
@@ -8026,7 +9130,7 @@
             "dialogue": false,
             "ending": false
           },
-          "airGain": 0.0028023042250424623,
+          "airGain": 0.002585875103250146,
           "score": {
             "cue": "dormitory",
             "title": "四张床的新日常",
@@ -8048,7 +9152,19 @@
             "layers": 3,
             "voices": 8,
             "cachedNotes": 8,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.07314220013249322,
+            "recordingTone": 4519.696441088615,
+            "loadError": null
           }
         }
       },
@@ -8075,7 +9191,7 @@
             "dialogue": false,
             "ending": false
           },
-          "airGain": 0.0028023042250424623,
+          "airGain": 0.002585875103250146,
           "score": {
             "cue": "lamplight",
             "title": "熄灯以后还亮着",
@@ -8097,7 +9213,19 @@
             "layers": 3,
             "voices": 8,
             "cachedNotes": 8,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "cylinderFive",
+            "trackTitle": "Cylinder Five",
+            "trackArtist": "Chris Zabriskie",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.021544333848576,
+            "recordingTone": 1886.7506380799998,
+            "loadError": null
           }
         }
       },
@@ -8146,7 +9274,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.03688643004727296,
+            "recordingTone": 2611.28175616,
+            "loadError": null
           }
         }
       },
@@ -8195,7 +9335,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "reverie",
+            "trackTitle": "Reverie",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.06445500956326912,
+            "recordingTone": 4954.407917642355,
+            "loadError": null
           }
         }
       }
@@ -8246,7 +9398,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05058738914387558,
+            "recordingTone": 3960.3031592959996,
+            "loadError": null
           }
         }
       },
@@ -8295,7 +9459,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05158704562851841,
+            "recordingTone": 2755.9096320000003,
+            "loadError": null
           }
         }
       },
@@ -8344,7 +9520,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05973228646207981,
+            "recordingTone": 7297.419123927041,
+            "loadError": null
           }
         }
       },
@@ -8393,7 +9581,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05472995544111515,
+            "recordingTone": 5456.632918016,
+            "loadError": null
           }
         }
       },
@@ -8442,7 +9642,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05472995544111515,
+            "recordingTone": 4474.110226432,
+            "loadError": null
           }
         }
       },
@@ -8491,7 +9703,19 @@
             "layers": 3,
             "voices": 7,
             "cachedNotes": 10,
-            "state": "running"
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "hiraeth",
+            "trackTitle": "Hiraeth",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.05472995544111515,
+            "recordingTone": 4107.9671066112,
+            "loadError": null
           }
         }
       }
@@ -8539,7 +9763,19 @@
         "layers": 3,
         "voices": 7,
         "cachedNotes": 10,
-        "state": "running"
+        "state": "running",
+        "source": "synthesis",
+        "status": "loading",
+        "trackId": "hiraeth",
+        "trackTitle": "Hiraeth",
+        "trackArtist": "Scott Buckley",
+        "position": 0,
+        "recordingVoices": 0,
+        "loopLength": 0,
+        "recordingBuffers": 0,
+        "recordingLevel": 0.037890478508797225,
+        "recordingTone": 2922.5735004741664,
+        "loadError": null
       }
     },
     "explicitClose": {
@@ -8585,7 +9821,19 @@
         "layers": 3,
         "voices": 7,
         "cachedNotes": 10,
-        "state": "running"
+        "state": "running",
+        "source": "synthesis",
+        "status": "loading",
+        "trackId": "hiraeth",
+        "trackTitle": "Hiraeth",
+        "trackArtist": "Scott Buckley",
+        "position": 0,
+        "recordingVoices": 0,
+        "loopLength": 0,
+        "recordingBuffers": 0,
+        "recordingLevel": 0.03688643004727296,
+        "recordingTone": 2611.28175616,
+        "loadError": null
       }
     }
   }

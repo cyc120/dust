@@ -99,10 +99,20 @@
 }
 
 /* The goal line sits at the optical centre instead of being pushed by the side labels. */
-@media(min-width:521px){
-  .ch3-experience .home-footline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+@media(min-width:651px),(orientation:landscape) and (max-height:560px){
+  .ch3-experience .home-footline{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-content:normal}
   .ch3-experience .home-footline .act-status{justify-self:start;min-width:0}
+  .ch3-experience .home-footline .home-objective{max-width:none;justify-self:center}
   .ch3-experience .home-footline .footer-mark{justify-self:end}
+}
+/* Narrow portrait screens have no room for three columns, so stack the goal line under the act. */
+@media(min-width:521px) and (max-width:650px) and (orientation:portrait){
+  .ch3-experience .home-footline{flex-wrap:wrap;justify-content:center;height:auto;padding:12px 0;gap:9px}
+  .ch3-experience .home-footline .home-objective{width:100%;max-width:none}
+}
+/* On the shortest sideways screens the progress dashes would crowd the centred goal line. */
+@media(orientation:landscape) and (max-height:560px) and (max-width:620px){
+  .ch3-experience .home-footline .chapter-progress{display:none}
 }
 
 /* Show only the hint that matches the input the player actually has. */

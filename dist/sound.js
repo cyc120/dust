@@ -1,4 +1,5 @@
-import { AdaptiveScore, fade } from './music.js?v=score-2';
+import { fade, glide } from './music.js?v=score-4';
+import { SceneMusic } from './recorded-music.js?v=recordings-4';
 import { resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
 
 // Wind, cloth and the original score share one output and one user gesture.
@@ -25,20 +26,30 @@ export class Soundscape {
     }
     const first = data[0], last = data[data.length - 1];
     for (let i = 0; i < data.length; i++) data[i] -= first + (last - first) * i / (data.length - 1);
+    // Fold the tail back into the head so the 7 s loop joins without a tick.
+    const fold = Math.min(Math.round(c.sampleRate * .5), Math.floor(data.length * .12));
+    const tail = new Float32Array(fold);
+    tail.set(data.subarray(data.length - fold));
+    for (let i = 0; i < fold; i++) {
+      const t = i / (fold - 1) * Math.PI / 2;
+      data[i] = data[i] * Math.sin(t) + tail[i] * Math.cos(t);
+    }
     this.source = c.createBufferSource();
     this.source.buffer = buffer;
     this.source.loop = true;
+    this.source.loopEnd = (data.length - fold) / c.sampleRate;
     this.filter = c.createBiquadFilter();
     this.filter.type = 'lowpass';
-    this.filter.frequency.value = 660;
+    this.filter.frequency.value = 560;
+    this.filter.Q.value = .6;
     const highpass = this.highpass = c.createBiquadFilter();
     highpass.type = 'highpass';
-    highpass.frequency.value = 90;
+    highpass.frequency.value = 110;
     this.source.connect(this.filter);
     this.filter.connect(highpass);
     highpass.connect(this.wind);
     this.source.start();
-    this.music = new AdaptiveScore(c, this.master);
+    this.music = new SceneMusic(c, this.master);
   }
 
   output() {
@@ -70,32 +81,33 @@ export class Soundscape {
     }
     if (Math.abs((this.targets.get(param) ?? Infinity) - value) < threshold) return;
     this.targets.set(param, value);
-    fade(param, value, this.context.currentTime, seconds);
+    glide(param, value, this.context.currentTime, seconds);
   }
 
   update(scene, time, gust, quiet, muted, {
     origin = false, dialogue = false, completed = false, transition = false, progress = 0,
-    windowOpen, flags = {},
+    windowOpen, flags = {}, stillness = 0,
   } = {}) {
     if (!this.context || this.disposed) return;
     this.setMuted(muted); this.setPaused(quiet || document.hidden);
-    const levels = [.085, .066, .035, .038, .012];
-    const filters = [680, 610, 230, 490, 300];
+    const settle = Math.max(0, Math.min(1, stillness)) * (dialogue ? .3 : 1);
+    const levels = [.06, .058, .03, .033, .01];
+    const filters = [560, 580, 220, 470, 290];
     const movement = 1 + Math.sin(time * .27) * .14;
     const indoors = scene === 2 || scene === 4;
     const opening = indoors ? resolveWindowOpening(windowOpen ?? flags.windowOpen, 0) : 1;
     const wind = opening * Math.min(1,
       ([.48, .34, .07, .27, .035][scene] * movement + gust * .6) * (origin ? .24 : 1));
-    const air = opening * (levels[scene] * movement + gust * (scene === 4 ? .008 : .035));
+    const air = opening * (levels[scene] * movement + gust * (scene === 4 ? .007 : .026));
     this.mix = { wind, air, windowOpen: opening > 0, opening, progress, origin, completed };
     this.target(this.wind.gain, air, .6, .0001);
-    this.target(this.filter.frequency, filters[scene] + Math.sin(time * .18) * 45 + gust * 240, .6, 3);
+    this.target(this.filter.frequency, filters[scene] + Math.sin(time * .18) * 38 + gust * 180, .6, 3);
     this.target(this.source.playbackRate, scene === 2 ? .72 : 1, 1);
     const key = origin ? 'cosmos' : completed ? 'afterglow' : ['horizon', 'roadside', 'pocket', 'town', 'shelter'][scene];
     this.music.update(key, { muted: this.muted, paused: this.paused, dialogue,
-      level: transition ? .28 : scene === 4 ? .82 : 1,
-      tone: scene === 2 ? 1600 : scene === 4 ? 2000 : 3100,
-      space: scene === 0 ? .4 : scene === 2 ? .12 : .24,
+      level: (transition ? .28 : scene === 4 ? .82 : 1) * (1 - settle * .16),
+      tone: (scene === 2 ? 1600 : scene === 4 ? 2000 : 3100) * (1 - settle * .14),
+      space: scene === 0 ? .3 : scene === 2 ? .12 : .24,
       wind, progress, intimacy: scene === 2 ? .65 : scene === 4 ? .85 : 0,
       tension: scene === 1 ? progress * .2 : 0, ending: completed });
   }

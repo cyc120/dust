@@ -692,63 +692,63 @@
       "name": "实际绘图：scene-act1",
       "passed": true,
       "details": {
-        "colors": 337
+        "colors": 334
       }
     },
     {
       "name": "实际绘图：scene-act2",
       "passed": true,
       "details": {
-        "colors": 71
+        "colors": 70
       }
     },
     {
       "name": "实际绘图：scene-act3",
       "passed": true,
       "details": {
-        "colors": 211
+        "colors": 209
       }
     },
     {
       "name": "实际绘图：scene-act4",
       "passed": true,
       "details": {
-        "colors": 140
+        "colors": 141
       }
     },
     {
       "name": "实际绘图：scene-act5",
       "passed": true,
       "details": {
-        "colors": 141
+        "colors": 139
       }
     },
     {
       "name": "实际绘图：scene-act6",
       "passed": true,
       "details": {
-        "colors": 179
+        "colors": 176
       }
     },
     {
       "name": "实际绘图：home-morning",
       "passed": true,
       "details": {
-        "colors": 335
+        "colors": 334
       }
     },
     {
       "name": "实际绘图：dorm-first-video",
       "passed": true,
       "details": {
-        "colors": 211
+        "colors": 210
       }
     },
     {
       "name": "实际绘图：dorm-first-meal-away",
       "passed": true,
       "details": {
-        "colors": 144
+        "colors": 143
       }
     },
     {
@@ -762,32 +762,32 @@
       "name": "床帘位于前景人物516面部之后",
       "passed": true,
       "details": {
-        "total": 111,
-        "visible": 111
+        "total": 117,
+        "visible": 117
       }
     },
     {
       "name": "床帘位于前景人物516发顶之后",
       "passed": true,
       "details": {
-        "total": 155,
-        "visible": 155
+        "total": 142,
+        "visible": 142
       }
     },
     {
       "name": "床帘位于前景人物590面部之后",
       "passed": true,
       "details": {
-        "total": 368,
-        "visible": 368
+        "total": 371,
+        "visible": 371
       }
     },
     {
       "name": "床帘位于前景人物590发顶之后",
       "passed": true,
       "details": {
-        "total": 211,
-        "visible": 211
+        "total": 186,
+        "visible": 186
       }
     },
     {
@@ -819,28 +819,28 @@
       "name": "实际绘图：dorm-lamp-adjusted",
       "passed": true,
       "details": {
-        "colors": 139
+        "colors": 140
       }
     },
     {
       "name": "实际绘图：dorm-morning",
       "passed": true,
       "details": {
-        "colors": 164
+        "colors": 161
       }
     },
     {
       "name": "实际绘图：dorm-call-computer-closed",
       "passed": true,
       "details": {
-        "colors": 141
+        "colors": 139
       }
     },
     {
       "name": "实际绘图：dorm-weekend",
       "passed": true,
       "details": {
-        "colors": 164
+        "colors": 161
       }
     },
     {
@@ -854,14 +854,14 @@
       "name": "实际绘图：dorm-left",
       "passed": true,
       "details": {
-        "colors": 143
+        "colors": 142
       }
     },
     {
       "name": "实际绘图：sunrise-start",
       "passed": true,
       "details": {
-        "colors": 65
+        "colors": 64
       }
     },
     {
@@ -875,7 +875,7 @@
       "name": "实际绘图：travel-station",
       "passed": true,
       "details": {
-        "colors": 86
+        "colors": 79
       }
     },
     {
@@ -903,14 +903,14 @@
       "name": "实际绘图：travel-checkin",
       "passed": true,
       "details": {
-        "colors": 74
+        "colors": 69
       }
     },
     {
       "name": "实际绘图：travel-stairs",
       "passed": true,
       "details": {
-        "colors": 48
+        "colors": 43
       }
     }
   ],
