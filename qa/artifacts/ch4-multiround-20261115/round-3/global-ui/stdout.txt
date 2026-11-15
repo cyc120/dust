@@ -1,0 +1,7 @@
+{
+  "passed": 125,
+  "failed": 0,
+  "errors": 0,
+  "failure": null,
+  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/ch4-multiround-20261115/round-3/global-ui/ui-report.json"
+}

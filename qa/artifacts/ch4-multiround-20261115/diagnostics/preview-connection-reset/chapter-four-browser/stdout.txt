@@ -1,0 +1,11 @@
+Error: Completed continuation missing
+Last value false
+    at eventually (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-browser.mjs:84:9)
+    at async file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-browser.mjs:255:3
+{
+  "passed": 40,
+  "failed": 0,
+  "errors": 0,
+  "failure": "Error: Completed continuation missing\nLast value false\n    at eventually (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-browser.mjs:84:9)\n    at async file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-browser.mjs:255:3",
+  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/ch4-multiround-20261115/round-2/chapter-four-browser/browser-report.json"
+}

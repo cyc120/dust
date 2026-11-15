@@ -1,0 +1,7 @@
+{
+  "passed": 23,
+  "failed": 0,
+  "errors": 0,
+  "failure": null,
+  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/memories-storage/browser-report.json"
+}

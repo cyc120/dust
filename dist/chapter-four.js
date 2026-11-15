@@ -1,6 +1,6 @@
-import { ACTS, STAGES, MEMORY_BRANCHES, inspectObject } from './chapter-four-story.js?v=lights-20261114';
-import { ROOMS, getGeometry, findRoute, pathInside, constrainPoint } from './chapter-four-geometry.js?v=ch4-detail-20261115';
-import { drawFourScene, drawFourForeground, drawFourTravel, travelDustPosition } from './chapter-four-scenes.js?v=ch4-detail-20261115';
+import { ACTS, STAGES, MEMORY_BRANCHES, inspectObject } from './chapter-four-story.js?v=ch4-audit-20261115';
+import { ROOMS, getGeometry, findRoute, pathInside, constrainPoint } from './chapter-four-geometry.js?v=ch4-audit-20261115';
+import { drawFourScene, drawFourForeground, drawFourTravel, travelDustPosition } from './chapter-four-scenes.js?v=ch4-audit-20261115';
 import { drawThreeScene } from './chapter-three-scenes.js?v=ch3-fix2-20261113';
 import { COLLIDERS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
 import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
@@ -12,7 +12,7 @@ import {
   SAVE_KEY, createState, restoreState, serializeState, stageOf, eventOf, lineOf,
   storyReady, lineDuration, lineMinimum, commitLine, tickStory, enterStage,
   beginTransition, tickTransition, beginTravel, tickTravel, travelSegments,
-} from './chapter-four-state.js?v=lights-20261114';
+} from './chapter-four-state.js?v=ch4-audit-20261115';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world'), ctx = canvas.getContext('2d', { alpha: false });
@@ -39,8 +39,9 @@ function load(key) {
   try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
 }
 
-const savedRecord = preview ? null : load(SAVE_KEY);
-const saved = restoreState(savedRecord);
+let savedRecord = preview ? null : load(SAVE_KEY);
+let saved = restoreState(savedRecord);
+let saveBaseline = saved ? JSON.stringify(savedRecord) : null;
 s.muted = saved?.muted ?? (load('dust.chapter.three.v1')?.muted === true);
 if (saved) $('continue').hidden = false;
 
@@ -58,6 +59,15 @@ function frozen() {
   return !started || paused || memoriesOpen || menuOpen || endingOpen || document.hidden;
 }
 
+function focusCurrentLayer() {
+  let target = canvas;
+  if (menuOpen) target = $('chapter-close');
+  else if (endingOpen) target = $('stay');
+  else if (paused) target = $('resume');
+  else if (!started) target = saved ? $('continue') : $('start');
+  target.focus({ preventScroll: true });
+}
+
 function clearInput() {
   keys.clear();
   stickControl?.reset();
@@ -65,13 +75,65 @@ function clearInput() {
   if (doorway) doorway.released = true;
 }
 
+function refreshSaved() {
+  savedRecord = preview ? null : load(SAVE_KEY);
+  saved = restoreState(savedRecord);
+  saveBaseline = saved ? JSON.stringify(savedRecord) : null;
+  $('continue').hidden = !saved;
+  chapterMemories?.sync(saved ? savedRecord.evidence : null);
+}
+
+function syncSaved() {
+  if (preview) return false;
+  const record = load(SAVE_KEY);
+  const latest = restoreState(record);
+  if (!latest) return false;
+  const serialized = JSON.stringify(record);
+  if (serialized === saveBaseline) return false;
+  savedRecord = record;
+  saved = latest;
+  saveBaseline = serialized;
+  $('continue').hidden = false;
+  chapterMemories?.sync(record.evidence);
+  if (!started) return true;
+
+  const muted = s.muted;
+  s = serializeState(latest);
+  s.muted = muted;
+  replayMain = null;
+  endingOpen = s.completed;
+  if (endingOpen) paused = menuOpen = false;
+  $('pause-screen').hidden = !paused;
+  $('pause').setAttribute('aria-pressed', String(paused));
+  $('restart-confirm').hidden = true;
+  $('chapter-menu').hidden = !menuOpen;
+  $('chapters').setAttribute('aria-expanded', String(menuOpen));
+  $('ending').hidden = !endingOpen;
+  cardUntil = 0;
+  resetUI();
+  if (endingOpen && memoriesOpen) memories?.close();
+  if (paused) renderPause();
+  syncSound();
+  renderUI();
+  if (!memoriesOpen) focusCurrentLayer();
+  return true;
+}
+
 function save() {
-  if (preview || !started) return;
+  if (preview || !started || syncSaved()) return;
   const record = serializeState(replayMain || s);
   record.muted = s.muted;
   record.unlocked = Math.max(record.unlocked, s.unlocked);
   record.evidence = chapterMemories?.evidence() || {};
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(record)); } catch {}
+  // A restart remains distinguishable even when its opening snapshot is identical.
+  record.revision = (Number.isSafeInteger(savedRecord?.revision) ? savedRecord.revision : 0) + 1;
+  const serialized = JSON.stringify(record);
+  try {
+    localStorage.setItem(SAVE_KEY, serialized);
+    savedRecord = record;
+    saved = restoreState(record);
+    saveBaseline = serialized;
+  } catch {}
 }
 
 function syncSound() {
@@ -153,6 +215,7 @@ function resetUI() {
 function start(resume = false) {
   if (started) return;
   const muted = s.muted;
+  refreshSaved();
   if (resume && saved) s = serializeState(saved);
   else {
     s = createState(preview ? initialStage : undefined);
@@ -175,8 +238,8 @@ function start(resume = false) {
   resetUI();
   syncSound();
   save();
-  canvas.focus({ preventScroll: true });
   renderUI();
+  focusCurrentLayer();
 }
 
 function say(text, speaker = '') {
@@ -385,7 +448,7 @@ function setPause(value) {
   if (paused) renderPause();
   syncSound();
   save();
-  if (!paused) canvas.focus({ preventScroll: true });
+  focusCurrentLayer();
 }
 
 function renderPause() {
@@ -413,6 +476,7 @@ function renderPause() {
 
 function beginReplay(stageId) {
   if (!replayMain) replayMain = serializeState(s);
+  memories?.noteRevisit();
   const muted = s.muted, unlocked = Math.max(s.unlocked, replayMain.unlocked);
   s = createState(stageId);
   s.muted = muted;
@@ -442,6 +506,7 @@ function leaveReplay() {
 
 function restart() {
   const muted = s.muted;
+  refreshSaved();
   replayMain = null;
   s = createState();
   s.muted = muted;
@@ -460,12 +525,7 @@ function setMenu(value) {
   clearInput();
   syncSound();
   save();
-  let focusTarget = canvas;
-  if (menuOpen) focusTarget = $('chapter-close');
-  else if (!started) focusTarget = saved ? $('continue') : $('start');
-  else if (paused) focusTarget = $('resume');
-  else if (endingOpen) focusTarget = $('stay');
-  focusTarget.focus({ preventScroll: true });
+  focusCurrentLayer();
 }
 
 function moveManual(dt) {
@@ -806,11 +866,11 @@ $('pause').addEventListener('click', () => { if (started && !endingOpen) setPaus
 $('resume').addEventListener('click', () => setPause(false));
 $('routes').addEventListener('click', () => { if (started && !endingOpen && !menuOpen && !memoriesOpen) setPause(true); });
 $('return-main').addEventListener('click', leaveReplay);
-$('restart').addEventListener('click', () => { $('restart-confirm').hidden = false; });
-$('restart-no').addEventListener('click', () => { $('restart-confirm').hidden = true; });
+$('restart').addEventListener('click', () => { $('restart-confirm').hidden = false; $('restart-yes').focus({ preventScroll: true }); });
+$('restart-no').addEventListener('click', () => { $('restart-confirm').hidden = true; $('restart').focus({ preventScroll: true }); });
 $('restart-yes').addEventListener('click', restart);
 $('revisit').addEventListener('click', () => beginReplay(STAGES[0].id));
-$('stay').addEventListener('click', () => { endingOpen = false; $('ending').hidden = true; syncSound(); renderUI(); });
+$('stay').addEventListener('click', () => { endingOpen = false; $('ending').hidden = true; syncSound(); renderUI(); focusCurrentLayer(); });
 $('chapters').addEventListener('click', () => setMenu(!menuOpen));
 $('ending-chapters').addEventListener('click', () => setMenu(true));
 $('chapter-close').addEventListener('click', () => setMenu(false));
@@ -826,14 +886,34 @@ $('fullscreen').addEventListener('click', async () => {
   } catch { experience.classList.toggle('c4-expanded'); }
 });
 $('interact').addEventListener('click', interact);
-$('gust').addEventListener('pointerdown', event => { if (!frozen()) { keys.add(' '); event.preventDefault(); } });
+$('gust').addEventListener('pointerdown', event => { if (!frozen() && !s.transition && !s.travel) { keys.add(' '); event.preventDefault(); } });
 for (const name of ['pointerup', 'pointercancel', 'pointerleave']) $('gust').addEventListener(name, () => keys.delete(' '));
+$('gust').addEventListener('keydown', event => {
+  if (![' ', 'Enter'].includes(event.key)) return;
+  event.preventDefault();
+  if (!frozen() && !s.transition && !s.travel) keys.add(' ');
+});
+$('gust').addEventListener('keyup', event => {
+  if ([' ', 'Enter'].includes(event.key)) { keys.delete(' '); event.preventDefault(); }
+});
+$('gust').addEventListener('blur', () => keys.delete(' '));
 document.querySelectorAll('[data-travel-pose]').forEach(button => button.addEventListener('click', () => {
   if (s.travel && !frozen() && !s.transition) { s.travel.pose = button.dataset.travelPose; sound.cue('cloth'); save(); renderUI(); }
 }));
 
 window.addEventListener('keydown', event => {
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (key === 'Tab' && !memoriesOpen) {
+    const layer = ['chapter-menu', 'ending', 'pause-screen'].map($).find(node => !node.hidden);
+    const controls = layer ? [...layer.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')]
+      .filter(node => !node.disabled && node.offsetParent !== null) : [];
+    const first = controls[0], last = controls[controls.length - 1];
+    if (first && (!layer.contains(document.activeElement) || event.shiftKey && document.activeElement === first || !event.shiftKey && document.activeElement === last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+    return;
+  }
   if (key === 'Escape') {
     event.preventDefault();
     if (menuOpen) setMenu(false);
@@ -864,10 +944,11 @@ window.addEventListener('keyup', event => {
   if (doorway && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd', ' '].includes(key)) doorway.released = true;
 });
 window.addEventListener('blur', () => { clearInput(); save(); sound.setPaused(true); });
-window.addEventListener('focus', syncSound);
+window.addEventListener('focus', () => { syncSaved(); syncSound(); });
 document.addEventListener('visibilitychange', () => { clearInput(); save(); syncSound(); });
 window.addEventListener('pagehide', () => { save(); sound.setPaused(true); });
-window.addEventListener('pageshow', () => { frameTime = performance.now(); chapterMemories?.sync(); syncSound(); });
+window.addEventListener('pageshow', () => { frameTime = performance.now(); syncSaved(); chapterMemories?.sync(); syncSound(); });
+window.addEventListener('storage', event => { if (event.key === SAVE_KEY || event.key === null) syncSaved(); });
 
 canvas.addEventListener('pointerdown', event => {
   if (frozen() || s.travel || s.transition) return;
@@ -913,7 +994,7 @@ if (!preview) {
     playChime: () => sound.cue('chime'),
     detailFor: id => chapterMemories?.detail(id),
     onOpen() { memoriesOpen = true; clearInput(); syncSound(); save(); },
-    onClose() { memoriesOpen = false; syncSound(); canvas.focus({ preventScroll: true }); return false; },
+    onClose() { memoriesOpen = false; syncSound(); focusCurrentLayer(); return false; },
   });
   chapterMemories = createChapterFourMemories({ api: memories, branches: MEMORY_BRANCHES });
   chapterMemories.sync(saved ? savedRecord.evidence : null);

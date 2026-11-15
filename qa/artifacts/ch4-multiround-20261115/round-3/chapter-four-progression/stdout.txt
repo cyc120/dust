@@ -1,0 +1,7 @@
+{
+  "passed": 91,
+  "failed": 0,
+  "scenarioFailures": [],
+  "errors": 0,
+  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/ch4-multiround-20261115/round-3/chapter-four-progression/progression-report.json"
+}

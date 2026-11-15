@@ -1,0 +1,30 @@
+{
+  "checks": 70,
+  "passed": 69,
+  "failed": [
+    {
+      "scenario": "suite",
+      "name": "本轮无脚本或页面资源失败",
+      "detail": [
+        {
+          "scenario": "intro-memories-focus",
+          "url": "http://127.0.0.1:4250/chapter-four-memories.js?v=lights-20261114",
+          "requestId": "90178.20",
+          "timestamp": 12408.000452,
+          "type": "Script",
+          "errorText": "net::ERR_CONNECTION_RESET",
+          "canceled": false
+        }
+      ]
+    }
+  ],
+  "scenarioFailures": [
+    {
+      "name": "intro-memories-focus",
+      "passed": false,
+      "error": "Error: Page did not satisfy !!window.__dustFour && !!window.__dustStick\n    at until (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-ui-stress.mjs:101:9)\n    at async createPage (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-ui-stress.mjs:170:3)\n    at async scenario (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-ui-stress.mjs:287:12)\n    at async file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-ui-stress.mjs:784:3",
+      "state": null
+    }
+  ],
+  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/ch4-multiround-20261115/round-2/chapter-four-ui-stress/ui-stress-report.json"
+}

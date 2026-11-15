@@ -1,0 +1,12 @@
+PASS registered memories retain unique IDs and complete 16px icons
+PASS only registered chapter IDs and evidence branches can unlock
+PASS result-only details describe the paper holes the player inspected
+PASS later witnessing adds the action without removing the result branch
+PASS two pages merge independent branches and the shared book reads them
+PASS evidence committed before an interrupted shared unlock recovers on reopen
+PASS malformed and unregistered facts cannot fabricate a witnessed branch
+PASS chapter snapshots restore legal branches and discard unknown values
+PASS unavailable storage retains current-page evidence and descriptions
+PASS preview evidence stays in its supplied in-memory context
+PASS every story evidence branch has a corresponding safe detail
+{"passed":11,"failed":0}

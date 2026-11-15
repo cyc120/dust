@@ -1,0 +1,38 @@
+[
+  {
+    "suite": "music-programme",
+    "exit": 0,
+    "passed": 144,
+    "total": 144,
+    "failed": [],
+    "errors": [],
+    "failure": null
+  },
+  {
+    "suite": "recorded-music",
+    "exit": 0,
+    "passed": 92,
+    "total": 92,
+    "failed": [],
+    "errors": [],
+    "failure": null
+  },
+  {
+    "suite": "memories-storage",
+    "exit": 0,
+    "passed": 27,
+    "total": 27,
+    "failed": [],
+    "errors": [],
+    "failure": null
+  },
+  {
+    "suite": "memories-browser",
+    "exit": 0,
+    "passed": 23,
+    "total": 23,
+    "failed": [],
+    "errors": [],
+    "failure": null
+  }
+]

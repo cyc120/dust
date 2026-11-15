@@ -1,4 +1,4 @@
-import { STAGES } from './chapter-four-story.js?v=lights-20261114';
+import { STAGES } from './chapter-four-story.js?v=ch4-audit-20261115';
 
 export const SAVE_KEY = 'dust.chapter.four.v1';
 export const STAGE_BY_ID = new Map(STAGES.map(stage => [stage.id, stage]));

@@ -1,0 +1,1437 @@
+{
+  "method": "Instrumented semantic helper entries in a data-URL copy of the exact production painter source. Imported primitives and figure drawing execute unchanged against a no-op Canvas context. Layered body/hands calls count each body once.",
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "folding chair appears once in its authored storage or unfolded room position",
+      "passed": true
+    },
+    {
+      "name": "borrowed stool is displayed once in the room and disappears on return",
+      "passed": true
+    },
+    {
+      "name": "two prepared cups appear beside the table before station pickup and persist until cleaning",
+      "passed": true
+    },
+    {
+      "name": "lunch cooking places one family member in each room and the youth stays in the kitchen until soup is served",
+      "passed": true
+    },
+    {
+      "name": "afternoon washing, table wiping and departure keep people in one room at a time",
+      "passed": true
+    }
+  ],
+  "traces": {
+    "before-purchase-hall": {
+      "room": "hall",
+      "stageId": "movein",
+      "event": "open-window",
+      "motion": null,
+      "actors": [],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "before-purchase-room": {
+      "room": "room",
+      "stageId": "movein",
+      "event": "open-window",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 425,
+            "nearHand": {
+              "x": 380,
+              "y": 264
+            },
+            "phoneInHand": false
+          },
+          "layer": "all"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 272,
+          "y": 305,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "stored-hall": {
+      "room": "hall",
+      "stageId": "familiar",
+      "event": "old-friends",
+      "motion": null,
+      "actors": [],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [
+        {
+          "kind": "rect",
+          "x": 594,
+          "y": 309,
+          "width": 40,
+          "height": 11,
+          "color": "#b9bba0"
+        }
+      ],
+      "stools": []
+    },
+    "stored-room": {
+      "room": "room",
+      "stageId": "familiar",
+      "event": "old-friends",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 187,
+            "pose": "write",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 211,
+              "y": 300
+            },
+            "farHand": {
+              "x": 173,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 272,
+          "y": 305,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "table-in-motion-hall": {
+      "room": "hall",
+      "stageId": "visit",
+      "event": "move-table",
+      "motion": {
+        "id": "table",
+        "progress": 0.25
+      },
+      "actors": [],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "table-in-motion-room": {
+      "room": "room",
+      "stageId": "visit",
+      "event": "move-table",
+      "motion": {
+        "id": "table",
+        "progress": 0.25
+      },
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 219.25,
+            "pose": "write",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 243.5,
+              "y": 300
+            },
+            "farHand": {
+              "x": 205.5,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "unfolded-hall": {
+      "room": "hall",
+      "stageId": "visit",
+      "event": "station-call",
+      "motion": null,
+      "actors": [],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "unfolded-room": {
+      "room": "room",
+      "stageId": "visit",
+      "event": "station-call",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 316,
+            "pose": "write",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 341,
+              "y": 300
+            },
+            "farHand": {
+              "x": 303,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": []
+    },
+    "borrowed-room": {
+      "room": "room",
+      "stageId": "lunch",
+      "event": "two-in-kitchen",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 197,
+            "height": 191,
+            "older": true,
+            "shirt": "#a1aea0",
+            "pants": "#858e7e",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 242,
+              "y": 300
+            },
+            "farHand": {
+              "x": 215,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "borrowed-hall": {
+      "room": "hall",
+      "stageId": "lunch",
+      "event": "two-in-kitchen",
+      "motion": null,
+      "actors": [],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "returned-room": {
+      "room": "room",
+      "stageId": "home-night",
+      "event": "return-stool",
+      "motion": null,
+      "actors": [],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": []
+    },
+    "returned-hall": {
+      "room": "hall",
+      "stageId": "home-night",
+      "event": "return-stool",
+      "motion": null,
+      "actors": [],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "prepared-before-pickup": {
+      "room": "room",
+      "stageId": "visit",
+      "event": "station-call",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 316,
+            "pose": "write",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 341,
+              "y": 300
+            },
+            "farHand": {
+              "x": 303,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": []
+    },
+    "waiting-during-pickup": {
+      "room": "room",
+      "stageId": "visit",
+      "event": "guests-arrive",
+      "motion": null,
+      "actors": [],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": []
+    },
+    "lunch-water-cups": {
+      "room": "room",
+      "stageId": "lunch",
+      "event": "two-in-kitchen",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 197,
+            "height": 191,
+            "older": true,
+            "shirt": "#a1aea0",
+            "pants": "#858e7e",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 242,
+              "y": 300
+            },
+            "farHand": {
+              "x": 215,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "afternoon-water-cups": {
+      "room": "room",
+      "stageId": "afternoon",
+      "event": "dishes-after-lunch",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 311,
+            "height": 196,
+            "older": true,
+            "shirt": "#b6ad95",
+            "pants": "#8b8978",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 346,
+              "y": 300
+            },
+            "farHand": {
+              "x": 304,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 197,
+            "height": 191,
+            "older": true,
+            "shirt": "#a1aea0",
+            "pants": "#858e7e",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 242,
+              "y": 300
+            },
+            "farHand": {
+              "x": 215,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "evening-before-cleaning": {
+      "room": "room",
+      "stageId": "home-night",
+      "event": "return-alone",
+      "motion": null,
+      "actors": [],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "evening-clean-cups": {
+      "room": "room",
+      "stageId": "home-night",
+      "event": "three-cups",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 316,
+            "pose": "write",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 341,
+              "y": 300
+            },
+            "farHand": {
+              "x": 303,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 303,
+          "inverted": true
+        },
+        {
+          "kind": "cup",
+          "x": 363,
+          "y": 303,
+          "inverted": true
+        },
+        {
+          "kind": "cup",
+          "x": 386,
+          "y": 303,
+          "inverted": true
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": []
+    },
+    "cooking-together-room": {
+      "room": "room",
+      "stageId": "lunch",
+      "event": "two-in-kitchen",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 197,
+            "height": 191,
+            "older": true,
+            "shirt": "#a1aea0",
+            "pants": "#858e7e",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 242,
+              "y": 300
+            },
+            "farHand": {
+              "x": 215,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "cooking-together-kitchen": {
+      "room": "kitchen",
+      "stageId": "lunch",
+      "event": "two-in-kitchen",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 305,
+            "nearHand": {
+              "x": 278,
+              "y": 301
+            },
+            "farHand": {
+              "x": 250,
+              "y": 300
+            }
+          },
+          "layer": "body"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 569,
+            "height": 192,
+            "older": true,
+            "shirt": "#b4ad94",
+            "facing": -1,
+            "nearHand": {
+              "x": 538,
+              "y": 302
+            }
+          },
+          "layer": "all"
+        }
+      ],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "waiting-for-soup-room": {
+      "room": "room",
+      "stageId": "lunch",
+      "event": "wait-for-soup",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 311,
+            "height": 196,
+            "older": true,
+            "shirt": "#b6ad95",
+            "pants": "#8b8978",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 346,
+              "y": 300
+            },
+            "farHand": {
+              "x": 304,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 197,
+            "height": 191,
+            "older": true,
+            "shirt": "#a1aea0",
+            "pants": "#858e7e",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 242,
+              "y": 300
+            },
+            "farHand": {
+              "x": 215,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "waiting-for-soup-kitchen": {
+      "room": "kitchen",
+      "stageId": "lunch",
+      "event": "wait-for-soup",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 448,
+            "nearHand": {
+              "x": 455,
+              "y": 301
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "soup-served-room": {
+      "room": "room",
+      "stageId": "lunch",
+      "event": "wait-for-soup",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 311,
+            "height": 196,
+            "older": true,
+            "shirt": "#b6ad95",
+            "pants": "#8b8978",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 346,
+              "y": 300
+            },
+            "farHand": {
+              "x": 304,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 197,
+            "height": 191,
+            "older": true,
+            "shirt": "#a1aea0",
+            "pants": "#858e7e",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 242,
+              "y": 300
+            },
+            "farHand": {
+              "x": 215,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 486,
+            "nearHand": {
+              "x": 444,
+              "y": 302
+            },
+            "farHand": {
+              "x": 423,
+              "y": 300
+            }
+          },
+          "layer": "all"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "soup-served-kitchen": {
+      "room": "kitchen",
+      "stageId": "lunch",
+      "event": "wait-for-soup",
+      "motion": null,
+      "actors": [],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "all-seated-room": {
+      "room": "room",
+      "stageId": "lunch",
+      "event": "taste",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 311,
+            "height": 196,
+            "older": true,
+            "shirt": "#b6ad95",
+            "pants": "#8b8978",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 346,
+              "y": 300
+            },
+            "farHand": {
+              "x": 304,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 197,
+            "height": 191,
+            "older": true,
+            "shirt": "#a1aea0",
+            "pants": "#858e7e",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 242,
+              "y": 300
+            },
+            "farHand": {
+              "x": 215,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 482,
+            "pose": "sit",
+            "seatY": 364,
+            "deskY": 307,
+            "nearHand": {
+              "x": 435,
+              "y": 300
+            },
+            "farHand": {
+              "x": 418,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "all-seated-kitchen": {
+      "room": "kitchen",
+      "stageId": "lunch",
+      "event": "taste",
+      "motion": null,
+      "actors": [],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "washing-up-room": {
+      "room": "room",
+      "stageId": "afternoon",
+      "event": "dishes-after-lunch",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 311,
+            "height": 196,
+            "older": true,
+            "shirt": "#b6ad95",
+            "pants": "#8b8978",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 346,
+              "y": 300
+            },
+            "farHand": {
+              "x": 304,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 197,
+            "height": 191,
+            "older": true,
+            "shirt": "#a1aea0",
+            "pants": "#858e7e",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 242,
+              "y": 300
+            },
+            "farHand": {
+              "x": 215,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "washing-up-kitchen": {
+      "room": "kitchen",
+      "stageId": "afternoon",
+      "event": "dishes-after-lunch",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 305,
+            "nearHand": {
+              "x": 278,
+              "y": 301
+            },
+            "farHand": {
+              "x": 250,
+              "y": 300
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "wiping-table-room": {
+      "room": "room",
+      "stageId": "afternoon",
+      "event": "wipe-table",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 311,
+            "height": 196,
+            "older": true,
+            "shirt": "#b6ad95",
+            "pants": "#8b8978",
+            "pose": "sit",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 346,
+              "y": 300
+            },
+            "farHand": {
+              "x": 304,
+              "y": 298
+            }
+          },
+          "layer": "body"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 197,
+            "height": 191,
+            "older": true,
+            "shirt": "#a1aea0",
+            "pants": "#858e7e",
+            "pose": "stand",
+            "seatY": 360,
+            "deskY": 307,
+            "nearHand": {
+              "x": 242,
+              "y": 300
+            },
+            "farHand": {
+              "x": 215,
+              "y": 299
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "wiping-table-kitchen": {
+      "room": "kitchen",
+      "stageId": "afternoon",
+      "event": "wipe-table",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 305,
+            "nearHand": {
+              "x": 278,
+              "y": 301
+            },
+            "farHand": {
+              "x": 250,
+              "y": 300
+            }
+          },
+          "layer": "body"
+        }
+      ],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "leaving-room": {
+      "room": "room",
+      "stageId": "afternoon",
+      "event": "hotel",
+      "motion": null,
+      "actors": [],
+      "cups": [
+        {
+          "kind": "cup",
+          "x": 340,
+          "y": 304,
+          "inverted": false
+        },
+        {
+          "kind": "cup",
+          "x": 369,
+          "y": 304,
+          "inverted": false
+        }
+      ],
+      "foldingChairs": [
+        {
+          "kind": "chair",
+          "centerX": 197,
+          "seatY": 360,
+          "floorY": 414,
+          "width": 39,
+          "folding": true
+        }
+      ],
+      "storedChairs": [],
+      "stools": [
+        {
+          "kind": "stool",
+          "x": 463,
+          "y": 364
+        }
+      ]
+    },
+    "leaving-kitchen": {
+      "room": "kitchen",
+      "stageId": "afternoon",
+      "event": "hotel",
+      "motion": null,
+      "actors": [],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    },
+    "leaving-hall": {
+      "room": "hall",
+      "stageId": "afternoon",
+      "event": "hotel",
+      "motion": null,
+      "actors": [
+        {
+          "kind": "actor",
+          "options": {
+            "x": 407,
+            "floorY": 414,
+            "pose": "walk",
+            "backpack": false
+          },
+          "layer": "all"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 517,
+            "floorY": 414,
+            "height": 196,
+            "older": true,
+            "pose": "walk",
+            "shirt": "#b6ad95",
+            "pants": "#8b8978"
+          },
+          "layer": "all"
+        },
+        {
+          "kind": "actor",
+          "options": {
+            "x": 620,
+            "floorY": 414,
+            "height": 191,
+            "older": true,
+            "pose": "walk",
+            "shirt": "#a1aea0",
+            "pants": "#858e7e"
+          },
+          "layer": "all"
+        }
+      ],
+      "cups": [],
+      "foldingChairs": [],
+      "storedChairs": [],
+      "stools": []
+    }
+  }
+}

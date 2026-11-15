@@ -1,7 +1,7 @@
 import { rect, line, poly, disc, PEOPLE } from './home-pixels.js?v=doors-1';
 import { drawChapterFigure } from './chapter-three-figures.js?v=proportions2-20261113';
 import { DORM } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
-import { getGeometry, rentalLayout } from './chapter-four-geometry.js?v=ch4-detail-20261115';
+import { getGeometry, rentalLayout } from './chapter-four-geometry.js?v=ch4-audit-20261115';
 
 const PALETTE = {
   plaster: '#e5dfcc', plasterShade: '#d4ceba', tile: '#b8b6a5', tileLine: '#d0cdbc',
@@ -379,28 +379,31 @@ function room(ctx, state) {
     for (const x of [98, 300]) line(ctx, x, 411, x + 10, 411, '#a19e8a', 2);
   }
   chair(ctx, seat.x, seat.seat, seat.floor, seat.w);
-  if (flags.tableMoved && flags.foldChair) chair(ctx, table.x - 24, 360, 414, 39, true);
+  if (flags.foldChair && flags.foldChairOpen && state.motion?.id !== 'table') chair(ctx, table.x - 24, 360, 414, 39, true);
   if (flags.stoolBorrowed && !flags.stoolReturned) stool(ctx, table.x + table.w + 20);
   tableBase(ctx, table);
 
-  const dining = ['lunch', 'afternoon'].includes(state.stageId) && !!flags.guestsArrived && !flags.guestsAway;
+  const cookingTogether = state.stageId === 'lunch' && !flags.vegetablesReady;
+  const washingUp = state.stageId === 'afternoon' && !flags.dishesClean;
+  const leavingTogether = state.stageId === 'afternoon' && state.event?.id === 'hotel';
+  const dining = ['lunch', 'afternoon'].includes(state.stageId) && !!flags.guestsArrived && !flags.guestsAway && !leavingTogether;
   const targetId = eventHere(state, 'room') ? state.event.target : null;
   let seatedPerson = null;
   if (dining) {
     const north = { x: seat.x + 5, height: 196, older: true, shirt: '#b6ad95', pants: '#8b8978', pose: 'sit', seatY: seat.seat, deskY: table.top, nearHand: { x: table.x + 125, y: table.top - 7 }, farHand: { x: table.x + 83, y: table.top - 9 } };
-    const west = { x: table.x - 24, height: 191, older: true, shirt: '#a1aea0', pants: '#858e7e', pose: 'sit', seatY: 360, deskY: table.top, nearHand: { x: table.x + 21, y: table.top - 7 }, farHand: { x: table.x - 6, y: table.top - 8 } };
-    actor(ctx, north, state, 'body');
+    const west = { x: table.x - 24, height: 191, older: true, shirt: '#a1aea0', pants: '#858e7e', pose: state.event?.id === 'wipe-table' ? 'stand' : 'sit', seatY: 360, deskY: table.top, nearHand: { x: table.x + 21, y: table.top - 7 }, farHand: { x: table.x - 6, y: table.top - 8 } };
+    if (!cookingTogether) actor(ctx, north, state, 'body');
     actor(ctx, west, state, 'body');
-    if (flags.guestsSeated || flags.soupServed) {
+    if (flags.guestsSeated && !washingUp) {
       seatedPerson = { x: table.x + table.w + 39, pose: 'sit', seatY: 364, deskY: table.top, nearHand: { x: table.x + table.w - 8, y: table.top - 7 }, farHand: { x: table.x + table.w - 25, y: table.top - 8 } };
       actor(ctx, seatedPerson, state, 'body');
-    } else if (targetId === 'bowl' || targetId === 'table') {
+    } else if (state.stageId === 'lunch' && flags.soupServed) {
       const person = { x: table.x + table.w + 43, nearHand: { x: table.x + table.w + 1, y: 302 }, farHand: { x: table.x + table.w - 20, y: 300 } };
       actor(ctx, person, state);
       bowl(ctx, table.x + table.w - 28, 297, 35, true);
     }
     tableTop(ctx, table);
-    actor(ctx, north, state, 'hands');
+    if (!cookingTogether) actor(ctx, north, state, 'hands');
     actor(ctx, west, state, 'hands');
   } else {
     if (eventHere(state, 'room') && ['table', 'book', 'bowl', 'chair'].includes(targetId)) {
@@ -424,7 +427,7 @@ function room(ctx, state) {
   if (flags.thirdBowl && !flags.cupsClean) {
     for (let index = 0; index < 3; index++) bowl(ctx, table.x + 86 + index * 36, table.top - 7, 21, dining);
   } else if (!flags.tableCleared) cup(ctx, table.x + 181, table.top - 2);
-  if (dining) {
+  if (dining && (flags.firstDish || flags.soupServed)) {
     for (const [x, color] of [[table.x + 95, '#9ea783'], [table.x + 155, '#b89d79']]) {
       oval(ctx, x, table.top - 12, 18, 5, '#e8dfc3');
       oval(ctx, x, table.top - 13, 14, 3, color);
@@ -447,15 +450,12 @@ function room(ctx, state) {
       line(ctx, 416, 365, 450, 369, '#b29a72', 2);
     }
   }
-  if (flags.foldChair && !flags.tableMoved) {
-    line(ctx, 704, 348, 721, 413, '#8d9b8b', 3);
-    line(ctx, 720, 348, 706, 413, '#8d9b8b', 3);
-    rect(ctx, 702, 346, 19, 10, '#b9bea4');
+  if (flags.twoCupsReady && !flags.cupsClean) {
+    cup(ctx, table.x + 119, table.top - 3);
+    cup(ctx, table.x + 148, table.top - 3);
   }
   if (state.stageId === 'visit' && flags.guestsArrived) {
     actor(ctx, { x: 477, height: 196, older: true, shirt: '#b9b19a', pose: 'sit', seatY: 361, deskY: table.top, nearHand: { x: 454, y: 329 }, farHand: { x: 494, y: 333 } }, state);
-    cup(ctx, 348, 220);
-    cup(ctx, 369, 220);
   }
   if (flags.shelfAdded) {
     rect(ctx, 670, 313, 1, 12, '#a9aa91');
@@ -484,15 +484,17 @@ function kitchen(ctx, state) {
   rect(ctx, 616, 232, 49, 170, '#afb598');
   rect(ctx, 655, 302, 3, 13, '#d7d9b9');
   door(ctx, 710, 130, 58, 416, true, true);
-  const active = eventHere(state, 'kitchen');
+  const cookingLunch = state.stageId === 'lunch' && !flags.soupServed;
+  const washingUp = state.stageId === 'afternoon' && !flags.dishesClean;
+  const active = eventHere(state, 'kitchen') || cookingLunch || washingUp;
   const repairing = ['leak', 'repair'].includes(state.stageId);
-  const atSink = active && ['sink', 'side-view'].includes(state.event.target);
+  const targetId = eventHere(state, 'kitchen') ? state.event.target : washingUp ? 'sink' : 'counter';
+  const atSink = active && ['sink', 'side-view'].includes(targetId);
   let person = null;
   if (atSink && repairing && !flags.waterTested) {
     person = { x: 313, height: 200, pose: 'kneel', nearHand: { x: 287, y: 376 }, farHand: { x: 267, y: 375 }, shirt: state.stageId === 'repair' ? '#9fac96' : '#a8b6a0' };
     actor(ctx, person, state, 'body');
   } else if (active) {
-    const targetId = state.event.target;
     person = { x: targetId === 'counter' ? 448 : targetId === 'fridge' ? 469 : 305, nearHand: targetId === 'counter' ? { x: 455, y: 301 } : targetId === 'fridge' ? { x: 516, y: 305 } : { x: 278, y: 301 }, farHand: targetId === 'sink' ? { x: 250, y: 300 } : undefined };
     actor(ctx, person, state, 'body');
   }
@@ -554,7 +556,7 @@ function kitchen(ctx, state) {
   }
   if (flags.basinClean) oval(ctx, 168, 297, 25, 6, '#c0d1c5');
   if (person) actor(ctx, person, state, atSink && repairing && !flags.waterTested ? 'all' : 'hands');
-  if (state.stageId === 'lunch' && active) actor(ctx, { x: 569, height: 192, older: true, shirt: '#b4ad94', facing: -1, nearHand: { x: 538, y: 302 } }, state);
+  if (state.stageId === 'lunch' && !flags.vegetablesReady) actor(ctx, { x: 569, height: 192, older: true, shirt: '#b4ad94', facing: -1, nearHand: { x: 538, y: 302 } }, state);
 }
 
 function hall(ctx, state) {
@@ -572,7 +574,7 @@ function hall(ctx, state) {
   line(ctx, 565, 180, 586, 180, '#a39779', 3);
   line(ctx, 575, 180, 575, 191, '#a39779', 3);
   jacket(ctx, 557, 190);
-  if (state.flags?.foldChair) {
+  if (state.flags?.foldChair && !state.flags?.foldChairOpen) {
     line(ctx, 601, 311, 627, 406, '#8e9d89', 3);
     line(ctx, 626, 311, 603, 406, '#8e9d89', 3);
     rect(ctx, 594, 309, 40, 11, '#b9bba0');
@@ -582,8 +584,13 @@ function hall(ctx, state) {
     line(ctx, 571, 267, 571, 286, '#a5a690');
     line(ctx, 581, 270, 581, 290, '#b6b29a');
   }
-  if (eventHere(state, 'hall')) actor(ctx, { x: 407, floorY: 414, pose: 'walk', backpack: state.stageId === 'commute' }, state);
-  if (state.flags?.stoolBorrowed && !state.flags?.stoolReturned && state.stageId === 'visit') stool(ctx, 488, 362);
+  if (eventHere(state, 'hall')) {
+    actor(ctx, { x: 407, floorY: 414, pose: 'walk', backpack: state.stageId === 'commute' }, state);
+    if (state.event.id === 'hotel') {
+      actor(ctx, { x: 517, floorY: 414, height: 196, older: true, pose: 'walk', shirt: '#b6ad95', pants: '#8b8978' }, state);
+      actor(ctx, { x: 620, floorY: 414, height: 191, older: true, pose: 'walk', shirt: '#a1aea0', pants: '#858e7e' }, state);
+    }
+  }
 }
 
 function bath(ctx, state) {

@@ -1,0 +1,37 @@
+[
+  {
+    "script": "chapter-four-state",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-multiround-20261115/round-1/chapter-four-state"
+  },
+  {
+    "script": "chapter-four-geometry",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-multiround-20261115/round-1/chapter-four-geometry"
+  },
+  {
+    "script": "chapter-four-memories",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-multiround-20261115/round-1/chapter-four-memories"
+  },
+  {
+    "script": "chapter-four-browser",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-multiround-20261115/round-1/chapter-four-browser"
+  },
+  {
+    "script": "chapter-four-progression",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-multiround-20261115/round-1/chapter-four-progression"
+  },
+  {
+    "script": "chapter-four-audio",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-multiround-20261115/round-1/chapter-four-audio"
+  },
+  {
+    "script": "global-ui",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-multiround-20261115/round-1/global-ui"
+  }
+]

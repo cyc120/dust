@@ -1,0 +1,2573 @@
+{
+  "method": "Chrome isolated browser context, actual UI clicks and an analyser on the final Web Audio output.",
+  "checks": [
+    {
+      "name": "正常入口等待首个手势时没有音频上下文",
+      "passed": true
+    },
+    {
+      "name": "首个点击建立一个实际运行的音频上下文",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.010604366660118103,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.47058058243553913,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012235095143324017,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": false,
+            "wind": 0.47058058243553913,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 1,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 1.6146666666666667,
+            "recordingVoices": 1,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0018456790762748523,
+            "peak": 0.004907761700451374
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 1.8933333333333333
+      }
+    },
+    {
+      "name": "初始窗边有实际输出且没有滴水",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.010604366660118103,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.47058058243553913,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012235095143324017,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": false,
+            "wind": 0.47058058243553913,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 1,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 1.6146666666666667,
+            "recordingVoices": 1,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0018456790762748523,
+            "peak": 0.004907761700451374
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 1.8933333333333333
+      }
+    },
+    {
+      "name": "配乐已选择录制或合成后备且仅一个输出总线",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.010604366660118103,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.47058058243553913,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012235095143324017,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": false,
+            "wind": 0.47058058243553913,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 1,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 1.6146666666666667,
+            "recordingVoices": 1,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0018456790762748523,
+            "peak": 0.004907761700451374
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 1.8933333333333333
+      }
+    },
+    {
+      "name": "声音按钮静音实际输出并释放器物声",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": true,
+          "paused": false,
+          "masterGain": 0,
+          "airGain": 0.011168904602527618,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.47253376462110885,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.01228587788014883,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": true,
+            "paused": false,
+            "wind": 0.47253376462110885,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 1.62,
+            "recordingVoices": 0,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0,
+            "peak": 0
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 2.2826666666666666
+      }
+    },
+    {
+      "name": "再次打开声音恢复同一个上下文",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.011549947783350945,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.47438959734630204,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012334129531003853,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": false,
+            "wind": 0.47438959734630204,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 1,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 1.992,
+            "recordingVoices": 1,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0021035710317030276,
+            "peak": 0.006093886215239763
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 2.6666666666666665
+      }
+    },
+    {
+      "name": "暂停冻结剧情并停止实际声音",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": true,
+          "masterGain": 0,
+          "airGain": 0.011804451234638691,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.474467545821409,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012336156191356633,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": true,
+            "wind": 0.474467545821409,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 2.002666666666667,
+            "recordingVoices": 0,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0,
+            "peak": 0
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 3.0613333333333332
+      }
+    },
+    {
+      "name": "继续后音频恢复且录制源数量有界",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.011980252340435982,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.47620646191856364,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012381368009882654,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": false,
+            "wind": 0.47620646191856364,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 1,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 2.3746666666666667,
+            "recordingVoices": 1,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0030234437516950515,
+            "peak": 0.007238505408167839
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 3.4506666666666668
+      }
+    },
+    {
+      "name": "记忆页冻结现场并停止实际声音",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": true,
+          "masterGain": 0,
+          "airGain": 0.012117518112063408,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.47620646191856364,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012381368009882654,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": true,
+            "wind": 0.47620646191856364,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 2.385333333333333,
+            "recordingVoices": 0,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0,
+            "peak": 0
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 3.8453333333333335
+      }
+    },
+    {
+      "name": "关闭记忆页恢复同一配乐transport",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.01220489852130413,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.477819906093379,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012423317558427852,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": false,
+            "wind": 0.477819906093379,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 1,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 2.757333333333333,
+            "recordingVoices": 1,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0030114431805261426,
+            "peak": 0.007464446127414703
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 4.234666666666667
+      }
+    },
+    {
+      "name": "切到其他标签后现场和实际声音停止",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": true,
+          "masterGain": 0,
+          "airGain": 0.012253371998667717,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.4778867219273595,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012425054770111346,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": true,
+            "wind": 0.4778867219273595,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 2.773333333333333,
+            "recordingVoices": 0,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0,
+            "peak": 0
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 4.554666666666667
+      }
+    },
+    {
+      "name": "回到标签恢复单一音频上下文",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 0.9997321963310242,
+          "airGain": 0.012284261174499989,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.4791104156591786,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.012456870807138644,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": false,
+            "wind": 0.4791104156591786,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04571558051705052,
+              "air": 0.12245837261516017
+            },
+            "layers": 1,
+            "voices": 1,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 3.0493333333333337,
+            "recordingVoices": 1,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.020171509975839687,
+            "recordingTone": 3635.653499782812,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0036018299995617645,
+            "peak": 0.009104860946536064
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 4.848
+      }
+    },
+    {
+      "name": "亲自查看窗框解锁新记忆时提示音复用同一上下文",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.012027460150420666,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "spring",
+            "room": "schoolhall",
+            "wind": 0.43630270138396365,
+            "opening": 1,
+            "doorOpen": true,
+            "travel": false,
+            "air": 0.011343870235983055,
+            "dripping": false,
+            "waterDistance": 0.22,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": "inThisMoment",
+            "level": 0.52,
+            "tone": 2200,
+            "intimacy": 0.58,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": false,
+            "wind": 0.43630270138396365,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.58,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.76,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.2399913402133031,
+              "air": 0.2720487414253883
+            },
+            "layers": 1,
+            "voices": 2,
+            "cachedNotes": 5,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 3.3586666666666676,
+            "recordingVoices": 1,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.04579237472130248,
+            "recordingTone": 3828.484352,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0028733495126028363,
+            "peak": 0.0074121179059147835
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 5.157333333333334
+      }
+    },
+    {
+      "name": "新记忆提示音随游戏暂停停止实际输出",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": true,
+          "masterGain": 0,
+          "airGain": 0.01178853027522564,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "spring",
+            "room": "schoolhall",
+            "wind": 0.43630270138396365,
+            "opening": 1,
+            "doorOpen": true,
+            "travel": false,
+            "air": 0.011343870235983055,
+            "dripping": false,
+            "waterDistance": 0.22,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": "inThisMoment",
+            "level": 0.52,
+            "tone": 2200,
+            "intimacy": 0.58,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": false,
+            "paused": true,
+            "wind": 0.43630270138396365,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.58,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.76,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.2399913402133031,
+              "air": 0.2720487414253883
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 5,
+            "state": "running",
+            "source": "recording",
+            "status": "ready",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 3.3640000000000003,
+            "recordingVoices": 0,
+            "loopLength": 196.309875,
+            "recordingBuffers": 1,
+            "recordingLevel": 0.04579237472130248,
+            "recordingTone": 3828.484352,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0,
+            "peak": 0
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 5.541333333333333
+      }
+    },
+    {
+      "name": "漏水时段启用滴水且按所在区域衰减",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.0005003843107260764,
+          "effectsGain": 0.5284901857376099,
+          "voices": 0,
+          "mix": {
+            "act": 4,
+            "stage": "leak",
+            "room": "room",
+            "wind": 0.182201693989924,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.001457613551919392,
+            "dripping": true,
+            "waterDistance": 0.22,
+            "attenuation": 0.45,
+            "dialogue": false,
+            "trackId": null,
+            "level": 0.12,
+            "tone": 1200,
+            "intimacy": 0.98,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "shelter",
+            "title": "风停在门外",
+            "muted": false,
+            "paused": false,
+            "wind": 0.182201693989924,
+            "progress": 0.6666666666666666,
+            "tension": 0,
+            "intimacy": 0.98,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.9199999999999999,
+              "harmony": 0.7966666666666666,
+              "bass": 0.3485866666666666,
+              "motion": 0.20182074176803452,
+              "air": 0.10778002878204758
+            },
+            "layers": 1,
+            "voices": 4,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "synthesis",
+            "status": "ready",
+            "trackId": null,
+            "trackTitle": "",
+            "trackArtist": "",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0,
+            "recordingTone": 2163.528018888476,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.00006513342997036537,
+            "peak": 0.00019281497225165367
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 0.39466666666666667
+      }
+    },
+    {
+      "name": "靠近厨房后水声近远量与房间一致",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.0007346950005739927,
+          "effectsGain": 0.7373567223548889,
+          "voices": 2,
+          "mix": {
+            "act": 4,
+            "stage": "leak",
+            "room": "kitchen",
+            "wind": 0.17279434467494417,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.0013823547573995534,
+            "dripping": false,
+            "waterDistance": 1,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": null,
+            "level": 0.12,
+            "tone": 1200,
+            "intimacy": 0.98,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "shelter",
+            "title": "风停在门外",
+            "muted": false,
+            "paused": false,
+            "wind": 0.17279434467494417,
+            "progress": 0.6666666666666666,
+            "tension": 0,
+            "intimacy": 0.98,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.9199999999999999,
+              "harmony": 0.7966666666666666,
+              "bass": 0.3485866666666666,
+              "motion": 0.19519133193985205,
+              "air": 0.10074945263244989
+            },
+            "layers": 1,
+            "voices": 4,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "synthesis",
+            "status": "ready",
+            "trackId": null,
+            "trackTitle": "",
+            "trackArtist": "",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0,
+            "recordingTone": 2163.528018888476,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0013857011176189344,
+            "peak": 0.0025075010489672422
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 0.688
+      }
+    },
+    {
+      "name": "关厨房供水后滴水结束且卫浴供水独立",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.000902680738363415,
+          "effectsGain": 0.7760131359100342,
+          "voices": 0,
+          "mix": {
+            "act": 4,
+            "stage": "leak",
+            "room": "kitchen",
+            "wind": 0.164542101622682,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.0013163368129814562,
+            "dripping": false,
+            "waterDistance": 1,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": null,
+            "level": 0.12,
+            "tone": 1200,
+            "intimacy": 0.98,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "shelter",
+            "title": "风停在门外",
+            "muted": false,
+            "paused": false,
+            "wind": 0.164542101622682,
+            "progress": 0.6666666666666666,
+            "tension": 0,
+            "intimacy": 0.98,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.9199999999999999,
+              "harmony": 0.7966666666666666,
+              "bass": 0.3485866666666666,
+              "motion": 0.19519133193985205,
+              "air": 0.10074945263244989
+            },
+            "layers": 1,
+            "voices": 4,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "synthesis",
+            "status": "ready",
+            "trackId": null,
+            "trackTitle": "",
+            "trackArtist": "",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0,
+            "recordingTone": 2163.528018888476,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0002958132497128623,
+            "peak": 0.0008359759231097996
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 0.976
+      }
+    },
+    {
+      "name": "制作预览没有写入第四章正式主线",
+      "passed": true
+    },
+    {
+      "name": "修好后的水池保持安静并提交通水测试",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.0005104787996970117,
+          "effectsGain": 0.800000011920929,
+          "voices": 1,
+          "mix": {
+            "act": 4,
+            "stage": "repair",
+            "room": "kitchen",
+            "wind": 0.17118211288873178,
+            "opening": 1,
+            "doorOpen": true,
+            "travel": false,
+            "air": 0.0013694569031098543,
+            "dripping": false,
+            "waterDistance": 1,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": null,
+            "level": 0.1,
+            "tone": 1300,
+            "intimacy": 0.98,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "shelter",
+            "title": "风停在门外",
+            "muted": false,
+            "paused": false,
+            "wind": 0.17118211288873178,
+            "progress": 0.6666666666666666,
+            "tension": 0,
+            "intimacy": 0.98,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.9199999999999999,
+              "harmony": 0.7966666666666666,
+              "bass": 0.3485866666666666,
+              "motion": 0.20544398984565138,
+              "air": 0.11162253093213
+            },
+            "layers": 1,
+            "voices": 4,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "synthesis",
+            "status": "ready",
+            "trackId": null,
+            "trackTitle": "",
+            "trackArtist": "",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0,
+            "recordingTone": 2343.8220204625154,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0006004452026617959,
+            "peak": 0.0011348245898261666
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 0.4266666666666667
+      }
+    },
+    {
+      "name": "反复暂停恢复保持单一上下文",
+      "passed": true,
+      "details": {
+        "snapshot": {
+          "state": "running",
+          "muted": false,
+          "paused": false,
+          "masterGain": 1,
+          "airGain": 0.0005104787996970117,
+          "effectsGain": 0.800000011920929,
+          "voices": 1,
+          "mix": {
+            "act": 4,
+            "stage": "repair",
+            "room": "kitchen",
+            "wind": 0.17118211288873178,
+            "opening": 1,
+            "doorOpen": true,
+            "travel": false,
+            "air": 0.0013694569031098543,
+            "dripping": false,
+            "waterDistance": 1,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": null,
+            "level": 0.1,
+            "tone": 1300,
+            "intimacy": 0.98,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "shelter",
+            "title": "风停在门外",
+            "muted": false,
+            "paused": false,
+            "wind": 0.17118211288873178,
+            "progress": 0.6666666666666666,
+            "tension": 0,
+            "intimacy": 0.98,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.9199999999999999,
+              "harmony": 0.7966666666666666,
+              "bass": 0.3485866666666666,
+              "motion": 0.20544398984565138,
+              "air": 0.11162253093213
+            },
+            "layers": 1,
+            "voices": 4,
+            "cachedNotes": 4,
+            "state": "running",
+            "source": "synthesis",
+            "status": "ready",
+            "trackId": null,
+            "trackTitle": "",
+            "trackArtist": "",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0,
+            "recordingTone": 2343.8220204625154,
+            "loadError": null
+          }
+        },
+        "levels": [
+          {
+            "rms": 0.0006004452026617959,
+            "peak": 0.0011348245898261666
+          }
+        ],
+        "contexts": 1,
+        "contextTime": 0.4266666666666667
+      }
+    },
+    {
+      "name": "index.html目录提供第四章正常入口",
+      "passed": true,
+      "details": "./chapter-four.html"
+    },
+    {
+      "name": "chapter-two.html目录提供第四章正常入口",
+      "passed": true,
+      "details": "./chapter-four.html"
+    },
+    {
+      "name": "chapter-three.html目录提供第四章正常入口",
+      "passed": true,
+      "details": "./chapter-four.html"
+    },
+    {
+      "name": "第三章结章链接带有承接来源",
+      "passed": true
+    },
+    {
+      "name": "目录链接到达第四章真实页面",
+      "passed": true
+    },
+    {
+      "name": "实际页面没有未捕获异常",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "samples": [
+    {
+      "name": "initial-window",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 1,
+        "airGain": 0.010604366660118103,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "window",
+          "room": "schoolhall",
+          "wind": 0.47058058243553913,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.012235095143324017,
+          "dripping": false,
+          "waterDistance": 0.08,
+          "attenuation": 1,
+          "dialogue": true,
+          "trackId": "inThisMoment",
+          "level": 0.48,
+          "tone": 2100,
+          "intimacy": 0.62,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": false,
+          "wind": 0.47058058243553913,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.62,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.3952,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.04571558051705052,
+            "air": 0.12245837261516017
+          },
+          "layers": 1,
+          "voices": 1,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 1.6146666666666667,
+          "recordingVoices": 1,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.020171509975839687,
+          "recordingTone": 3635.653499782812,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.0018456790762748523,
+          "peak": 0.004907761700451374
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 1.8933333333333333
+    },
+    {
+      "name": "muted",
+      "snapshot": {
+        "state": "running",
+        "muted": true,
+        "paused": false,
+        "masterGain": 0,
+        "airGain": 0.011168904602527618,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "window",
+          "room": "schoolhall",
+          "wind": 0.47253376462110885,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.01228587788014883,
+          "dripping": false,
+          "waterDistance": 0.08,
+          "attenuation": 1,
+          "dialogue": true,
+          "trackId": "inThisMoment",
+          "level": 0.48,
+          "tone": 2100,
+          "intimacy": 0.62,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": true,
+          "paused": false,
+          "wind": 0.47253376462110885,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.62,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.3952,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.04571558051705052,
+            "air": 0.12245837261516017
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 1.62,
+          "recordingVoices": 0,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.020171509975839687,
+          "recordingTone": 3635.653499782812,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0,
+          "peak": 0
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 2.2826666666666666
+    },
+    {
+      "name": "unmuted",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 1,
+        "airGain": 0.011549947783350945,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "window",
+          "room": "schoolhall",
+          "wind": 0.47438959734630204,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.012334129531003853,
+          "dripping": false,
+          "waterDistance": 0.08,
+          "attenuation": 1,
+          "dialogue": true,
+          "trackId": "inThisMoment",
+          "level": 0.48,
+          "tone": 2100,
+          "intimacy": 0.62,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": false,
+          "wind": 0.47438959734630204,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.62,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.3952,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.04571558051705052,
+            "air": 0.12245837261516017
+          },
+          "layers": 1,
+          "voices": 1,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 1.992,
+          "recordingVoices": 1,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.020171509975839687,
+          "recordingTone": 3635.653499782812,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.0021035710317030276,
+          "peak": 0.006093886215239763
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 2.6666666666666665
+    },
+    {
+      "name": "paused",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": true,
+        "masterGain": 0,
+        "airGain": 0.011804451234638691,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "window",
+          "room": "schoolhall",
+          "wind": 0.474467545821409,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.012336156191356633,
+          "dripping": false,
+          "waterDistance": 0.08,
+          "attenuation": 1,
+          "dialogue": true,
+          "trackId": "inThisMoment",
+          "level": 0.48,
+          "tone": 2100,
+          "intimacy": 0.62,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": true,
+          "wind": 0.474467545821409,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.62,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.3952,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.04571558051705052,
+            "air": 0.12245837261516017
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 2.002666666666667,
+          "recordingVoices": 0,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.020171509975839687,
+          "recordingTone": 3635.653499782812,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0,
+          "peak": 0
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 3.0613333333333332
+    },
+    {
+      "name": "resumed",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 1,
+        "airGain": 0.011980252340435982,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "window",
+          "room": "schoolhall",
+          "wind": 0.47620646191856364,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.012381368009882654,
+          "dripping": false,
+          "waterDistance": 0.08,
+          "attenuation": 1,
+          "dialogue": true,
+          "trackId": "inThisMoment",
+          "level": 0.48,
+          "tone": 2100,
+          "intimacy": 0.62,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": false,
+          "wind": 0.47620646191856364,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.62,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.3952,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.04571558051705052,
+            "air": 0.12245837261516017
+          },
+          "layers": 1,
+          "voices": 1,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 2.3746666666666667,
+          "recordingVoices": 1,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.020171509975839687,
+          "recordingTone": 3635.653499782812,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.0030234437516950515,
+          "peak": 0.007238505408167839
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 3.4506666666666668
+    },
+    {
+      "name": "memories-open",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": true,
+        "masterGain": 0,
+        "airGain": 0.012117518112063408,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "window",
+          "room": "schoolhall",
+          "wind": 0.47620646191856364,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.012381368009882654,
+          "dripping": false,
+          "waterDistance": 0.08,
+          "attenuation": 1,
+          "dialogue": true,
+          "trackId": "inThisMoment",
+          "level": 0.48,
+          "tone": 2100,
+          "intimacy": 0.62,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": true,
+          "wind": 0.47620646191856364,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.62,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.3952,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.04571558051705052,
+            "air": 0.12245837261516017
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 2.385333333333333,
+          "recordingVoices": 0,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.020171509975839687,
+          "recordingTone": 3635.653499782812,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0,
+          "peak": 0
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 3.8453333333333335
+    },
+    {
+      "name": "memories-closed",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 1,
+        "airGain": 0.01220489852130413,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "window",
+          "room": "schoolhall",
+          "wind": 0.477819906093379,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.012423317558427852,
+          "dripping": false,
+          "waterDistance": 0.08,
+          "attenuation": 1,
+          "dialogue": true,
+          "trackId": "inThisMoment",
+          "level": 0.48,
+          "tone": 2100,
+          "intimacy": 0.62,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": false,
+          "wind": 0.477819906093379,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.62,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.3952,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.04571558051705052,
+            "air": 0.12245837261516017
+          },
+          "layers": 1,
+          "voices": 1,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 2.757333333333333,
+          "recordingVoices": 1,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.020171509975839687,
+          "recordingTone": 3635.653499782812,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.0030114431805261426,
+          "peak": 0.007464446127414703
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 4.234666666666667
+    },
+    {
+      "name": "background",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": true,
+        "masterGain": 0,
+        "airGain": 0.012253371998667717,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "window",
+          "room": "schoolhall",
+          "wind": 0.4778867219273595,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.012425054770111346,
+          "dripping": false,
+          "waterDistance": 0.08,
+          "attenuation": 1,
+          "dialogue": true,
+          "trackId": "inThisMoment",
+          "level": 0.48,
+          "tone": 2100,
+          "intimacy": 0.62,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": true,
+          "wind": 0.4778867219273595,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.62,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.3952,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.04571558051705052,
+            "air": 0.12245837261516017
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 2.773333333333333,
+          "recordingVoices": 0,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.020171509975839687,
+          "recordingTone": 3635.653499782812,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0,
+          "peak": 0
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 4.554666666666667
+    },
+    {
+      "name": "foreground",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 0.9997321963310242,
+        "airGain": 0.012284261174499989,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "window",
+          "room": "schoolhall",
+          "wind": 0.4791104156591786,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.012456870807138644,
+          "dripping": false,
+          "waterDistance": 0.08,
+          "attenuation": 1,
+          "dialogue": true,
+          "trackId": "inThisMoment",
+          "level": 0.48,
+          "tone": 2100,
+          "intimacy": 0.62,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": false,
+          "wind": 0.4791104156591786,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.62,
+          "dialogue": true,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.3952,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.04571558051705052,
+            "air": 0.12245837261516017
+          },
+          "layers": 1,
+          "voices": 1,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 3.0493333333333337,
+          "recordingVoices": 1,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.020171509975839687,
+          "recordingTone": 3635.653499782812,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.0036018299995617645,
+          "peak": 0.009104860946536064
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 4.848
+    },
+    {
+      "name": "first-observed-memory",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 1,
+        "airGain": 0.012027460150420666,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "spring",
+          "room": "schoolhall",
+          "wind": 0.43630270138396365,
+          "opening": 1,
+          "doorOpen": true,
+          "travel": false,
+          "air": 0.011343870235983055,
+          "dripping": false,
+          "waterDistance": 0.22,
+          "attenuation": 1,
+          "dialogue": false,
+          "trackId": "inThisMoment",
+          "level": 0.52,
+          "tone": 2200,
+          "intimacy": 0.58,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": false,
+          "wind": 0.43630270138396365,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.58,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.2399913402133031,
+            "air": 0.2720487414253883
+          },
+          "layers": 1,
+          "voices": 2,
+          "cachedNotes": 5,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 3.3586666666666676,
+          "recordingVoices": 1,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.04579237472130248,
+          "recordingTone": 3828.484352,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.0028733495126028363,
+          "peak": 0.0074121179059147835
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 5.157333333333334
+    },
+    {
+      "name": "paused-after-memory",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": true,
+        "masterGain": 0,
+        "airGain": 0.01178853027522564,
+        "effectsGain": 0.800000011920929,
+        "voices": 0,
+        "mix": {
+          "act": 0,
+          "stage": "spring",
+          "room": "schoolhall",
+          "wind": 0.43630270138396365,
+          "opening": 1,
+          "doorOpen": true,
+          "travel": false,
+          "air": 0.011343870235983055,
+          "dripping": false,
+          "waterDistance": 0.22,
+          "attenuation": 1,
+          "dialogue": false,
+          "trackId": "inThisMoment",
+          "level": 0.52,
+          "tone": 2200,
+          "intimacy": 0.58,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "departure",
+          "title": "箱子里的一盏灯",
+          "muted": false,
+          "paused": true,
+          "wind": 0.43630270138396365,
+          "progress": 0,
+          "tension": 0,
+          "intimacy": 0.58,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.76,
+            "harmony": 0.65,
+            "bass": 0.18048,
+            "motion": 0.2399913402133031,
+            "air": 0.2720487414253883
+          },
+          "layers": 1,
+          "voices": 0,
+          "cachedNotes": 5,
+          "state": "running",
+          "source": "recording",
+          "status": "ready",
+          "trackId": "inThisMoment",
+          "trackTitle": "In This Moment",
+          "trackArtist": "Scott Buckley",
+          "position": 3.3640000000000003,
+          "recordingVoices": 0,
+          "loopLength": 196.309875,
+          "recordingBuffers": 1,
+          "recordingLevel": 0.04579237472130248,
+          "recordingTone": 3828.484352,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0,
+          "peak": 0
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 5.541333333333333
+    },
+    {
+      "name": "leak-start",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 1,
+        "airGain": 0.0005003843107260764,
+        "effectsGain": 0.5284901857376099,
+        "voices": 0,
+        "mix": {
+          "act": 4,
+          "stage": "leak",
+          "room": "room",
+          "wind": 0.182201693989924,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.001457613551919392,
+          "dripping": true,
+          "waterDistance": 0.22,
+          "attenuation": 0.45,
+          "dialogue": false,
+          "trackId": null,
+          "level": 0.12,
+          "tone": 1200,
+          "intimacy": 0.98,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "shelter",
+          "title": "风停在门外",
+          "muted": false,
+          "paused": false,
+          "wind": 0.182201693989924,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "intimacy": 0.98,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.9199999999999999,
+            "harmony": 0.7966666666666666,
+            "bass": 0.3485866666666666,
+            "motion": 0.20182074176803452,
+            "air": 0.10778002878204758
+          },
+          "layers": 1,
+          "voices": 4,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 2163.528018888476,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.00006513342997036537,
+          "peak": 0.00019281497225165367
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 0.39466666666666667
+    },
+    {
+      "name": "leak-kitchen",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 1,
+        "airGain": 0.0007346950005739927,
+        "effectsGain": 0.7373567223548889,
+        "voices": 2,
+        "mix": {
+          "act": 4,
+          "stage": "leak",
+          "room": "kitchen",
+          "wind": 0.17279434467494417,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.0013823547573995534,
+          "dripping": false,
+          "waterDistance": 1,
+          "attenuation": 1,
+          "dialogue": false,
+          "trackId": null,
+          "level": 0.12,
+          "tone": 1200,
+          "intimacy": 0.98,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "shelter",
+          "title": "风停在门外",
+          "muted": false,
+          "paused": false,
+          "wind": 0.17279434467494417,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "intimacy": 0.98,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.9199999999999999,
+            "harmony": 0.7966666666666666,
+            "bass": 0.3485866666666666,
+            "motion": 0.19519133193985205,
+            "air": 0.10074945263244989
+          },
+          "layers": 1,
+          "voices": 4,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 2163.528018888476,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.0013857011176189344,
+          "peak": 0.0025075010489672422
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 0.688
+    },
+    {
+      "name": "kitchen-supply-off",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 1,
+        "airGain": 0.000902680738363415,
+        "effectsGain": 0.7760131359100342,
+        "voices": 0,
+        "mix": {
+          "act": 4,
+          "stage": "leak",
+          "room": "kitchen",
+          "wind": 0.164542101622682,
+          "opening": 1,
+          "doorOpen": false,
+          "travel": false,
+          "air": 0.0013163368129814562,
+          "dripping": false,
+          "waterDistance": 1,
+          "attenuation": 1,
+          "dialogue": false,
+          "trackId": null,
+          "level": 0.12,
+          "tone": 1200,
+          "intimacy": 0.98,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "shelter",
+          "title": "风停在门外",
+          "muted": false,
+          "paused": false,
+          "wind": 0.164542101622682,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "intimacy": 0.98,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.9199999999999999,
+            "harmony": 0.7966666666666666,
+            "bass": 0.3485866666666666,
+            "motion": 0.19519133193985205,
+            "air": 0.10074945263244989
+          },
+          "layers": 1,
+          "voices": 4,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 2163.528018888476,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.0002958132497128623,
+          "peak": 0.0008359759231097996
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 0.976
+    },
+    {
+      "name": "repair-complete",
+      "snapshot": {
+        "state": "running",
+        "muted": false,
+        "paused": false,
+        "masterGain": 1,
+        "airGain": 0.0005104787996970117,
+        "effectsGain": 0.800000011920929,
+        "voices": 1,
+        "mix": {
+          "act": 4,
+          "stage": "repair",
+          "room": "kitchen",
+          "wind": 0.17118211288873178,
+          "opening": 1,
+          "doorOpen": true,
+          "travel": false,
+          "air": 0.0013694569031098543,
+          "dripping": false,
+          "waterDistance": 1,
+          "attenuation": 1,
+          "dialogue": false,
+          "trackId": null,
+          "level": 0.1,
+          "tone": 1300,
+          "intimacy": 0.98,
+          "musicQuiet": false,
+          "waitingAtTable": false
+        },
+        "score": {
+          "cue": "shelter",
+          "title": "风停在门外",
+          "muted": false,
+          "paused": false,
+          "wind": 0.17118211288873178,
+          "progress": 0.6666666666666666,
+          "tension": 0,
+          "intimacy": 0.98,
+          "dialogue": false,
+          "ending": false,
+          "arrangement": {
+            "melody": 0.9199999999999999,
+            "harmony": 0.7966666666666666,
+            "bass": 0.3485866666666666,
+            "motion": 0.20544398984565138,
+            "air": 0.11162253093213
+          },
+          "layers": 1,
+          "voices": 4,
+          "cachedNotes": 4,
+          "state": "running",
+          "source": "synthesis",
+          "status": "ready",
+          "trackId": null,
+          "trackTitle": "",
+          "trackArtist": "",
+          "position": 0,
+          "recordingVoices": 0,
+          "loopLength": 0,
+          "recordingBuffers": 0,
+          "recordingLevel": 0,
+          "recordingTone": 2343.8220204625154,
+          "loadError": null
+        }
+      },
+      "levels": [
+        {
+          "rms": 0.0006004452026617959,
+          "peak": 0.0011348245898261666
+        }
+      ],
+      "contexts": 1,
+      "contextTime": 0.4266666666666667
+    }
+  ]
+}

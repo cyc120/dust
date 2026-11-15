@@ -59,7 +59,7 @@ const REPAIRED = {
 };
 const GUESTS = {
   ...REPAIRED, thirdBowl: true, tableCleared: true, tableMoved: true,
-  foldChairOpen: true, stoolBorrowed: true, guestsArrived: true,
+  foldChairOpen: true, stoolBorrowed: true, guestsArrived: true, twoCupsReady: true,
 };
 
 export const STAGES = [

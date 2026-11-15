@@ -1,0 +1,2671 @@
+{
+  "method": "Isolated Chrome context with normal clicks and dispatched touch events. Focus emulation keeps this UI suite visible. Real background audio is verified separately.",
+  "checks": [
+    {
+      "name": "ch1-320无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "id": "sound",
+            "x": 72,
+            "y": 116.25,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "pause",
+            "x": 121,
+            "y": 116.25,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "chapters",
+            "x": 170,
+            "y": 116.25,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "memories",
+            "x": 219,
+            "y": 116.25,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "fullscreen",
+            "x": 268,
+            "y": 116.25,
+            "width": 40,
+            "height": 40
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch1-320借风与停留按钮完整可见且可触达",
+      "passed": true,
+      "detail": [
+        {
+          "id": "",
+          "x": 168,
+          "y": 413.75,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        },
+        {
+          "id": "touch-interact",
+          "x": 242,
+          "y": 413.75,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "name": "ch1-320目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-320公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-320存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 0,
+          "y": 0
+        },
+        "zone": {
+          "left": 0,
+          "top": 326.75,
+          "right": 320,
+          "bottom": 568
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "326.75px",
+          "width": "320px",
+          "height": "241px"
+        }
+      }
+    },
+    {
+      "name": "ch1-320触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 543,
+          "hit": "DIV.stick-deck"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 516
+            },
+            "zone": {
+              "left": 0,
+              "top": 326.75,
+              "right": 320,
+              "bottom": 568
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "326.75px",
+              "width": "320px",
+              "height": "241px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505137,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 69.49939294840219,
+            "y": 514.5002023505326
+          },
+          "zone": {
+            "left": 0,
+            "top": 326.75,
+            "right": 320,
+            "bottom": 568
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "326.75px",
+            "width": "320px",
+            "height": "241px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch1-320松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-390无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "id": "sound",
+            "x": 142,
+            "y": 235.5625,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "pause",
+            "x": 191,
+            "y": 235.5625,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "chapters",
+            "x": 240,
+            "y": 235.5625,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "memories",
+            "x": 289,
+            "y": 235.5625,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "fullscreen",
+            "x": 338,
+            "y": 235.5625,
+            "width": 40,
+            "height": 40
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch1-390借风与停留按钮完整可见且可触达",
+      "passed": true,
+      "detail": [
+        {
+          "id": "",
+          "x": 238,
+          "y": 570.4375,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        },
+        {
+          "id": "touch-interact",
+          "x": 312,
+          "y": 570.4375,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "name": "ch1-390目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-390公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-390存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 69.49939294840219,
+          "y": 514.5002023505326
+        },
+        "zone": {
+          "left": 0,
+          "top": 485.4375,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "485.438px",
+          "width": "390px",
+          "height": "359px"
+        }
+      }
+    },
+    {
+      "name": "ch1-390触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 819,
+          "hit": "DIV.stick-deck"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 792
+            },
+            "zone": {
+              "left": 0,
+              "top": 485.4375,
+              "right": 390,
+              "bottom": 844
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "485.438px",
+              "width": "390px",
+              "height": "359px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505137,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 69.49939294840219,
+            "y": 790.5002023505326
+          },
+          "zone": {
+            "left": 0,
+            "top": 485.4375,
+            "right": 390,
+            "bottom": 844
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "485.438px",
+            "width": "390px",
+            "height": "359px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch1-390松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-844无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 844,
+        "scrollWidth": 844,
+        "controls": [
+          {
+            "id": "sound",
+            "x": 572,
+            "y": 10,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "pause",
+            "x": 616,
+            "y": 10,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "chapters",
+            "x": 660,
+            "y": 10,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "memories",
+            "x": 704,
+            "y": 10,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "restart",
+            "x": 748,
+            "y": 10,
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "fullscreen",
+            "x": 792,
+            "y": 10,
+            "width": 40,
+            "height": 40
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch1-844借风与停留按钮完整可见且可触达",
+      "passed": true,
+      "detail": [
+        {
+          "id": "",
+          "x": 656.03125,
+          "y": 274,
+          "width": 68,
+          "height": 50,
+          "reachable": true
+        },
+        {
+          "id": "touch-interact",
+          "x": 738.03125,
+          "y": 274,
+          "width": 68,
+          "height": 50,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "name": "ch1-844目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-844公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-844存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 69.49939294840219,
+          "y": 790.5002023505326
+        },
+        "zone": {
+          "left": 0,
+          "top": 0,
+          "right": 422,
+          "bottom": 390
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "0px",
+          "width": "422px",
+          "height": "390px"
+        }
+      }
+    },
+    {
+      "name": "ch1-844触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 365,
+          "hit": "FOOTER.footline"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 336
+            },
+            "zone": {
+              "left": 0,
+              "top": 0,
+              "right": 422,
+              "bottom": 390
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "0px",
+              "width": "422px",
+              "height": "390px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505138,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 68.43686765458561,
+            "y": 334.85437744847144
+          },
+          "zone": {
+            "left": 0,
+            "top": 0,
+            "right": 422,
+            "bottom": 390
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "0px",
+            "width": "422px",
+            "height": "390px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch1-844松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-1440无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "controls": [
+          {
+            "id": "sound",
+            "x": 1006,
+            "y": 74.5,
+            "width": 60,
+            "height": 35
+          },
+          {
+            "id": "pause",
+            "x": 1088,
+            "y": 74.5,
+            "width": 49,
+            "height": 35
+          },
+          {
+            "id": "chapters",
+            "x": 1159,
+            "y": 74.5,
+            "width": 49,
+            "height": 35
+          },
+          {
+            "id": "memories",
+            "x": 1230,
+            "y": 74.5,
+            "width": 61,
+            "height": 35
+          },
+          {
+            "id": "restart",
+            "x": 1336,
+            "y": 74.5,
+            "width": 21,
+            "height": 35
+          },
+          {
+            "id": "fullscreen",
+            "x": 1379,
+            "y": 74.5,
+            "width": 21,
+            "height": 35
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch1-1440目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-1440公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1全屏入口正常",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-fullscreen存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 68.43686765458561,
+          "y": 334.85437744847144
+        },
+        "zone": {
+          "left": 0,
+          "top": 485.4375,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "485.438px",
+          "width": "390px",
+          "height": "359px"
+        }
+      }
+    },
+    {
+      "name": "ch1-fullscreen触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 819,
+          "hit": "DIV.stick-deck"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 792
+            },
+            "zone": {
+              "left": 0,
+              "top": 485.4375,
+              "right": 390,
+              "bottom": 844
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "485.438px",
+              "width": "390px",
+              "height": "359px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505137,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 69.49939294840219,
+            "y": 790.5002023505326
+          },
+          "zone": {
+            "left": 0,
+            "top": 485.4375,
+            "right": 390,
+            "bottom": 844
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "485.438px",
+            "width": "390px",
+            "height": "359px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch1-fullscreen松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1全屏下目录可打开并收起",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch1-fullscreen公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-320无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "id": "home-chapters",
+            "x": 30,
+            "y": 116.75,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-map-button",
+            "x": 84,
+            "y": 116.75,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-sound",
+            "x": 138,
+            "y": 116.75,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-pause",
+            "x": 192,
+            "y": 116.75,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-fullscreen",
+            "x": 246,
+            "y": 116.75,
+            "width": 62,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch2-320借风与停留按钮完整可见且可触达",
+      "passed": true,
+      "detail": [
+        {
+          "id": "home-gust",
+          "x": 168,
+          "y": 428.25,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        },
+        {
+          "id": "home-interact",
+          "x": 242,
+          "y": 428.25,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "name": "ch2-320目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-320公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-320存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 0,
+          "y": 0
+        },
+        "zone": {
+          "left": 0,
+          "top": 333.25,
+          "right": 320,
+          "bottom": 568
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "381.25px",
+          "width": "320px",
+          "height": "187px"
+        }
+      }
+    },
+    {
+      "name": "ch2-320触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 543,
+          "hit": "DIV.stick-deck"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 516
+            },
+            "zone": {
+              "left": 0,
+              "top": 333.25,
+              "right": 320,
+              "bottom": 568
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "333.25px",
+              "width": "320px",
+              "height": "235px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505137,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 69.49939294840219,
+            "y": 514.5002023505326
+          },
+          "zone": {
+            "left": 0,
+            "top": 333.25,
+            "right": 320,
+            "bottom": 568
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "333.25px",
+            "width": "320px",
+            "height": "235px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch2-320松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-390无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "id": "home-chapters",
+            "x": 100,
+            "y": 235.0625,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-map-button",
+            "x": 154,
+            "y": 235.0625,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-sound",
+            "x": 208,
+            "y": 235.0625,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-pause",
+            "x": 262,
+            "y": 235.0625,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-fullscreen",
+            "x": 316,
+            "y": 235.0625,
+            "width": 62,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch2-390借风与停留按钮完整可见且可触达",
+      "passed": true,
+      "detail": [
+        {
+          "id": "home-gust",
+          "x": 238,
+          "y": 585.9375,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        },
+        {
+          "id": "home-interact",
+          "x": 312,
+          "y": 585.9375,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "name": "ch2-390目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-390公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-390存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 69.49939294840219,
+          "y": 514.5002023505326
+        },
+        "zone": {
+          "left": 0,
+          "top": 490.9375,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "538.938px",
+          "width": "390px",
+          "height": "305px"
+        }
+      }
+    },
+    {
+      "name": "ch2-390触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 819,
+          "hit": "DIV.stick-deck"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 792
+            },
+            "zone": {
+              "left": 0,
+              "top": 490.9375,
+              "right": 390,
+              "bottom": 844
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "490.938px",
+              "width": "390px",
+              "height": "353px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505137,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 69.49939294840219,
+            "y": 790.5002023505326
+          },
+          "zone": {
+            "left": 0,
+            "top": 490.9375,
+            "right": 390,
+            "bottom": 844
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "490.938px",
+            "width": "390px",
+            "height": "353px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch2-390松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-844无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 844,
+        "scrollWidth": 844,
+        "controls": [
+          {
+            "id": "home-chapters",
+            "x": 788,
+            "y": 10,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-memories",
+            "x": 766,
+            "y": 56,
+            "width": 66,
+            "height": 44
+          },
+          {
+            "id": "home-map-button",
+            "x": 788,
+            "y": 102,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-sound",
+            "x": 777,
+            "y": 148,
+            "width": 55,
+            "height": 44
+          },
+          {
+            "id": "home-pause",
+            "x": 788,
+            "y": 194,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-fullscreen",
+            "x": 788,
+            "y": 240,
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch2-844借风与停留按钮完整可见且可触达",
+      "passed": true,
+      "detail": [
+        {
+          "id": "home-gust",
+          "x": 656.03125,
+          "y": 274,
+          "width": 68,
+          "height": 50,
+          "reachable": true
+        },
+        {
+          "id": "home-interact",
+          "x": 738.03125,
+          "y": 274,
+          "width": 68,
+          "height": 50,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "name": "ch2-844目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-844公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-844存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 69.49939294840219,
+          "y": 790.5002023505326
+        },
+        "zone": {
+          "left": 0,
+          "top": 0,
+          "right": 422,
+          "bottom": 390
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "0px",
+          "width": "422px",
+          "height": "390px"
+        }
+      }
+    },
+    {
+      "name": "ch2-844触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 365,
+          "hit": "FOOTER.footline home-footline"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 336
+            },
+            "zone": {
+              "left": 0,
+              "top": 0,
+              "right": 422,
+              "bottom": 390
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "0px",
+              "width": "422px",
+              "height": "390px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505138,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 68.43686765458561,
+            "y": 334.85437744847144
+          },
+          "zone": {
+            "left": 0,
+            "top": 0,
+            "right": 422,
+            "bottom": 390
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "0px",
+            "width": "422px",
+            "height": "390px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch2-844松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-1440无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "controls": [
+          {
+            "id": "home-chapters",
+            "x": 988,
+            "y": 74.5,
+            "width": 49,
+            "height": 35
+          },
+          {
+            "id": "home-memories",
+            "x": 1059,
+            "y": 74.5,
+            "width": 73,
+            "height": 35
+          },
+          {
+            "id": "home-map-button",
+            "x": 1154,
+            "y": 74.5,
+            "width": 49,
+            "height": 35
+          },
+          {
+            "id": "home-sound",
+            "x": 1225,
+            "y": 74.5,
+            "width": 61,
+            "height": 35
+          },
+          {
+            "id": "home-pause",
+            "x": 1308,
+            "y": 74.5,
+            "width": 49,
+            "height": 35
+          },
+          {
+            "id": "home-fullscreen",
+            "x": 1379,
+            "y": 74.5,
+            "width": 21,
+            "height": 35
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch2-1440目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-1440公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2全屏入口正常",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-fullscreen存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 68.43686765458561,
+          "y": 334.85437744847144
+        },
+        "zone": {
+          "left": 0,
+          "top": 490.9375,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "490.938px",
+          "width": "390px",
+          "height": "353px"
+        }
+      }
+    },
+    {
+      "name": "ch2-fullscreen触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 819,
+          "hit": "DIV.stick-deck"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 792
+            },
+            "zone": {
+              "left": 0,
+              "top": 490.9375,
+              "right": 390,
+              "bottom": 844
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "490.938px",
+              "width": "390px",
+              "height": "353px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505137,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 69.49939294840219,
+            "y": 790.5002023505326
+          },
+          "zone": {
+            "left": 0,
+            "top": 490.9375,
+            "right": 390,
+            "bottom": 844
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "490.938px",
+            "width": "390px",
+            "height": "353px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch2-fullscreen松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2全屏下目录可打开并收起",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch2-fullscreen公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-320无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "id": "home-chapters",
+            "x": 84,
+            "y": 113.3125,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-sound",
+            "x": 138,
+            "y": 113.3125,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-pause",
+            "x": 192,
+            "y": 113.3125,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-fullscreen",
+            "x": 246,
+            "y": 113.3125,
+            "width": 62,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch3-320借风与停留按钮完整可见且可触达",
+      "passed": true,
+      "detail": [
+        {
+          "id": "home-gust",
+          "x": 168,
+          "y": 428.6875,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        },
+        {
+          "id": "home-interact",
+          "x": 242,
+          "y": 428.6875,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "name": "ch3-320目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-320公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-320存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 0,
+          "y": 0
+        },
+        "zone": {
+          "left": 0,
+          "top": 330.6875,
+          "right": 320,
+          "bottom": 568
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "330.688px",
+          "width": "320px",
+          "height": "237px"
+        }
+      }
+    },
+    {
+      "name": "ch3-320触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 543,
+          "hit": "DIV.stick-deck"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 516
+            },
+            "zone": {
+              "left": 0,
+              "top": 330.6875,
+              "right": 320,
+              "bottom": 568
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "330.688px",
+              "width": "320px",
+              "height": "237px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505137,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 69.49939294840219,
+            "y": 514.5002023505326
+          },
+          "zone": {
+            "left": 0,
+            "top": 330.6875,
+            "right": 320,
+            "bottom": 568
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "330.688px",
+            "width": "320px",
+            "height": "237px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch3-320松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-390无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "id": "home-chapters",
+            "x": 154,
+            "y": 231.625,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-sound",
+            "x": 208,
+            "y": 231.625,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-pause",
+            "x": 262,
+            "y": 231.625,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-fullscreen",
+            "x": 316,
+            "y": 231.625,
+            "width": 62,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch3-390借风与停留按钮完整可见且可触达",
+      "passed": true,
+      "detail": [
+        {
+          "id": "home-gust",
+          "x": 238,
+          "y": 586.375,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        },
+        {
+          "id": "home-interact",
+          "x": 312,
+          "y": 586.375,
+          "width": 64,
+          "height": 46,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "name": "ch3-390目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-390公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-390存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 69.49939294840219,
+          "y": 514.5002023505326
+        },
+        "zone": {
+          "left": 0,
+          "top": 488.375,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "488.375px",
+          "width": "390px",
+          "height": "356px"
+        }
+      }
+    },
+    {
+      "name": "ch3-390触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 819,
+          "hit": "DIV.stick-deck"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 792
+            },
+            "zone": {
+              "left": 0,
+              "top": 488.375,
+              "right": 390,
+              "bottom": 844
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "488.375px",
+              "width": "390px",
+              "height": "356px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505137,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 69.49939294840219,
+            "y": 790.5002023505326
+          },
+          "zone": {
+            "left": 0,
+            "top": 488.375,
+            "right": 390,
+            "bottom": 844
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "488.375px",
+            "width": "390px",
+            "height": "356px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch3-390松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-844无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 844,
+        "scrollWidth": 844,
+        "controls": [
+          {
+            "id": "home-chapters",
+            "x": 788,
+            "y": 10,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-memories",
+            "x": 766,
+            "y": 56,
+            "width": 66,
+            "height": 44
+          },
+          {
+            "id": "home-sound",
+            "x": 777,
+            "y": 102,
+            "width": 55,
+            "height": 44
+          },
+          {
+            "id": "home-pause",
+            "x": 788,
+            "y": 148,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "home-fullscreen",
+            "x": 788,
+            "y": 194,
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch3-844借风与停留按钮完整可见且可触达",
+      "passed": true,
+      "detail": [
+        {
+          "id": "home-gust",
+          "x": 656.03125,
+          "y": 274,
+          "width": 68,
+          "height": 50,
+          "reachable": true
+        },
+        {
+          "id": "home-interact",
+          "x": 738.03125,
+          "y": 274,
+          "width": 68,
+          "height": 50,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "name": "ch3-844目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-844公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-844存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 69.49939294840219,
+          "y": 790.5002023505326
+        },
+        "zone": {
+          "left": 0,
+          "top": 0,
+          "right": 422,
+          "bottom": 390
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "0px",
+          "width": "422px",
+          "height": "390px"
+        }
+      }
+    },
+    {
+      "name": "ch3-844触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 365,
+          "hit": "FOOTER.footline home-footline"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 336
+            },
+            "zone": {
+              "left": 0,
+              "top": 0,
+              "right": 422,
+              "bottom": 390
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "0px",
+              "width": "422px",
+              "height": "390px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505138,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 68.43686765458561,
+            "y": 334.85437744847144
+          },
+          "zone": {
+            "left": 0,
+            "top": 0,
+            "right": 422,
+            "bottom": 390
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "0px",
+            "width": "422px",
+            "height": "390px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch3-844松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-1440无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "controls": [
+          {
+            "id": "home-chapters",
+            "x": 1059,
+            "y": 74.0625,
+            "width": 49,
+            "height": 35
+          },
+          {
+            "id": "home-memories",
+            "x": 1130,
+            "y": 74.0625,
+            "width": 73,
+            "height": 35
+          },
+          {
+            "id": "home-sound",
+            "x": 1225,
+            "y": 74.0625,
+            "width": 61,
+            "height": 35
+          },
+          {
+            "id": "home-pause",
+            "x": 1308,
+            "y": 74.0625,
+            "width": 49,
+            "height": 35
+          },
+          {
+            "id": "home-fullscreen",
+            "x": 1379,
+            "y": 74.0625,
+            "width": 21,
+            "height": 35
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch3-1440目录列出四章",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-1440公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3全屏入口正常",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-fullscreen存在可触达的摇杆区域",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 68.43686765458561,
+          "y": 334.85437744847144
+        },
+        "zone": {
+          "left": 0,
+          "top": 488.375,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "488.375px",
+          "width": "390px",
+          "height": "356px"
+        }
+      }
+    },
+    {
+      "name": "ch3-fullscreen触摸可启动并推动摇杆",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 65,
+          "y": 819,
+          "hit": "DIV.stick-deck"
+        },
+        "pressed": {
+          "stick": {
+            "active": true,
+            "x": 0,
+            "y": 0,
+            "mag": 0,
+            "base": {
+              "x": 65,
+              "y": 792
+            },
+            "zone": {
+              "left": 0,
+              "top": 488.375,
+              "right": 390,
+              "bottom": 844
+            },
+            "deck": {
+              "display": "block",
+              "left": "0px",
+              "top": "488.375px",
+              "width": "390px",
+              "height": "356px"
+            }
+          },
+          "scrollY": 0
+        },
+        "active": {
+          "active": true,
+          "x": 0.9486832980505137,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 69.49939294840219,
+            "y": 790.5002023505326
+          },
+          "zone": {
+            "left": 0,
+            "top": 488.375,
+            "right": 390,
+            "bottom": 844
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "488.375px",
+            "width": "390px",
+            "height": "356px"
+          }
+        }
+      }
+    },
+    {
+      "name": "ch3-fullscreen松手后摇杆归零",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3全屏下目录可打开并收起",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch3-fullscreen公共记忆页包含60项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ch4-320无横向溢出且设置按钮位于屏内",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "id": "chapters",
+            "x": 52,
+            "y": 52,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "memories",
+            "x": 105,
+            "y": 52,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "sound",
+            "x": 158,
+            "y": 52,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "pause",
+            "x": 211,
+            "y": 52,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "id": "fullscreen",
+            "x": 264,
+            "y": 52,
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "ch4-320借风与停留按钮完整可见且可触达",
+      "passed": false,
+      "detail": [
+        {
+          "id": "gust",
+          "x": 170,
+          "y": 510,
+          "width": 64,
+          "height": 46,
+          "reachable": false
+        },
+        {
+          "id": "interact",
+          "x": 244,
+          "y": 510,
+          "width": 64,
+          "height": 46,
+          "reachable": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "label": "ch1-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "controls": [
+        {
+          "id": "sound",
+          "x": 72,
+          "y": 116.25,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "pause",
+          "x": 121,
+          "y": 116.25,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "chapters",
+          "x": 170,
+          "y": 116.25,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "memories",
+          "x": 219,
+          "y": 116.25,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "fullscreen",
+          "x": 268,
+          "y": 116.25,
+          "width": 40,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "label": "ch1-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "controls": [
+        {
+          "id": "sound",
+          "x": 142,
+          "y": 235.5625,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "pause",
+          "x": 191,
+          "y": 235.5625,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "chapters",
+          "x": 240,
+          "y": 235.5625,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "memories",
+          "x": 289,
+          "y": 235.5625,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "fullscreen",
+          "x": 338,
+          "y": 235.5625,
+          "width": 40,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "label": "ch1-844",
+      "width": 844,
+      "scrollWidth": 844,
+      "controls": [
+        {
+          "id": "sound",
+          "x": 572,
+          "y": 10,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "pause",
+          "x": 616,
+          "y": 10,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "chapters",
+          "x": 660,
+          "y": 10,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "memories",
+          "x": 704,
+          "y": 10,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "restart",
+          "x": 748,
+          "y": 10,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "fullscreen",
+          "x": 792,
+          "y": 10,
+          "width": 40,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "label": "ch1-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "controls": [
+        {
+          "id": "sound",
+          "x": 1006,
+          "y": 74.5,
+          "width": 60,
+          "height": 35
+        },
+        {
+          "id": "pause",
+          "x": 1088,
+          "y": 74.5,
+          "width": 49,
+          "height": 35
+        },
+        {
+          "id": "chapters",
+          "x": 1159,
+          "y": 74.5,
+          "width": 49,
+          "height": 35
+        },
+        {
+          "id": "memories",
+          "x": 1230,
+          "y": 74.5,
+          "width": 61,
+          "height": 35
+        },
+        {
+          "id": "restart",
+          "x": 1336,
+          "y": 74.5,
+          "width": 21,
+          "height": 35
+        },
+        {
+          "id": "fullscreen",
+          "x": 1379,
+          "y": 74.5,
+          "width": 21,
+          "height": 35
+        }
+      ]
+    },
+    {
+      "label": "ch2-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "controls": [
+        {
+          "id": "home-chapters",
+          "x": 30,
+          "y": 116.75,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-map-button",
+          "x": 84,
+          "y": 116.75,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-sound",
+          "x": 138,
+          "y": 116.75,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-pause",
+          "x": 192,
+          "y": 116.75,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-fullscreen",
+          "x": 246,
+          "y": 116.75,
+          "width": 62,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "label": "ch2-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "controls": [
+        {
+          "id": "home-chapters",
+          "x": 100,
+          "y": 235.0625,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-map-button",
+          "x": 154,
+          "y": 235.0625,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-sound",
+          "x": 208,
+          "y": 235.0625,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-pause",
+          "x": 262,
+          "y": 235.0625,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-fullscreen",
+          "x": 316,
+          "y": 235.0625,
+          "width": 62,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "label": "ch2-844",
+      "width": 844,
+      "scrollWidth": 844,
+      "controls": [
+        {
+          "id": "home-chapters",
+          "x": 788,
+          "y": 10,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-memories",
+          "x": 766,
+          "y": 56,
+          "width": 66,
+          "height": 44
+        },
+        {
+          "id": "home-map-button",
+          "x": 788,
+          "y": 102,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-sound",
+          "x": 777,
+          "y": 148,
+          "width": 55,
+          "height": 44
+        },
+        {
+          "id": "home-pause",
+          "x": 788,
+          "y": 194,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-fullscreen",
+          "x": 788,
+          "y": 240,
+          "width": 44,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "label": "ch2-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "controls": [
+        {
+          "id": "home-chapters",
+          "x": 988,
+          "y": 74.5,
+          "width": 49,
+          "height": 35
+        },
+        {
+          "id": "home-memories",
+          "x": 1059,
+          "y": 74.5,
+          "width": 73,
+          "height": 35
+        },
+        {
+          "id": "home-map-button",
+          "x": 1154,
+          "y": 74.5,
+          "width": 49,
+          "height": 35
+        },
+        {
+          "id": "home-sound",
+          "x": 1225,
+          "y": 74.5,
+          "width": 61,
+          "height": 35
+        },
+        {
+          "id": "home-pause",
+          "x": 1308,
+          "y": 74.5,
+          "width": 49,
+          "height": 35
+        },
+        {
+          "id": "home-fullscreen",
+          "x": 1379,
+          "y": 74.5,
+          "width": 21,
+          "height": 35
+        }
+      ]
+    },
+    {
+      "label": "ch3-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "controls": [
+        {
+          "id": "home-chapters",
+          "x": 84,
+          "y": 113.3125,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-sound",
+          "x": 138,
+          "y": 113.3125,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-pause",
+          "x": 192,
+          "y": 113.3125,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-fullscreen",
+          "x": 246,
+          "y": 113.3125,
+          "width": 62,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "label": "ch3-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "controls": [
+        {
+          "id": "home-chapters",
+          "x": 154,
+          "y": 231.625,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-sound",
+          "x": 208,
+          "y": 231.625,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-pause",
+          "x": 262,
+          "y": 231.625,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-fullscreen",
+          "x": 316,
+          "y": 231.625,
+          "width": 62,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "label": "ch3-844",
+      "width": 844,
+      "scrollWidth": 844,
+      "controls": [
+        {
+          "id": "home-chapters",
+          "x": 788,
+          "y": 10,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-memories",
+          "x": 766,
+          "y": 56,
+          "width": 66,
+          "height": 44
+        },
+        {
+          "id": "home-sound",
+          "x": 777,
+          "y": 102,
+          "width": 55,
+          "height": 44
+        },
+        {
+          "id": "home-pause",
+          "x": 788,
+          "y": 148,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "home-fullscreen",
+          "x": 788,
+          "y": 194,
+          "width": 44,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "label": "ch3-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "controls": [
+        {
+          "id": "home-chapters",
+          "x": 1059,
+          "y": 74.0625,
+          "width": 49,
+          "height": 35
+        },
+        {
+          "id": "home-memories",
+          "x": 1130,
+          "y": 74.0625,
+          "width": 73,
+          "height": 35
+        },
+        {
+          "id": "home-sound",
+          "x": 1225,
+          "y": 74.0625,
+          "width": 61,
+          "height": 35
+        },
+        {
+          "id": "home-pause",
+          "x": 1308,
+          "y": 74.0625,
+          "width": 49,
+          "height": 35
+        },
+        {
+          "id": "home-fullscreen",
+          "x": 1379,
+          "y": 74.0625,
+          "width": 21,
+          "height": 35
+        }
+      ]
+    },
+    {
+      "label": "ch4-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "controls": [
+        {
+          "id": "chapters",
+          "x": 52,
+          "y": 52,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "memories",
+          "x": 105,
+          "y": 52,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "sound",
+          "x": 158,
+          "y": 52,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 211,
+          "y": 52,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "fullscreen",
+          "x": 264,
+          "y": 52,
+          "width": 44,
+          "height": 44
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "ch1-320.png",
+    "ch1-390.png",
+    "ch1-844.png",
+    "ch1-1440.png",
+    "ch2-320.png",
+    "ch2-390.png",
+    "ch2-844.png",
+    "ch2-1440.png",
+    "ch3-320.png",
+    "ch3-390.png",
+    "ch3-844.png",
+    "ch3-1440.png"
+  ],
+  "failure": "Error: ch4-320借风与停留按钮完整可见且可触达\n[{\"id\":\"gust\",\"x\":170,\"y\":510,\"width\":64,\"height\":46,\"reachable\":false},{\"id\":\"interact\",\"x\":244,\"y\":510,\"width\":64,\"height\":46,\"reachable\":false}]\n    at check (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/global-ui.mjs:49:22)\n    at file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/global-ui.mjs:178:9"
+}

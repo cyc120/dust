@@ -1,0 +1,4752 @@
+{
+  "method": "Isolated Chrome contexts, normal mouse, keyboard and multi-touch CDP input. Legal checkpoints use shipped state constructors and line commits. RAF scheduling is disabled for deterministic input checks while the unpaused shipped update loop advances through the QA hook. DOM reads inspect focus, clipping and pointer capture.",
+  "checks": [
+    {
+      "scenario": "dialog-keyboard-focus",
+      "name": "键盘打开暂停后焦点位于暂停层",
+      "passed": true,
+      "detail": {
+        "id": "resume",
+        "tag": "BUTTON",
+        "text": "继续 →"
+      }
+    },
+    {
+      "scenario": "dialog-keyboard-focus",
+      "name": "暂停层反向Tab不会落到下层",
+      "passed": true,
+      "detail": {
+        "id": "restart",
+        "tag": "BUTTON",
+        "text": "重新走过第四章"
+      }
+    },
+    {
+      "scenario": "dialog-keyboard-focus",
+      "name": "目录首项反向Tab仍在目录内",
+      "passed": true,
+      "detail": {
+        "id": "",
+        "tag": "A",
+        "text": "音乐鸣谢"
+      }
+    },
+    {
+      "scenario": "dialog-keyboard-focus",
+      "name": "收起目录回到原暂停层继续按钮",
+      "passed": true,
+      "detail": {
+        "id": "resume",
+        "tag": "BUTTON",
+        "text": "继续 →"
+      }
+    },
+    {
+      "scenario": "dialog-keyboard-focus",
+      "name": "从暂停收起记忆后焦点回到暂停层",
+      "passed": true,
+      "detail": {
+        "focus": {
+          "id": "resume",
+          "tag": "BUTTON",
+          "text": "继续 →"
+        },
+        "state": {
+          "version": 1,
+          "stageId": "window",
+          "act": 0,
+          "room": "schoolhall",
+          "flags": {
+            "doorOpen": false,
+            "windowOpen": true,
+            "yearsPassed": false,
+            "packed": false
+          },
+          "time": 0,
+          "eventIndex": 0,
+          "lineIndex": 0,
+          "lineElapsed": 0,
+          "occurred": [],
+          "unlocked": 0,
+          "completed": false,
+          "muted": true,
+          "dust": {
+            "x": 264,
+            "y": 263,
+            "support": "window",
+            "offset": 0.49107142857142855
+          },
+          "travel": null,
+          "transition": null,
+          "entry": null,
+          "motion": null,
+          "started": true,
+          "paused": true,
+          "frozen": true,
+          "replay": false,
+          "ready": false,
+          "currentEvent": "old-window",
+          "currentLine": "楼梯上的脚步声远下去了。对面楼墙上的亮处缓缓移开，窗下有人把自行车扶正。",
+          "route": null,
+          "evidence": {},
+          "audio": {
+            "state": "running",
+            "muted": true,
+            "paused": true,
+            "masterGain": 0,
+            "airGain": 0,
+            "effectsGain": 0.800000011920929,
+            "voices": 0,
+            "mix": null,
+            "score": {
+              "cue": null,
+              "title": "",
+              "muted": true,
+              "paused": true,
+              "arrangement": {},
+              "layers": 0,
+              "voices": 0,
+              "cachedNotes": 0,
+              "state": "running",
+              "source": "synthesis",
+              "status": "ready",
+              "trackId": null,
+              "trackTitle": "",
+              "trackArtist": "",
+              "position": 0,
+              "recordingVoices": 0,
+              "loopLength": 0,
+              "recordingBuffers": 0,
+              "recordingLevel": 0,
+              "recordingTone": 0,
+              "loadError": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "dialog-keyboard-focus",
+      "name": "关闭所有叠层后恢复画布键盘输入",
+      "passed": true,
+      "detail": {
+        "id": "world",
+        "tag": "CANVAS",
+        "text": ""
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 new-320x480",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "height": 480,
+        "scrollWidth": 320,
+        "boundary": {
+          "x": 27.671875,
+          "y": 104,
+          "width": 264.65625,
+          "height": 147.984375,
+          "top": 104,
+          "right": 292.328125,
+          "bottom": 251.984375,
+          "left": 27.671875
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 120.96875,
+              "y": 179.9375,
+              "width": 78.0625,
+              "height": 44,
+              "top": 179.9375,
+              "right": 199.03125,
+              "bottom": 223.9375,
+              "left": 120.96875
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 new-320x568",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "boundary": {
+          "x": 13,
+          "y": 104,
+          "width": 294,
+          "height": 164.5,
+          "top": 104,
+          "right": 307,
+          "bottom": 268.5,
+          "left": 13
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 112.890625,
+              "y": 215.390625,
+              "width": 94.203125,
+              "height": 44,
+              "top": 215.390625,
+              "right": 207.09375,
+              "bottom": 259.390625,
+              "left": 112.890625
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 new-568x320",
+      "passed": true,
+      "detail": {
+        "width": 568,
+        "height": 320,
+        "scrollWidth": 568,
+        "boundary": {
+          "x": 176.5625,
+          "y": 45,
+          "width": 214.875,
+          "height": 120,
+          "top": 45,
+          "right": 391.4375,
+          "bottom": 165,
+          "left": 176.5625
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 244.96875,
+              "y": 106.9375,
+              "width": 78.0625,
+              "height": 44,
+              "top": 106.9375,
+              "right": 323.03125,
+              "bottom": 150.9375,
+              "left": 244.96875
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 new-667x375",
+      "passed": true,
+      "detail": {
+        "width": 667,
+        "height": 375,
+        "scrollWidth": 667,
+        "boundary": {
+          "x": 184.265625,
+          "y": 49,
+          "width": 298.4375,
+          "height": 167,
+          "top": 49,
+          "right": 482.703125,
+          "bottom": 216,
+          "left": 184.265625
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 275.859375,
+              "y": 163.296875,
+              "width": 115.25,
+              "height": 44,
+              "top": 163.296875,
+              "right": 391.109375,
+              "bottom": 207.296875,
+              "left": 275.859375
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 new-844x390",
+      "passed": true,
+      "detail": {
+        "width": 844,
+        "height": 390,
+        "scrollWidth": 844,
+        "boundary": {
+          "x": 259.4375,
+          "y": 49,
+          "width": 325.109375,
+          "height": 182,
+          "top": 49,
+          "right": 584.546875,
+          "bottom": 231,
+          "left": 259.4375
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 364.359375,
+              "y": 170.796875,
+              "width": 115.25,
+              "height": 44,
+              "top": 170.796875,
+              "right": 479.609375,
+              "bottom": 214.796875,
+              "left": 364.359375
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 new-1440x1000",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1440,
+        "boundary": {
+          "x": 63.21875,
+          "y": 83,
+          "width": 1313.546875,
+          "height": 737.984375,
+          "top": 83,
+          "right": 1376.765625,
+          "bottom": 820.984375,
+          "left": 63.21875
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 662.359375,
+              "y": 515.734375,
+              "width": 115.25,
+              "height": 44,
+              "top": 515.734375,
+              "right": 777.609375,
+              "bottom": 559.734375,
+              "left": 662.359375
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 saved-320x480",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "height": 480,
+        "scrollWidth": 320,
+        "boundary": {
+          "x": 27.671875,
+          "y": 104,
+          "width": 264.65625,
+          "height": 147.984375,
+          "top": 104,
+          "right": 292.328125,
+          "bottom": 251.984375,
+          "left": 27.671875
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 74.359375,
+              "y": 179.9375,
+              "width": 78.0625,
+              "height": 44,
+              "top": 179.9375,
+              "right": 152.421875,
+              "bottom": 223.9375,
+              "left": 74.359375
+            },
+            "within": true,
+            "reachable": true
+          },
+          {
+            "id": "continue",
+            "rect": {
+              "x": 160.421875,
+              "y": 179.9375,
+              "width": 85.203125,
+              "height": 44,
+              "top": 179.9375,
+              "right": 245.625,
+              "bottom": 223.9375,
+              "left": 160.421875
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 saved-320x568",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "boundary": {
+          "x": 13,
+          "y": 104,
+          "width": 294,
+          "height": 164.5,
+          "top": 104,
+          "right": 307,
+          "bottom": 268.5,
+          "left": 13
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 61.890625,
+              "y": 215.390625,
+              "width": 94.203125,
+              "height": 44,
+              "top": 215.390625,
+              "right": 156.09375,
+              "bottom": 259.390625,
+              "left": 61.890625
+            },
+            "within": true,
+            "reachable": true
+          },
+          {
+            "id": "continue",
+            "rect": {
+              "x": 170.09375,
+              "y": 215.390625,
+              "width": 88,
+              "height": 44,
+              "top": 215.390625,
+              "right": 258.09375,
+              "bottom": 259.390625,
+              "left": 170.09375
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 saved-568x320",
+      "passed": true,
+      "detail": {
+        "width": 568,
+        "height": 320,
+        "scrollWidth": 568,
+        "boundary": {
+          "x": 176.5625,
+          "y": 45,
+          "width": 214.875,
+          "height": 120,
+          "top": 45,
+          "right": 391.4375,
+          "bottom": 165,
+          "left": 176.5625
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 198.359375,
+              "y": 106.9375,
+              "width": 78.0625,
+              "height": 44,
+              "top": 106.9375,
+              "right": 276.421875,
+              "bottom": 150.9375,
+              "left": 198.359375
+            },
+            "within": true,
+            "reachable": true
+          },
+          {
+            "id": "continue",
+            "rect": {
+              "x": 284.421875,
+              "y": 106.9375,
+              "width": 85.203125,
+              "height": 44,
+              "top": 106.9375,
+              "right": 369.625,
+              "bottom": 150.9375,
+              "left": 284.421875
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 saved-667x375",
+      "passed": true,
+      "detail": {
+        "width": 667,
+        "height": 375,
+        "scrollWidth": 667,
+        "boundary": {
+          "x": 184.265625,
+          "y": 49,
+          "width": 298.4375,
+          "height": 167,
+          "top": 49,
+          "right": 482.703125,
+          "bottom": 216,
+          "left": 184.265625
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 210.859375,
+              "y": 163.296875,
+              "width": 115.25,
+              "height": 44,
+              "top": 163.296875,
+              "right": 326.109375,
+              "bottom": 207.296875,
+              "left": 210.859375
+            },
+            "within": true,
+            "reachable": true
+          },
+          {
+            "id": "continue",
+            "rect": {
+              "x": 352.109375,
+              "y": 163.296875,
+              "width": 104,
+              "height": 44,
+              "top": 163.296875,
+              "right": 456.109375,
+              "bottom": 207.296875,
+              "left": 352.109375
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 saved-844x390",
+      "passed": true,
+      "detail": {
+        "width": 844,
+        "height": 390,
+        "scrollWidth": 844,
+        "boundary": {
+          "x": 259.4375,
+          "y": 49,
+          "width": 325.109375,
+          "height": 182,
+          "top": 49,
+          "right": 584.546875,
+          "bottom": 231,
+          "left": 259.4375
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 299.359375,
+              "y": 170.796875,
+              "width": 115.25,
+              "height": 44,
+              "top": 170.796875,
+              "right": 414.609375,
+              "bottom": 214.796875,
+              "left": 299.359375
+            },
+            "within": true,
+            "reachable": true
+          },
+          {
+            "id": "continue",
+            "rect": {
+              "x": 440.609375,
+              "y": 170.796875,
+              "width": 104,
+              "height": 44,
+              "top": 170.796875,
+              "right": 544.609375,
+              "bottom": 214.796875,
+              "left": 440.609375
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "name": "启程按钮完整可达 saved-1440x1000",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1440,
+        "boundary": {
+          "x": 63.21875,
+          "y": 83,
+          "width": 1313.546875,
+          "height": 737.984375,
+          "top": 83,
+          "right": 1376.765625,
+          "bottom": 820.984375,
+          "left": 63.21875
+        },
+        "buttons": [
+          {
+            "id": "start",
+            "rect": {
+              "x": 597.359375,
+              "y": 515.734375,
+              "width": 115.25,
+              "height": 44,
+              "top": 515.734375,
+              "right": 712.609375,
+              "bottom": 559.734375,
+              "left": 597.359375
+            },
+            "within": true,
+            "reachable": true
+          },
+          {
+            "id": "continue",
+            "rect": {
+              "x": 738.609375,
+              "y": 515.734375,
+              "width": 104,
+              "height": 44,
+              "top": 515.734375,
+              "right": 842.609375,
+              "bottom": 559.734375,
+              "left": 738.609375
+            },
+            "within": true,
+            "reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "touch-cancel-and-modal",
+      "name": "画布手势取消前确实移动尘埃",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 264,
+          "y": 263,
+          "support": "window",
+          "offset": 0.49107142857142855
+        },
+        "after": {
+          "x": 310.4175824175827,
+          "y": 231.2158185162476,
+          "support": null,
+          "offset": 0.49107142857142855
+        }
+      }
+    },
+    {
+      "scenario": "touch-cancel-and-modal",
+      "name": "取消画布拖动后不会继续沿拖动方向漂移",
+      "passed": true,
+      "detail": {
+        "cancelled": {
+          "x": 310.4175824175827,
+          "y": 231.2158185162476,
+          "support": null,
+          "offset": 0.49107142857142855
+        },
+        "after": {
+          "x": 310.5812256314518,
+          "y": 232.4658185162476,
+          "support": null,
+          "offset": 0.49107142857142855
+        }
+      }
+    },
+    {
+      "scenario": "touch-cancel-and-modal",
+      "name": "取消前摇杆确实有方向输入",
+      "passed": true,
+      "detail": {
+        "active": true,
+        "x": 0.8944271909999159,
+        "y": -0.4472135954999579,
+        "mag": 1,
+        "base": {
+          "x": 80.95779710592227,
+          "y": 789.0211014470389
+        },
+        "zone": {
+          "left": 0,
+          "top": 308.875,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "308.875px",
+          "width": "390px",
+          "height": "535px"
+        }
+      }
+    },
+    {
+      "scenario": "touch-cancel-and-modal",
+      "name": "pointercancel让摇杆完全复位",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 80.95779710592227,
+          "y": 789.0211014470389
+        },
+        "zone": {
+          "left": 0,
+          "top": 308.875,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "308.875px",
+          "width": "390px",
+          "height": "535px"
+        }
+      }
+    },
+    {
+      "scenario": "touch-cancel-and-modal",
+      "name": "借风触摸按住期间可以抬升",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 310.5812256314518,
+          "y": 232.4658185162476,
+          "support": null,
+          "offset": 0.49107142857142855
+        },
+        "active": {
+          "x": 317.0312256314517,
+          "y": 224.51581851624758,
+          "support": null,
+          "offset": 0.49107142857142855
+        }
+      }
+    },
+    {
+      "scenario": "touch-cancel-and-modal",
+      "name": "取消借风后不会持续抬升",
+      "passed": true,
+      "detail": {
+        "active": {
+          "x": 317.0312256314517,
+          "y": 224.51581851624758,
+          "support": null,
+          "offset": 0.49107142857142855
+        },
+        "after": {
+          "x": 317.4312493995836,
+          "y": 225.51581851624758,
+          "support": null,
+          "offset": 0.49107142857142855
+        }
+      }
+    },
+    {
+      "scenario": "touch-cancel-and-modal",
+      "name": "打开暂停立即释放活跃摇杆",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "window",
+        "act": 0,
+        "room": "schoolhall",
+        "flags": {
+          "doorOpen": false,
+          "windowOpen": true,
+          "yearsPassed": false,
+          "packed": false
+        },
+        "time": 1.0500000000000003,
+        "eventIndex": 0,
+        "lineIndex": 0,
+        "lineElapsed": 1.0500000000000003,
+        "occurred": [],
+        "unlocked": 0,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 317.4312493995836,
+          "y": 225.51581851624758,
+          "support": null,
+          "offset": 0.49107142857142855
+        },
+        "travel": null,
+        "transition": null,
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": true,
+        "frozen": true,
+        "replay": false,
+        "ready": false,
+        "currentEvent": "old-window",
+        "currentLine": "楼梯上的脚步声远下去了。对面楼墙上的亮处缓缓移开，窗下有人把自行车扶正。",
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": true,
+          "masterGain": 0,
+          "airGain": 0.0024190079420804977,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.4659789841356908,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.01211545358752796,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": true,
+            "paused": true,
+            "wind": 0.4659789841356908,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04573021716557918,
+              "air": 0.1225035568245639
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.02017177707066417,
+            "recordingTone": 3635.742820483804,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "touch-cancel-and-modal",
+      "name": "暂停遮罩期间旧手指移动不会推动世界",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "window",
+        "act": 0,
+        "room": "schoolhall",
+        "flags": {
+          "doorOpen": false,
+          "windowOpen": true,
+          "yearsPassed": false,
+          "packed": false
+        },
+        "time": 1.0500000000000003,
+        "eventIndex": 0,
+        "lineIndex": 0,
+        "lineElapsed": 1.0500000000000003,
+        "occurred": [],
+        "unlocked": 0,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 317.4312493995836,
+          "y": 225.51581851624758,
+          "support": null,
+          "offset": 0.49107142857142855
+        },
+        "travel": null,
+        "transition": null,
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": true,
+        "frozen": true,
+        "replay": false,
+        "ready": false,
+        "currentEvent": "old-window",
+        "currentLine": "楼梯上的脚步声远下去了。对面楼墙上的亮处缓缓移开，窗下有人把自行车扶正。",
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": true,
+          "masterGain": 0,
+          "airGain": 0.0025890921242535114,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "window",
+            "room": "schoolhall",
+            "wind": 0.4659789841356908,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.01211545358752796,
+            "dripping": false,
+            "waterDistance": 0.08,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.48,
+            "tone": 2100,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": true,
+            "paused": true,
+            "wind": 0.4659789841356908,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.04573021716557918,
+              "air": 0.1225035568245639
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.02017177707066417,
+            "recordingTone": 3635.742820483804,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "touch-cancel-and-modal",
+      "name": "关闭暂停后没有残留摇杆输入",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 80.95779710592227,
+          "y": 789.0211014470389
+        },
+        "zone": {
+          "left": 0,
+          "top": 308.875,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "308.875px",
+          "width": "390px",
+          "height": "535px"
+        }
+      }
+    },
+    {
+      "scenario": "short-landscape-pause-scroll",
+      "name": "短横屏暂停层拥有独立滚动内容",
+      "passed": true,
+      "detail": {
+        "x": 176.5625,
+        "y": 45,
+        "width": 214.875,
+        "height": 120,
+        "top": 45,
+        "right": 391.4375,
+        "bottom": 165,
+        "left": 176.5625
+      }
+    },
+    {
+      "scenario": "short-landscape-pause-scroll",
+      "name": "真实手势能滚动短横屏暂停内容",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "scroll": 45
+      }
+    },
+    {
+      "scenario": "short-landscape-pause-scroll",
+      "name": "暂停滚动不会启动摇杆",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 0,
+          "y": 0
+        },
+        "zone": {
+          "left": 0,
+          "top": 0,
+          "right": 284,
+          "bottom": 320
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "0px",
+          "width": "284px",
+          "height": "320px"
+        }
+      }
+    },
+    {
+      "scenario": "short-landscape-pause-scroll",
+      "name": "滚动后重新开始确认可见",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "scenario": "short-landscape-pause-scroll",
+      "name": "取消重新开始仍保留原时段",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "home-night",
+        "act": 5,
+        "room": "room",
+        "flags": {
+          "doorOpen": false,
+          "windowOpen": true,
+          "keysTogether": true,
+          "keyPlaced": true,
+          "cartonsFlat": true,
+          "bedMade": true,
+          "lights": true,
+          "windowLatchFixed": true,
+          "shelfAdded": true,
+          "foldChair": true,
+          "bookMoved": true,
+          "mealBox": false,
+          "mealTaken": true,
+          "waterOff": false,
+          "kitchenWater": true,
+          "bathWater": true,
+          "basinUnderTap": false,
+          "basinAside": false,
+          "basinClean": true,
+          "washerChanged": true,
+          "waterTested": true,
+          "thirdBowl": true,
+          "tableCleared": true,
+          "tableMoved": true,
+          "stoolBorrowed": false,
+          "soupServed": false,
+          "guestsSeated": false,
+          "guestsArrived": true,
+          "guestsAway": true,
+          "stoolReturned": true,
+          "cupsClean": true,
+          "alarmSet": true,
+          "kitchenReady": true,
+          "handoverDone": true,
+          "curtainAdded": true,
+          "tableTapeWorn": true,
+          "curtainFreed": true,
+          "foldChairOpen": true,
+          "twoCupsReady": true,
+          "personAway": false,
+          "dishesClean": true,
+          "curtainHalf": true
+        },
+        "time": 0,
+        "eventIndex": 4,
+        "lineIndex": 0,
+        "lineElapsed": 0,
+        "occurred": [
+          "home-night:return-alone:0",
+          "home-night:return-stool:0",
+          "home-night:return-stool:1",
+          "home-night:three-cups:0",
+          "home-night:three-cups:1",
+          "home-night:later-alarm:0",
+          "home-night:later-alarm:1"
+        ],
+        "unlocked": 17,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 674,
+          "y": 262,
+          "support": "coat",
+          "offset": 0.5
+        },
+        "travel": null,
+        "transition": null,
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": true,
+        "frozen": true,
+        "replay": false,
+        "ready": true,
+        "currentEvent": null,
+        "currentLine": null,
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": true,
+          "masterGain": 0,
+          "airGain": 0,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": null,
+          "score": {
+            "cue": null,
+            "title": "",
+            "muted": true,
+            "paused": true,
+            "arrangement": {},
+            "layers": 0,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "ready",
+            "trackId": null,
+            "trackTitle": "",
+            "trackArtist": "",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0,
+            "recordingTone": 0,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "short-landscape-pause-scroll",
+      "name": "短横屏暂停滚动后仍可继续游玩",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "home-night",
+        "act": 5,
+        "room": "room",
+        "flags": {
+          "doorOpen": false,
+          "windowOpen": true,
+          "keysTogether": true,
+          "keyPlaced": true,
+          "cartonsFlat": true,
+          "bedMade": true,
+          "lights": true,
+          "windowLatchFixed": true,
+          "shelfAdded": true,
+          "foldChair": true,
+          "bookMoved": true,
+          "mealBox": false,
+          "mealTaken": true,
+          "waterOff": false,
+          "kitchenWater": true,
+          "bathWater": true,
+          "basinUnderTap": false,
+          "basinAside": false,
+          "basinClean": true,
+          "washerChanged": true,
+          "waterTested": true,
+          "thirdBowl": true,
+          "tableCleared": true,
+          "tableMoved": true,
+          "stoolBorrowed": false,
+          "soupServed": false,
+          "guestsSeated": false,
+          "guestsArrived": true,
+          "guestsAway": true,
+          "stoolReturned": true,
+          "cupsClean": true,
+          "alarmSet": true,
+          "kitchenReady": true,
+          "handoverDone": true,
+          "curtainAdded": true,
+          "tableTapeWorn": true,
+          "curtainFreed": true,
+          "foldChairOpen": true,
+          "twoCupsReady": true,
+          "personAway": false,
+          "dishesClean": true,
+          "curtainHalf": true
+        },
+        "time": 0,
+        "eventIndex": 4,
+        "lineIndex": 0,
+        "lineElapsed": 0,
+        "occurred": [
+          "home-night:return-alone:0",
+          "home-night:return-stool:0",
+          "home-night:return-stool:1",
+          "home-night:three-cups:0",
+          "home-night:three-cups:1",
+          "home-night:later-alarm:0",
+          "home-night:later-alarm:1"
+        ],
+        "unlocked": 17,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 674,
+          "y": 262,
+          "support": "coat",
+          "offset": 0.5
+        },
+        "travel": null,
+        "transition": null,
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": false,
+        "frozen": false,
+        "replay": false,
+        "ready": true,
+        "currentEvent": null,
+        "currentLine": null,
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": false,
+          "masterGain": 0,
+          "airGain": 0,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": null,
+          "score": {
+            "cue": null,
+            "title": "",
+            "muted": true,
+            "paused": false,
+            "arrangement": {},
+            "layers": 0,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "ready",
+            "trackId": null,
+            "trackTitle": "",
+            "trackArtist": "",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0,
+            "recordingTone": 0,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "正常结章后焦点落在再待一会儿",
+      "passed": true,
+      "detail": {
+        "id": "stay",
+        "tag": "BUTTON",
+        "text": "再待一会儿"
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "结章首按钮反向Tab回到结章末按钮",
+      "passed": true,
+      "detail": {
+        "id": "ending-chapters",
+        "tag": "BUTTON",
+        "text": "章节目录"
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "结章末按钮Tab回到首按钮",
+      "passed": true,
+      "detail": {
+        "id": "stay",
+        "tag": "BUTTON",
+        "text": "再待一会儿"
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "结章收起目录后焦点回到结章",
+      "passed": true,
+      "detail": {
+        "id": "stay",
+        "tag": "BUTTON",
+        "text": "再待一会儿"
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "结章收起记忆后焦点回到结章",
+      "passed": true,
+      "detail": {
+        "id": "stay",
+        "tag": "BUTTON",
+        "text": "再待一会儿"
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "已完成存档继续后焦点在结章首按钮",
+      "passed": true,
+      "detail": {
+        "id": "stay",
+        "tag": "BUTTON",
+        "text": "再待一会儿"
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "离开结章遮罩后画布获得焦点",
+      "passed": true,
+      "detail": {
+        "id": "world",
+        "tag": "CANVAS",
+        "text": ""
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "打开重新开始确认时焦点在确认按钮",
+      "passed": true,
+      "detail": {
+        "id": "restart-yes",
+        "tag": "BUTTON",
+        "text": "重新开始"
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "取消重新开始后焦点回到原按钮",
+      "passed": true,
+      "detail": {
+        "id": "restart",
+        "tag": "BUTTON",
+        "text": "重新走过第四章"
+      }
+    },
+    {
+      "scenario": "ending-and-restart-focus",
+      "name": "键盘确认重新开始后恢复首幕与画布焦点",
+      "passed": true,
+      "detail": {
+        "focus": {
+          "id": "world",
+          "tag": "CANVAS",
+          "text": ""
+        },
+        "state": {
+          "version": 1,
+          "stageId": "window",
+          "act": 0,
+          "room": "schoolhall",
+          "flags": {
+            "doorOpen": false,
+            "windowOpen": true,
+            "yearsPassed": false,
+            "packed": false
+          },
+          "time": 0,
+          "eventIndex": 0,
+          "lineIndex": 0,
+          "lineElapsed": 0,
+          "occurred": [],
+          "unlocked": 0,
+          "completed": false,
+          "muted": true,
+          "dust": {
+            "x": 264,
+            "y": 263,
+            "support": "window",
+            "offset": 0.49107142857142855
+          },
+          "travel": null,
+          "transition": null,
+          "entry": null,
+          "motion": null,
+          "started": true,
+          "paused": false,
+          "frozen": false,
+          "replay": false,
+          "ready": false,
+          "currentEvent": "old-window",
+          "currentLine": "楼梯上的脚步声远下去了。对面楼墙上的亮处缓缓移开，窗下有人把自行车扶正。",
+          "route": null,
+          "evidence": {
+            "ch4.tomorrow-guests": [
+              "closing"
+            ]
+          },
+          "audio": {
+            "state": "running",
+            "muted": true,
+            "paused": false,
+            "masterGain": 0,
+            "airGain": 0,
+            "effectsGain": 0.800000011920929,
+            "voices": 0,
+            "mix": null,
+            "score": {
+              "cue": null,
+              "title": "",
+              "muted": true,
+              "paused": false,
+              "arrangement": {},
+              "layers": 0,
+              "voices": 0,
+              "cachedNotes": 0,
+              "state": "running",
+              "source": "synthesis",
+              "status": "ready",
+              "trackId": null,
+              "trackTitle": "",
+              "trackArtist": "",
+              "position": 0,
+              "recordingVoices": 0,
+              "loopLength": 0,
+              "recordingBuffers": 0,
+              "recordingLevel": 0,
+              "recordingTone": 0,
+              "loadError": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "rapid-confirmation",
+      "name": "连续点击确认只创建一次跨时",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "spring",
+        "act": 0,
+        "room": "schoolhall",
+        "flags": {
+          "doorOpen": true,
+          "windowOpen": true,
+          "yearsPassed": true,
+          "packed": false,
+          "oldPaint": true,
+          "interviewBag": true
+        },
+        "time": 0,
+        "eventIndex": 2,
+        "lineIndex": 0,
+        "lineElapsed": 0,
+        "occurred": [
+          "spring:road-opens:0",
+          "spring:road-opens:1",
+          "spring:road-opens:2",
+          "spring:road-opens:3",
+          "spring:road-opens:4",
+          "spring:interview:0",
+          "spring:interview:1",
+          "spring:interview:2",
+          "spring:interview:3",
+          "spring:interview:4",
+          "spring:interview:5"
+        ],
+        "unlocked": 1,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 267,
+          "y": 263,
+          "support": "window",
+          "offset": 0.5
+        },
+        "travel": null,
+        "transition": {
+          "from": "spring",
+          "to": "graduation",
+          "phase": "source",
+          "elapsed": 0.15000000000000002
+        },
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": false,
+        "frozen": false,
+        "replay": false,
+        "ready": true,
+        "currentEvent": null,
+        "currentLine": null,
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": false,
+          "masterGain": 0,
+          "airGain": 0.0004857037856709212,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "spring",
+            "room": "schoolhall",
+            "wind": 0.46,
+            "opening": 1,
+            "doorOpen": true,
+            "travel": false,
+            "air": 0.01196,
+            "dripping": false,
+            "waterDistance": 0.22,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": "inThisMoment",
+            "level": 0.52,
+            "tone": 2200,
+            "intimacy": 0.58,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": true,
+            "paused": false,
+            "wind": 0.46,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.58,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.76,
+              "harmony": 0.65,
+              "bass": 0.18431999999999998,
+              "motion": 0.23617080000000001,
+              "air": 0.26706959999999996
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.0457617632554368,
+            "recordingTone": 3828.484352,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "rapid-confirmation",
+      "name": "连续点击跨时后只进入下一时段",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "graduation",
+        "act": 0,
+        "room": "schoolhall",
+        "flags": {
+          "doorOpen": true,
+          "windowOpen": true,
+          "yearsPassed": true,
+          "oldPaint": true,
+          "curtainRemoved": true,
+          "packed": false,
+          "sheetFolded": false,
+          "emptyDesks": false,
+          "keyDetached": false,
+          "dormKeyReturned": false,
+          "coatReady": false
+        },
+        "time": 0.1499999999999997,
+        "eventIndex": 0,
+        "lineIndex": 0,
+        "lineElapsed": 0.1499999999999997,
+        "occurred": [],
+        "unlocked": 2,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 267,
+          "y": 263,
+          "support": "window",
+          "offset": 0.5
+        },
+        "travel": null,
+        "transition": null,
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": false,
+        "frozen": false,
+        "replay": false,
+        "ready": false,
+        "currentEvent": "open-door",
+        "currentLine": "走廊的窗开大了。有人抱着被褥经过窗边，停下来，让提箱的人先走。",
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": false,
+          "masterGain": 0,
+          "airGain": 0.0004857037856709212,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "graduation",
+            "room": "schoolhall",
+            "wind": 0.4608623289117447,
+            "opening": 1,
+            "doorOpen": true,
+            "travel": false,
+            "air": 0.011982420551705363,
+            "dripping": false,
+            "waterDistance": 0.22,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "inThisMoment",
+            "level": 0.56,
+            "tone": 2300,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": true,
+            "paused": false,
+            "wind": 0.4608623289117447,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.3952,
+              "harmony": 0.65,
+              "bass": 0.18431999999999998,
+              "motion": 0.045708240000000004,
+              "air": 0.12243571200000002
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.023533272027353093,
+            "recordingTone": 3981.857152,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "rapid-confirmation",
+      "name": "衣料就位后能开始毕业随行",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "graduation",
+        "act": 0,
+        "room": "dorm",
+        "flags": {
+          "doorOpen": true,
+          "windowOpen": true,
+          "yearsPassed": true,
+          "oldPaint": true,
+          "curtainRemoved": true,
+          "packed": true,
+          "sheetFolded": true,
+          "emptyDesks": true,
+          "keyDetached": false,
+          "dormKeyReturned": false,
+          "coatReady": true,
+          "powerStripGone": true
+        },
+        "time": 30,
+        "eventIndex": 5,
+        "lineIndex": 0,
+        "lineElapsed": 30,
+        "occurred": [
+          "graduation:open-door:0",
+          "graduation:open-door:1",
+          "graduation:new-place:0",
+          "graduation:new-place:1",
+          "graduation:new-place:2",
+          "graduation:new-place:3",
+          "graduation:new-place:4",
+          "graduation:new-place:5",
+          "graduation:new-place:6",
+          "graduation:new-place:7",
+          "graduation:last-sheet:0",
+          "graduation:last-sheet:1",
+          "graduation:last-sheet:2",
+          "graduation:last-sheet:3",
+          "graduation:last-sheet:4",
+          "graduation:power-strip:0",
+          "graduation:power-strip:1",
+          "graduation:power-strip:2",
+          "graduation:power-strip:3",
+          "graduation:power-strip:4",
+          "graduation:power-strip:5",
+          "graduation:empty-dorm:0",
+          "graduation:empty-dorm:1",
+          "graduation:empty-dorm:2",
+          "graduation:empty-dorm:3"
+        ],
+        "unlocked": 2,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 238,
+          "y": 246,
+          "support": "coat",
+          "offset": 0.625
+        },
+        "travel": {
+          "from": "graduation",
+          "to": "movein",
+          "index": 0,
+          "elapsed": 0,
+          "pose": "fold",
+          "foldX": 0,
+          "kind": "graduate"
+        },
+        "transition": null,
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": false,
+        "frozen": false,
+        "replay": false,
+        "ready": false,
+        "currentEvent": null,
+        "currentLine": null,
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": false,
+          "masterGain": 0,
+          "airGain": 0.000026363699362264015,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "graduation",
+            "room": "dorm",
+            "wind": 0.194460994109705,
+            "opening": 1,
+            "doorOpen": true,
+            "travel": false,
+            "air": 0.00155568795287764,
+            "dripping": false,
+            "waterDistance": 0.22,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": "inThisMoment",
+            "level": 0.56,
+            "tone": 2300,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": true,
+            "paused": false,
+            "wind": 0.194460994109705,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.76,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.12905489752952806,
+              "air": 0.10907856880841289
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.04814513389711907,
+            "recordingTone": 3828.8313272858613,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "rapid-confirmation",
+      "name": "随行连续点击遵守最短段落时长",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "graduation",
+        "act": 0,
+        "room": "dorm",
+        "flags": {
+          "doorOpen": true,
+          "windowOpen": true,
+          "yearsPassed": true,
+          "oldPaint": true,
+          "curtainRemoved": true,
+          "packed": true,
+          "sheetFolded": true,
+          "emptyDesks": true,
+          "keyDetached": false,
+          "dormKeyReturned": false,
+          "coatReady": true,
+          "powerStripGone": true
+        },
+        "time": 30,
+        "eventIndex": 5,
+        "lineIndex": 0,
+        "lineElapsed": 30,
+        "occurred": [
+          "graduation:open-door:0",
+          "graduation:open-door:1",
+          "graduation:new-place:0",
+          "graduation:new-place:1",
+          "graduation:new-place:2",
+          "graduation:new-place:3",
+          "graduation:new-place:4",
+          "graduation:new-place:5",
+          "graduation:new-place:6",
+          "graduation:new-place:7",
+          "graduation:last-sheet:0",
+          "graduation:last-sheet:1",
+          "graduation:last-sheet:2",
+          "graduation:last-sheet:3",
+          "graduation:last-sheet:4",
+          "graduation:power-strip:0",
+          "graduation:power-strip:1",
+          "graduation:power-strip:2",
+          "graduation:power-strip:3",
+          "graduation:power-strip:4",
+          "graduation:power-strip:5",
+          "graduation:empty-dorm:0",
+          "graduation:empty-dorm:1",
+          "graduation:empty-dorm:2",
+          "graduation:empty-dorm:3"
+        ],
+        "unlocked": 2,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 238,
+          "y": 246,
+          "support": "coat",
+          "offset": 0.625
+        },
+        "travel": {
+          "from": "graduation",
+          "to": "movein",
+          "index": 0,
+          "elapsed": 0.23999999999999996,
+          "pose": "fold",
+          "foldX": 0,
+          "kind": "graduate"
+        },
+        "transition": null,
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": false,
+        "frozen": false,
+        "replay": false,
+        "ready": false,
+        "currentEvent": null,
+        "currentLine": null,
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": false,
+          "masterGain": 0,
+          "airGain": 0.00038549903547391295,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "graduation",
+            "room": "dorm",
+            "wind": 0.47446099410970505,
+            "opening": 1,
+            "doorOpen": true,
+            "travel": true,
+            "air": 0.01233598584685233,
+            "dripping": false,
+            "waterDistance": 0.22,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": "inThisMoment",
+            "level": 0.56,
+            "tone": 2300,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": true,
+            "paused": false,
+            "wind": 0.47446099410970505,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.76,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.23406848116861148,
+              "air": 0.2621840031440954
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.049076681077641675,
+            "recordingTone": 3989.2457250736643,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "rapid-confirmation",
+      "name": "连续点击后经过最短时长仍可正常推进",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "graduation",
+        "act": 0,
+        "room": "dorm",
+        "flags": {
+          "doorOpen": false,
+          "windowOpen": true,
+          "yearsPassed": true,
+          "oldPaint": true,
+          "curtainRemoved": true,
+          "packed": true,
+          "sheetFolded": true,
+          "emptyDesks": true,
+          "keyDetached": true,
+          "dormKeyReturned": false,
+          "coatReady": true,
+          "powerStripGone": true
+        },
+        "time": 30,
+        "eventIndex": 5,
+        "lineIndex": 0,
+        "lineElapsed": 30,
+        "occurred": [
+          "graduation:open-door:0",
+          "graduation:open-door:1",
+          "graduation:new-place:0",
+          "graduation:new-place:1",
+          "graduation:new-place:2",
+          "graduation:new-place:3",
+          "graduation:new-place:4",
+          "graduation:new-place:5",
+          "graduation:new-place:6",
+          "graduation:new-place:7",
+          "graduation:last-sheet:0",
+          "graduation:last-sheet:1",
+          "graduation:last-sheet:2",
+          "graduation:last-sheet:3",
+          "graduation:last-sheet:4",
+          "graduation:power-strip:0",
+          "graduation:power-strip:1",
+          "graduation:power-strip:2",
+          "graduation:power-strip:3",
+          "graduation:power-strip:4",
+          "graduation:power-strip:5",
+          "graduation:empty-dorm:0",
+          "graduation:empty-dorm:1",
+          "graduation:empty-dorm:2",
+          "graduation:empty-dorm:3"
+        ],
+        "unlocked": 2,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 238,
+          "y": 246,
+          "support": "coat",
+          "offset": 0.625
+        },
+        "travel": {
+          "from": "graduation",
+          "to": "movein",
+          "index": 1,
+          "elapsed": 0,
+          "pose": "fold",
+          "foldX": 0,
+          "kind": "graduate"
+        },
+        "transition": null,
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": false,
+        "frozen": false,
+        "replay": false,
+        "ready": false,
+        "currentEvent": null,
+        "currentLine": null,
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": false,
+          "masterGain": 0,
+          "airGain": 0.00038549903547391295,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 0,
+            "stage": "graduation",
+            "room": "dorm",
+            "wind": 0.47446099410970505,
+            "opening": 1,
+            "doorOpen": true,
+            "travel": true,
+            "air": 0.01233598584685233,
+            "dripping": false,
+            "waterDistance": 0.22,
+            "attenuation": 1,
+            "dialogue": false,
+            "trackId": "inThisMoment",
+            "level": 0.56,
+            "tone": 2300,
+            "intimacy": 0.62,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "departure",
+            "title": "箱子里的一盏灯",
+            "muted": true,
+            "paused": false,
+            "wind": 0.47446099410970505,
+            "progress": 0,
+            "tension": 0,
+            "intimacy": 0.62,
+            "dialogue": false,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.76,
+              "harmony": 0.65,
+              "bass": 0.18048,
+              "motion": 0.23406848116861148,
+              "air": 0.2621840031440954
+            },
+            "layers": 1,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "inThisMoment",
+            "trackTitle": "In This Moment",
+            "trackArtist": "Scott Buckley",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.049076681077641675,
+            "recordingTone": 3989.2457250736643,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "rapid-confirmation",
+      "name": "连续点击测试后仍能正常完成随行",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "stageId": "movein",
+        "act": 1,
+        "room": "room",
+        "flags": {
+          "doorOpen": false,
+          "windowOpen": true,
+          "keysTogether": false,
+          "keyPlaced": false,
+          "cartonsFlat": false,
+          "bedMade": false,
+          "lights": false,
+          "windowLatchFixed": false,
+          "shelfAdded": false,
+          "foldChair": false,
+          "bookMoved": false,
+          "mealBox": false,
+          "mealTaken": false,
+          "waterOff": false,
+          "kitchenWater": true,
+          "bathWater": true,
+          "basinUnderTap": false,
+          "basinAside": false,
+          "basinClean": false,
+          "washerChanged": false,
+          "waterTested": false,
+          "thirdBowl": false,
+          "tableCleared": false,
+          "tableMoved": false,
+          "stoolBorrowed": false,
+          "soupServed": false,
+          "guestsSeated": false,
+          "guestsArrived": false,
+          "guestsAway": false,
+          "stoolReturned": false,
+          "cupsClean": false,
+          "alarmSet": false,
+          "coatReady": false,
+          "dormKeyReturned": true,
+          "handoverDone": true,
+          "cartonBent": true,
+          "movingFriendGone": true
+        },
+        "time": 78.74999999999767,
+        "eventIndex": 4,
+        "lineIndex": 1,
+        "lineElapsed": 2.2499999999998965,
+        "occurred": [
+          "movein:open-window:0",
+          "movein:open-window:1",
+          "movein:open-window:2",
+          "movein:open-window:3",
+          "movein:handover:0",
+          "movein:handover:1",
+          "movein:handover:2",
+          "movein:handover:3",
+          "movein:handover:4",
+          "movein:handover:5",
+          "movein:handover:6",
+          "movein:one-chair:0",
+          "movein:one-chair:1",
+          "movein:one-chair:2",
+          "movein:one-chair:3",
+          "movein:one-chair:4",
+          "movein:friend-leaves:0",
+          "movein:friend-leaves:1",
+          "movein:friend-leaves:2",
+          "movein:make-bed:0"
+        ],
+        "unlocked": 3,
+        "completed": false,
+        "muted": true,
+        "dust": {
+          "x": 674,
+          "y": 262,
+          "support": "coat",
+          "offset": 0.5
+        },
+        "travel": null,
+        "transition": null,
+        "entry": null,
+        "motion": null,
+        "started": true,
+        "paused": false,
+        "frozen": false,
+        "replay": false,
+        "ready": false,
+        "currentEvent": "make-bed",
+        "currentLine": "床单抖开，四角慢慢塞好。枕头靠墙，充电线垂到床脚的插座。",
+        "route": null,
+        "evidence": {},
+        "audio": {
+          "state": "running",
+          "muted": true,
+          "paused": false,
+          "masterGain": 0,
+          "airGain": 0.00002336359648325015,
+          "effectsGain": 0.800000011920929,
+          "voices": 0,
+          "mix": {
+            "act": 1,
+            "stage": "movein",
+            "room": "room",
+            "wind": 0.16319722792087407,
+            "opening": 1,
+            "doorOpen": false,
+            "travel": false,
+            "air": 0.0013055778233669927,
+            "dripping": false,
+            "waterDistance": 0.22,
+            "attenuation": 1,
+            "dialogue": true,
+            "trackId": "clearAir",
+            "level": 0.62,
+            "tone": 2800,
+            "intimacy": 0.3,
+            "musicQuiet": false,
+            "waitingAtTable": false
+          },
+          "score": {
+            "cue": "homecoming",
+            "title": "风又穿堂",
+            "muted": true,
+            "paused": false,
+            "wind": 0.16319722792087407,
+            "progress": 0.16666666666666666,
+            "tension": 0,
+            "intimacy": 0.3,
+            "dialogue": true,
+            "ending": false,
+            "arrangement": {
+              "melody": 0.41600000000000004,
+              "harmony": 0.6866666666666666,
+              "bass": 0.2845333333333333,
+              "motion": 0.03953077478671503,
+              "air": 0.08285286815952785
+            },
+            "layers": 2,
+            "voices": 0,
+            "cachedNotes": 0,
+            "state": "running",
+            "source": "synthesis",
+            "status": "loading",
+            "trackId": "clearAir",
+            "trackTitle": "Clear Air",
+            "trackArtist": "Kevin MacLeod",
+            "position": 0,
+            "recordingVoices": 0,
+            "loopLength": 0,
+            "recordingBuffers": 0,
+            "recordingLevel": 0.028237937654988672,
+            "recordingTone": 5028.438580200577,
+            "loadError": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "multitouch-and-rotation",
+      "name": "双指摇杆与借风可以同时起效",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 264,
+          "y": 263,
+          "support": "window",
+          "offset": 0.49107142857142855
+        },
+        "active": {
+          "x": 293.7084817075979,
+          "y": 243.27684265180073,
+          "support": null,
+          "offset": 0.49107142857142855
+        },
+        "stick": {
+          "active": true,
+          "x": 0.8944271909999159,
+          "y": -0.4472135954999579,
+          "mag": 1,
+          "base": {
+            "x": 80.95779710592227,
+            "y": 789.0211014470389
+          },
+          "zone": {
+            "left": 0,
+            "top": 308.875,
+            "right": 390,
+            "bottom": 844
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "308.875px",
+            "width": "390px",
+            "height": "535px"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "multitouch-and-rotation",
+      "name": "松开借风手指仍保留主摇杆",
+      "passed": true,
+      "detail": {
+        "active": true,
+        "x": 0.8944271909999159,
+        "y": -0.4472135954999579,
+        "mag": 1,
+        "base": {
+          "x": 80.95779710592227,
+          "y": 789.0211014470389
+        },
+        "zone": {
+          "left": 0,
+          "top": 308.875,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "308.875px",
+          "width": "390px",
+          "height": "535px"
+        }
+      }
+    },
+    {
+      "scenario": "multitouch-and-rotation",
+      "name": "松开借风后只保留摇杆本身的抬升分量",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 293.7084817075979,
+          "y": 243.27684265180073,
+          "support": null,
+          "offset": 0.49107142857142855
+        },
+        "after": {
+          "x": 314.8169634151959,
+          "y": 234.1536853036016,
+          "support": null,
+          "offset": 0.49107142857142855
+        }
+      }
+    },
+    {
+      "scenario": "multitouch-and-rotation",
+      "name": "双指取消后摇杆复位",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "scenario": "multitouch-and-rotation",
+      "name": "旋转到短横屏后摇杆区域与输入更新",
+      "passed": true,
+      "detail": {
+        "zone": {
+          "left": 0,
+          "top": 0,
+          "right": 284,
+          "bottom": 320
+        },
+        "stick": {
+          "active": true,
+          "x": 0.9486832980505138,
+          "y": -0.3162277660168379,
+          "mag": 1,
+          "base": {
+            "x": 63.43686765458561,
+            "y": 264.85437744847144
+          },
+          "zone": {
+            "left": 0,
+            "top": 0,
+            "right": 284,
+            "bottom": 320
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "0px",
+            "width": "284px",
+            "height": "320px"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "multitouch-and-rotation",
+      "name": "旋转后松手仍正常复位",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "scenario": "multitouch-and-rotation",
+      "name": "回到竖屏后摇杆区域更新",
+      "passed": true,
+      "detail": {
+        "active": false,
+        "x": 0,
+        "y": 0,
+        "mag": 0,
+        "base": {
+          "x": 63.43686765458561,
+          "y": 264.85437744847144
+        },
+        "zone": {
+          "left": 0,
+          "top": 308.875,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "308.875px",
+          "width": "390px",
+          "height": "535px"
+        }
+      }
+    },
+    {
+      "scenario": "native-lost-pointer-capture",
+      "name": "释放捕获前主摇杆正在移动",
+      "passed": true,
+      "detail": {
+        "active": true,
+        "x": 0.8944271909999159,
+        "y": -0.4472135954999579,
+        "mag": 1,
+        "base": {
+          "x": 80.95779710592227,
+          "y": 789.0211014470389
+        },
+        "zone": {
+          "left": 0,
+          "top": 308.875,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "308.875px",
+          "width": "390px",
+          "height": "535px"
+        }
+      }
+    },
+    {
+      "scenario": "native-lost-pointer-capture",
+      "name": "原生lostpointercapture立即清除摇杆输入",
+      "passed": true,
+      "detail": {
+        "captured": true,
+        "stick": {
+          "active": false,
+          "x": 0,
+          "y": 0,
+          "mag": 0,
+          "base": {
+            "x": 80.95779710592227,
+            "y": 789.0211014470389
+          },
+          "zone": {
+            "left": 0,
+            "top": 308.875,
+            "right": 390,
+            "bottom": 844
+          },
+          "deck": {
+            "display": "block",
+            "left": "0px",
+            "top": "308.875px",
+            "width": "390px",
+            "height": "535px"
+          }
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "id": 2,
+            "target": "stick-deck"
+          },
+          {
+            "type": "gotpointercapture",
+            "id": 2,
+            "target": "stick-deck"
+          },
+          {
+            "type": "pointermove",
+            "id": 2,
+            "target": "stick-deck"
+          },
+          {
+            "type": "lostpointercapture",
+            "id": 2,
+            "target": "stick-deck"
+          },
+          {
+            "type": "pointermove",
+            "id": 2,
+            "target": "stick-deck"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "native-lost-pointer-capture",
+      "name": "丢失捕获后新手势仍能重新开始",
+      "passed": true,
+      "detail": {
+        "active": true,
+        "x": 0.9284766908852593,
+        "y": -0.37139067635410367,
+        "mag": 1,
+        "base": {
+          "x": 75.04254654900423,
+          "y": 791.9829813803983
+        },
+        "zone": {
+          "left": 0,
+          "top": 308.875,
+          "right": 390,
+          "bottom": 844
+        },
+        "deck": {
+          "display": "block",
+          "left": "0px",
+          "top": "308.875px",
+          "width": "390px",
+          "height": "535px"
+        }
+      }
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "name": "游玩时设置与推进控制完整可达 320x480",
+      "passed": true,
+      "detail": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 52,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 96,
+            "bottom": 96,
+            "left": 52
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 105,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 149,
+            "bottom": 96,
+            "left": 105
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 158,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 202,
+            "bottom": 96,
+            "left": 158
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 211,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 255,
+            "bottom": 96,
+            "left": 211
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 264,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 308,
+            "bottom": 96,
+            "left": 264
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 116.328125,
+            "y": 329.984375,
+            "width": 87.34375,
+            "height": 44,
+            "top": 329.984375,
+            "right": 203.671875,
+            "bottom": 373.984375,
+            "left": 116.328125
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 170,
+            "y": 422,
+            "width": 64,
+            "height": 46,
+            "top": 422,
+            "right": 234,
+            "bottom": 468,
+            "left": 170
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 244,
+            "y": 422,
+            "width": 64,
+            "height": 46,
+            "top": 422,
+            "right": 308,
+            "bottom": 468,
+            "left": 244
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "name": "游玩时设置与推进控制完整可达 320x568",
+      "passed": true,
+      "detail": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 52,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 96,
+            "bottom": 96,
+            "left": 52
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 105,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 149,
+            "bottom": 96,
+            "left": 105
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 158,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 202,
+            "bottom": 96,
+            "left": 158
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 211,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 255,
+            "bottom": 96,
+            "left": 211
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 264,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 308,
+            "bottom": 96,
+            "left": 264
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 116.328125,
+            "y": 392.171875,
+            "width": 87.34375,
+            "height": 44,
+            "top": 392.171875,
+            "right": 203.671875,
+            "bottom": 436.171875,
+            "left": 116.328125
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 170,
+            "y": 464,
+            "width": 64,
+            "height": 46,
+            "top": 464,
+            "right": 234,
+            "bottom": 510,
+            "left": 170
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 244,
+            "y": 464,
+            "width": 64,
+            "height": 46,
+            "top": 464,
+            "right": 308,
+            "bottom": 510,
+            "left": 244
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "name": "游玩时设置与推进控制完整可达 480x320",
+      "passed": true,
+      "detail": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 176,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 220,
+            "bottom": 44,
+            "left": 176
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 232,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 276,
+            "bottom": 44,
+            "left": 232
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 288,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 332,
+            "bottom": 44,
+            "left": 288
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 344,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 388,
+            "bottom": 44,
+            "left": 344
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 400,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 444,
+            "bottom": 44,
+            "left": 400
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 218.65625,
+            "y": 188.28125,
+            "width": 67.34375,
+            "height": 30,
+            "top": 188.28125,
+            "right": 286,
+            "bottom": 218.28125,
+            "left": 218.65625
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 318,
+            "y": 212,
+            "width": 68,
+            "height": 50,
+            "top": 212,
+            "right": 386,
+            "bottom": 262,
+            "left": 318
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 400,
+            "y": 212,
+            "width": 68,
+            "height": 50,
+            "top": 212,
+            "right": 468,
+            "bottom": 262,
+            "left": 400
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "name": "游玩时设置与推进控制完整可达 568x320",
+      "passed": true,
+      "detail": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 259.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 303.59375,
+            "bottom": 44,
+            "left": 259.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 315.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 359.59375,
+            "bottom": 44,
+            "left": 315.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 371.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 415.59375,
+            "bottom": 44,
+            "left": 371.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 427.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 471.59375,
+            "bottom": 44,
+            "left": 427.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 483.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 527.59375,
+            "bottom": 44,
+            "left": 483.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 302.25,
+            "y": 179.1875,
+            "width": 67.34375,
+            "height": 30,
+            "top": 179.1875,
+            "right": 369.59375,
+            "bottom": 209.1875,
+            "left": 302.25
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 406,
+            "y": 212,
+            "width": 68,
+            "height": 50,
+            "top": 212,
+            "right": 474,
+            "bottom": 262,
+            "left": 406
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 488,
+            "y": 212,
+            "width": 68,
+            "height": 50,
+            "top": 212,
+            "right": 556,
+            "bottom": 262,
+            "left": 488
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "name": "游玩时设置与推进控制完整可达 667x375",
+      "passed": true,
+      "detail": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 353.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 397.640625,
+            "bottom": 48,
+            "left": 353.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 409.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 453.640625,
+            "bottom": 48,
+            "left": 409.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 465.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 509.640625,
+            "bottom": 48,
+            "left": 465.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 521.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 565.640625,
+            "bottom": 48,
+            "left": 521.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 577.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 621.640625,
+            "bottom": 48,
+            "left": 577.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 364.296875,
+            "y": 236.5,
+            "width": 79.34375,
+            "height": 32,
+            "top": 236.5,
+            "right": 443.640625,
+            "bottom": 268.5,
+            "left": 364.296875
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 505,
+            "y": 267,
+            "width": 68,
+            "height": 50,
+            "top": 267,
+            "right": 573,
+            "bottom": 317,
+            "left": 505
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 587,
+            "y": 267,
+            "width": 68,
+            "height": 50,
+            "top": 267,
+            "right": 655,
+            "bottom": 317,
+            "left": 587
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "name": "游玩时设置与推进控制完整可达 844x390",
+      "passed": true,
+      "detail": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 521.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 565.796875,
+            "bottom": 48,
+            "left": 521.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 577.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 621.796875,
+            "bottom": 48,
+            "left": 577.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 633.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 677.796875,
+            "bottom": 48,
+            "left": 633.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 689.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 733.796875,
+            "bottom": 48,
+            "left": 689.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 745.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 789.796875,
+            "bottom": 48,
+            "left": 745.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 532.453125,
+            "y": 251.5,
+            "width": 79.34375,
+            "height": 32,
+            "top": 251.5,
+            "right": 611.796875,
+            "bottom": 283.5,
+            "left": 532.453125
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 682,
+            "y": 282,
+            "width": 68,
+            "height": 50,
+            "top": 282,
+            "right": 750,
+            "bottom": 332,
+            "left": 682
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 764,
+            "y": 282,
+            "width": 68,
+            "height": 50,
+            "top": 282,
+            "right": 832,
+            "bottom": 332,
+            "left": 764
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gust-button-keyboard",
+      "name": "借风按钮可通过键盘Tab聚焦",
+      "passed": true,
+      "detail": {
+        "id": "gust",
+        "tag": "BUTTON",
+        "text": "借风"
+      }
+    },
+    {
+      "scenario": "gust-button-keyboard",
+      "name": "聚焦借风按钮时按住空格仍可借风",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 264,
+          "y": 263,
+          "support": "window",
+          "offset": 0.49107142857142855
+        },
+        "held": {
+          "x": 274.7499999999999,
+          "y": 249.75000000000003,
+          "support": null,
+          "offset": 0.49107142857142855
+        },
+        "focus": {
+          "id": "gust",
+          "tag": "BUTTON",
+          "text": "借风"
+        }
+      }
+    },
+    {
+      "scenario": "gust-button-keyboard",
+      "name": "借风按钮松开空格后停止抬升",
+      "passed": true,
+      "detail": {
+        "held": {
+          "x": 274.7499999999999,
+          "y": 249.75000000000003,
+          "support": null,
+          "offset": 0.49107142857142855
+        },
+        "released": {
+          "x": 274.90114867714425,
+          "y": 250.50000000000003,
+          "support": null,
+          "offset": 0.49107142857142855
+        }
+      }
+    },
+    {
+      "scenario": "suite",
+      "name": "本轮无运行时异常",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "scenario": "suite",
+      "name": "本轮无脚本或页面资源失败",
+      "passed": false,
+      "detail": [
+        {
+          "scenario": "intro-memories-focus",
+          "url": "http://127.0.0.1:4250/chapter-four-memories.js?v=lights-20261114",
+          "requestId": "90178.20",
+          "timestamp": 12408.000452,
+          "type": "Script",
+          "errorText": "net::ERR_CONNECTION_RESET",
+          "canceled": false
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "dialog-keyboard-focus",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "intro-viewport-matrix",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "touch-cancel-and-modal",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "short-landscape-pause-scroll",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "ending-and-restart-focus",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "rapid-confirmation",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "multitouch-and-rotation",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "intro-memories-focus",
+      "passed": false,
+      "error": "Error: Page did not satisfy !!window.__dustFour && !!window.__dustStick\n    at until (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-ui-stress.mjs:101:9)\n    at async createPage (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-ui-stress.mjs:170:3)\n    at async scenario (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-ui-stress.mjs:287:12)\n    at async file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/chapter-four-ui-stress.mjs:784:3",
+      "state": null
+    },
+    {
+      "name": "native-lost-pointer-capture",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "gameplay-viewport-matrix",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "gust-button-keyboard",
+      "passed": true,
+      "failed": []
+    }
+  ],
+  "errors": [],
+  "resourceFailures": [
+    {
+      "scenario": "intro-memories-focus",
+      "url": "http://127.0.0.1:4250/chapter-four-memories.js?v=lights-20261114",
+      "requestId": "90178.20",
+      "timestamp": 12408.000452,
+      "type": "Script",
+      "errorText": "net::ERR_CONNECTION_RESET",
+      "canceled": false
+    }
+  ],
+  "layouts": [
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "new-320x480",
+      "width": 320,
+      "height": 480,
+      "scrollWidth": 320,
+      "boundary": {
+        "x": 27.671875,
+        "y": 104,
+        "width": 264.65625,
+        "height": 147.984375,
+        "top": 104,
+        "right": 292.328125,
+        "bottom": 251.984375,
+        "left": 27.671875
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 120.96875,
+            "y": 179.9375,
+            "width": 78.0625,
+            "height": 44,
+            "top": 179.9375,
+            "right": 199.03125,
+            "bottom": 223.9375,
+            "left": 120.96875
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "new-320x568",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "boundary": {
+        "x": 13,
+        "y": 104,
+        "width": 294,
+        "height": 164.5,
+        "top": 104,
+        "right": 307,
+        "bottom": 268.5,
+        "left": 13
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 112.890625,
+            "y": 215.390625,
+            "width": 94.203125,
+            "height": 44,
+            "top": 215.390625,
+            "right": 207.09375,
+            "bottom": 259.390625,
+            "left": 112.890625
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "new-568x320",
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "boundary": {
+        "x": 176.5625,
+        "y": 45,
+        "width": 214.875,
+        "height": 120,
+        "top": 45,
+        "right": 391.4375,
+        "bottom": 165,
+        "left": 176.5625
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 244.96875,
+            "y": 106.9375,
+            "width": 78.0625,
+            "height": 44,
+            "top": 106.9375,
+            "right": 323.03125,
+            "bottom": 150.9375,
+            "left": 244.96875
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "new-667x375",
+      "width": 667,
+      "height": 375,
+      "scrollWidth": 667,
+      "boundary": {
+        "x": 184.265625,
+        "y": 49,
+        "width": 298.4375,
+        "height": 167,
+        "top": 49,
+        "right": 482.703125,
+        "bottom": 216,
+        "left": 184.265625
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 275.859375,
+            "y": 163.296875,
+            "width": 115.25,
+            "height": 44,
+            "top": 163.296875,
+            "right": 391.109375,
+            "bottom": 207.296875,
+            "left": 275.859375
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "new-844x390",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "boundary": {
+        "x": 259.4375,
+        "y": 49,
+        "width": 325.109375,
+        "height": 182,
+        "top": 49,
+        "right": 584.546875,
+        "bottom": 231,
+        "left": 259.4375
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 364.359375,
+            "y": 170.796875,
+            "width": 115.25,
+            "height": 44,
+            "top": 170.796875,
+            "right": 479.609375,
+            "bottom": 214.796875,
+            "left": 364.359375
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "new-1440x1000",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "boundary": {
+        "x": 63.21875,
+        "y": 83,
+        "width": 1313.546875,
+        "height": 737.984375,
+        "top": 83,
+        "right": 1376.765625,
+        "bottom": 820.984375,
+        "left": 63.21875
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 662.359375,
+            "y": 515.734375,
+            "width": 115.25,
+            "height": 44,
+            "top": 515.734375,
+            "right": 777.609375,
+            "bottom": 559.734375,
+            "left": 662.359375
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "saved-320x480",
+      "width": 320,
+      "height": 480,
+      "scrollWidth": 320,
+      "boundary": {
+        "x": 27.671875,
+        "y": 104,
+        "width": 264.65625,
+        "height": 147.984375,
+        "top": 104,
+        "right": 292.328125,
+        "bottom": 251.984375,
+        "left": 27.671875
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 74.359375,
+            "y": 179.9375,
+            "width": 78.0625,
+            "height": 44,
+            "top": 179.9375,
+            "right": 152.421875,
+            "bottom": 223.9375,
+            "left": 74.359375
+          },
+          "within": true,
+          "reachable": true
+        },
+        {
+          "id": "continue",
+          "rect": {
+            "x": 160.421875,
+            "y": 179.9375,
+            "width": 85.203125,
+            "height": 44,
+            "top": 179.9375,
+            "right": 245.625,
+            "bottom": 223.9375,
+            "left": 160.421875
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "saved-320x568",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "boundary": {
+        "x": 13,
+        "y": 104,
+        "width": 294,
+        "height": 164.5,
+        "top": 104,
+        "right": 307,
+        "bottom": 268.5,
+        "left": 13
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 61.890625,
+            "y": 215.390625,
+            "width": 94.203125,
+            "height": 44,
+            "top": 215.390625,
+            "right": 156.09375,
+            "bottom": 259.390625,
+            "left": 61.890625
+          },
+          "within": true,
+          "reachable": true
+        },
+        {
+          "id": "continue",
+          "rect": {
+            "x": 170.09375,
+            "y": 215.390625,
+            "width": 88,
+            "height": 44,
+            "top": 215.390625,
+            "right": 258.09375,
+            "bottom": 259.390625,
+            "left": 170.09375
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "saved-568x320",
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "boundary": {
+        "x": 176.5625,
+        "y": 45,
+        "width": 214.875,
+        "height": 120,
+        "top": 45,
+        "right": 391.4375,
+        "bottom": 165,
+        "left": 176.5625
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 198.359375,
+            "y": 106.9375,
+            "width": 78.0625,
+            "height": 44,
+            "top": 106.9375,
+            "right": 276.421875,
+            "bottom": 150.9375,
+            "left": 198.359375
+          },
+          "within": true,
+          "reachable": true
+        },
+        {
+          "id": "continue",
+          "rect": {
+            "x": 284.421875,
+            "y": 106.9375,
+            "width": 85.203125,
+            "height": 44,
+            "top": 106.9375,
+            "right": 369.625,
+            "bottom": 150.9375,
+            "left": 284.421875
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "saved-667x375",
+      "width": 667,
+      "height": 375,
+      "scrollWidth": 667,
+      "boundary": {
+        "x": 184.265625,
+        "y": 49,
+        "width": 298.4375,
+        "height": 167,
+        "top": 49,
+        "right": 482.703125,
+        "bottom": 216,
+        "left": 184.265625
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 210.859375,
+            "y": 163.296875,
+            "width": 115.25,
+            "height": 44,
+            "top": 163.296875,
+            "right": 326.109375,
+            "bottom": 207.296875,
+            "left": 210.859375
+          },
+          "within": true,
+          "reachable": true
+        },
+        {
+          "id": "continue",
+          "rect": {
+            "x": 352.109375,
+            "y": 163.296875,
+            "width": 104,
+            "height": 44,
+            "top": 163.296875,
+            "right": 456.109375,
+            "bottom": 207.296875,
+            "left": 352.109375
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "saved-844x390",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "boundary": {
+        "x": 259.4375,
+        "y": 49,
+        "width": 325.109375,
+        "height": 182,
+        "top": 49,
+        "right": 584.546875,
+        "bottom": 231,
+        "left": 259.4375
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 299.359375,
+            "y": 170.796875,
+            "width": 115.25,
+            "height": 44,
+            "top": 170.796875,
+            "right": 414.609375,
+            "bottom": 214.796875,
+            "left": 299.359375
+          },
+          "within": true,
+          "reachable": true
+        },
+        {
+          "id": "continue",
+          "rect": {
+            "x": 440.609375,
+            "y": 170.796875,
+            "width": 104,
+            "height": 44,
+            "top": 170.796875,
+            "right": 544.609375,
+            "bottom": 214.796875,
+            "left": 440.609375
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "intro-viewport-matrix",
+      "label": "saved-1440x1000",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "boundary": {
+        "x": 63.21875,
+        "y": 83,
+        "width": 1313.546875,
+        "height": 737.984375,
+        "top": 83,
+        "right": 1376.765625,
+        "bottom": 820.984375,
+        "left": 63.21875
+      },
+      "buttons": [
+        {
+          "id": "start",
+          "rect": {
+            "x": 597.359375,
+            "y": 515.734375,
+            "width": 115.25,
+            "height": 44,
+            "top": 515.734375,
+            "right": 712.609375,
+            "bottom": 559.734375,
+            "left": 597.359375
+          },
+          "within": true,
+          "reachable": true
+        },
+        {
+          "id": "continue",
+          "rect": {
+            "x": 738.609375,
+            "y": 515.734375,
+            "width": 104,
+            "height": 44,
+            "top": 515.734375,
+            "right": 842.609375,
+            "bottom": 559.734375,
+            "left": 738.609375
+          },
+          "within": true,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "label": "320x480",
+      "controls": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 52,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 96,
+            "bottom": 96,
+            "left": 52
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 105,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 149,
+            "bottom": 96,
+            "left": 105
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 158,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 202,
+            "bottom": 96,
+            "left": 158
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 211,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 255,
+            "bottom": 96,
+            "left": 211
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 264,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 308,
+            "bottom": 96,
+            "left": 264
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 116.328125,
+            "y": 329.984375,
+            "width": 87.34375,
+            "height": 44,
+            "top": 329.984375,
+            "right": 203.671875,
+            "bottom": 373.984375,
+            "left": 116.328125
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 170,
+            "y": 422,
+            "width": 64,
+            "height": 46,
+            "top": 422,
+            "right": 234,
+            "bottom": 468,
+            "left": 170
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 244,
+            "y": 422,
+            "width": 64,
+            "height": 46,
+            "top": 422,
+            "right": 308,
+            "bottom": 468,
+            "left": 244
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "label": "320x568",
+      "controls": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 52,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 96,
+            "bottom": 96,
+            "left": 52
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 105,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 149,
+            "bottom": 96,
+            "left": 105
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 158,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 202,
+            "bottom": 96,
+            "left": 158
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 211,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 255,
+            "bottom": 96,
+            "left": 211
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 264,
+            "y": 52,
+            "width": 44,
+            "height": 44,
+            "top": 52,
+            "right": 308,
+            "bottom": 96,
+            "left": 264
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 116.328125,
+            "y": 392.171875,
+            "width": 87.34375,
+            "height": 44,
+            "top": 392.171875,
+            "right": 203.671875,
+            "bottom": 436.171875,
+            "left": 116.328125
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 170,
+            "y": 464,
+            "width": 64,
+            "height": 46,
+            "top": 464,
+            "right": 234,
+            "bottom": 510,
+            "left": 170
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 244,
+            "y": 464,
+            "width": 64,
+            "height": 46,
+            "top": 464,
+            "right": 308,
+            "bottom": 510,
+            "left": 244
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "label": "480x320",
+      "controls": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 176,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 220,
+            "bottom": 44,
+            "left": 176
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 232,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 276,
+            "bottom": 44,
+            "left": 232
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 288,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 332,
+            "bottom": 44,
+            "left": 288
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 344,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 388,
+            "bottom": 44,
+            "left": 344
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 400,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 444,
+            "bottom": 44,
+            "left": 400
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 218.65625,
+            "y": 188.28125,
+            "width": 67.34375,
+            "height": 30,
+            "top": 188.28125,
+            "right": 286,
+            "bottom": 218.28125,
+            "left": 218.65625
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 318,
+            "y": 212,
+            "width": 68,
+            "height": 50,
+            "top": 212,
+            "right": 386,
+            "bottom": 262,
+            "left": 318
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 400,
+            "y": 212,
+            "width": 68,
+            "height": 50,
+            "top": 212,
+            "right": 468,
+            "bottom": 262,
+            "left": 400
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "label": "568x320",
+      "controls": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 259.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 303.59375,
+            "bottom": 44,
+            "left": 259.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 315.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 359.59375,
+            "bottom": 44,
+            "left": 315.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 371.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 415.59375,
+            "bottom": 44,
+            "left": 371.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 427.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 471.59375,
+            "bottom": 44,
+            "left": 427.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 483.59375,
+            "y": 0,
+            "width": 44,
+            "height": 44,
+            "top": 0,
+            "right": 527.59375,
+            "bottom": 44,
+            "left": 483.59375
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 302.25,
+            "y": 179.1875,
+            "width": 67.34375,
+            "height": 30,
+            "top": 179.1875,
+            "right": 369.59375,
+            "bottom": 209.1875,
+            "left": 302.25
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 406,
+            "y": 212,
+            "width": 68,
+            "height": 50,
+            "top": 212,
+            "right": 474,
+            "bottom": 262,
+            "left": 406
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 488,
+            "y": 212,
+            "width": 68,
+            "height": 50,
+            "top": 212,
+            "right": 556,
+            "bottom": 262,
+            "left": 488
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "label": "667x375",
+      "controls": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 353.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 397.640625,
+            "bottom": 48,
+            "left": 353.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 409.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 453.640625,
+            "bottom": 48,
+            "left": 409.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 465.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 509.640625,
+            "bottom": 48,
+            "left": 465.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 521.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 565.640625,
+            "bottom": 48,
+            "left": 521.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 577.640625,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 621.640625,
+            "bottom": 48,
+            "left": 577.640625
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 364.296875,
+            "y": 236.5,
+            "width": 79.34375,
+            "height": 32,
+            "top": 236.5,
+            "right": 443.640625,
+            "bottom": 268.5,
+            "left": 364.296875
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 505,
+            "y": 267,
+            "width": 68,
+            "height": 50,
+            "top": 267,
+            "right": 573,
+            "bottom": 317,
+            "left": 505
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 587,
+            "y": 267,
+            "width": 68,
+            "height": 50,
+            "top": 267,
+            "right": 655,
+            "bottom": 317,
+            "left": 587
+          },
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "scenario": "gameplay-viewport-matrix",
+      "label": "844x390",
+      "controls": [
+        {
+          "id": "chapters",
+          "rect": {
+            "x": 521.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 565.796875,
+            "bottom": 48,
+            "left": 521.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "memories",
+          "rect": {
+            "x": 577.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 621.796875,
+            "bottom": 48,
+            "left": 577.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "sound",
+          "rect": {
+            "x": 633.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 677.796875,
+            "bottom": 48,
+            "left": 633.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "pause",
+          "rect": {
+            "x": 689.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 733.796875,
+            "bottom": 48,
+            "left": 689.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "fullscreen",
+          "rect": {
+            "x": 745.796875,
+            "y": 4,
+            "width": 44,
+            "height": 44,
+            "top": 4,
+            "right": 789.796875,
+            "bottom": 48,
+            "left": 745.796875
+          },
+          "reachable": true
+        },
+        {
+          "id": "next",
+          "rect": {
+            "x": 532.453125,
+            "y": 251.5,
+            "width": 79.34375,
+            "height": 32,
+            "top": 251.5,
+            "right": 611.796875,
+            "bottom": 283.5,
+            "left": 532.453125
+          },
+          "reachable": true
+        },
+        {
+          "id": "gust",
+          "rect": {
+            "x": 682,
+            "y": 282,
+            "width": 68,
+            "height": 50,
+            "top": 282,
+            "right": 750,
+            "bottom": 332,
+            "left": 682
+          },
+          "reachable": true
+        },
+        {
+          "id": "interact",
+          "rect": {
+            "x": 764,
+            "y": 282,
+            "width": 68,
+            "height": 50,
+            "top": 282,
+            "right": 832,
+            "bottom": 332,
+            "left": 764
+          },
+          "reachable": true
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "intro-new-320x480.png",
+    "intro-new-320x568.png",
+    "intro-new-568x320.png",
+    "intro-new-667x375.png",
+    "intro-new-844x390.png",
+    "intro-new-1440x1000.png",
+    "intro-saved-320x480.png",
+    "intro-saved-320x568.png",
+    "intro-saved-568x320.png",
+    "intro-saved-667x375.png",
+    "intro-saved-844x390.png",
+    "intro-saved-1440x1000.png",
+    "short-landscape-resumed.png",
+    "gameplay-320x480.png",
+    "gameplay-320x568.png",
+    "gameplay-480x320.png",
+    "gameplay-568x320.png",
+    "gameplay-667x375.png",
+    "gameplay-844x390.png"
+  ]
+}

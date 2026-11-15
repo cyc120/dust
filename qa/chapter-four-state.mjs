@@ -437,17 +437,52 @@ check('moving table and book geometry follows a saved intermediate progress', ()
     const start = rentalLayout(prior)[id];
     const finish = rentalLayout(state)[id];
     assert.notEqual(start.x, finish.x);
-    state.motion = { id, progress: .37 };
-    const middle = rentalLayout(state)[id];
-    assert.ok(middle.x > Math.min(start.x, finish.x) && middle.x < Math.max(start.x, finish.x), `${id} moves continuously`);
-    const surface = getGeometry('room', state).surfaces.find(item => item.id === id);
-    assert.ok(surface);
-    supported(state, 'room', id, .63);
-    const copy = restored(state);
-    assert.deepEqual(copy.motion, state.motion, `${id} motion restores`);
-    assert.deepEqual(rentalLayout(copy)[id], middle, `${id} transform resumes at the saved position`);
-    assert.deepEqual(copy.dust, state.dust, `${id} relative support restores`);
+    let previous = start;
+    for (let step = 0; step <= 100; step++) {
+      state.motion = { id, progress: step / 100 };
+      const position = rentalLayout(state)[id];
+      const moved = Math.hypot(position.x - previous.x, (position.y ?? position.top) - (previous.y ?? previous.top));
+      assert.ok(moved <= 2.1, `${id} follows a continuous two-dimensional path at ${step}%`);
+      if (step === 0) assert.deepEqual(position, start, `${id} motion begins at the original position`);
+      if (step === 100) assert.deepEqual(position, finish, `${id} motion ends at its settled position`);
+      previous = position;
+    }
+    for (const progress of [.37, .5, .73]) {
+      state.motion = { id, progress };
+      const middle = rentalLayout(state)[id];
+      if (id === 'book' && progress < .5) {
+        assert.equal(middle.x, start.x, 'book stays beside the table while being lifted');
+        assert.ok(middle.y < start.y && middle.y > finish.y, 'book rises before crossing the shelf');
+      } else if (id === 'book') {
+        assert.equal(middle.y, finish.y, 'book slides only after reaching shelf height');
+        if (progress === .5) assert.equal(middle.x, start.x, 'book reaches shelf height at the path bend');
+        else assert.ok(middle.x > Math.min(start.x, finish.x) && middle.x < Math.max(start.x, finish.x), 'book slides toward its final shelf position');
+      } else {
+        assert.ok(middle.x > Math.min(start.x, finish.x) && middle.x < Math.max(start.x, finish.x), 'table moves toward its settled position');
+        assert.equal(middle.top, start.top, 'table keeps its surface height');
+      }
+      const surface = getGeometry('room', state).surfaces.find(item => item.id === id);
+      assert.ok(surface);
+      supported(state, 'room', id, .63);
+      const copy = restored(state);
+      assert.deepEqual(copy.motion, state.motion, `${id} motion restores at ${progress}`);
+      assert.deepEqual(rentalLayout(copy)[id], middle, `${id} transform resumes at the saved position`);
+      assert.deepEqual(copy.dust, state.dust, `${id} relative support restores`);
+    }
   }
+});
+
+check('prepared water cups remain through the visit and later guest periods', () => {
+  const state = createState('visit');
+  assert.notEqual(state.flags.twoCupsReady, true);
+  drain(state);
+  assert.equal(state.flags.twoCupsReady, true, 'water cups have been prepared before the guests eat');
+  for (const id of ['lunch', 'afternoon', 'home-night']) {
+    assert.equal(enterStage(state, id), true);
+    assert.equal(state.flags.twoCupsReady, true, `${id} keeps the prepared cups`);
+  }
+  drain(state);
+  assert.equal(state.flags.cupsClean, true, 'evening cleaning replaces the water cups with three clean inverted cups');
 });
 
 check('closed entrance collision retains a legal side and regions remain disconnected', () => {

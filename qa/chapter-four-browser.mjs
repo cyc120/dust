@@ -251,6 +251,10 @@ try {
   await click(page, '#stay');
   await page.evaluate('window.__dustFour.save()');
   const endingPosition = (await page.snapshot()).dust;
+  report.completedReload = {
+    savedBefore: await page.evaluate('JSON.parse(localStorage.getItem("dust.chapter.four.v1"))'),
+    snapshotBefore: await page.snapshot(),
+  };
   await page.call('Page.reload');
   await eventually(page, '!!window.__dustFour && !document.getElementById("continue").hidden', 'Completed continuation missing');
   await click(page, '#continue');
@@ -347,6 +351,28 @@ try {
   check('正常浏览器流程无未捕获异常', report.errors.length === 0, report.errors);
 } catch (error) {
   report.failure = error.stack;
+  report.failureDiagnostics = [];
+  for (const page of pages) {
+    try {
+      const state = await page.evaluate(`(() => ({
+        href: location.href, ready: document.readyState, hidden: document.hidden,
+        continueHidden: document.getElementById('continue')?.hidden,
+        introHidden: document.getElementById('intro')?.hidden,
+        apiReady: !!window.__dustFour,
+        snapshot: window.__dustFour?.snapshot(),
+        saved: localStorage.getItem('dust.chapter.four.v1'),
+        scripts: [...document.scripts].map(script => ({ src: script.src, type: script.type })),
+        resources: performance.getEntriesByType('resource').map(item => ({
+          name: item.name, start: item.startTime, duration: item.duration, transfer: item.transferSize,
+        })),
+      }))()`);
+      const network = page.events.filter(event => ['Network.requestWillBeSent', 'Network.responseReceived', 'Network.loadingFinished', 'Network.loadingFailed'].includes(event.method));
+      report.failureDiagnostics.push({ page: page.label, state, network });
+      await screenshot(page, page.label + '-failure');
+    } catch (diagnosticError) {
+      report.failureDiagnostics.push({ page: page.label, error: diagnosticError.stack });
+    }
+  }
   process.exitCode = 1;
   console.error(error.stack);
 } finally {

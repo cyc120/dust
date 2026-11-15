@@ -1,0 +1,7 @@
+{
+  "checks": 427,
+  "sampledStates": 106,
+  "sampledPositions": 135986,
+  "sampledOpenExits": 662,
+  "failures": []
+}

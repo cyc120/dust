@@ -19,11 +19,13 @@ export function rentalLayout(state = {}) {
   const progress = Math.max(0, Math.min(1, Number(state.motion?.progress) || 0));
   const tableProgress = state.motion?.id === 'table' ? progress : flags.tableMoved ? 1 : 0;
   const table = { x: 91 + 130 * tableProgress, top: 307, w: 222, depth: 18, floor: 414 };
-  const chair = { x: flags.tableMoved ? 306 : 177, seat: 360, floor: 414, w: 43 };
+  const chair = { x: 177 + 129 * tableProgress, seat: 360, floor: 414, w: 43 };
   const bookProgress = state.motion?.id === 'book' ? progress : flags.bookMoved && flags.shelfAdded ? 1 : 0;
+  const liftProgress = Math.min(1, bookProgress * 2);
+  const slideProgress = Math.max(0, bookProgress * 2 - 1);
   const book = {
-    x: table.x + 48 + (40 - table.x - 48) * bookProgress,
-    y: table.top - 7 + (220 - table.top + 7) * bookProgress,
+    x: table.x + 48 + (40 - table.x - 48) * slideProgress,
+    y: table.top - 7 + (220 - table.top + 7) * liftProgress,
     w: 39 - 4 * bookProgress,
     h: 6,
   };
@@ -65,12 +67,14 @@ export function getGeometry(room, state = {}) {
       result.colliders.push(solid(412, 370, 53, 45));
     }
     if (flags.stoolBorrowed && !flags.stoolReturned) result.surfaces.push(surface('stool', table.x + table.w + 20, table.x + table.w + 58, 364));
+    if (flags.foldChair && flags.foldChairOpen && state.motion?.id !== 'table') result.surfaces.push(surface('fold-chair', table.x - 43.5, table.x - 4.5, 360));
     result.exits = [exit('room-hall', 'hall', 748, 272, 384, 390)];
     result.colliders.push(solid(table.x, table.top + 4, table.w, 10), solid(table.x + 7, table.top + 14, 6, table.floor - table.top - 14), solid(table.x + table.w - 13, table.top + 14, 6, table.floor - table.top - 14), solid(bed.x, bed.y + 7, bed.w, 45), solid(667, 180, 5, 54));
     if (flags.shelfAdded) result.colliders.push(solid(shelf.x, shelf.y + 5, shelf.w, shelf.floor - shelf.y - 5));
     result.spawn = { x: table.x + 18, y: table.top - 1 };
   } else if (room === 'hall') {
-    result.surfaces = [surface('lintel', 307, 446, 104), surface('hook', 563, 586, 185), surface('ledge', 36, 122, 245), surface('fold-chair', 593, 636, 310)];
+    result.surfaces = [surface('lintel', 307, 446, 104), surface('hook', 563, 586, 185), surface('ledge', 36, 122, 245)];
+    if (flags.foldChair && !flags.foldChairOpen) result.surfaces.push(surface('fold-chair', 593, 636, 310));
     result.targets = [target('door', '入户门边', 378, 104, 'lintel'), target('coat', '门旁衣钩', 575, 185, 'hook')];
     result.exits = [exit('hall-room', 'room', 384, 402, 721, 272), exit('hall-kitchen', 'kitchen', 40, 282, 721, 290), exit('hall-bath', 'bath', 725, 282, 58, 285), exit('entrance', 'landing', 377, 298, 513, 326, flags.doorOpen !== false)];
     result.colliders = [solid(302, 105, 7, 222), solid(439, 105, 7, 222), solid(37, 250, 85, 14)];
@@ -139,9 +143,11 @@ export function constrainPoint(room, from, desired, state = {}) {
   // Restoring a moved or closed object keeps dust on the nearest legal side.
   for (const box of boxes) {
     if (!contains(point, box)) continue;
-    const candidates = [{ x: box.x - 2, y: point.y }, { x: box.x + box.w + 2, y: point.y }, { x: point.x, y: box.y - 2 }, { x: point.x, y: box.y + box.h + 2 }];
+    const candidates = [{ x: box.x - 2, y: point.y }, { x: box.x + box.w + 2, y: point.y }, { x: point.x, y: box.y - 2 }, { x: point.x, y: box.y + box.h + 2 }]
+      .map(candidate => ({ x: clamp(candidate.x, 12, 756), y: clamp(candidate.y, 19, 418) }))
+      .filter(candidate => !boxes.some(other => contains(candidate, other)));
     candidates.sort((a, b) => Math.hypot(a.x - point.x, a.y - point.y) - Math.hypot(b.x - point.x, b.y - point.y));
-    point = candidates.find(candidate => !boxes.some(other => contains(candidate, other))) || point;
+    point = candidates[0] || point;
   }
   const dx = destination.x - point.x, dy = destination.y - point.y;
   const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 3));
