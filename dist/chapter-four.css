@@ -42,6 +42,7 @@
 .c4-caption button span { margin-left:10px; }
 .c4-context,.c4-travel-actions { display:flex; flex-wrap:wrap; gap:9px 20px; justify-content:center; align-items:center; }
 .c4-context button,.c4-travel-actions button { min-height:44px; padding:8px 14px; color:#dfc79b; font-family:var(--serif); font-size:13px; letter-spacing:1px; border-bottom:1px solid #b69a6359; }
+.c4-action-key { margin-left:10px; color:#a99777; font-family:var(--sans); font-size:10px; letter-spacing:0; }
 .c4-travel-actions button[aria-pressed="true"] { color:#fff0cd; border-color:#e5c789; }
 .c4-footline { display:flex; position:relative; z-index:3; justify-content:space-between; align-items:center; gap:18px; min-height:48px; padding-top:7px; border-top:1px solid #4b423366; color:#998d76; font-size:10px; letter-spacing:1px; }
 .c4-status { display:flex; align-items:center; gap:14px; white-space:nowrap; }
@@ -167,7 +168,20 @@
   .c4-touch .pad-actions { pointer-events:auto; }
   .c4-body .stick-deck { display:block; }
   .c4-reading,.c4-footline { touch-action:none; }
+  .c4-action-key { display:none; }
   .c4-intro small { font-size:0; }
   .c4-intro small::after { content:'拖动画面，或在下方按住移动'; font-size:10px; }
+}
+@media(orientation:landscape) and (max-height:360px) {
+  .c4-experience { padding-top:0; padding-bottom:4px; }
+  .c4-experience .masthead { height:36px; }
+  .c4-stage { max-height:calc(100svh - 190px); min-height:100px; }
+  .c4-reading { width:calc(100% - 164px); min-height:78px; padding:3px 6px; }
+  .c4-caption p { font-size:13px; line-height:1.4; }
+  .c4-caption button { min-height:30px; padding:2px 8px; }
+  .c4-context,.c4-travel-actions { gap:6px 8px; }
+  .c4-context button,.c4-travel-actions button { min-height:36px; padding:4px 8px; font-size:11px; }
+  .c4-footline { min-height:28px; }
+  .c4-footline>button { min-height:28px; }
 }
 @media(prefers-reduced-motion:reduce) { .c4-act-card { transition:none; } }

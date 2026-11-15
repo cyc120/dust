@@ -1,5 +1,5 @@
 import { fade, glide } from './music.js?v=score-4';
-import { SceneMusic } from './recorded-music.js?v=recordings-4';
+import { SceneMusic } from './recorded-music.js?v=programme-1';
 import { resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
 
 // Wind, cloth and the original score share one output and one user gesture.

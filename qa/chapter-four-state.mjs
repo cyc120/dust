@@ -462,6 +462,55 @@ check('closed entrance collision retains a legal side and regions remain disconn
   assert.equal(findRoute('office', 'kitchen', state), null);
 });
 
+check('every authored checkpoint can resume on each room support and reach its defined next period', () => {
+  let checkpoints = 0;
+  let departures = 0;
+  for (const stage of STAGES) {
+    const state = createState(stage.id);
+    const rooms = Object.values(ROOMS).filter(room => room.region === stage.region);
+    for (let line = 0; line < 400; line++) {
+      for (const room of rooms) {
+        for (const surface of getGeometry(room.id, state).surfaces) {
+          const raw = serializeState(state);
+          raw.room = room.id;
+          raw.dust = {
+            x: surface.x1 + (surface.x2 - surface.x1) * .37,
+            y: surface.y - 2, support: surface.id, offset: .37,
+          };
+          const copy = restoreState(raw);
+          assert.equal(copy.room, room.id, `${stage.id} preserves the room at refresh`);
+          assert.deepEqual(copy.dust, raw.dust);
+          assert.deepEqual(copy.flags, state.flags);
+          drain(copy);
+          assert.equal(storyReady(copy), true, `${stage.id}/${room.id} finishes while observed elsewhere`);
+          const next = stage.next;
+          if (next?.kind === 'travel') {
+            assert.ok(findRoute(copy.room, next.target.room, copy), `${stage.id}/${room.id} can return to clothing`);
+            assert.equal(beginTravel(copy), true);
+            for (let segment = 0; copy.travel && segment < 20; segment++) tickTravel(copy, 30);
+            assert.equal(copy.travel, null);
+            assert.equal(copy.stageId, next.id);
+            departures++;
+          } else if (next) {
+            if (next.kind === 'finish') copy.completed = true;
+            assert.equal(beginTransition(copy, next.id), true);
+            tickTransition(copy, .6);
+            tickTransition(copy, .6);
+            assert.equal(copy.stageId, next.id);
+            assert.equal(copy.room, room.id, 'a rest keeps the actual side of a door');
+            assert.deepEqual(copy.dust, raw.dust);
+            departures++;
+          }
+          checkpoints++;
+        }
+      }
+      if (!eventOf(state)) break;
+      commitLine(state);
+    }
+  }
+  return { checkpoints, departures };
+});
+
 console.log(JSON.stringify({ passed: checks.filter(item => item.passed).length,
   failed: failures.length, checks, failures }, null, 2));
 if (failures.length) process.exitCode = 1;

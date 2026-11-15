@@ -1,5 +1,5 @@
 import { fade } from './music.js?v=score-4';
-import { SceneMusic } from './recorded-music.js?v=recordings-4';
+import { SceneMusic } from './recorded-music.js?v=programme-1';
 import { homeWindowOpening, resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
 
 const ACT_CUES = ['river', 'questions', 'adolescence', 'threshold', 'distance', 'homecoming'];

@@ -2,7 +2,7 @@ import {drawBedroom,BEDROOM_ANCHORS} from './home-bedroom.js?v=geometry-2';
 import {drawCommonRoom,COMMON_ANCHORS} from './home-common.js?v=geometry-2';
 import {DUST_BOUNDS,surfacesFor,surfaceY,supportAt,settlePoint,resolveLanding,transferPoint} from './home-geometry.js?v=geometry-2';
 import {ACTS,ROOM_NAMES,DEFAULT_ROOM_FOCUS} from './home-story.js?v=home-1';
-import {HomeSound} from './home-sound.js?v=mix-4';
+import {HomeSound} from './home-sound.js?v=programme-1';
 import {initMemories} from './memories.js?v=lights-memories-20261114';
 import {initFloatingStick} from './floating-stick.js?v=float-stick-3';
 const $=id=>document.getElementById(id),canvas=$('home-world'),ctx=canvas.getContext('2d',{alpha:false});

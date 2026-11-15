@@ -1,4 +1,4 @@
-import { ROOMS, getGeometry, findRoute, pathInside, rentalLayout } from '../dist/chapter-four-geometry.js';
+import { ROOMS, getGeometry, findRoute, pathInside, rentalLayout, constrainPoint } from '../dist/chapter-four-geometry.js';
 import { drawFourScene, drawFourTravel, travelDustPosition } from '../dist/chapter-four-scenes.js';
 import { STAGES } from '../dist/chapter-four-story.js';
 import { characterPose } from '../dist/chapter-three-figures.js';
@@ -63,5 +63,82 @@ for (const stage of STAGES) {
     verify(`${stage.id} departure target`, geometry.targets.some(target => target.id === stage.next.target.id), stage.next.target);
   }
 }
-console.log(JSON.stringify({ checks, failures }, null, 2));
+
+const kitchenState = { stageId: 'movein', flags: { doorOpen: true } };
+for (const destination of [{ x: 208, y: 303 }, { x: 744, y: 287 }]) {
+  const start = { x: 208, y: 340 };
+  const route = pathInside('kitchen', start, destination, kitchenState);
+  verify('kitchen under-sink route exists', !!route, { start, destination });
+  if (!route) continue;
+  verify('kitchen under-sink route uses legal bottom clearance', route.some(point => point.y === 418), route);
+  let point = start;
+  let clear = true;
+  for (const waypoint of route) {
+    const from = point;
+    const steps = Math.max(1, Math.ceil(Math.hypot(waypoint.x - from.x, waypoint.y - from.y) / 2));
+    for (let step = 1; step <= steps; step++) {
+      const desired = { x: from.x + (waypoint.x - from.x) * step / steps, y: from.y + (waypoint.y - from.y) * step / steps };
+      point = constrainPoint('kitchen', point, desired, kitchenState);
+      if (Math.hypot(point.x - desired.x, point.y - desired.y) > 1e-5) clear = false;
+    }
+  }
+  verify('kitchen boundary route does not cross a solid', clear && Math.hypot(point.x - destination.x, point.y - destination.y) < .01, { point, destination });
+}
+const boundary = constrainPoint('kitchen', { x: 18.9, y: 417.999999999999 }, { x: 18.9, y: 417.999999999999 }, kitchenState);
+verify('roundoff reaches the exact floor boundary', boundary.y === 418, boundary);
+
+const states = new Map();
+function rememberState(stage, flags, motion = null) {
+  const state = { stageId: stage.id, act: stage.act, flags: { ...flags }, motion };
+  states.set(JSON.stringify(state), state);
+}
+for (const stage of STAGES) {
+  const flags = { ...stage.initial };
+  rememberState(stage, flags);
+  for (const event of stage.events) {
+    for (const line of event.lines) {
+      Object.assign(flags, line.effects || {});
+      rememberState(stage, flags);
+      for (const id of ['table', 'book']) {
+        if (line.effects?.[id + 'Moved'] !== true) continue;
+        for (const progress of [0, .25, .5, .75, 1]) rememberState(stage, flags, { id, progress });
+      }
+    }
+    Object.assign(flags, event.effects || {});
+    rememberState(stage, flags);
+  }
+}
+let sampledPositions = 0;
+let sampledOpenExits = 0;
+const unreachable = [];
+for (const state of states.values()) {
+  const region = STAGES.find(stage => stage.id === state.stageId).region;
+  for (const room of Object.keys(ROOMS).filter(id => ROOMS[id].region === region)) {
+    const geometry = getGeometry(room, state);
+    for (const opening of geometry.exits.filter(exit => exit.open)) {
+      sampledOpenExits++;
+      if (!pathInside(room, geometry.spawn, opening, state) && unreachable.length < 20) {
+        unreachable.push({ stage: state.stageId, room, opening, from: geometry.spawn, motion: state.motion });
+      }
+    }
+    for (let x = 16; x <= 752; x += 32) {
+      for (let y = 20; y <= 416; y += 32) {
+        const from = { x, y };
+        const legal = constrainPoint(room, from, from, state);
+        if (Math.hypot(legal.x - x, legal.y - y) > .01) continue;
+        sampledPositions++;
+        const nearest = geometry.surfaces.map(surface => {
+          const x = Math.max(surface.x1, Math.min(surface.x2, from.x));
+          const point = { x, y: surface.y - 2 };
+          return { ...point, distance: Math.hypot(point.x - from.x, point.y - from.y) };
+        }).sort((a, b) => a.distance - b.distance)[0];
+        if (!nearest || !pathInside(room, from, nearest, state) || !pathInside(room, from, geometry.spawn, state)) {
+          if (unreachable.length < 20) unreachable.push({ stage: state.stageId, room, from, nearest, motion: state.motion });
+        }
+      }
+    }
+  }
+}
+verify('all authored states and moving surfaces retain settlement and room access', unreachable.length === 0, unreachable);
+console.log(JSON.stringify({ checks, sampledStates: states.size, sampledPositions, sampledOpenExits, failures }, null, 2));
 if (failures.length) process.exitCode = 1;

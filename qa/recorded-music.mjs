@@ -241,7 +241,7 @@ async function testTransport() {
     const live=await mount('actual-files');live.update(cueA);
     check('A fresh recording starts in an asynchronous loading state',live.snapshot().status==='loading',live.snapshot());
     await until(()=>live.snapshot().status==='ready'&&live.snapshot().source==='recording','complete recording decode');
-    await until(()=>live.snapshot().position>2.5,'recording intro');
+    await until(()=>live.snapshot().position>3.2,'recording intro');
     const actualSignal=await signal(live);result.states.actual={snapshot:live.snapshot(),signal:actualSignal};
     check('The real fetched recording produces finite audible output below clipping',actualSignal.finite&&
       actualSignal.rms>.000001&&actualSignal.peak<.7,result.states.actual);
@@ -326,7 +326,7 @@ async function testTransport() {
       const cue=trackEntries.find(([,track])=>track===id)?.[0];
       const session=await mount('actual-'+id);session.update(cue);
       await until(()=>session.snapshot().source==='recording'&&session.snapshot().status==='ready',id+' decode');
-      await until(()=>session.snapshot().position>2.5,id+' intro');
+      await until(()=>session.snapshot().position>3.2,id+' intro');
       const output=await signal(session);result.states.assetOutput[id]=output;
       check(id+' produces real recorded output below clipping',output.finite&&output.rms>.000001&&output.peak<.7,
         {snapshot:session.snapshot(),signal:output});await session.close();

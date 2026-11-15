@@ -2,7 +2,7 @@
 
 2026-11-12 三章全量巡检见[巡检报告](qa/全量巡检-20261112.md)，包含已修问题、验证证据和与设定稿仍有差异的空间、调度与记忆方案。
 
-四章可玩的像素叙事游戏，从荒漠走到普通人的生活。所有旁白与对白均为文字，没有合成语音、对白录音或语音接口。当前配乐接入四首经 CC BY 4.0 授权的完整录音，与二十段原创合成 cue 共同覆盖四章。录音随场景、风势、剧情进度和对白调整音量与滤波，原创配乐保留旋律、和声、低音、流动音型与气息五声部及四轮变奏。音乐文件随站点提供，加载期间及录音不可用时由对应原创谱例接续。风声与生活声继续由本地 Web Audio 生成，室内闭窗时风声归零，柔和音乐继续。
+四章可玩的像素叙事游戏，从荒漠走到普通人的生活。所有旁白与对白均为文字，没有合成语音、对白录音或语音接口。当前配乐接入七首经 CC BY 4.0 授权的录音，其中六首保留完整曲目，《Hymn to the Dawn》使用96秒日出场景版，与二十段原创合成 cue 共同覆盖四章。录音随场景、风势、剧情进度和对白调整音量与滤波，原创配乐保留旋律、和声、低音、流动音型与气息五声部及四轮变奏。音乐文件随站点提供，加载期间及录音不可用时由对应原创谱例接续。风声与生活声继续由本地 Web Audio 生成，室内闭窗时风声归零，柔和音乐继续。
 
 第二章《穿堂风》从第一章结尾接入，也可以在首页直接进入。六幕依次走过4岁、8岁、12—13岁、15—16岁与17—18岁的同一个家；七个房间以实际门路相连，可以自由巡视。美术继续使用逐像素绘制的木纹、棉帘、柔光与克制的生活声音。
 
@@ -70,11 +70,11 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 - 到达新场景时自动保存本地进度；重新打开可选择「接着上次的风」。暂停页可重访已到过的片段，并用「回到原来的进度」返回主线。重访期间保留原主线存档，已完成章节刷新后仍可回到结章。
 - 结尾可以从头重走，或留在屋里继续漂浮。
 
-正式录音包括 Kevin MacLeod《Clear Air》、Scott Buckley《Reverie》《Hiraeth》与 Chris Zabriskie《Cylinder Five》，均采用 CC BY 4.0。轻吉他与软钢琴方向使用《Clear Air》作为《Tenderness》的免费授权替代。游戏章节目录中的“音乐鸣谢”可打开四首完整试听、作者来源与许可，页面位于 `dist/music-credits.html`。录音场景分配、原创 cue 与回退表、创作取舍和复查方法记在音乐设计中。[音乐鸣谢与试听](dist/music-credits.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [音乐设计](音乐设计.md)
+正式录音包括 Kevin MacLeod《Clear Air》、Scott Buckley《Reverie》《Hiraeth》《In This Moment》《Solace》《Hymn to the Dawn》与 Chris Zabriskie《Cylinder Five》，均采用 CC BY 4.0。《Clear Air》保留轻吉他与软钢琴方向，《In This Moment》《Solace》使用完整曲目。《Hymn to the Dawn》为第三章草原日出选用原作0—96秒，末6秒平滑淡出。音乐鸣谢页提供六首全曲与日出场景版试听，作者官网提供完整原作。[音乐鸣谢与试听](dist/music-credits.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [音乐设计](音乐设计.md)
 
-同一录音在换房或相邻 cue 之间继续播放，换曲时交叠淡化，循环时末尾3.2秒折回开头。对白将录音目标音量收至48%，风势、情节进度与情绪参数平滑改变增益和低通频率；玩家连续数秒不操作时音乐还会再收一点并变暗。流星、荒漠、公路、衣袋及草原日出继续使用原创合成 cue，其余场景按曲目表播放录音，两套音源已按实测响度对齐。录音加载失败或离线且缓存不可用时，自动播放对应原创谱例。
+同一录音在换房或相邻 cue 之间继续播放，换曲时交叠淡化，循环时末尾3.2秒折回开头。对白将录音目标音量收至48%，风势、情节进度与情绪参数平滑改变增益和低通频率，前三章还会在连续停留后收轻音乐。流星、荒漠、公路和衣袋沿用原创 cue。第一章床边使用 Solace，第二章少年日常使用 In This Moment，第三章的日出、离场旅途、昼夜和雨夜进度分别选曲。第四章按19个生活时段安排，滴水、维修与结章余韵使用原谱，次晨巡视回到 Clear Air。录音加载失败或离线且缓存不可用时，自动播放对应原创谱例。[第四章实施表](../文案/第四章-音乐选谱.md)
 
-录音复查在项目根目录运行 `BASE_URL=http://127.0.0.1:4193 CDP_PORT=9273 node qa/recorded-music.mjs`，需先启动指向项目根目录的静态服务与独立 Chrome CDP。脚本检查完整音源获取与解码、三章正常入口、同曲续播、换曲、暂停、静音、延迟加载与失败回退，报告写入 `qa/artifacts/recorded-music-report.json`。原创五声部与环境声复查继续使用 `qa/adaptive-music.mjs`，其报告在 `qa/artifacts/adaptive-music-report.json`。
+四章音乐编排复查运行 `node qa/music-programme.mjs`，支持 `BASE_URL` 与 `CDP_PORT`，报告写入 `qa/artifacts/music-programme-report.json`。录音生命周期复查继续使用 `qa/recorded-music.mjs`，原创五声部与环境声复查使用 `qa/adaptive-music.mjs`。浏览器脚本需先启动指向项目根目录的静态服务与独立 Chrome CDP。
 
 ## 源文件
 
@@ -83,9 +83,9 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 - `dist/meteor-arrival.js`：确定性像素开场动画，包含远近星层、跟拍陨石、进入大气的弓激波与白热火尾、坠落碎屑、地面沙尘冲击环；末帧接回荒漠。
 - `dist/outside.js`：候车的人、旧巴士、黄昏小镇。
 - `dist/inside.js`：衣袋、木头小车、床边小屋、孩子的小手；`ROOM_LAYOUT` 同时提供房间绘画与交互坐标。
-- `dist/recorded-music.js` 管理四首正式录音、cue 映射、同曲续播、接缝循环、交叠淡化、对白收声和原创谱例回退。
-- `dist/audio/music/` 保存四首完整 MP3 与 `CREDITS.md` 中的作者、原始音源、许可和转码记录。
-- `dist/music-credits.html` 提供四首完整试听与署名来源，游戏章节目录可直接打开。
+- `dist/recorded-music.js` 管理七首正式录音、cue 默认映射与场景覆盖、同曲续播、接缝循环、交叠淡化、对白收声和原创谱例回退。
+- `dist/audio/music/` 保存六首完整 MP3、96秒日出场景版与 `CREDITS.md` 中的作者、原始音源、许可和转码记录。
+- `dist/music-credits.html` 提供七个生产版本试听、完整原作链接与署名来源，游戏章节目录可直接打开。
 - `dist/score-data.js` 保存二十段原创 cue，覆盖直接使用合成音乐的场景及录音回退。五声部共用 D—A—E—F♯ 动机，以声区、间隔、留白与四轮轮换形成变奏。
 - `dist/music.js` 管理本地合成音色、五声部混合、音频时钟排音、混响、曲目淡化与暂停恢复。
 - `dist/sound.js` 管理第一章场景配乐、风声、行进进度与限幅混合，并响应玩家停留。
@@ -93,7 +93,7 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 - `dist/chapter-four.html` / `chapter-four.css` / `chapter-four.js`：第四章入口、响应式界面、移动、巡视、停留、随行与重访。
 - `dist/chapter-four-story.js` / `chapter-four-state.js`：六幕19时段、动作节点、跨时、途中恢复与独立主线保存。
 - `dist/chapter-four-geometry.js` / `chapter-four-scenes.js`：九处视野的门路、承托、移动物件、像素画面及随行衣褶。
-- `dist/chapter-four-memories.js` / `chapter-four-sound.js`：16项实际见证、分支详情、录制优先配乐和有距离的生活声。
+- `dist/chapter-four-memories.js` / `chapter-four-sound.js`：16项实际见证、分支详情、按19时段选择的配乐和有距离的生活声。
 - `dist/index.html` / `dist/style.css`：界面、文字、交互目标、暂停、结尾与响应式布局。
 - `dist/chapter-two.html` / `chapter-two.css` / `chapter-two.js`：第二章界面、六幕进程、七房间门路、风与尘埃操作、对白、昼夜与跨龄、独立存档。
 - `dist/home-bedroom.js` / `home-common.js`：同一卧室的年龄变化与其余六个房间的像素绘画、人物动作和交互锚点。

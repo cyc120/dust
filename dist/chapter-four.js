@@ -7,7 +7,7 @@ import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continui
 import { initFloatingStick } from './floating-stick.js?v=floating-20261113';
 import { initMemories } from './memories.js?v=lights-memories-20261114';
 import { createChapterFourMemories } from './chapter-four-memories.js?v=lights-20261114';
-import { ChapterFourSound } from './chapter-four-sound.js?v=lights-20261114';
+import { ChapterFourSound } from './chapter-four-sound.js?v=programme-1';
 import {
   SAVE_KEY, createState, restoreState, serializeState, stageOf, eventOf, lineOf,
   storyReady, lineDuration, lineMinimum, commitLine, tickStory, enterStage,
@@ -31,6 +31,8 @@ let started = false, paused = false, memoriesOpen = false, menuOpen = false, end
 let replayMain = null, route = null, observation = null, cardUntil = 0, saveElapsed = 0;
 let frameTime = performance.now(), sceneTime = 0, uiSignature = '', contextSignature = '', captionSignature = '';
 let chapterMemories = null, memories = null, stickControl = null;
+let drag = null;
+let doorway = null;
 const nodes = new Map();
 
 function load(key) {
@@ -58,6 +60,8 @@ function frozen() {
 function clearInput() {
   keys.clear();
   stickControl?.reset();
+  drag = null;
+  doorway = null;
 }
 
 function save() {
@@ -94,10 +98,12 @@ function normalizeDust() {
 }
 
 function settleNear() {
+  if (route?.action === 'settle') return false;
   const candidates = getGeometry(s.room, s).surfaces.map(surface => {
     const x = clamp(s.dust.x, surface.x1, surface.x2);
-    return { surface, x, y: surface.y - 2, d: distance(s.dust, { x, y: surface.y - 2 }) };
-  }).sort((a, b) => a.d - b.d);
+    const point = { x, y: surface.y - 2 };
+    return { surface, ...point, d: distance(s.dust, point), path: pathInside(s.room, s.dust, point, s) };
+  }).filter(candidate => candidate.path).sort((a, b) => a.d - b.d);
   const candidate = candidates[0];
   if (!candidate) return false;
   if (candidate.d > 12) {
@@ -184,10 +190,12 @@ function inspect(target) {
 }
 
 function approach(room, target, action = 'inspect') {
-  if (frozen() || s.travel || s.entry) return false;
+  if (frozen() || s.transition || s.travel || s.entry) return false;
   const rooms = findRoute(s.room, room, s);
   if (!rooms) { say('门还关着。可以在这一侧落稳，等下一次开门。'); return false; }
-  route = { room, target: { ...target }, action, rooms, points: null, destination: null };
+  const surface = getGeometry(room, s).surfaces.find(item => item.id === target.surfaceId);
+  const offset = surface ? clamp((target.x - surface.x1) / (surface.x2 - surface.x1 || 1), 0, 1) : 0;
+  route = { room, target: { ...target }, offset, action, rooms, points: null, destination: null, stalled: 0 };
   s.dust.support = null;
   observation = null;
   return true;
@@ -213,6 +221,26 @@ function updateRoute(dt) {
   const geometry = getGeometry(s.room, s);
   const rooms = findRoute(s.room, route.room, s);
   if (!rooms) { route = null; say('门合上了。先在这一侧歇一会儿。'); return; }
+  const targetGeometry = route.room === s.room ? geometry : getGeometry(route.room, s);
+  if (route.target.id) {
+    const target = targetGeometry.targets.find(item => item.id === route.target.id);
+    if (!target) {
+      route = null;
+      say('东西已经收好了。可以在近处落稳，再看看别处。');
+      settleNear();
+      return;
+    }
+    route.target = { ...target };
+  } else if (route.target.surfaceId) {
+    const surface = targetGeometry.surfaces.find(item => item.id === route.target.surfaceId);
+    if (!surface) {
+      route = null;
+      settleNear();
+      return;
+    }
+    route.target.x = surface.x1 + (surface.x2 - surface.x1) * route.offset;
+    route.target.y = surface.y - 2;
+  }
   const opening = rooms.length ? geometry.exits.find(item => item.to === rooms[0] && item.open) : null;
   const destination = opening || route.target;
   if (!route.points || route.destination !== `${s.room}:${destination.x}:${destination.y}`) {
@@ -227,7 +255,18 @@ function updateRoute(dt) {
       x: s.dust.x + (point.x - s.dust.x) / d * step,
       y: s.dust.y + (point.y - s.dust.y) / d * step,
     }, s));
-    if (distance(s.dust, point) < 2) route.points.shift();
+    const remaining = distance(s.dust, point);
+    if (remaining < .01) {
+      Object.assign(s.dust, point);
+      route.points.shift();
+      route.stalled = 0;
+    } else {
+      route.stalled = d - remaining < dt ? route.stalled + dt : 0;
+      if (route.stalled > .4) {
+        route.points = null;
+        route.stalled = 0;
+      }
+    }
     return;
   }
   if (opening) {
@@ -260,7 +299,10 @@ function processNodes(committed) {
     if (effects.tableMoved === true || effects.bookMoved === true) {
       s.motion = { id: effects.tableMoved ? 'table' : 'book', progress: 0 };
     }
-    sound.cue(node.event.sound || (node.completedEvent ? 'cloth' : ''));
+    let soundName = node.event.sound || (node.completedEvent ? 'cloth' : '');
+    // Opening the valve cues the flow once. The soundscape owns the final drop.
+    if (node.event.id === 'test-water') soundName = node.line === node.event.lines[0] ? 'water' : '';
+    if (soundName) sound.cue(soundName);
     normalizeDust();
     route && (route.points = null);
     save();
@@ -268,7 +310,7 @@ function processNodes(committed) {
 }
 
 function advanceDialogue() {
-  if (frozen()) return false;
+  if (frozen() || s.transition || s.entry) return false;
   if (observation) { observation = null; captionSignature = ''; return true; }
   if (s.travel) {
     const result = tickTravel(s, 0, true);
@@ -293,8 +335,7 @@ function afterTravel(result) {
 }
 
 function confirmNext() {
-  if (frozen() || !storyReady(s)) return false;
-  if (!s.dust.support) { say('先在附近的窗台、桌沿或门框上落稳。'); settleNear(); return false; }
+  if (frozen() || s.transition || !storyReady(s)) return false;
   const next = stageOf(s).next;
   if (!next) return false;
   if (next.kind === 'travel') {
@@ -307,8 +348,12 @@ function confirmNext() {
     }
     beginTravel(s);
     route = null;
+    observation = null;
     clearInput();
     sound.cue('cloth');
+  } else if (!s.dust.support) {
+    settleNear();
+    return false;
   } else if (next.kind === 'finish') {
     s.completed = true;
     chapterMemories?.record('ch4.tomorrow-guests', 'closing');
@@ -316,6 +361,7 @@ function confirmNext() {
     $('ending').hidden = false;
     clearInput();
     syncSound();
+    $('stay').focus({ preventScroll: true });
   } else beginTransition(s, next.id);
   save();
   renderUI();
@@ -406,14 +452,15 @@ function setMenu(value) {
   clearInput();
   syncSound();
   save();
-  (menuOpen ? $('chapter-close') : $('chapters')).focus({ preventScroll: true });
+  const focusTarget = menuOpen ? $('chapter-close') : paused ? $('resume') : endingOpen ? $('stay') : canvas;
+  focusTarget.focus({ preventScroll: true });
 }
 
 function moveManual(dt) {
   let x = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a'));
   let y = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w'));
   if (stick.active) { x = stick.x; y = stick.y; }
-  if (!x && !y && !keys.has(' ')) return false;
+  if (!x && !y && !keys.has(' ')) { doorway = null; return false; }
   route = null;
   s.dust.support = null;
   const magnitude = Math.max(1, Math.hypot(x, y));
@@ -421,11 +468,22 @@ function moveManual(dt) {
   const wind = s.flags.waterTested ? -1 : 1;
   const desired = { x: s.dust.x + (x / magnitude * 118 + (gust ? wind * 43 : 0)) * dt,
     y: s.dust.y + (y / magnitude * 102 - (gust ? 53 : 0)) * dt };
+  const movement = { x: desired.x - s.dust.x, y: desired.y - s.dust.y };
+  const length = Math.hypot(movement.x, movement.y) || 1;
+  const direction = { x: movement.x / length, y: movement.y / length };
   Object.assign(s.dust, constrainPoint(s.room, s.dust, desired, s));
-  for (const exit of getGeometry(s.room, s).exits) {
+  const exits = getGeometry(s.room, s).exits;
+  if (doorway) {
+    const reverse = exits.find(exit => exit.to === doorway.from);
+    if (!reverse || distance(s.dust, reverse) > 40 || direction.x * doorway.x + direction.y * doorway.y < .5) doorway = null;
+  }
+  for (const exit of exits) {
+    if (doorway?.room === s.room && exit.to === doorway.from) continue;
     if (exit.open && distance(s.dust, exit) < 17) {
+      const from = s.room;
       s.room = exit.to;
       Object.assign(s.dust, exit.entry, { support: null });
+      doorway = { room: s.room, from, ...direction };
       normalizeDust();
       uiSignature = '';
       save();
@@ -458,7 +516,7 @@ function updateEntry(dt) {
     }
   } else {
     if (!moveManual(dt)) updateRoute(dt);
-    if (distance(s.dust, { x: 264, y: 263 }) < 15) {
+    if (s.room === 'schoolhall' && distance(s.dust, { x: 264, y: 263 }) < 15) {
       s.entry = null;
       s.flags.doorOpen = STAGES[0].initial.doorOpen;
       route = null;
@@ -489,8 +547,8 @@ function update(dt) {
     if (travel) {
       const direction = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a')) + stick.x;
       travel.foldX = clamp(travel.foldX + direction * dt, -1, 1);
-      if (keys.has('ArrowUp') || keys.has('w')) travel.pose = 'peek';
-      if (keys.has('ArrowDown') || keys.has('s')) travel.pose = 'fold';
+      if (keys.has('ArrowUp') || keys.has('w') || (stick.active && stick.y < -.35)) travel.pose = 'peek';
+      if (keys.has('ArrowDown') || keys.has('s') || (stick.active && stick.y > .35)) travel.pose = 'fold';
     }
   } else {
     const before = { ...s.flags };
@@ -498,6 +556,7 @@ function update(dt) {
     if (s.motion) {
       s.motion.progress = Math.min(1, s.motion.progress + dt / 2.4);
       if (s.motion.progress >= 1) s.motion = null;
+      if (route) route.points = null;
     }
     normalizeDust();
     if (before.doorOpen !== s.flags.doorOpen && s.flags.doorOpen === false) route = null;
@@ -548,10 +607,20 @@ function contextActions() {
     }
   } }];
   if (s.travel) return [];
-  if (s.completed) return s.stageId === 'morning-after' ? [] : [{ id: 'morning', label: '等明早开门', run() { beginTransition(s, 'morning-after'); save(); } }];
+  if (s.completed) {
+    if (s.stageId === 'morning-after') return [];
+    if (!s.dust.support) return [{ id: 'settle', label: '在附近落稳', run: settleNear }];
+    return [{ id: 'morning', label: '等明早开门', run() { beginTransition(s, 'morning-after'); save(); } }];
+  }
   if (storyReady(s)) {
     const next = stageOf(s).next;
     if (!next) return [];
+    if (next.kind === 'travel') {
+      const room = next.target?.room || stageOf(s).room;
+      const target = getGeometry(room, s).targets.find(item => item.id === (next.target?.id || 'coat'));
+      const onCloth = target && s.room === room && s.dust.support === target.surfaceId && distance(s.dust, target) <= 22;
+      return [{ id: 'next-stage', label: onCloth ? next.label : `靠近${target?.label || '衣料'}，准备出发`, run: confirmNext }];
+    }
     if (!s.dust.support) return [{ id: 'settle', label: '在附近落稳', run: settleNear }];
     return [{ id: 'next-stage', label: next.label, run: confirmNext }];
   }
@@ -621,7 +690,17 @@ function renderUI() {
       const button = document.createElement('button');
       button.textContent = action.label;
       button.dataset.action = action.id;
-      button.addEventListener('click', () => { action.run(); renderUI(); });
+      button.setAttribute('aria-keyshortcuts', 'E Enter');
+      const shortcut = document.createElement('span');
+      shortcut.className = 'c4-action-key';
+      shortcut.textContent = 'E / ↵';
+      shortcut.setAttribute('aria-hidden', 'true');
+      button.append(shortcut);
+      button.addEventListener('click', () => {
+        action.run();
+        renderUI();
+        if (!frozen()) canvas.focus({ preventScroll: true });
+      });
       $('context-actions').append(button);
     }
   }
@@ -632,7 +711,11 @@ function renderUI() {
   const transition = s.transition;
   $('curtain').style.opacity = transition ? String(transition.elapsed < .55 ? transition.elapsed / .55 : Math.max(0, (1.1 - transition.elapsed) / .55)) : '0';
   $('transition-text').textContent = transition ? STAGES.find(item => item.id === transition.to)?.time || '' : '';
-  $('interact').disabled = frozen() || !!s.travel;
+  $('interact').disabled = frozen() || !!s.travel || !!s.transition;
+  $('interact').textContent = s.entry ? '前往' : canNext && !s.travel ? '继续' : actions.length ? (s.dust.support ? '确认' : stage.next?.kind === 'travel' && storyReady(s) ? '去衣角' : '落稳') : '停留';
+  $('gust').disabled = frozen() || !!s.travel || !!s.transition;
+  $('pause').disabled = !started || endingOpen || menuOpen || memoriesOpen;
+  $('routes').disabled = !started || endingOpen || menuOpen || memoriesOpen;
   $('touch').classList.toggle('suspended', frozen());
 }
 
@@ -658,7 +741,17 @@ function draw() {
 }
 
 function interact() {
-  if (frozen() || s.travel || s.entry) return;
+  if (frozen() || s.transition) return;
+  if (s.entry) {
+    contextActions()[0]?.run();
+    renderUI();
+    return;
+  }
+  if (observation || s.travel || (lineOf(s) && nearbyLine())) return advanceDialogue();
+  if (storyReady(s)) {
+    const action = contextActions()[0];
+    if (action) { action.run(); renderUI(); return; }
+  }
   const targets = getGeometry(s.room, s).targets.slice().sort((a, b) => distance(s.dust, a) - distance(s.dust, b));
   if (targets[0] && distance(s.dust, targets[0]) < 65) useTarget(targets[0]);
   else settleNear();
@@ -669,7 +762,7 @@ $('continue').addEventListener('click', () => start(true));
 $('next').addEventListener('click', advanceDialogue);
 $('pause').addEventListener('click', () => { if (started && !endingOpen) setPause(!paused); });
 $('resume').addEventListener('click', () => setPause(false));
-$('routes').addEventListener('click', () => { if (started) setPause(true); });
+$('routes').addEventListener('click', () => { if (started && !endingOpen && !menuOpen && !memoriesOpen) setPause(true); });
 $('return-main').addEventListener('click', leaveReplay);
 $('restart').addEventListener('click', () => { $('restart-confirm').hidden = false; });
 $('restart-no').addEventListener('click', () => { $('restart-confirm').hidden = true; });
@@ -698,7 +791,8 @@ document.querySelectorAll('[data-travel-pose]').forEach(button => button.addEven
 }));
 
 window.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (key === 'Escape') {
     event.preventDefault();
     if (menuOpen) setMenu(false);
     else if (memoriesOpen) memories?.close();
@@ -707,31 +801,28 @@ window.addEventListener('keydown', event => {
   }
   if (event.target instanceof HTMLElement) {
     if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
-    if (event.target.closest('button,a') && ['Enter', ' '].includes(event.key)) return;
+    if (event.target.closest('button,a') && ['Enter', ' '].includes(key)) return;
   }
-  if (event.key.toLowerCase() === 'm') { $('sound').click(); return; }
+  if (key === 'm') { if (!event.repeat) $('sound').click(); return; }
   if (frozen()) return;
-  if (event.key === 'Enter' || event.key.toLowerCase() === 'e') {
+  if (key === 'Enter' || key === 'e') {
     event.preventDefault();
     if (event.repeat) return;
-    if (s.entry) contextActions()[0]?.run();
-    else if ((lineOf(s) && nearbyLine()) || s.travel || observation) advanceDialogue();
-    else interact();
+    interact();
     return;
   }
-  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'w', 'a', 's', 'd'].includes(event.key)) {
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'w', 'a', 's', 'd'].includes(key)) {
     event.preventDefault();
-    keys.add(event.key);
+    keys.add(key);
   }
 });
-window.addEventListener('keyup', event => keys.delete(event.key));
+window.addEventListener('keyup', event => keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key));
 window.addEventListener('blur', () => { clearInput(); save(); sound.setPaused(true); });
 window.addEventListener('focus', syncSound);
 document.addEventListener('visibilitychange', () => { clearInput(); save(); syncSound(); });
 window.addEventListener('pagehide', () => { save(); sound.setPaused(true); });
 window.addEventListener('pageshow', () => { frameTime = performance.now(); chapterMemories?.sync(); syncSound(); });
 
-let drag = null;
 canvas.addEventListener('pointerdown', event => {
   if (frozen() || s.travel) return;
   drag = { x: event.clientX, y: event.clientY, moved: false, id: event.pointerId };
@@ -779,7 +870,7 @@ if (!preview) {
 
 stickControl = initFloatingStick({
   pad: $('touch'), joystick: $('joystick'), knob: $('joystick-knob'), stage: $('stage'), stick,
-  playable: () => !frozen() && !s.travel,
+  playable: () => !frozen() && !s.transition,
 });
 
 function snapshot() {

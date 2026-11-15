@@ -151,19 +151,41 @@ export function constrainPoint(room, from, desired, state = {}) {
     const vertical = { x: point.x, y: point.y + dy / steps };
     if (!boxes.some(box => contains(vertical, box))) point.y = vertical.y;
   }
-  return { x: clamp(point.x, 12, 756), y: clamp(point.y, 19, 418) };
+  const final = { x: clamp(point.x, 12, 756), y: clamp(point.y, 19, 418) };
+  // Boundary paths must reach the exact edge before moving past a cabinet.
+  // Floating-point drift a fraction of a pixel inside the edge can otherwise
+  // make every horizontal step collide with the cabinet's expanded outline.
+  if (final.x - 12 < 1e-7) final.x = 12;
+  if (756 - final.x < 1e-7) final.x = 756;
+  if (final.y - 19 < 1e-7) final.y = 19;
+  if (418 - final.y < 1e-7) final.y = 418;
+  return final;
 }
 
 
-function clearSegment(from, to, boxes) {
-  const distance = Math.hypot(to.x - from.x, to.y - from.y);
-  const steps = Math.max(1, Math.ceil(distance / 2));
-  for (let index = 0; index <= steps; index++) {
-    const amount = index / steps;
-    const point = { x: from.x + (to.x - from.x) * amount, y: from.y + (to.y - from.y) * amount };
-    if (boxes.some(box => contains(point, box))) return false;
+function crossesInterior(from, to, box) {
+  let enter = 0;
+  let leave = 1;
+  const axes = [
+    { start: from.x, delta: to.x - from.x, low: box.x - 2, high: box.x + box.w + 2 },
+    { start: from.y, delta: to.y - from.y, low: box.y - 2, high: box.y + box.h + 2 },
+  ];
+  for (const axis of axes) {
+    if (axis.delta === 0) {
+      if (axis.start <= axis.low || axis.start >= axis.high) return false;
+      continue;
+    }
+    const first = (axis.low - axis.start) / axis.delta;
+    const last = (axis.high - axis.start) / axis.delta;
+    enter = Math.max(enter, Math.min(first, last));
+    leave = Math.min(leave, Math.max(first, last));
+    if (enter >= leave) return false;
   }
-  return true;
+  return enter < leave;
+}
+
+function clearSegment(from, to, boxes) {
+  return !boxes.some(box => crossesInterior(from, to, box));
 }
 
 // A visibility graph lets automatic approach take the same open air as manual
@@ -178,7 +200,8 @@ export function pathInside(room, from, to, state = {}) {
     { x: box.x + box.w + 3, y: box.y - 3 },
     { x: box.x - 3, y: box.y + box.h + 3 },
     { x: box.x + box.w + 3, y: box.y + box.h + 3 },
-  ]).filter(point => point.x >= 12 && point.x <= 756 && point.y >= 19 && point.y <= 418 && !boxes.some(box => contains(point, box)));
+  ]).map(point => ({ x: clamp(point.x, 12, 756), y: clamp(point.y, 19, 418) }))
+    .filter(point => !boxes.some(box => contains(point, box)));
   const nodes = [start, destination, ...corners];
   const costs = nodes.map(() => Infinity);
   const previous = nodes.map(() => -1);

@@ -1,5 +1,5 @@
 import { fade } from './music.js?v=score-4';
-import { SceneMusic } from './recorded-music.js?v=recordings-4';
+import { SceneMusic } from './recorded-music.js?v=programme-1';
 
 const CUES = ['departure', 'homecoming', 'questions', 'lamplight', 'shelter', 'onward'];
 const LEVELS = [.62, .66, .59, .54, .5, .62];
@@ -132,14 +132,15 @@ export class ChapterFourSound {
     const act = clamp(Number(state.act) || 0, 0, 5);
     const programme = STAGE_MUSIC[stage];
     const lastDropLine = stage === 'repair' && state.event?.id === 'test-water' && state.event.line === 2;
-    const lastDrop = lastDropLine && (Number(state.lineElapsed) || 0) < 2.5;
+    const lineElapsed = Math.max(0, Number(state.lineElapsed) || 0);
+    const lastDrop = lastDropLine && lineElapsed < 2.5;
     const waitingAtTable = stage === 'lunch' && state.event?.id === 'wait-for-soup'
       && state.event.line <= 3;
     this.musicQuiet = lastDrop;
     const travel = !!state.travel;
     const outside = OUTSIDE.has(room) || travel;
     const opening = flags.windowOpen === false ? 0 : 1;
-    const wind = (outside ? .46 : opening * .18) + Math.sin(time * .23) * .025 * opening;
+    const wind = opening * ((outside ? .46 : .18) + Math.sin(time * .23) * .025);
     const doorOpen = flags.doorOpen !== false;
     const distantEvent = state.event?.room && state.event.room !== room;
     const attenuation = distantEvent ? (outside && !doorOpen ? .14 : .45) : 1;
@@ -172,7 +173,7 @@ export class ChapterFourSound {
     if (!lastDropLine) this.lastDropTriggered = false;
     if (lastDropLine && !this.lastDropTriggered) {
       this.lastDropTriggered = true;
-      if (lastDrop && !this.paused && !this.muted && this.c.state === 'running') this.cue('drip', waterDistance);
+      if (lastDrop && lineElapsed < .12 && !this.paused && !this.muted && this.c.state === 'running') this.cue('drip', waterDistance);
     }
     if (!this.paused && !this.muted && dripping && time >= this.nextDrop) {
       this.nextDrop = time + 1.55;

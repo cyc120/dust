@@ -1,5 +1,5 @@
 import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=ch3-fix2-20261113';
-import { ChapterThreeSound } from './chapter-three-sound.js?v=mix-4';
+import { ChapterThreeSound } from './chapter-three-sound.js?v=programme-1';
 import { drawThreeScene } from './chapter-three-scenes.js?v=ch3-fix2-20261113';
 import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
 import { COLLIDERS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';

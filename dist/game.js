@@ -1,7 +1,7 @@
 import { drawLandscape, groundAt, drawTumbleweed, dustBirthPoint, drawMeteoriteOrigin } from './landscape.js?v=stellar-origin';
 import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=boarding-polish';
 import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=gentle-baby';
-import { Soundscape } from './sound.js?v=mix-4';
+import { Soundscape } from './sound.js?v=programme-1';
 import { drawMeteorArrival, METEOR_ARRIVAL_DURATION } from './meteor-arrival.js?v=wide-sky';
 import { initMemories } from './memories.js?v=lights-memories-20261114';
 import { initFloatingStick } from './floating-stick.js?v=float-stick-3';

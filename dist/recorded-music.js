@@ -19,15 +19,15 @@ export const MUSIC_TRACKS = {
     source: 'https://chriszabriskie.com/cylinders/',
   },
   inThisMoment: {
-    title: 'In This Moment', artist: 'Scott Buckley', file: './audio/music/in-this-moment.mp3', gain: .11,
+    title: 'In This Moment', artist: 'Scott Buckley', file: './audio/music/in-this-moment.mp3', gain: .160325,
     source: 'https://www.scottbuckley.com.au/library/in-this-moment/',
   },
   solace: {
-    title: 'Solace', artist: 'Scott Buckley', file: './audio/music/solace.mp3', gain: .11,
+    title: 'Solace', artist: 'Scott Buckley', file: './audio/music/solace.mp3', gain: .114815,
     source: 'https://www.scottbuckley.com.au/library/solace/',
   },
   hymnToTheDawn: {
-    title: 'Hymn to the Dawn', artist: 'Scott Buckley', file: './audio/music/hymn-to-the-dawn.mp3', gain: .11,
+    title: 'Hymn to the Dawn', artist: 'Scott Buckley', file: './audio/music/hymn-to-the-dawn.mp3', gain: .288403,
     source: 'https://www.scottbuckley.com.au/library/hymn-to-the-dawn/',
   },
 };
