@@ -87,6 +87,25 @@ for (const destination of [{ x: 208, y: 303 }, { x: 744, y: 287 }]) {
 const boundary = constrainPoint('kitchen', { x: 18.9, y: 417.999999999999 }, { x: 18.9, y: 417.999999999999 }, kitchenState);
 verify('roundoff reaches the exact floor boundary', boundary.y === 418, boundary);
 
+for (const [name, from, to] of [
+  ['floor beside cabinets', { x: 191, y: 418 }, { x: 496, y: 418 }],
+  ['cabinet left edge', { x: 47, y: 350 }, { x: 47, y: 418 }],
+  ['counter top edge', { x: 300, y: 309 }, { x: 450, y: 309 }],
+  ['counter corner tangent', { x: 40, y: 316 }, { x: 54, y: 302 }],
+]) {
+  const route = pathInside('kitchen', from, to, kitchenState);
+  verify('exact boundary remains directly walkable: ' + name, route?.length === 1 && route[0].x === to.x && route[0].y === to.y, route);
+}
+for (const [room, from, to] of [
+  ['kitchen', { x: 40, y: 316.2 }, { x: 54, y: 302.2 }],
+  ['dorm', { x: 112, y: 292 }, { x: 340, y: 154 }],
+  ['dorm', { x: 192, y: 244 }, { x: 340, y: 154 }],
+]) {
+  const route = pathInside(room, from, to, kitchenState);
+  const reverse = pathInside(room, to, from, kitchenState);
+  verify('subpixel corner crossing takes a detour in both directions', route?.length > 1 && reverse?.length > 1, { room, from, to, route, reverse });
+}
+
 const states = new Map();
 function rememberState(stage, flags, motion = null) {
   const state = { stageId: stage.id, act: stage.act, flags: { ...flags }, motion };

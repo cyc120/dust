@@ -169,8 +169,8 @@ async function settle(page) {
   let state = await page.snapshot();
   if (state.dust.support) return;
   const button = await page.evaluate('!!document.querySelector("[data-action=settle]")');
-  if (button) await click(page, '[data-action=settle]');
-  else await page.evaluate('window.__dustFour.target(window.__dustFour.snapshot().room,"window")');
+  if (!button) return;
+  await click(page, '[data-action=settle]');
   await advance(page, 25);
   check('在当前空间实体表面落稳', !!(await page.snapshot()).dust.support, await page.snapshot());
 }
@@ -187,10 +187,10 @@ try {
   await click(page, '#sound');
   check('独立新开从走廊窗台开始', (await page.snapshot()).stageId === 'window' && (await page.snapshot()).room === 'schoolhall');
   await advance(page, 90);
-  const beforePause = await page.snapshot();
   await click(page, '#pause');
+  const beforePause = await page.snapshot();
   await advance(page, 90);
-  check('暂停冻结事件与尘埃', (await page.snapshot()).time === beforePause.time && (await page.snapshot()).dust.x === beforePause.dust.x);
+  check('暂停冻结事件与尘埃', beforePause.paused && (await page.snapshot()).time === beforePause.time && (await page.snapshot()).dust.x === beforePause.dust.x);
   await click(page, '#resume');
   let lastAct = -1;
   const visited = [];

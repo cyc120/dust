@@ -153,6 +153,7 @@
   .c4-intro small { display:none; }
 }
 @media(hover:none) and (pointer:coarse) {
+  .c4-experience .icon-button { min-width:44px; justify-content:center; }
   .c4-touch {
     display:flex;
     position:fixed;
@@ -174,8 +175,8 @@
 }
 @media(orientation:landscape) and (max-height:360px) {
   .c4-experience { padding-top:0; padding-bottom:4px; }
-  .c4-experience .masthead { height:36px; }
-  .c4-stage { max-height:calc(100svh - 190px); min-height:100px; }
+  .c4-experience .masthead { height:44px; }
+  .c4-stage { max-height:calc(100svh - 198px); min-height:100px; }
   .c4-reading { width:calc(100% - 164px); min-height:78px; padding:3px 6px; }
   .c4-caption p { font-size:13px; line-height:1.4; }
   .c4-caption button { min-height:30px; padding:2px 8px; }

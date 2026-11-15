@@ -1,0 +1,7 @@
+{
+  "passed": 62,
+  "failed": 0,
+  "errors": 0,
+  "failure": null,
+  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/ch4-detail-20261115/full/browser-report.json"
+}

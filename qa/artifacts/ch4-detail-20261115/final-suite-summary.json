@@ -1,0 +1,17 @@
+[
+  {
+    "script": "chapter-four-browser",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-detail-20261115/full/stdout.txt"
+  },
+  {
+    "script": "chapter-four-audio",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-detail-20261115/compatibility/chapter-four-audio/stdout.txt"
+  },
+  {
+    "script": "global-ui",
+    "exit": 0,
+    "output": "qa/artifacts/ch4-detail-20261115/compatibility/global-ui/stdout.txt"
+  }
+]

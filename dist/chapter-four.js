@@ -1,6 +1,6 @@
 import { ACTS, STAGES, MEMORY_BRANCHES, inspectObject } from './chapter-four-story.js?v=lights-20261114';
-import { ROOMS, getGeometry, findRoute, pathInside, constrainPoint } from './chapter-four-geometry.js?v=lights-20261114';
-import { drawFourScene, drawFourForeground, drawFourTravel, travelDustPosition } from './chapter-four-scenes.js?v=lights-20261114';
+import { ROOMS, getGeometry, findRoute, pathInside, constrainPoint } from './chapter-four-geometry.js?v=ch4-detail-20261115';
+import { drawFourScene, drawFourForeground, drawFourTravel, travelDustPosition } from './chapter-four-scenes.js?v=ch4-detail-20261115';
 import { drawThreeScene } from './chapter-three-scenes.js?v=ch3-fix2-20261113';
 import { COLLIDERS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
 import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
@@ -41,6 +41,7 @@ function load(key) {
 
 const savedRecord = preview ? null : load(SAVE_KEY);
 const saved = restoreState(savedRecord);
+s.muted = saved?.muted ?? (load('dust.chapter.three.v1')?.muted === true);
 if (saved) $('continue').hidden = false;
 
 function sceneState() {
@@ -61,7 +62,7 @@ function clearInput() {
   keys.clear();
   stickControl?.reset();
   drag = null;
-  doorway = null;
+  if (doorway) doorway.released = true;
 }
 
 function save() {
@@ -143,6 +144,7 @@ function showCard() {
 
 function resetUI() {
   route = null;
+  doorway = null;
   observation = null;
   uiSignature = contextSignature = captionSignature = '';
   clearInput();
@@ -150,11 +152,11 @@ function resetUI() {
 
 function start(resume = false) {
   if (started) return;
+  const muted = s.muted;
   if (resume && saved) s = serializeState(saved);
   else {
     s = createState(preview ? initialStage : undefined);
     const previous = load('dust.chapter.three.v1');
-    s.muted = previous?.muted === true;
     if (!preview && params.get('from') === 'chapter-three' && previous?.act === 5 && previous.completed === true) {
       const point = previous.dust || {};
       s.entry = { phase: 'old-view', x: clamp(Number.isFinite(point.x) ? point.x : 235, 24, 744), y: clamp(Number.isFinite(point.y) ? point.y : 231, 24, 406) };
@@ -163,6 +165,7 @@ function start(resume = false) {
       }
     } else spawnAt(s.room, s.room === 'schoolhall' ? 'window' : null);
   }
+  s.muted = muted;
   started = true;
   $('intro').hidden = true;
   sound.start();
@@ -251,7 +254,7 @@ function updateRoute(dt) {
   const point = route.points[0];
   if (point) {
     const d = distance(s.dust, point), step = Math.min(d, dt * 108);
-    if (d > .05) Object.assign(s.dust, constrainPoint(s.room, s.dust, {
+    if (d > 0) Object.assign(s.dust, constrainPoint(s.room, s.dust, {
       x: s.dust.x + (point.x - s.dust.x) / d * step,
       y: s.dust.y + (point.y - s.dust.y) / d * step,
     }, s));
@@ -362,7 +365,12 @@ function confirmNext() {
     clearInput();
     syncSound();
     $('stay').focus({ preventScroll: true });
-  } else beginTransition(s, next.id);
+  } else {
+    beginTransition(s, next.id);
+    route = null;
+    observation = null;
+    clearInput();
+  }
   save();
   renderUI();
   return true;
@@ -452,7 +460,11 @@ function setMenu(value) {
   clearInput();
   syncSound();
   save();
-  const focusTarget = menuOpen ? $('chapter-close') : paused ? $('resume') : endingOpen ? $('stay') : canvas;
+  let focusTarget = canvas;
+  if (menuOpen) focusTarget = $('chapter-close');
+  else if (!started) focusTarget = saved ? $('continue') : $('start');
+  else if (paused) focusTarget = $('resume');
+  else if (endingOpen) focusTarget = $('stay');
   focusTarget.focus({ preventScroll: true });
 }
 
@@ -460,12 +472,16 @@ function moveManual(dt) {
   let x = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a'));
   let y = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w'));
   if (stick.active) { x = stick.x; y = stick.y; }
-  if (!x && !y && !keys.has(' ')) { doorway = null; return false; }
+  if (!x && !y && !keys.has(' ')) {
+    if (doorway) doorway.released = true;
+    return false;
+  }
   route = null;
   s.dust.support = null;
   const magnitude = Math.max(1, Math.hypot(x, y));
   const gust = keys.has(' ');
   const wind = s.flags.waterTested ? -1 : 1;
+  const before = { x: s.dust.x, y: s.dust.y };
   const desired = { x: s.dust.x + (x / magnitude * 118 + (gust ? wind * 43 : 0)) * dt,
     y: s.dust.y + (y / magnitude * 102 - (gust ? 53 : 0)) * dt };
   const movement = { x: desired.x - s.dust.x, y: desired.y - s.dust.y };
@@ -475,15 +491,23 @@ function moveManual(dt) {
   const exits = getGeometry(s.room, s).exits;
   if (doorway) {
     const reverse = exits.find(exit => exit.to === doorway.from);
-    if (!reverse || distance(s.dust, reverse) > 40 || direction.x * doorway.x + direction.y * doorway.y < .5) doorway = null;
+    if (!reverse || doorway.room !== s.room || distance(s.dust, reverse) > 40) doorway = null;
+    else {
+      const toDoor = { x: reverse.x - before.x, y: reverse.y - before.y };
+      const toDoorLength = Math.hypot(toDoor.x, toDoor.y) || 1;
+      const towardDoor = (direction.x * toDoor.x + direction.y * toDoor.y) / toDoorLength;
+      const changedDirection = direction.x * doorway.x + direction.y * doorway.y < .5;
+      if ((doorway.released || changedDirection) && towardDoor > .7) doorway = null;
+    }
   }
   for (const exit of exits) {
     if (doorway?.room === s.room && exit.to === doorway.from) continue;
-    if (exit.open && distance(s.dust, exit) < 17) {
+    const exitDistance = distance(s.dust, exit);
+    if (exit.open && exitDistance < 17 && exitDistance < distance(before, exit) - .000001) {
       const from = s.room;
       s.room = exit.to;
       Object.assign(s.dust, exit.entry, { support: null });
-      doorway = { room: s.room, from, ...direction };
+      doorway = { room: s.room, from, ...direction, released: false };
       normalizeDust();
       uiSignature = '';
       save();
@@ -596,7 +620,7 @@ function nearbyLine() {
 }
 
 function contextActions() {
-  if (!started || s.transition) return [];
+  if (frozen() || s.transition) return [];
   if (s.entry) return [{ id: 'entry', label: s.entry.phase === 'old-view' ? '沿开着的门，去走廊' : '沿着风，去窗台', run() {
     if (s.entry.phase === 'old-view') route = { action: 'entry' };
     else {
@@ -610,7 +634,13 @@ function contextActions() {
   if (s.completed) {
     if (s.stageId === 'morning-after') return [];
     if (!s.dust.support) return [{ id: 'settle', label: '在附近落稳', run: settleNear }];
-    return [{ id: 'morning', label: '等明早开门', run() { beginTransition(s, 'morning-after'); save(); } }];
+    return [{ id: 'morning', label: '等明早开门', run() {
+      beginTransition(s, 'morning-after');
+      route = null;
+      observation = null;
+      clearInput();
+      save();
+    } }];
   }
   if (storyReady(s)) {
     const next = stageOf(s).next;
@@ -681,6 +711,7 @@ function renderUI() {
     $('next').hidden = !canNext;
     $('caption').classList.toggle('far', far);
   }
+  $('next').disabled = frozen() || !!s.transition;
   const actions = contextActions();
   const actionKey = actions.map(action => action.id + action.label).join('|');
   if (actionKey !== contextSignature) {
@@ -697,6 +728,7 @@ function renderUI() {
       shortcut.setAttribute('aria-hidden', 'true');
       button.append(shortcut);
       button.addEventListener('click', () => {
+        if (frozen() || s.transition) return;
         action.run();
         renderUI();
         if (!frozen()) canvas.focus({ preventScroll: true });
@@ -705,14 +737,24 @@ function renderUI() {
     }
   }
   $('travel-actions').hidden = !s.travel;
-  document.querySelectorAll('[data-travel-pose]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.travelPose === s.travel?.pose)));
+  document.querySelectorAll('[data-travel-pose]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.travelPose === s.travel?.pose));
+    button.disabled = frozen() || !s.travel || !!s.transition;
+  });
   const waitingOutside = s.room === 'landing' && s.flags.doorOpen === false;
   $('objective').textContent = route ? '沿着开口，缓缓靠近。' : waitingOutside ? '门关着。可以在外侧落稳，等下一次开门。' : s.travel ? '衣料托着你，经过门槛和街道。' : storyReady(s) ? (stage.next?.label || '窗边还有风。') : event ? `${ROOMS[event.room]?.name || ''} · ${getGeometry(event.room, s).targets.find(item => item.id === event.target)?.label || '近处的生活'}` : '沿家具的边缘，看看这里。';
   const transition = s.transition;
   $('curtain').style.opacity = transition ? String(transition.elapsed < .55 ? transition.elapsed / .55 : Math.max(0, (1.1 - transition.elapsed) / .55)) : '0';
   $('transition-text').textContent = transition ? STAGES.find(item => item.id === transition.to)?.time || '' : '';
   $('interact').disabled = frozen() || !!s.travel || !!s.transition;
-  $('interact').textContent = s.entry ? '前往' : canNext && !s.travel ? '继续' : actions.length ? (s.dust.support ? '确认' : stage.next?.kind === 'travel' && storyReady(s) ? '去衣角' : '落稳') : '停留';
+  let interactLabel = '停留';
+  if (s.entry) interactLabel = '前往';
+  else if (canNext && !s.travel) interactLabel = '继续';
+  else if (actions.length) {
+    if (s.dust.support) interactLabel = '确认';
+    else interactLabel = stage.next?.kind === 'travel' && storyReady(s) ? '去衣角' : '落稳';
+  }
+  $('interact').textContent = interactLabel;
   $('gust').disabled = frozen() || !!s.travel || !!s.transition;
   $('pause').disabled = !started || endingOpen || menuOpen || memoriesOpen;
   $('routes').disabled = !started || endingOpen || menuOpen || memoriesOpen;
@@ -787,7 +829,7 @@ $('interact').addEventListener('click', interact);
 $('gust').addEventListener('pointerdown', event => { if (!frozen()) { keys.add(' '); event.preventDefault(); } });
 for (const name of ['pointerup', 'pointercancel', 'pointerleave']) $('gust').addEventListener(name, () => keys.delete(' '));
 document.querySelectorAll('[data-travel-pose]').forEach(button => button.addEventListener('click', () => {
-  if (s.travel) { s.travel.pose = button.dataset.travelPose; sound.cue('cloth'); save(); renderUI(); }
+  if (s.travel && !frozen() && !s.transition) { s.travel.pose = button.dataset.travelPose; sound.cue('cloth'); save(); renderUI(); }
 }));
 
 window.addEventListener('keydown', event => {
@@ -804,7 +846,7 @@ window.addEventListener('keydown', event => {
     if (event.target.closest('button,a') && ['Enter', ' '].includes(key)) return;
   }
   if (key === 'm') { if (!event.repeat) $('sound').click(); return; }
-  if (frozen()) return;
+  if (frozen() || s.transition) return;
   if (key === 'Enter' || key === 'e') {
     event.preventDefault();
     if (event.repeat) return;
@@ -816,7 +858,11 @@ window.addEventListener('keydown', event => {
     keys.add(key);
   }
 });
-window.addEventListener('keyup', event => keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key));
+window.addEventListener('keyup', event => {
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  keys.delete(key);
+  if (doorway && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd', ' '].includes(key)) doorway.released = true;
+});
 window.addEventListener('blur', () => { clearInput(); save(); sound.setPaused(true); });
 window.addEventListener('focus', syncSound);
 document.addEventListener('visibilitychange', () => { clearInput(); save(); syncSound(); });
@@ -824,27 +870,32 @@ window.addEventListener('pagehide', () => { save(); sound.setPaused(true); });
 window.addEventListener('pageshow', () => { frameTime = performance.now(); chapterMemories?.sync(); syncSound(); });
 
 canvas.addEventListener('pointerdown', event => {
-  if (frozen() || s.travel) return;
+  if (frozen() || s.travel || s.transition) return;
   drag = { x: event.clientX, y: event.clientY, moved: false, id: event.pointerId };
   canvas.setPointerCapture(event.pointerId);
   event.preventDefault();
 });
 canvas.addEventListener('pointermove', event => {
-  if (!drag || drag.id !== event.pointerId || frozen() || s.entry) return;
+  if (!drag || drag.id !== event.pointerId || frozen() || s.transition || s.travel) return;
   const rect = canvas.getBoundingClientRect();
   const dx = (event.clientX - drag.x) / rect.width * 768;
   const dy = (event.clientY - drag.y) / rect.height * 432;
   if (Math.abs(dx) + Math.abs(dy) > 1) drag.moved = true;
   route = null;
-  s.dust.support = null;
-  Object.assign(s.dust, constrainPoint(s.room, s.dust, { x: s.dust.x + dx, y: s.dust.y + dy }, s));
+  if (s.entry?.phase === 'old-view') {
+    s.entry.x = clamp(s.entry.x + dx, 24, 744);
+    s.entry.y = clamp(s.entry.y + dy, 24, 406);
+  } else {
+    s.dust.support = null;
+    Object.assign(s.dust, constrainPoint(s.room, s.dust, { x: s.dust.x + dx, y: s.dust.y + dy }, s));
+  }
   drag.x = event.clientX; drag.y = event.clientY;
 });
 canvas.addEventListener('pointerup', event => {
   if (!drag || event.pointerId !== drag.id) return;
   const tap = !drag.moved;
   drag = null;
-  if (tap && !s.entry) {
+  if (tap && !s.entry && !s.transition && !s.travel && !frozen()) {
     const rect = canvas.getBoundingClientRect();
     const point = { x: (event.clientX - rect.x) / rect.width * 768, y: (event.clientY - rect.y) / rect.height * 432 };
     const geometry = getGeometry(s.room, s);

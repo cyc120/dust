@@ -164,6 +164,8 @@ export function constrainPoint(room, from, desired, state = {}) {
 
 
 function crossesInterior(from, to, box) {
+  // Clip the segment against the same open, two-pixel-expanded rectangle used
+  // by movement. Touching an edge or corner alone remains a legal route.
   let enter = 0;
   let leave = 1;
   const axes = [
