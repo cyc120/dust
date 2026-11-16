@@ -1,7 +1,0 @@
-{
-  "passed": 120,
-  "failed": 0,
-  "errors": 0,
-  "failure": "Error: Timed out location.pathname.endsWith(\"chapter-two.html\") && !!window.__dustHome\nfalse\n    at until (file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/global-ui.mjs:69:9)\n    at async file:///Users/caicai/%E5%B0%98%E5%9F%83/first-act/qa/global-ui.mjs:209:5",
-  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/ch4-multiround-20261115/round-2/global-ui/ui-report.json"
-}

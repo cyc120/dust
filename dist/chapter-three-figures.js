@@ -1,4 +1,4 @@
-import { rect, poly, line, disc, PEOPLE } from './home-pixels.js?v=doors-1';
+import { rect, poly, line, disc, PEOPLE } from './home-pixels.js?v=cleanup-20261116';
 
 const SKIN = PEOPLE.skin, SKIN_L = PEOPLE.skinLight, SKIN_D = PEOPLE.skinShade, SKIN_SH = '#c5af90';
 const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');

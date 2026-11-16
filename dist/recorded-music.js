@@ -1,5 +1,5 @@
-import { AdaptiveScore, fade, glide } from './music.js?v=score-4';
-import { SCORES } from './score-data.js?v=score-3';
+import { AdaptiveScore, fade, glide } from './music.js?v=cleanup-20261116';
+import { SCORES } from './score-data.js?v=cleanup-20261116';
 
 export const MUSIC_TRACKS = {
   clearAir: {

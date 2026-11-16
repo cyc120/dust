@@ -1,7 +1,0 @@
-{
-  "passed": 26,
-  "failed": 0,
-  "errors": 0,
-  "failure": null,
-  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/global-audit-20261114/shared/ch4-audio/audio-report.json"
-}

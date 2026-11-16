@@ -1,6 +1,0 @@
-completed checkpoint returns to the ending and retains completion
-replaying multiple scenes preserves main progress and returns to the same position
-replay of a completed chapter retains the saved ending after reload
-invalid saved fields are normalized while a desert checkpoint can continue
-restart ends replay and creates a fresh main checkpoint
-{"passed":5,"failed":0}

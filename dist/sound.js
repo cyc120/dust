@@ -1,6 +1,6 @@
-import { fade, glide } from './music.js?v=score-4';
-import { SceneMusic } from './recorded-music.js?v=programme-1';
-import { resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
+import { fade, glide } from './music.js?v=cleanup-20261116';
+import { SceneMusic } from './recorded-music.js?v=cleanup-20261116';
+import { resolveWindowOpening } from './ventilation.js?v=cleanup-20261116';
 
 // Wind, cloth and the original score share one output and one user gesture.
 export class Soundscape {

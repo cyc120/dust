@@ -1,4 +1,4 @@
-import { C, rect, line, poly, disc, grain, lamp, figure, pixelHead, clamp } from './home-pixels.js?v=doors-1';
+import { C, rect, line, poly, disc, grain, lamp, figure, pixelHead, clamp } from './home-pixels.js?v=cleanup-20261116';
 import { drawWoodenCar } from './inside.js';
 
 // Drawing and interaction share these dimensions. Surface coordinates describe

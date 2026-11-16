@@ -1,18 +1,18 @@
-import { ACTS, STAGES, MEMORY_BRANCHES, inspectObject } from './chapter-four-story.js?v=ch4-audit-20261115';
-import { ROOMS, getGeometry, findRoute, pathInside, constrainPoint } from './chapter-four-geometry.js?v=ch4-audit-20261115';
-import { drawFourScene, drawFourForeground, drawFourTravel, travelDustPosition } from './chapter-four-scenes.js?v=ch4-audit-20261115';
-import { drawThreeScene } from './chapter-three-scenes.js?v=ch3-fix2-20261113';
-import { COLLIDERS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
-import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
-import { initFloatingStick } from './floating-stick.js?v=floating-20261113';
-import { initMemories } from './memories.js?v=lights-memories-20261114';
-import { createChapterFourMemories } from './chapter-four-memories.js?v=lights-20261114';
-import { ChapterFourSound } from './chapter-four-sound.js?v=programme-1';
+import { ACTS, STAGES, MEMORY_BRANCHES, inspectObject } from './chapter-four-story.js?v=cleanup-20261116';
+import { ROOMS, getGeometry, findRoute, pathInside, constrainPoint } from './chapter-four-geometry.js?v=cleanup-20261116';
+import { drawFourScene, drawFourForeground, drawFourTravel, travelDustPosition } from './chapter-four-scenes.js?v=cleanup-20261116';
+import { drawThreeScene } from './chapter-three-scenes.js?v=cleanup-20261116';
+import { COLLIDERS } from './chapter-three-geometry.js?v=cleanup-20261116';
+import { positionHotspots } from './chapter-three-ui.js?v=cleanup-20261116';
+import { initFloatingStick } from './floating-stick.js?v=cleanup-20261116';
+import { initMemories } from './memories.js?v=cleanup-20261116';
+import { createChapterFourMemories } from './chapter-four-memories.js?v=cleanup-20261116';
+import { ChapterFourSound } from './chapter-four-sound.js?v=cleanup-20261116';
 import {
   SAVE_KEY, createState, restoreState, serializeState, stageOf, eventOf, lineOf,
   storyReady, lineDuration, lineMinimum, commitLine, tickStory, enterStage,
   beginTransition, tickTransition, beginTravel, tickTravel, travelSegments,
-} from './chapter-four-state.js?v=ch4-audit-20261115';
+} from './chapter-four-state.js?v=cleanup-20261116';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world'), ctx = canvas.getContext('2d', { alpha: false });

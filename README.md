@@ -100,7 +100,7 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 - `dist/home-pixels.js` / `home-sound.js` / `home-story.js`：共享像素笔触及人物栅格化、随幕/昼夜/房门变化的音乐与无语音环境声、六幕18段对白与全屋生活观察。
 - `qa/chapter-two.mjs`：本地Chrome CDP的完整浏览器流程检查；先启动静态服务与独立调试浏览器，再运行脚本。
 
-可直接用静态服务器托管 `dist/`。Sites 身份保存在 `.openai/hosting.json`，沿用同一地址与私有访问权限。
+可直接用静态服务器托管 `dist/`。Qoder Sites 的本地身份保存在 `.尘埃 · 第一章.qoder.site`，由仓库级忽略规则排除，不随代码提交；`.openai/hosting.json` 是早期托管配置，保留作历史参考，当前发布流程使用 Qoder 描述文件。QA 截图、JSON/TXT 输出与 `试听/` WAV 属于可再生成的证据，不进入版本库；`qa/*.md` 复查报告继续保留。
 
 ## 第二章空间核对
 

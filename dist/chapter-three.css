@@ -48,7 +48,7 @@
 .ch3-gaze-end{position:absolute;z-index:12;right:24px;bottom:24px;min-height:44px;padding:10px 18px;border:1px solid #f0dfb761;border-radius:24px;background:#302a20be;color:#f8ecd5;font-family:var(--serif);font-size:13px;letter-spacing:1px;backdrop-filter:blur(4px)}
 .ch3-gaze-end:disabled{opacity:.38;cursor:default}
 .ch3-gaze-end:focus-visible{outline:2px solid #f8e5b9;outline-offset:3px}
-.ch3-replay-return,.ch3-return-main{min-height:44px;color:#ead6b0;border-bottom:1px solid #bda68166;padding:6px 12px}
+.ch3-return-main{min-height:44px;color:#ead6b0;border-bottom:1px solid #bda68166;padding:6px 12px}
 
 .ch3-stage .home-intro{background:linear-gradient(112deg,#1d1c17f5,#2a2720df 56%,#4d45327a);backdrop-filter:blur(3px)}
 .ch3-stage .home-intro h1{letter-spacing:.42em;margin-left:.42em}

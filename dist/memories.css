@@ -161,10 +161,6 @@
   background: #b9a37b12;
   outline: none;
 }
-.dm-card.is-open {
-  border-color: #d6bd8899;
-  background: #b9a37b18;
-}
 .dm-card.is-unlocked {
   border-color: #8f7a5555;
   background: #8f7a550d;
@@ -214,16 +210,6 @@
   flex: 0 0 auto;
 }
 .dm-meta i.is-lit { background: var(--dm-gold); box-shadow: 0 0 5px #d6bd8877; }
-.dm-hidden-chip {
-  position: absolute;
-  top: 5px;
-  right: 6px;
-  font-size: 8px;
-  letter-spacing: 1px;
-  color: #9d8e74;
-  border: 1px solid #66584366;
-  padding: 1px 4px;
-}
 .dm-foot {
   margin: clamp(10px, 3vw, 30px) 0 0;
   text-align: center;

@@ -1,4 +1,4 @@
-import { drawLandscape, drawMeteoriteOrigin, groundAt } from './landscape.js?v=stellar-origin';
+import { drawLandscape, drawMeteoriteOrigin, groundAt } from './landscape.js?v=cleanup-20261116';
 
 export const METEOR_ARRIVAL_DURATION = 9.2;
 

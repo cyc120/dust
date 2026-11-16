@@ -1,5 +1,5 @@
-import { ICONS, QUESTION, GROUPS } from './memories-data.js?v=memories-60-20261114';
-import { readChapterFourDetail } from './chapter-four-memories.js?v=chapter-four-20261114';
+import { ICONS, QUESTION, GROUPS } from './memories-data.js?v=cleanup-20261116';
+import { readChapterFourDetail } from './chapter-four-memories.js?v=cleanup-20261116';
 
 const KEY = 'dust.memories.v1';
 const FACT_PREFIX = 'dust.memory.fact.v1.';

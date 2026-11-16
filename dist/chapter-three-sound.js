@@ -1,6 +1,6 @@
-import { fade } from './music.js?v=score-4';
-import { SceneMusic, CUE_TRACKS } from './recorded-music.js?v=programme-1';
-import { chapterThreeWindowOpening, resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
+import { fade } from './music.js?v=cleanup-20261116';
+import { SceneMusic, CUE_TRACKS } from './recorded-music.js?v=cleanup-20261116';
+import { chapterThreeWindowOpening, resolveWindowOpening } from './ventilation.js?v=cleanup-20261116';
 
 const ACT_CUES = ['departure', 'sunrise', 'dormitory', 'lamplight', 'rainletter', 'onward'];
 const ACT_LEVELS = [.78, .9, .76, .58, .64, .86];

@@ -1,5 +1,5 @@
-import { bedroomSurfaces } from './home-bedroom.js?v=geometry-2';
-import { COMMON_SURFACES } from './home-common.js?v=geometry-2';
+import { bedroomSurfaces } from './home-bedroom.js?v=cleanup-20261116';
+import { COMMON_SURFACES } from './home-common.js?v=cleanup-20261116';
 
 // Drawing-space contact geometry. A mote's two-pixel radius sits above the
 // visible edge; floor-plan metres must never be mixed with these coordinates.

@@ -1,7 +1,0 @@
-{
-  "checks": 78,
-  "passed": 78,
-  "failed": [],
-  "scenarioFailures": [],
-  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/ch4-multiround-20261115/round-3/chapter-four-ui-stress/ui-stress-report.json"
-}

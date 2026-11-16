@@ -1,4 +1,4 @@
-import { SCORES } from './score-data.js?v=score-3';
+import { SCORES } from './score-data.js?v=cleanup-20261116';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const frequency = midi => 440 * 2 ** ((midi - 69) / 12);

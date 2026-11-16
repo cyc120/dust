@@ -1,7 +1,0 @@
-{
-  "passed": 89,
-  "total": 89,
-  "errors": [],
-  "failure": null,
-  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/indoor-audio-report.json"
-}

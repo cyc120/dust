@@ -1,5 +1,0 @@
-{
-  "passed": 106,
-  "failed": [],
-  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/global-audit-20261114/late/chapter-three-render/render-report.json"
-}

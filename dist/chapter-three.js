@@ -1,10 +1,10 @@
-import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=ch3-fix2-20261113';
-import { ChapterThreeSound } from './chapter-three-sound.js?v=programme-1';
-import { drawThreeScene } from './chapter-three-scenes.js?v=ch3-fix2-20261113';
-import { positionHotspots } from './chapter-three-ui.js?v=chapter-three-continuity-20261112';
-import { COLLIDERS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
-import { initMemories } from './memories.js?v=lights-memories-20261114';
-import { initFloatingStick } from './floating-stick.js?v=float-stick-3';
+import { ACTS, EXTRA_MEMORIES, HEART_LINE } from './chapter-three-story.js?v=cleanup-20261116';
+import { ChapterThreeSound } from './chapter-three-sound.js?v=cleanup-20261116';
+import { drawThreeScene } from './chapter-three-scenes.js?v=cleanup-20261116';
+import { positionHotspots } from './chapter-three-ui.js?v=cleanup-20261116';
+import { COLLIDERS } from './chapter-three-geometry.js?v=cleanup-20261116';
+import { initMemories } from './memories.js?v=cleanup-20261116';
+import { initFloatingStick } from './floating-stick.js?v=cleanup-20261116';
 
 const $ = id => document.getElementById(id);
 const canvas = $('home-world');

@@ -1,5 +1,5 @@
-import { fade } from './music.js?v=score-4';
-import { SceneMusic } from './recorded-music.js?v=programme-1';
+import { fade } from './music.js?v=cleanup-20261116';
+import { SceneMusic } from './recorded-music.js?v=cleanup-20261116';
 
 const CUES = ['departure', 'homecoming', 'questions', 'lamplight', 'shelter', 'onward'];
 const LEVELS = [.62, .66, .59, .54, .5, .62];

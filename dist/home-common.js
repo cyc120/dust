@@ -1,4 +1,4 @@
-import { C, rect, line, poly, disc, grain, lamp, figure, clamp } from './home-pixels.js?v=doors-1';
+import { C, rect, line, poly, disc, grain, lamp, figure, clamp } from './home-pixels.js?v=cleanup-20261116';
 
 // Each room is a little inhabited stage, not a plan view. The door points are
 // shared with the controller, so the visible opening and the route agree.

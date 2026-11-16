@@ -1,6 +1,6 @@
-import { fade } from './music.js?v=score-4';
-import { SceneMusic } from './recorded-music.js?v=programme-1';
-import { homeWindowOpening, resolveWindowOpening } from './ventilation.js?v=indoor-air-1';
+import { fade } from './music.js?v=cleanup-20261116';
+import { SceneMusic } from './recorded-music.js?v=cleanup-20261116';
+import { homeWindowOpening, resolveWindowOpening } from './ventilation.js?v=cleanup-20261116';
 
 const ACT_CUES = ['river', 'questions', 'adolescence', 'threshold', 'distance', 'homecoming'];
 const ROOM_LEVELS = { bedroom: 1, hall: .68, living: .88, kitchen: .72, balcony: .8, parents: .4, bath: .32 };

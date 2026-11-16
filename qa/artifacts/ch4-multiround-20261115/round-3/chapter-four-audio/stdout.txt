@@ -1,7 +1,0 @@
-{
-  "passed": 26,
-  "failed": 0,
-  "errors": 0,
-  "failure": null,
-  "report": "/Users/caicai/尘埃/first-act/qa/artifacts/ch4-multiround-20261115/round-3/chapter-four-audio/audio-report.json"
-}

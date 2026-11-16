@@ -1,5 +1,5 @@
 // 第三章 · 远方。锚点与画面共享，事件按时间发生，观察不等于替人物行动。
-import { ANCHORS } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
+import { ANCHORS } from './chapter-three-geometry.js?v=cleanup-20261116';
 
 export const HEART_LINE = '原来，远方也有这样的早晨。';
 export const ENDING_LINE = '明天，还从这里出门。';

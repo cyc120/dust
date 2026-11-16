@@ -1,7 +1,7 @@
-import { rect, line, poly, disc, PEOPLE } from './home-pixels.js?v=doors-1';
-import { drawChapterFigure } from './chapter-three-figures.js?v=proportions2-20261113';
-import { DORM } from './chapter-three-geometry.js?v=ch3-fix2-20261113';
-import { getGeometry, rentalLayout } from './chapter-four-geometry.js?v=ch4-audit-20261115';
+import { rect, line, poly, disc, PEOPLE } from './home-pixels.js?v=cleanup-20261116';
+import { drawChapterFigure } from './chapter-three-figures.js?v=cleanup-20261116';
+import { DORM } from './chapter-three-geometry.js?v=cleanup-20261116';
+import { getGeometry, rentalLayout } from './chapter-four-geometry.js?v=cleanup-20261116';
 
 const PALETTE = {
   plaster: '#e5dfcc', plasterShade: '#d4ceba', tile: '#b8b6a5', tileLine: '#d0cdbc',
