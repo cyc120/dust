@@ -1,4 +1,4 @@
-// Achievement layer QA for chapter three: shared overlay, 60 counts, 17 triggers,
+// Achievement layer QA for chapter three: shared overlay, 80 counts, 17 triggers,
 // legacy-save reconciliation. Uses the same CDP setup as chapter-three-browser.mjs.
 // BASE_URL=http://127.0.0.1:4186 CDP_URL=http://127.0.0.1:9256 node qa/chapter-three-memories.mjs
 import fs from 'node:fs/promises';
@@ -66,7 +66,7 @@ async function size(width, height, mobile) { await call('Emulation.setDeviceMetr
 async function memoriesState() {
   return evaluate(`(()=>{const root=document.getElementById('dust-memories');const shell=root?.querySelector('.dm-shell');return {exists:!!root,hidden:root?.hidden??true,groups:[...root.querySelectorAll('.dm-group h3')].map(e=>e.textContent),cards:root.querySelectorAll('.dm-card').length,masked:[...root.querySelectorAll('.dm-name.is-masked')].map(e=>e.textContent),maskedIds:[...root.querySelectorAll('.dm-card')].filter(c=>c.querySelector('.dm-name.is-masked')).map(c=>c.dataset.id),count:root.querySelector('.dm-count')?.textContent||'',scrollWidth:shell?.scrollWidth||0,clientWidth:shell?.clientWidth||0,footer:root.querySelector('.dm-foot')?.textContent||''};})()`);
 }
-const EXPECTED_GROUPS = ['第一章 · 路', '第二章 · 六段日子', '第二章 · 这个家', '第三章 · 出发', '第三章 · 远方', '第三章 · 这间宿舍', '第四章 · 灯火', '风里'];
+const EXPECTED_GROUPS = ['第一章 · 路', '第二章 · 六段日子', '第二章 · 这个家', '第三章 · 出发', '第三章 · 远方', '第三章 · 这间宿舍', '第四章 · 灯火', '第五章 · 长日', '风里'];
 const EXPECTED_IDS = ['suitcase', 'lastMark', 'cuff', 'platform', 'sealedWindow', 'grassLow', 'farMorning', 'rightStop', 'firstKey', 'bunkBar', 'lampIn', 'alarmThree', 'doorTop', 'wetCoat', 'thisEnd', 'corridorSill', 'tomorrow'];
 try {
   await call('Runtime.enable'); await call('Page.enable'); await call('Network.enable'); await call('Network.setCacheDisabled', { cacheDisabled: true });
@@ -77,16 +77,16 @@ try {
   await clickId('home-memories'); await wait(120);
   let state = await memoriesState();
   check('共享尘走过覆盖层已注入第三章', state.exists && !state.hidden, state);
-  check('八个分组顺序正确', JSON.stringify(state.groups) === JSON.stringify(EXPECTED_GROUPS), state.groups);
-  check('总条目为60', state.cards === 60, state.cards);
+  check('九个分组顺序正确', JSON.stringify(state.groups) === JSON.stringify(EXPECTED_GROUPS), state.groups);
+  check('总条目为80', state.cards === 80, state.cards);
   check('三枚第三章隐藏条目未解锁前遮罩', ['lastMark', 'sealedWindow', 'thisEnd'].every(id => state.maskedIds.includes(id)), state.maskedIds);
-  check('计数文案为0与60', state.count.includes('0') && state.count.includes('60'), state.count);
-  check('页脚按注册数写60道痕迹', state.footer.includes('60道痕迹'), state.footer);
+  check('计数文案为0与80', state.count.includes('0') && state.count.includes('80'), state.count);
+  check('页脚按注册数写80道痕迹', state.footer.includes('80道痕迹'), state.footer);
   check('桌面无横向溢出', await evaluate('document.documentElement.scrollWidth<=innerWidth'));
   await screenshot('desktop-memories-empty');
   await press('Escape'); await wait(120);
   check('游戏开始前也可收起尘走过', (await memoriesState()).hidden);
-  check('暂停入口同步60总数', await evaluate('document.querySelector("#home-pause-memories [data-memory-total]")?.textContent') === '60');
+  check('暂停入口同步80总数', await evaluate('document.querySelector("#home-pause-memories [data-memory-total]")?.textContent') === '80');
 
   await clickId('home-start'); await wait(150);
   await clickId('home-memories'); await wait(120);
@@ -155,7 +155,7 @@ try {
   await clickId('home-pause'); await clickId('home-pause-memories'); await wait(200);
   state = await memoriesState();
   check('竖屏共享尘走过可打开', !state.hidden, state);
-  check('竖屏60条完整', state.cards === 60, state.cards);
+  check('竖屏80条完整', state.cards === 80, state.cards);
   check('竖屏无横向溢出', state.scrollWidth <= state.clientWidth + 1, state);
   await screenshot('portrait-memories');
   await evaluate('document.querySelector("#dust-memories .dm-close").click()');

@@ -182,7 +182,7 @@ async function inspect(page, room, id) {
 
 try {
   const page = await createPage('chapter-four.html?qa=1', 'fourth-chapter');
-  check('正常入口已初始化60项公共记忆', await page.evaluate('window.__dustMemoriesInstance.snapshot().total') === 60);
+  check('正常入口已初始化80项公共记忆', await page.evaluate('window.__dustMemoriesInstance.snapshot().total') === 80);
   await click(page, '#start');
   await click(page, '#sound');
   check('独立新开从走廊窗台开始', (await page.snapshot()).stageId === 'window' && (await page.snapshot()).room === 'schoolhall');
@@ -275,7 +275,7 @@ try {
   check('重访刷新恢复正式主线', (await page.snapshot()).stageId === 'morning-after' && !(await page.snapshot()).replay);
   await click(page, '#stay');
   await click(page, '#memories');
-  check('公共册含第四章16项', await page.evaluate('document.querySelectorAll(".dm-card").length') === 60);
+  check('公共册含第四章16项', await page.evaluate('document.querySelectorAll(".dm-card").length') === 80);
   check('正常观察与结章证据已经留下', await page.evaluate('window.__dustMemoriesInstance.snapshot().unlocked.includes("ch4.tomorrow-guests")'));
   await screenshot(page, 'memories');
   await click(page, '.dm-close');

@@ -1,4 +1,4 @@
-// Four-chapter navigation, mobile controls and overlay checks in an isolated browser.
+// Five-chapter navigation, mobile controls and overlay checks in an isolated browser.
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -131,19 +131,20 @@ async function checkMemories(chapter, label) {
   const headerVisible = await evaluate(`document.querySelector(${JSON.stringify(chapter.memories)}).getClientRects().length > 0`);
   if (headerVisible) await click(chapter.memories);
   else {
-    await click('#home-pause');
-    await click('#home-pause-memories');
+    await click(chapter.pause);
+    await click(chapter.pauseMemories);
   }
-  check(label + '公共记忆页包含60项', await evaluate('document.querySelectorAll(".dm-card").length === 60'));
+  check(label + '公共记忆页包含80项', await evaluate('document.querySelectorAll(".dm-card").length === 80'));
   await click('.dm-close');
-  if (!headerVisible) await click('#home-resume');
+  if (!headerVisible) await click(chapter.resume);
 }
 
 const chapters = [
-  { number: 1, path: 'index.html', api: '__dustOne', start: '#start', menu: '#chapters', close: '#chapter-menu-close', menuId: 'chapter-menu', memories: '#memories', fullscreen: '#fullscreen' },
-  { number: 2, path: 'chapter-two.html', api: '__dustHome', start: '#home-start', menu: '#home-chapters', close: '#home-chapter-close', menuId: 'home-chapter-menu', memories: '#home-memories', fullscreen: '#home-fullscreen' },
-  { number: 3, path: 'chapter-three.html', api: '__dustThree', start: '#home-start', menu: '#home-chapters', close: '#home-chapter-close', menuId: 'home-chapter-menu', memories: '#home-memories', fullscreen: '#home-fullscreen' },
-  { number: 4, path: 'chapter-four.html', api: '__dustFour', start: '#start', menu: '#chapters', close: '#chapter-close', menuId: 'chapter-menu', memories: '#memories', fullscreen: '#fullscreen' },
+  { number: 1, path: 'index.html', api: '__dustOne', start: '#start', menu: '#chapters', close: '#chapter-menu-close', menuId: 'chapter-menu', memories: '#memories', fullscreen: '#fullscreen', pause: '#pause', resume: '#resume', pauseMemories: '#pause-memories' },
+  { number: 2, path: 'chapter-two.html', api: '__dustHome', start: '#home-start', menu: '#home-chapters', close: '#home-chapter-close', menuId: 'home-chapter-menu', memories: '#home-memories', fullscreen: '#home-fullscreen', pause: '#home-pause', resume: '#home-resume', pauseMemories: '#home-pause-memories' },
+  { number: 3, path: 'chapter-three.html', api: '__dustThree', start: '#home-start', menu: '#home-chapters', close: '#home-chapter-close', menuId: 'home-chapter-menu', memories: '#home-memories', fullscreen: '#home-fullscreen', pause: '#home-pause', resume: '#home-resume', pauseMemories: '#home-pause-memories' },
+  { number: 4, path: 'chapter-four.html', api: '__dustFour', start: '#start', menu: '#chapters', close: '#chapter-close', menuId: 'chapter-menu', memories: '#memories', fullscreen: '#fullscreen', pause: '#pause', resume: '#resume', pauseMemories: '#pause-screen [data-memories-open]' },
+  { number: 5, path: 'chapter-five.html', api: '__dustFive', start: '#start', menu: '#chapters', close: '#chapter-close', menuId: 'chapter-menu', memories: '#memories', fullscreen: '#fullscreen', pause: '#pause', resume: '#resume', pauseMemories: '#pause-screen [data-memories-open]' },
 ];
 
 try {
@@ -178,7 +179,7 @@ try {
         check(label + '借风与停留按钮完整可见且可触达', buttons.length === 2 && buttons.every(rect => rect.width > 0 && rect.y >= 0 && rect.y + rect.height <= height + 1 && rect.reachable), buttons);
       }
       await click(chapter.menu);
-      check(label + '目录列出四章', await evaluate(`document.querySelectorAll('#${chapter.menuId} .chapter-menu-item').length === 4`));
+      check(label + '目录列出五章', await evaluate(`document.querySelectorAll('#${chapter.menuId} .chapter-menu-item').length === 5`));
       await click(chapter.close);
       await checkMemories(chapter, label);
       if (width < 1000) await touchStick(label);
@@ -198,7 +199,7 @@ try {
       await until('!document.fullscreenElement');
     }
   }
-  for (const index of [0, 1, 2, 3]) {
+  for (const index of chapters.keys()) {
     const chapter = chapters[index];
     const next = chapters[(index + 1) % chapters.length];
     await page.call('Page.navigate', { url: BASE + '/' + chapter.path });

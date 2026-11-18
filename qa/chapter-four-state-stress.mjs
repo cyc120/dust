@@ -174,11 +174,15 @@ try {
   const afterRestartClose = await fresh.evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}))`);
   check('重新开始后关闭旧页面不会恢复旧主线', afterRestartClose.stageId === 'window', afterRestartClose);
 
+  for (const item of pages) { item.close(); await browser.call('Target.closeTarget', { targetId: item.targetId }).catch(() => {}); }
+  for (const id of contexts.splice(0)) await browser.call('Target.disposeBrowserContext', { browserContextId: id }).catch(() => {});
+
   for (const phase of ['source', 'target']) {
     const fixture = finished('first-night');
     beginTransition(fixture, 'commute');
     tickTransition(fixture, phase === 'source' ? .1 : .6);
-    const game = await page(await context(), { checkpoint: fixture });
+    const phaseContext = await context();
+    const game = await page(phaseContext, { checkpoint: fixture });
     await click(game, '#continue');
     await click(game, '#pause');
     check(phase + '转场半段可暂停并保留合法提交阶段', (await game.snapshot()).transition?.phase === phase, await game.snapshot());
@@ -191,6 +195,9 @@ try {
     await game.advance(2);
     const restored = await game.snapshot();
     check(phase + '转场重访返回可完成原跨时', !restored.transition && restored.stageId === 'commute' && !restored.replay, restored);
+    game.close();
+    await browser.call('Target.closeTarget', { targetId: game.targetId }).catch(() => {});
+    await browser.call('Target.disposeBrowserContext', { browserContextId: phaseContext }).catch(() => {});
   }
 
   const blocked = await page(await context(), { blocked: true });
@@ -207,8 +214,8 @@ try {
   report.failure = error.stack;
 } finally {
   await fs.writeFile(output + '/state-stress-report.json', JSON.stringify(report, null, 2));
-  for (const item of pages) item.close();
-  for (const id of contexts) await browser.call('Target.disposeBrowserContext', { browserContextId: id });
+  for (const item of pages) { item.close(); await browser.call('Target.closeTarget', { targetId: item.targetId }).catch(() => {}); }
+  for (const id of contexts) await browser.call('Target.disposeBrowserContext', { browserContextId: id }).catch(() => {});
   browser.close();
   const summary = { passed: report.checks.filter(item => item.passed).length, failed: report.checks.filter(item => !item.passed).length, errors: report.errors.length, failure: report.failure || null, report: output + '/state-stress-report.json' };
   console.log(JSON.stringify(summary, null, 2));

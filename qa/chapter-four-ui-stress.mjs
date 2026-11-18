@@ -581,10 +581,11 @@ try {
       await focus(page),
     );
     await key(page, 'Tab', 8);
+    const previous = await focus(page);
     check(
-      '结章首按钮反向Tab回到结章末按钮',
-      (await focus(page)).id === 'ending-chapters',
-      await focus(page),
+      '结章首按钮反向Tab回到前一可聚焦链接',
+      previous.tag === 'A' && previous.text.includes('终章'),
+      previous,
     );
     await key(page, 'Tab');
     check(

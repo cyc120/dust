@@ -1,0 +1,50 @@
+/* Shared by all chapters; load last so every stage resolves to one frame line. */
+@media (min-height:561px) {
+  .experience:not(.cinema) {
+    width:calc(100% - 64px);
+    max-width:min(1400px,calc((100svh - 260px)*1.777778));
+    padding:12px 0 20px;
+    justify-content:flex-start;
+  }
+  .experience:not(.cinema) .masthead {
+    height:86px;
+    min-height:86px;
+  }
+}
+@media (max-width:520px) and (orientation:portrait) and (min-height:561px) {
+  .experience:not(.cinema) {
+    width:calc(100% - 24px);
+    padding-top:8px;
+  }
+  .experience:not(.cinema) .masthead {
+    height:auto;
+    min-height:101px;
+  }
+}
+@media (orientation:landscape) and (max-height:560px) {
+  .c4-experience:not(.cinema) {
+    padding-top:0;
+  }
+  .c4-experience:not(.cinema) .masthead {
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    z-index:9;
+    height:auto;
+    padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-area-inset-left,0px));
+    pointer-events:none;
+  }
+  .c4-experience:not(.cinema) .actions {
+    pointer-events:auto;
+  }
+  /* The absolute header would sit above the stage's isolated pause/ending overlay. */
+  .c4-experience:not(.cinema):has(#pause-screen:not([hidden])) .masthead,
+  .c4-experience:not(.cinema):has(#ending:not([hidden])) .masthead {
+    visibility:hidden;
+    pointer-events:none;
+  }
+}
+.ch3-stage {
+  overflow:hidden;
+}
