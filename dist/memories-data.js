@@ -1,3 +1,5 @@
+import { FIVE_MEMORY_ITEMS } from './chapter-five-memories.js?v=ch5-20261118';
+
 // Achievement definitions shared by all chapters. Generated from the icon sheet.
 export const QUESTION = [
     "................",
@@ -1205,6 +1207,11 @@ export const GROUPS = [
       ]
     },
     {
+      title: "第五章 · 长日",
+      desc: "粥还烫着，木车又转了一下。",
+      items: FIVE_MEMORY_ITEMS
+    },
+    {
       title: "风里",
       desc: "不在路上，也不在屋里。",
       items: [
@@ -1215,3 +1222,6 @@ export const GROUPS = [
       ]
     }
   ]
+
+// The closing chapter reuses the book’s established object symbols.
+for (const item of FIVE_MEMORY_ITEMS) ICONS[item.id] = ICONS[item.icon];

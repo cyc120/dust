@@ -10,7 +10,7 @@
   <link rel="preload" href="./fonts/wenkai.woff2?v=cleanup-20261116" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=cleanup-20261116">
   <link rel="stylesheet" href="./memories.css?v=cleanup-20261116">
-  <link rel="stylesheet" href="./chapter-four.css?v=cleanup-20261116">
+  <link rel="stylesheet" href="./chapter-four.css?v=ch5-20261118">
 </head>
 <body class="c4-body">
   <main class="experience home-experience c4-experience" id="experience">
@@ -40,12 +40,12 @@
         <div class="c4-pause-section"><p>重访已经走过的片刻</p><div class="c4-act-list" id="act-list"></div></div>
         <button class="c4-return-main" id="return-main" hidden>回到原来的进度 →</button>
         <div class="c4-pause-section"><p>巡视地点</p><div class="c4-room-list" id="room-list"></div></div>
-        <div class="c4-pause-bottom"><button data-memories-open>尘走过 <b data-memory-count>0</b> / <b data-memory-total>60</b></button><button id="restart">重新走过第四章</button></div>
+        <div class="c4-pause-bottom"><button data-memories-open>尘走过 <b data-memory-count>0</b> / <b data-memory-total>80</b></button><button id="restart">重新走过第四章</button></div>
         <div class="c4-restart-confirm" id="restart-confirm" hidden><p>从走廊窗台重新走过这一章？</p><button id="restart-yes">重新开始</button><button id="restart-no">再想一想</button></div>
       </div>
       <div class="c4-overlay c4-ending" id="ending" role="dialog" aria-modal="true" aria-label="第四章结束" hidden>
         <span>第 四 章 · 完</span><h2>明早，桌边还有人来。</h2><p>三个杯子，倒扣在干布上。</p>
-        <div><button id="stay">再待一会儿</button><button id="revisit">重访这一章</button><button id="ending-chapters">章节目录</button></div>
+        <div><a class="c5-next-chapter" href="./chapter-five.html?from=chapter-four">让风继续 · 终章 →</a><button id="stay">再待一会儿</button><button id="revisit">重访这一章</button><button id="ending-chapters">章节目录</button></div>
       </div>
     </section>
     <section class="c4-reading" id="reading" aria-live="polite">
@@ -71,10 +71,11 @@
       <a class="chapter-menu-item" href="./chapter-two.html"><span class="chapter-menu-index">第二章</span><span class="chapter-menu-name">穿堂风</span><span class="chapter-menu-note">回到这个家 →</span></a>
       <a class="chapter-menu-item" href="./chapter-three.html"><span class="chapter-menu-index">第三章</span><span class="chapter-menu-name">远方</span><span class="chapter-menu-note">回到远方 →</span></a>
       <button class="chapter-menu-item current" id="chapter-current"><span class="chapter-menu-index">第四章</span><span class="chapter-menu-name">灯火</span><span class="chapter-menu-note">正在读</span></button>
+      <a class="chapter-menu-item" href="./chapter-five.html"><span class="chapter-menu-index">第五章 · 终章</span><span class="chapter-menu-name">长日</span><span class="chapter-menu-note">接着过日子 →</span></a>
       <p class="chapter-menu-foot">风从一处，吹到另一处。 · <a href="./music-credits.html" target="_blank" rel="noopener">音乐鸣谢</a></p>
     </div>
   </div>
   <noscript><div class="no-script">请启用 JavaScript，让风吹起来。</div></noscript>
-  <script type="module" src="./chapter-four.js?v=cleanup-20261116"></script>
+  <script type="module" src="./chapter-four.js?v=ch5-20261118"></script>
 </body>
 </html>

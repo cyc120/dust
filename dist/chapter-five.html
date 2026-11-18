@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211e19">
+  <meta name="description" content="一粒尘埃，陪一个人走过很长的日子。粥还烫着，木车又转了一下，窗外的光慢慢移远。">
+  <title>尘埃 · 第五章：长日</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23211e19'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23e8cda0'/%3E%3C/svg%3E">
+  <link rel="preload" href="./fonts/wenkai.woff2?v=ch5-20261118" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=ch5-20261118">
+  <link rel="stylesheet" href="./memories.css?v=ch5-20261118">
+  <link rel="stylesheet" href="./chapter-five.css?v=ch5-20261118">
+</head>
+<body class="c4-body">
+  <main class="experience home-experience c4-experience" id="experience">
+    <header class="masthead">
+      <div class="identity"><a class="c4-wordmark" href="./index.html">尘埃</a><span class="identity-rule"></span><div class="chapter-label"><span>第五章</span><p>长日</p></div></div>
+      <nav class="actions" aria-label="游戏设置">
+        <button class="icon-button" id="chapters" aria-label="章节目录">目录</button>
+        <button class="icon-button" id="memories" data-memories-open>尘走过<span class="memories-dot"></span></button>
+        <button class="icon-button" id="sound" aria-pressed="true">声音<span class="c4-sound-dot"></span></button>
+        <button class="icon-button" id="pause" aria-pressed="false">暂停</button>
+        <button class="icon-button" id="fullscreen" aria-label="放大游戏画面">放大</button>
+      </nav>
+    </header>
+    <section class="stage c4-stage" id="stage" aria-label="第五章，长日">
+      <canvas id="world" width="768" height="432" tabindex="0" aria-label="方向键或WASD漂浮，空格借风，E落稳、查看或确认当前行动。点击光点可以缓缓靠近，拖动画面也可以移动。"></canvas>
+      <div class="c4-location"><span id="place">窗下的房间</span><i></i><span id="clock">来访第2日 · 清晨</span></div>
+      <div class="home-hotspots" id="hotspots" aria-label="近处可以查看的物件"></div>
+      <div class="c4-act-card" id="act-card" aria-hidden="true"><span id="act-kicker">第 一 幕</span><h2 id="act-title">粥还烫着</h2><i></i></div>
+      <div class="c4-curtain" id="curtain" aria-hidden="true"><span id="transition-text"></span></div>
+      <div class="c4-intro" id="intro">
+        <span>第 五 章</span><h1>长日</h1><p>粥还烫着。<br>往后的日子，慢慢过。</p>
+        <div><button id="start">从清晨醒来 <span>→</span></button><button id="continue" hidden>接着上次的日子</button></div>
+        <small>方向键 / WASD 移动 · 空格借风 · E 停留与确认</small>
+      </div>
+      <div class="c4-overlay" id="pause-screen" role="dialog" aria-modal="true" aria-label="暂停与巡视" hidden>
+        <div class="c4-overlay-head"><span>日光还在窗边。</span><button id="resume">继续 →</button></div>
+        <div class="c4-pause-section"><p>重访已经走过的片刻</p><div class="c4-act-list" id="act-list"></div></div>
+        <button class="c4-return-main" id="return-main" hidden>回到原来的进度 →</button>
+        <div class="c4-pause-section"><p>巡视地点</p><div class="c4-room-list" id="room-list"></div></div>
+        <div class="c4-pause-bottom"><button data-memories-open>尘走过 <b data-memory-count>0</b> / <b data-memory-total>80</b></button><button id="restart">重新走过第五章</button></div>
+        <div class="c4-restart-confirm" id="restart-confirm" hidden><p>从这顿早饭，重新走过这一章？</p><button id="restart-yes">重新开始</button><button id="restart-no">再想一想</button></div>
+      </div>
+      <div class="c4-overlay c4-ending" id="ending" role="dialog" aria-modal="true" aria-label="第五章结束" hidden>
+        <span>尘 埃 · 终</span><h2>风又经过了那扇窗。</h2><p>谢谢你，陪这一粒尘埃走到这里。</p>
+        <div><button id="ending-replay">重看片尾</button><button id="stay">回到最后的房间</button><button id="revisit">重访这一章</button><button id="ending-chapters">章节目录</button></div>
+      </div>
+    </section>
+    <div class="c5-cinema-controls" id="cinema-controls" hidden><button id="cinema-back">回到最后的房间</button><button id="cinema-skip">前往结尾 →</button></div>
+    <section class="c4-reading" id="reading" aria-live="polite">
+      <div class="c4-caption" id="caption"><span id="speaker"></span><p id="line"></p><button id="next" hidden>继续 <span>↵</span></button></div>
+      <div class="c4-context" id="context-actions"></div>
+      <div class="c4-travel-actions" id="travel-actions" hidden><button data-travel-pose="hold">贴紧</button><button data-travel-pose="peek">探头</button><button data-travel-pose="fold">退回折缝</button></div>
+    </section>
+    <footer class="c4-footline">
+      <div class="c4-status"><span id="status">一 · 粥还烫着</span><div class="chapter-progress" id="progress" aria-label="六幕"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <p id="objective">靠近窗台，看看风留下的痕迹。</p>
+      <button id="routes" aria-label="打开暂停页选择巡视地点">巡视地点 <span>↗</span></button>
+    </footer>
+    <div class="touch-pad c4-touch" id="touch" aria-label="触屏操作">
+      <div class="joystick" id="joystick" role="group" aria-label="在下方按住拖动，摇杆随手指出现"><span class="joystick-knob" id="joystick-knob"></span></div>
+      <span class="c4-touch-guide">按住空处，随风移动</span>
+      <div class="pad-actions"><button id="gust">借风</button><button id="interact">停留</button></div>
+    </div>
+  </main>
+  <div class="chapter-menu" id="chapter-menu" hidden>
+    <div class="chapter-menu-card" role="dialog" aria-modal="true" aria-labelledby="chapter-menu-title">
+      <div class="chapter-menu-head"><span id="chapter-menu-title">目录</span><button id="chapter-close">收起 ×</button></div>
+      <a class="chapter-menu-item" href="./index.html"><span class="chapter-menu-index">第一章</span><span class="chapter-menu-name">从荒芜沙漠走来</span><span class="chapter-menu-note">回到荒漠 →</span></a>
+      <a class="chapter-menu-item" href="./chapter-two.html"><span class="chapter-menu-index">第二章</span><span class="chapter-menu-name">穿堂风</span><span class="chapter-menu-note">回到这个家 →</span></a>
+      <a class="chapter-menu-item" href="./chapter-three.html"><span class="chapter-menu-index">第三章</span><span class="chapter-menu-name">远方</span><span class="chapter-menu-note">回到远方 →</span></a>
+      <a class="chapter-menu-item" href="./chapter-four.html"><span class="chapter-menu-index">第四章</span><span class="chapter-menu-name">灯火</span><span class="chapter-menu-note">在这座城住下 →</span></a>
+      <button class="chapter-menu-item current" id="chapter-current"><span class="chapter-menu-index">第五章 · 终章</span><span class="chapter-menu-name">长日</span><span class="chapter-menu-note">正在读</span></button>
+      <p class="chapter-menu-foot">风从一处，吹到另一处。 · <a href="./music-credits.html" target="_blank" rel="noopener">音乐鸣谢</a></p>
+    </div>
+  </div>
+  <noscript><div class="no-script">请启用 JavaScript，让风吹起来。</div></noscript>
+  <script type="module" src="./chapter-five.js?v=ch5-20261118"></script>
+</body>
+</html>

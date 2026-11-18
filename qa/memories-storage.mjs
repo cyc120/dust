@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { FIVE_MEMORY_ITEMS } from '../dist/chapter-five-memories.js';
 
 // Run the shipped achievement module in independent page contexts with a
 // shared, event-driven localStorage. Production profiles remain separate.
 const dist = new URL('../dist/', import.meta.url);
 const definitions = fs.readFileSync(new URL('memories-data.js', dist), 'utf8')
+  .replace(/^import .*;\n/gm, '')
   .replace(/^export /gm, '');
 const source = fs.readFileSync(new URL('memories.js', dist), 'utf8')
   .replace(/^import .*;\n/gm, '')
@@ -173,7 +175,7 @@ function fixture(bus, name = 'page', initialTime = NOW) {
   }
   const context = vm.createContext({
     console,
-    readChapterFourDetail: () => null,
+    readChapterFourDetail: () => null, readChapterFiveDetail: () => null, FIVE_MEMORY_ITEMS,
     Date: PageDate,
     document,
     window,
@@ -215,9 +217,9 @@ async function check(name, fn) {
   }
 }
 
-await check('normal initMemories entry retains the 60 registered achievements', () => {
+await check('normal initMemories entry retains the 80 registered achievements', () => {
   const page = fixture(storageBus());
-  assert.equal(page.snapshot().total, 60);
+  assert.equal(page.snapshot().total, 80);
   assert.equal(page.snapshot().count, 0);
   assert.equal(page.run('initMemories() === api'), true);
 });
@@ -280,7 +282,7 @@ await check('cross-page storage events update the open overlay and public counte
   assert.equal(first.snapshot().count, 1);
   assert.match(first.element('.dm-count').innerHTML, /<b>1<\/b>/);
   assert.equal(first.element('[data-memory-count]').textContent, '1');
-  assert.equal(first.element('[data-memory-total]').textContent, '60');
+  assert.equal(first.element('[data-memory-total]').textContent, '80');
 });
 
 await check('room, room-line, line and word progress merge across pages', async () => {
@@ -543,7 +545,7 @@ await check('malformed fact records do not inflate registered achievement counts
   ]);
   const state = fixture(bus).snapshot();
   assert.equal(state.count, 1);
-  assert.equal(state.total, 60);
+  assert.equal(state.total, 80);
   assert.ok(state.unlocked.includes('origin'));
   assert.ok(state.unlocked.includes('future-achievement'));
   assert.deepEqual(state.rooms, []);
@@ -558,7 +560,7 @@ await check('malformed old progress is filtered while valid registered data stay
   })]]);
   const state = fixture(bus).snapshot();
   assert.equal(state.count, 1);
-  assert.equal(state.total, 60);
+  assert.equal(state.total, 80);
   assert.deepEqual(state.rooms, ['bedroom']);
   assert.deepEqual(state.roomLines, ['kitchen']);
   assert.deepEqual(state.words, ['window']);

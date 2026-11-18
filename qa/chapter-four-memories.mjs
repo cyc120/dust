@@ -40,8 +40,8 @@ function memory(storage, extra = {}) {
 try {
   check('registered memories retain unique IDs and complete 16px icons', () => {
     const items = GROUPS.flatMap(group => group.items);
-    assert.equal(items.length, 60);
-    assert.equal(new Set(items.map(item => item.id)).size, 60);
+    assert.equal(items.length, 80);
+    assert.equal(new Set(items.map(item => item.id)).size, 80);
     for (const id of Object.keys(MEMORY_BRANCHES)) {
       assert.ok(items.some(item => item.id === id));
       assert.equal(ICONS[id].length, 16);

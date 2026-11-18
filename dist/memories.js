@@ -1,4 +1,5 @@
-import { ICONS, QUESTION, GROUPS } from './memories-data.js?v=cleanup-20261116';
+import { ICONS, QUESTION, GROUPS } from './memories-data.js?v=ch5-20261118';
+import { readChapterFiveDetail } from './chapter-five-memories.js?v=ch5-20261118';
 import { readChapterFourDetail } from './chapter-four-memories.js?v=cleanup-20261116';
 
 const KEY = 'dust.memories.v1';
@@ -446,7 +447,7 @@ export function initMemories(options = {}) {
   function memoryDetail(id) {
     let detail = null;
     try { detail = options.detailFor?.(id); } catch { /* A chapter provider may still be initializing. */ }
-    return detail || readChapterFourDetail(id);
+    return detail || readChapterFiveDetail(id) || readChapterFourDetail(id);
   }
 
   function detailSignature(id, detail = memoryDetail(id)) {

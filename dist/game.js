@@ -3,7 +3,7 @@ import { drawRoadside, roadsideTarget, drawTown } from './outside.js?v=cleanup-2
 import { drawPocket, drawRoom, ROOM_LAYOUT } from './inside.js?v=cleanup-20261116';
 import { Soundscape } from './sound.js?v=cleanup-20261116';
 import { drawMeteorArrival, METEOR_ARRIVAL_DURATION } from './meteor-arrival.js?v=cleanup-20261116';
-import { initMemories } from './memories.js?v=cleanup-20261116';
+import { initMemories } from './memories.js?v=ch5-20261118';
 import { initFloatingStick } from './floating-stick.js?v=cleanup-20261116';
 
 const $ = id => document.getElementById(id);

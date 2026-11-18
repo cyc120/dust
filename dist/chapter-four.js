@@ -5,7 +5,7 @@ import { drawThreeScene } from './chapter-three-scenes.js?v=cleanup-20261116';
 import { COLLIDERS } from './chapter-three-geometry.js?v=cleanup-20261116';
 import { positionHotspots } from './chapter-three-ui.js?v=cleanup-20261116';
 import { initFloatingStick } from './floating-stick.js?v=cleanup-20261116';
-import { initMemories } from './memories.js?v=cleanup-20261116';
+import { initMemories } from './memories.js?v=ch5-20261118';
 import { createChapterFourMemories } from './chapter-four-memories.js?v=cleanup-20261116';
 import { ChapterFourSound } from './chapter-four-sound.js?v=cleanup-20261116';
 import {

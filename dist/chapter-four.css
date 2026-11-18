@@ -207,3 +207,5 @@
   .c4-intro button,.c4-intro button+button { min-height:44px; font-size:11px; letter-spacing:.6px; white-space:nowrap; padding:4px 2px; }
 }
 @media(prefers-reduced-motion:reduce) { .c4-act-card { transition:none; } }
+
+.c5-next-chapter { display:inline-flex; align-items:center; min-height:44px; color:#ecd5ab; text-decoration:none; border-bottom:1px solid #aa916855; }

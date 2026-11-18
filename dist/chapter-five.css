@@ -1,0 +1,12 @@
+@import url("./chapter-four.css?v=ch5-20261118");
+
+.c5-cinema-controls { display:flex; justify-content:flex-end; gap:24px; min-height:44px; padding:8px 5px; color:#a89b85; font-size:11px; letter-spacing:1px; }
+.c5-cinema-controls button { min-height:44px; }
+.c4-experience.cinema .c4-reading,.c4-experience.cinema .c4-footline,.c4-experience.cinema .c4-location,.c4-experience.cinema .c4-touch,.c4-experience.cinema .home-hotspots { display:none; }
+.c4-experience.cinema { max-width:min(1400px,calc((100svh - 160px)*1.777778)); }
+.c4-experience.cinema .c4-stage { background:#080d18; }
+@media(max-width:800px) { .c4-experience.cinema { max-width:none; } }
+@media(max-height:560px) and (orientation:landscape) { .c4-experience.cinema .c4-stage { max-height:calc(100svh - 120px); } .c5-cinema-controls { padding:0; } }
+@media(prefers-reduced-motion:reduce) { .c4-act-card { transition:none; } }
+
+.c5-cinema #dust-memory-toast { display:none; }
