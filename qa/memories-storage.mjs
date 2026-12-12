@@ -37,6 +37,7 @@ function storageBus(seed = []) {
   const records = new Map(seed);
   const pages = new Set();
   const events = [];
+  let scans = 0;
   let failRead = false;
   let failWrite = () => false;
 
@@ -56,13 +57,14 @@ function storageBus(seed = []) {
   return {
     records,
     pages,
+    scans: () => scans,
     configureReadFailure(value) { failRead = value; },
     configureWriteFailure(predicate) { failWrite = predicate; },
     legacyWrite(value) { write(null, KEY, value); },
     rawSave() { return JSON.parse(records.get(KEY) || 'null'); },
     storageFor(page) {
       return {
-        get length() { return records.size; },
+        get length() { scans++; return records.size; },
         key(index) { return [...records.keys()][index] ?? null; },
         getItem(key) {
           if (failRead) throw new Error('Storage read unavailable');
@@ -528,6 +530,45 @@ await check('the latest eighty distinct lines survive reverse lexical order and 
   assert.equal(restored.snapshot().lines, 80);
   assert.deepEqual(bus.rawSave().lines, encountered.slice(-80));
   await bus.flush();
+});
+
+await check('one scan derives all achievements and updates the open book in one save', () => {
+  const bus = storageBus();
+  const page = fixture(bus);
+  page.api.open();
+  const rooms = ['bedroom', 'hall', 'living', 'kitchen', 'balcony', 'parents', 'bath'];
+  const progress = {
+    v: 1, unlocked: {}, rooms, roomLines: rooms, words: ['window', 'alley'],
+    lines: Array.from({ length: 20 }, (_, i) => '对话' + i),
+  };
+  bus.records.set(KEY, JSON.stringify(progress));
+  for (const key of ['dust.chapter.one.v2', 'dust.chapter.two.v1']) {
+    bus.records.set(key, JSON.stringify({ completed: true }));
+  }
+  const before = bus.scans();
+  page.periodicSave();
+  assert.equal(bus.scans() - before, 1);
+  const saved = bus.rawSave();
+  for (const id of ['seven', 'rooms', 'listen', 'words', 'twoHomes']) {
+    assert.equal(saved.unlocked[id], NOW);
+    assert.equal(saved.read[id], NOW);
+  }
+  assert.equal(page.snapshot().unread, false);
+  assert.equal(page.element('[data-memory-count]').textContent, '5');
+  const next = bus.scans();
+  page.periodicSave();
+  assert.equal(bus.scans() - next, 1);
+});
+
+await check('line timestamp metadata stays bounded when old facts remain recoverable', () => {
+  const bus = storageBus(Array.from({ length: 100 }, (_, i) => [
+    factKey('lines', '日常' + i), String(NOW + i),
+  ]));
+  const page = fixture(bus);
+  assert.equal(page.run('Object.keys(read().lineTimes).length'), 80);
+  assert.equal(page.snapshot().lines, 80);
+  assert.ok(bus.records.has(factKey('lines', '日常0')));
+  assert.equal(bus.rawSave().lines[0], '日常20');
 });
 
 await check('malformed fact records do not inflate registered achievement counts', () => {

@@ -43,6 +43,9 @@ function merge(data, incoming) {
     if (field === 'lines') {
       values.sort((a, b) => (data.lineTimes[a] || 0) - (data.lineTimes[b] || 0) || a.localeCompare(b));
       data.lines = values.slice(-80);
+      // Keep only the current window in memory. Persisted per-line facts
+      // remain available to recover a damaged or stale shared index.
+      for (let i = 0; i < values.length - data.lines.length; i++) delete data.lineTimes[values[i]];
     } else data[field] = values.sort();
   }
   data.lastSeen = Math.max(data.lastSeen, incoming.lastSeen);
@@ -116,6 +119,11 @@ function writeFact(field, value, time) {
 
 function persist(data) {
   merge(data, read());
+  writeSnapshot(data);
+}
+
+// Call only after merging storage in the same synchronous operation.
+function writeSnapshot(data) {
   for (const field of ['unlocked', 'read']) {
     for (const [id, at] of Object.entries(data[field])) writeFact(field, id, at);
   }
@@ -276,12 +284,6 @@ export function initMemories(options = {}) {
     document.querySelectorAll('[data-memory-total]').forEach(el => { el.textContent = String(TOTAL); });
   }
 
-  function persistState() {
-    persist(data);
-    updateBadge();
-    updateCounters();
-  }
-
   function toastName(name) {
     toastQueue.push(name);
     pumpToast();
@@ -310,18 +312,25 @@ export function initMemories(options = {}) {
     }, 2700);
   }
 
+  function recordUnlock(id) {
+    if (data.unlocked[id]) return false;
+    data.unlocked[id] = Date.now();
+    if (open && !document.hidden) data.read[id] = data.unlocked[id];
+    else data.unread = true;
+    return true;
+  }
+
   function unlock(id, { silent = false } = {}) {
     const item = BY_ID.get(id);
     if (!item) return false;
     merge(data, read());
-    if (data.unlocked[id]) { refreshBook(); return false; }
-    data.unlocked[id] = Date.now();
-    if (open && !document.hidden) data.read[id] = data.unlocked[id];
-    data.unread = ITEMS.some(entry => data.unlocked[entry.id] && !data.read[entry.id]);
-    persistState();
-    if (!silent && !open) toastName(item.name);
+    const added = recordUnlock(id);
+    if (added) {
+      writeSnapshot(data);
+      if (!silent && !open) toastName(item.name);
+    }
     refreshBook();
-    return true;
+    return added;
   }
 
   function noteRoom(room) {
@@ -501,7 +510,7 @@ export function initMemories(options = {}) {
     overlay.hidden = false;
     document.body.classList.add('dm-open');
     markRead();
-    persistState();
+    writeSnapshot(data);
     renderList();
     shell.scrollTop = 0;
     if (typeof options.onOpen === 'function') options.onOpen();
@@ -561,13 +570,15 @@ export function initMemories(options = {}) {
   function syncShared(incoming = null) {
     merge(data, read());
     if (incoming) merge(data, incoming);
+    // Derive the complete set before publishing. Other tabs should not
+    // have to process an intermediate index for each new achievement.
+    if (SEVEN_ROOMS.every(room => data.rooms.includes(room))) recordUnlock('seven');
+    if (SEVEN_ROOMS.every(room => data.roomLines.includes(room))) recordUnlock('rooms');
+    if (data.lines.length >= 20) recordUnlock('listen');
+    if (data.words.includes('window') && data.words.includes('alley')) recordUnlock('words');
+    if (chapterDone(1) && chapterDone(2)) recordUnlock('twoHomes');
     if (open && !document.hidden) markRead();
-    persist(data);
-    if (SEVEN_ROOMS.every(room => data.rooms.includes(room))) unlock('seven', { silent: true });
-    if (SEVEN_ROOMS.every(room => data.roomLines.includes(room))) unlock('rooms', { silent: true });
-    if (data.lines.length >= 20) unlock('listen', { silent: true });
-    if (data.words.includes('window') && data.words.includes('alley')) unlock('words', { silent: true });
-    if (chapterDone(1) && chapterDone(2)) unlock('twoHomes', { silent: true });
+    writeSnapshot(data);
     refreshBook();
   }
 
